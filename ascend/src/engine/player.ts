@@ -14,23 +14,27 @@ export type TrackKind = 'lesson' | 'quick' | 'file' | 'calm'
 /** f/o: the chapter lives inside one file per book (f), starting at o seconds. */
 type Narration = Record<string, { d: number; s: number[]; f?: string; o?: number }>
 const byVoice = audioManifest as Record<string, Narration>
-export const DEFAULT_VOICE = 'maya'
-/** Earlier narrators map to the voice that replaced them (same gender, same role). */
-const RENAMED: Record<string, string> = { avri: 'yoav', hila: 'maya' }
-/** The narrator the listener chose on the voice screen, if that voice is rendered. */
+/** The two narrators the listener can choose. Danit is the default. */
+export const DEFAULT_VOICE = 'danit'
+/** Earlier narrators map to the narrator that replaced them (same gender). */
+const RENAMED: Record<string, string> = { avri: 'itamar', yoav: 'itamar', hila: 'danit', maya: 'danit', duo: 'danit' }
+/** While a chapter is still being recorded in the chosen voice, it plays in the earlier voice of the same gender. */
+const STAND_IN: Record<string, string> = { danit: 'maya', itamar: 'yoav' }
+/** The narrator the listener chose: Danit or Itamar. */
 export const currentVoice = () => {
   const raw = store.get().narrator
-  const v = raw && RENAMED[raw] && byVoice[RENAMED[raw]] ? RENAMED[raw] : raw
-  return v && byVoice[v] ? v : byVoice[DEFAULT_VOICE] ? DEFAULT_VOICE : Object.keys(byVoice).find((k) => k !== 'calm')
+  const v = raw ? (RENAMED[raw] ?? raw) : DEFAULT_VOICE
+  return v === 'itamar' || v === 'danit' ? v : DEFAULT_VOICE
 }
-/** The chosen voice, or the main narrator when the chosen voice has no recording of this track. */
+/** The chosen voice when this chapter is recorded in it, otherwise its stand-in, otherwise anyone who recorded it. */
 const voiceFor = (id: string) => {
   const v = currentVoice()
-  if (v && byVoice[v]?.[id]) return v
-  if (byVoice[DEFAULT_VOICE]?.[id]) return DEFAULT_VOICE
-  // Any narrator that recorded this track beats silent captions.
+  if (byVoice[v]?.[id]) return v
+  if (byVoice[STAND_IN[v]]?.[id]) return STAND_IN[v]
   return Object.keys(byVoice).find((k) => k !== 'calm' && byVoice[k][id])
 }
+/** How much of the library is recorded in a voice (0..1). */
+export const voiceCoverage = (v: string) => Object.keys(byVoice[v] ?? {}).length / Math.max(1, Object.keys(byVoice[STAND_IN[v]] ?? byVoice.maya ?? {}).length)
 const narrationFor = (id: string) => {
   if (id.startsWith('calm:')) return byVoice.calm?.[id.slice(5)]
   const v = voiceFor(id)
