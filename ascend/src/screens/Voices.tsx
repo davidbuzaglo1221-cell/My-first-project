@@ -15,7 +15,11 @@ export const NARRATORS = [
   { id: 'maya', name: 'מאיה', desc: 'קול נשי חם, צלול ומלא חיים. מספרת לך על הספר כמו חברה טובה בשיחה.' },
   { id: 'yoav', name: 'יואב', desc: 'קול גברי רגוע וקרוב, דיבור זורם ונינוח. כמו חבר שיושב איתך על קפה.' },
   { id: 'duo', name: 'מאיה ויואב', desc: 'שניהם לסירוגין, פסקה אחרי פסקה, כמו שיחה בין שני חברים. הכי ערני וחי.' },
+  { id: 'danit', name: 'דנית', desc: 'הקול מהמדיטציה, משוכפל לכל הספרים. נשי, טבעי ורגוע. פרקים שעוד בהקלטה מתנגנים עם מאיה.' },
+  { id: 'itamar', name: 'איתמר', desc: 'קול גברי עמוק וברור, משוכפל לכל הספרים. פרקים שעוד בהקלטה מתנגנים עם יואב.' },
 ]
+/** A track this voice has, for its preview: the one-minute sample when it exists, otherwise its first chapter. */
+const sampleOf = (id: string) => (available[id]?.[SAMPLE] ? SAMPLE : Object.keys(available[id] ?? {})[0])
 /**
  * Premium Hebrew voices from ElevenLabs (Eleven v4, verified for Hebrew). Real voice IDs from the ElevenLabs voice
  * library. The previews are recordings David made in ElevenLabs; they are samples only. Narrating books with these
@@ -39,7 +43,7 @@ export function Voices() {
   const start = useRef(0)
   const end = useRef(0)
   useEffect(() => () => audio.current?.pause(), [])
-  const list = NARRATORS.filter((n) => available[n.id]?.[SAMPLE])
+  const list = NARRATORS.filter((n) => sampleOf(n.id))
 
   function toggle(id: string, preview?: string) {
     const a = audio.current!
@@ -54,10 +58,10 @@ export function Voices() {
       end.current = 0
       a.src = preview
     } else {
-      const n = available[id][SAMPLE]
+      const n = available[id][sampleOf(id)!]
       end.current = (n.o ?? 0) + n.d
       start.current = n.o ?? 0
-      a.src = `audio/${id}/${n.f ?? SAMPLE}.mp3`
+      a.src = `audio/${id}/${n.f ?? sampleOf(id)}.mp3`
     }
     a.currentTime = start.current
     setProgress(0)
@@ -136,7 +140,7 @@ export function Voices() {
           <p>שלושה קולות שעברו בדיקה על אותו טקסט: הגייה, מבטא ישראלי וטבעיות. אפשר להאזין עכשיו. כדי שיקריאו את הספרים צריך לשדרג את שירות הקולות.</p>
         </div>
         <ul className="vcards">
-          {PREMIUM_VOICES.map((v) => {
+          {PREMIUM_VOICES.filter((v) => !available[v.id]).map((v) => {
             const on = playing === v.id
             return (
               <li key={v.id} className={`vcard vcard--premium ${on ? 'is-playing' : ''}`}>

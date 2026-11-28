@@ -11,6 +11,8 @@ if (existsSync(dir))
       const m = JSON.parse(readFileSync(`${dir}/${voice}/${f}`, 'utf8'))
       // One file per book: every chapter points into it with its offset.
       if (m.tracks) for (const [tid, t] of Object.entries(m.tracks)) tracks[tid] = { f: id, o: t.o, d: t.d, s: t.s }
+      // One file per chapter (cloned voices): { d, s }.
+      else if (m.s) tracks[id] = { d: m.d, s: m.s }
       else tracks[id] = { d: m.duration, s: m.segments.map((x) => x.t) }
     }
     if (Object.keys(tracks).length) manifest[voice] = tracks

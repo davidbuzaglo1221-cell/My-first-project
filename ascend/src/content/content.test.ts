@@ -88,6 +88,7 @@ describe('library covers', () => {
     expect(missing).toEqual([])
   })
   it('every cover file exists and is sharp enough for a phone screen', async () => {
+    // @ts-ignore node types are not part of the app build
     const { existsSync, readFileSync } = await import('node:fs')
     const small: string[] = []
     for (const b of books) {
