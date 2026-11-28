@@ -4,6 +4,7 @@
  */
 import { addDays, dayKey } from './dates'
 import { store, uid, type AppState } from './store'
+import { syncReminders, type Reminder } from './push'
 
 /* ---------- types ---------- */
 export interface Task {
@@ -15,6 +16,7 @@ export interface Task {
   urgent: boolean
   kind: 'task' | 'idea'
   done?: number // timestamp when the user marked it done
+  remind?: boolean // a notification at its time
   at: number
 }
 export interface DayPlan {
@@ -46,7 +48,24 @@ export interface Mastery {
 
 export const MAX_TASKS_PER_DAY = 3 // the most important things; the rest waits
 export const mastery = (s: AppState): Mastery => s.mastery ?? {}
-const set = (fn: (m: Mastery) => Mastery) => store.set((s) => ({ mastery: fn(s.mastery ?? {}) }), { immediate: true })
+const set = (fn: (m: Mastery) => Mastery) => {
+  store.set((s) => ({ mastery: fn(s.mastery ?? {}) }), { immediate: true })
+  syncReminders(remindersOf(store.get()))
+}
+/** Upcoming reminders: open tasks with a time and the bell on, in the next seven days. */
+export function remindersOf(s: AppState, now = Date.now()): Reminder[] {
+  return (mastery(s).tasks ?? [])
+    .filter((t) => t.time && t.remind !== false && !t.done && t.kind === 'task')
+    .map((t) => {
+      const [y, mo, d] = t.day.split('-').map(Number)
+      const [h, mi] = t.time!.split(':').map(Number)
+      return { id: t.id, at: new Date(y, mo - 1, d, h, mi).getTime(), time: t.time, text: t.text }
+    })
+    .filter((r) => r.at > now - 60000 && r.at < now + 7 * 86400000)
+    .sort((a, b) => a.at - b.at)
+}
+export const setRemind = (id: string, on: boolean) => set((m) => ({ ...m, tasks: (m.tasks ?? []).map((t) => (t.id === id ? { ...t, remind: on } : t)) }))
+export const setTaskTime = (id: string, time?: string) => set((m) => ({ ...m, tasks: (m.tasks ?? []).map((t) => (t.id === id ? { ...t, time } : t)) }))
 
 /* ---------- spoken tasks: Hebrew text -> proposed tasks ---------- */
 const NUM: Record<string, number> = { אחת: 1, שתיים: 2, שלוש: 3, ארבע: 4, חמש: 5, שש: 6, שבע: 7, שמונה: 8, תשע: 9, עשר: 10, 'אחת עשרה': 11, 'שתים עשרה': 12 }
@@ -293,9 +312,10 @@ export function readStreak(s: AppState, today = new Date()) {
   return n
 }
 /** One task, typed: "רופא שיניים 10:30" keeps the time. */
-export function quickTask(text: string, day: string) {
+export function quickTask(text: string, day: string, time?: string) {
   const t = text.trim()
   if (!t) return
   const m = t.match(/(?:ב-?|בשעה\s*)?(\d{1,2}:\d{2})/)
-  addTasks([{ text: m ? t.replace(m[0], '').replace(/\s{2,}/g, ' ').trim() || t : t, day, time: m?.[1], important: false, urgent: false, kind: 'task' }])
+  const at = time || m?.[1]
+  addTasks([{ text: m ? t.replace(m[0], '').replace(/\s{2,}/g, ' ').trim() || t : t, day, time: at ? at.padStart(5, '0') : undefined, remind: !!at, important: false, urgent: false, kind: 'task' }])
 }

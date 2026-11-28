@@ -5,7 +5,7 @@ name: המסע שלי · daily notifications
 
 on:
   schedule:
-    - cron: '13 * * * *'
+    - cron: '*/5 * * * *'  # every 5 minutes: personal reminders at their time; daily messages at the chosen hours
   workflow_dispatch:
     inputs:
       test:
@@ -55,7 +55,7 @@ jobs:
           if [ -n "$(git status --porcelain public/push)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add public/push/vapid.json
+            git add public/push/vapid.json public/push/remind.json
             git commit -m "Notifications: publish the public key"
             git push
             gh workflow run ascend-pages.yml --ref main

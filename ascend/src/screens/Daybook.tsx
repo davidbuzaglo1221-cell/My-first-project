@@ -6,6 +6,8 @@ import { voiceLine } from '../lib/voice'
 import { IconCheck } from '../ui/Icons'
 import { toast } from '../ui/uiState'
 import { QuickAdd, ReadAloud } from './Mastery'
+import { Bell, DayNav } from '../ui/DayNav'
+import { readStreak, removeTask } from '../lib/mastery'
 
 /** Clean morning: the user's own text and today's tasks, nothing else. */
 export function Morning() {
@@ -36,7 +38,7 @@ export function Morning() {
                   <span className="glist__body">
                     <strong>{t.text}</strong>
                   </span>
-                  <span className="mtime">{t.time ?? ''}</span>
+                  {t.time && <Bell t={t} />}
                 </div>
               </li>
             ))}
@@ -61,6 +63,7 @@ export function Evening() {
   const closed = mastery(s).days?.[dayKey()]?.closed
   return (
     <div className="screen dbook dbook--evening">
+      <DayNav />
       <header className="photohero photohero--short">
         <img src="photos/sleep.webp" alt="" decoding="async" />
         <div className="photohero__text">
@@ -108,10 +111,10 @@ export function Evening() {
             {next.map((t) => (
               <li key={t.id}>
                 <div className="glist__row">
-                  <span className="mtime">{t.time ?? ''}</span>
                   <span className="glist__body">
                     <strong>{t.text}</strong>
                   </span>
+                  {t.time && <Bell t={t} />}
                 </div>
               </li>
             ))}
@@ -147,4 +150,68 @@ export function maybeMorning() {
   } catch {
     return false
   }
+}
+
+/** Tomorrow, planned tonight: what, and when. A task with a time sends a reminder at that time. */
+export function Tomorrow() {
+  const s = useStore((x) => x)
+  const tomorrow = dayKey(addDays(new Date(), 1))
+  const next = tasksFor(s, tomorrow).sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99'))
+  const d = addDays(new Date(), 1)
+  const DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת']
+  return (
+    <div className="screen dbook dbook--tomorrow">
+      <DayNav />
+      <header className="photohero photohero--short">
+        <img src="photos/mindset.webp" alt="" decoding="async" />
+        <div className="photohero__text">
+          <span className="photohero__kicker">{`יום ${DAYS[d.getDay()]}, ${d.getDate()}.${d.getMonth() + 1}`}</span>
+          <h1>מחר מתחיל הערב</h1>
+          <p>{next.length ? `${next.length} דברים מתוכננים.` : 'מה שנרשם היום, קורה מחר.'}</p>
+        </div>
+      </header>
+      <section className="block" id="tomorrow">
+        <QuickAdd day={tomorrow} placeholder="מה מחר? למשל: רופא שיניים" />
+        {next.length > 0 ? (
+          <ul className="glist dtimeline">
+            {next.map((t) => (
+              <li key={t.id}>
+                <div className="glist__row">
+                  <span className="glist__body">
+                    <strong>{t.text}</strong>
+                  </span>
+                  {t.time && <Bell t={t} />}
+                  <button className="btn btn--text mdel" onClick={() => removeTask(t.id)} aria-label={`מחק ${t.text}`}>
+                    מחק
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mempty">כתוב משימה, ובחר שעה אם תרצה תזכורת.</p>
+        )}
+      </section>
+    </div>
+  )
+}
+
+/** Reading aloud: the morning text and the evening text, and the days in a row. */
+export function Read() {
+  const s = useStore((x) => x)
+  const streak = readStreak(s)
+  return (
+    <div className="screen dbook dbook--read">
+      <DayNav />
+      <header className="photohero photohero--short">
+        <img src="photos/calm.webp" alt="" decoding="async" style={{ objectPosition: '50% 62%' }} />
+        <div className="photohero__text">
+          <span className="photohero__kicker">קריאה בקול</span>
+          <h1>המילים שלך, בקול שלך</h1>
+          <p>{streak > 1 ? `${streak} ימים ברצף.` : 'בוקר וערב. דקה אחת בכל פעם.'}</p>
+        </div>
+      </header>
+      <ReadAloud />
+    </div>
+  )
 }

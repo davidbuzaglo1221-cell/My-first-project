@@ -5,6 +5,7 @@
 import { build } from 'esbuild'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import webpush from 'web-push'
+import { createDecipheriv, createECDH } from 'node:crypto'
 
 const STATE = process.env.PUSH_STATE || '.push-state'
 const RELAY = process.env.PUSH_RELAY || 'https://ntfy.sh/hamasa-b6yabftyvx7gkkn2chriyk'
@@ -25,17 +26,46 @@ const pub = JSON.stringify({ publicKey: keys.publicKey }) + '\n'
 if (!existsSync('public/push/vapid.json') || readFileSync('public/push/vapid.json', 'utf8') !== pub) {
   writeFileSync('public/push/vapid.json', pub); console.log('PUBLIC_KEY_CHANGED')
 }
+// 1b. The reminders key: the app encrypts each person's reminders to it, so their task text never travels in the clear.
+let rk = read('remind.json', null)
+if (!rk) {
+  const ec = createECDH('prime256v1'); ec.generateKeys()
+  rk = { pub: ec.getPublicKey('base64'), priv: ec.getPrivateKey('base64') }; write('remind.json', rk)
+  console.log('created a new reminders key')
+}
+const rpub = JSON.stringify({ publicKey: rk.pub }) + '\n'
+if (!existsSync('public/push/remind.json') || readFileSync('public/push/remind.json', 'utf8') !== rpub) {
+  writeFileSync('public/push/remind.json', rpub); console.log('PUBLIC_KEY_CHANGED')
+}
+const decrypt = (m) => {
+  const ec = createECDH('prime256v1'); ec.setPrivateKey(Buffer.from(rk.priv, 'base64'))
+  const key = ec.computeSecret(Buffer.from(m.epk, 'base64'))
+  const raw = Buffer.from(m.ct, 'base64')
+  const d = createDecipheriv('aes-256-gcm', key, Buffer.from(m.iv, 'base64'))
+  d.setAuthTag(raw.subarray(raw.length - 16))
+  return JSON.parse(Buffer.concat([d.update(raw.subarray(0, raw.length - 16)), d.final()]).toString('utf8'))
+}
 webpush.setVapidDetails('https://davidbuzaglo1221-cell.github.io/My-first-project/', keys.publicKey, keys.privateKey)
 
 // 2. New subscribers from the relay (it keeps messages for hours; we run every hour).
 const subs = read('subs.json', {})
+const rems = read('rems.json', {})
 if (!process.env.PUSH_SKIP_RELAY) {
   try {
     const txt = await fetch(`${RELAY}/json?poll=1&since=all`).then((r) => r.text())
     for (const line of txt.split('\n').filter(Boolean)) {
       try {
         const m = JSON.parse(line); if (m.event !== 'message') continue
-        const v = JSON.parse(m.message); const ep = v?.sub?.endpoint
+        const v = JSON.parse(m.message)
+        // Reminder lists: the newest list per device replaces the older one.
+        if (v?.rem && v.ep) {
+          const prevR = rems[v.ep]
+          if (!prevR || (prevR.t ?? 0) < m.time) {
+            try { rems[v.ep] = { list: decrypt(v), t: m.time, sent: prevR?.sent ?? {} } } catch (e) { console.log('reminder list unreadable') }
+          }
+          continue
+        }
+        const ep = v?.sub?.endpoint
         if (!ep || !v.sub.keys?.p256dh || !v.sub.keys?.auth) continue
         const prev = subs[ep]
         if (!prev || (prev.t ?? 0) < m.time) subs[ep] = { sub: v.sub, hours: (v.hours ?? [9, 21]).slice(0, 3), tz: v.tz || 'Asia/Jerusalem', sent: prev?.sent ?? {}, t: m.time }
@@ -71,5 +101,25 @@ for (const [ep, s] of Object.entries(subs)) {
     }
   }
 }
+// 4. Reminders the person set on their own tasks: sent at their time (this runs every 5 minutes), once each.
+let reminded = 0
+const nowMs = NOW.getTime()
+for (const [ep, r] of Object.entries(rems)) {
+  const s = subs[ep]
+  if (!s) continue
+  for (const x of r.list ?? []) {
+    const key = `${x.id}@${x.at}`
+    if (r.sent[key] || x.at > nowMs || x.at < nowMs - 25 * 60000) continue
+    try {
+      await webpush.sendNotification(s.sub, JSON.stringify({ title: x.time ? `תזכורת · ${x.time}` : 'תזכורת', body: x.text, url: '#/mastery/day', tag: `rem-${x.id}` }), { TTL: 3600, urgency: 'high' })
+      r.sent[key] = nowMs; reminded++
+    } catch (e) {
+      if (e.statusCode === 404 || e.statusCode === 410) { delete subs[ep]; delete rems[ep]; break }
+    }
+  }
+  for (const k of Object.keys(r.sent)) if (r.sent[k] < nowMs - 3 * 86400000) delete r.sent[k]
+}
+write('rems.json', rems)
+console.log(`reminders sent ${reminded}`)
 write('subs.json', subs)
 console.log(`subscribers ${Object.keys(subs).length}, sent ${sent}, removed ${gone}`)

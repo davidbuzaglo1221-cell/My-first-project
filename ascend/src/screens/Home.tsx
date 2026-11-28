@@ -316,7 +316,7 @@ export function Home() {
         const txt = mastery(s).texts?.[w];
         if (txt && readToday(s, w)) return null;
         return (
-          <button className="readcard" onClick={() => navigate("/mastery/day")}>
+          <button className="readcard" onClick={() => navigate("/texts")}>
             <span className="readcard__ic" aria-hidden="true">{w === "morning" ? "☀" : "☾"}</span>
             <span className="readcard__t">
               <small>{w === "morning" ? "טקסט הבוקר" : "טקסט הערב"}</small>

@@ -11,6 +11,7 @@ import { useStore } from '../lib/store'
 import { vaultExists } from '../lib/vault'
 import { IconCheck, IconChevron } from '../ui/Icons'
 import { BackButton, Sheet } from '../ui/Kit'
+import { Bell, DayNav, PushHint } from '../ui/DayNav'
 import { toast } from '../ui/uiState'
 
 const APP_URL = 'https://davidbuzaglo1221-cell.github.io/My-first-project/'
@@ -146,9 +147,31 @@ export function MasteryDay() {
   const tomorrow = dayKey(addDays(new Date(), 1))
   return (
     <div className="screen mday">
+      <DayNav />
       <Hero img="summit" kicker="היום שלי" title="אחוז אחד טוב יותר" line="לא שלושים משימות. מעט דברים נכונים, שבאמת קורים." back={null} coach="clarity" />
 
-      <ReadAloud />
+      <section className="block mtop">
+        <h2 className="glist__title">שלושת הדברים של היום</h2>
+        {top.length === 0 && <p className="mempty">עוד אין משימות להיום.</p>}
+        <QuickAdd day={dayKey()} placeholder="משימה להיום" />
+        <ul className="glist">
+          {top.map((t) => (
+            <TaskRow key={t.id} t={t} tomorrow={tomorrow} />
+          ))}
+        </ul>
+        {rest.length > 0 && (
+          <>
+            <p className="mnote">
+              יש עוד {rest.length} משימות להיום. שלוש זה מה שבאמת נכנס ביום. את השאר אפשר להעביר למחר בלחיצה.
+            </p>
+            <ul className="glist glist--quiet">
+              {rest.map((t) => (
+                <TaskRow key={t.id} t={t} tomorrow={tomorrow} />
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
 
       <section className="block">
         <h2 className="glist__title">המטרה המרכזית של היום</h2>
@@ -181,63 +204,6 @@ export function MasteryDay() {
         </ul>
       </section>
 
-      <section className="block mtop">
-        <h2 className="glist__title">שלושת הדברים של היום</h2>
-        {top.length === 0 && <p className="mempty">עוד אין משימות להיום.</p>}
-        <QuickAdd day={dayKey()} placeholder="משימה להיום" />
-        <ul className="glist">
-          {top.map((t) => (
-            <TaskRow key={t.id} t={t} tomorrow={tomorrow} />
-          ))}
-        </ul>
-        {rest.length > 0 && (
-          <>
-            <p className="mnote">
-              יש עוד {rest.length} משימות להיום. שלוש זה מה שבאמת נכנס ביום. את השאר אפשר להעביר למחר בלחיצה.
-            </p>
-            <ul className="glist glist--quiet">
-              {rest.map((t) => (
-                <TaskRow key={t.id} t={t} tomorrow={tomorrow} />
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
-
-      <section className="block mtomorrow" id="tomorrow">
-        <h2 className="glist__title">מחר</h2>
-        <QuickAdd day={tomorrow} placeholder="מה מחר? למשל: רופא שיניים 10:30" />
-        {tasksFor(s, tomorrow).length > 0 && (
-          <ul className="glist">
-            {tasksFor(s, tomorrow)
-              .sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99'))
-              .map((t) => (
-                <li key={t.id}>
-                  <div className="glist__row">
-                    <span className="mtime">{t.time ?? ''}</span>
-                    <span className="glist__body">
-                      <strong>{t.text}</strong>
-                    </span>
-                    <button className="btn btn--text" onClick={() => moveTask(t.id, dayKey())}>
-                      להיום
-                    </button>
-                    <button className="btn btn--text mdel" onClick={() => removeTask(t.id)} aria-label={`מחק ${t.text}`}>
-                      מחק
-                    </button>
-                  </div>
-                </li>
-              ))}
-          </ul>
-        )}
-      </section>
-
-      <button className="readcard" onClick={() => navigate('/evening')}>
-        <span className="readcard__ic" aria-hidden="true">✓</span>
-        <span className="readcard__t">
-          <small>סיכום הערב</small>
-          <strong>מה עשית היום, ומה עובר למחר</strong>
-        </span>
-      </button>
 
       <section className="block mcapture">
         <h2 className="glist__title">לדבר את היום</h2>
@@ -361,10 +327,9 @@ function TaskRow({ t, tomorrow }: { t: Task; tomorrow: string }) {
         </button>
         <span className="glist__body">
           <strong>{t.text}</strong>
-          <small>
-            {[t.time, t.important && 'חשוב', t.urgent && 'דחוף'].filter(Boolean).join(' · ')}
-          </small>
+          {(t.important || t.urgent) && <small>{[t.important && 'חשוב', t.urgent && 'דחוף'].filter(Boolean).join(' · ')}</small>}
         </span>
+        {t.time && <Bell t={t} />}
         {!t.done && (
           <button className="btn btn--text" onClick={() => moveTask(t.id, tomorrow)}>
             למחר
@@ -789,19 +754,32 @@ export function MasteryDiscipline() {
 /* ====================== quick add and read aloud ====================== */
 export function QuickAdd({ day, placeholder }: { day: string; placeholder: string }) {
   const [v, setV] = useState('')
+  const [time, setTime] = useState('')
   const add = () => {
     if (!v.trim()) return
-    quickTask(v, day)
+    quickTask(v, day, time || undefined)
     setV('')
-    toast('נוסף')
+    setTime('')
+    toast(time ? `נוסף, עם תזכורת ב-${time}` : 'נוסף')
   }
   return (
-    <form className="mquick" onSubmit={(e) => (e.preventDefault(), add())}>
-      <input value={v} onChange={(e) => setV(e.target.value)} placeholder={placeholder} enterKeyHint="done" aria-label={placeholder} />
-      <button type="submit" className="mquick__add" disabled={!v.trim()} aria-label="הוסף">
-        +
-      </button>
-    </form>
+    <>
+      <form className="mquick" onSubmit={(e) => (e.preventDefault(), add())}>
+        <input value={v} onChange={(e) => setV(e.target.value)} placeholder={placeholder} enterKeyHint="done" aria-label={placeholder} />
+        <label className={`mquick__time ${time ? 'is-set' : ''}`} aria-label="שעה ותזכורת">
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+            <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" />
+            <path d="M10 20.5a2 2 0 0 0 4 0" />
+          </svg>
+          <span>{time || 'שעה'}</span>
+          <input type="time" value={time} onChange={(e) => setTime(e.target.value)} />
+        </label>
+        <button type="submit" className="mquick__add" disabled={!v.trim()} aria-label="הוסף">
+          +
+        </button>
+      </form>
+      {time && <PushHint />}
+    </>
   )
 }
 

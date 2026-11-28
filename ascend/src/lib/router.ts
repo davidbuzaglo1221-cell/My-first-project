@@ -24,6 +24,8 @@ export type Route =
   | { name: 'pause'; app: string }
   | { name: 'more' }
   | { name: 'morning' }
+  | { name: 'tomorrow' }
+  | { name: 'texts' }
   | { name: 'evening' }
 
 export function parse(hash: string): Route {
@@ -59,6 +61,10 @@ export function parse(hash: string): Route {
       return { name: 'more' }
     case 'morning':
       return { name: 'morning' }
+    case 'tomorrow':
+      return { name: 'tomorrow' }
+    case 'texts':
+      return { name: 'texts' }
     case 'evening':
       return { name: 'evening' }
     case 'pause':
@@ -95,7 +101,7 @@ export const back = (fallback = '/') => (history.length > 1 ? history.back() : n
 export const tabOf = (r: Route): string =>
   r.name === 'home'
     ? 'home'
-    : (r.name === 'mastery' && r.sub === 'day') || r.name === 'morning' || r.name === 'evening'
+    : (r.name === 'mastery' && r.sub === 'day') || r.name === 'morning' || r.name === 'evening' || r.name === 'tomorrow' || r.name === 'texts'
       ? 'today'
       : r.name === 'coach'
         ? 'coach'

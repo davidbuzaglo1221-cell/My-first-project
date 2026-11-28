@@ -18,7 +18,9 @@ import { MasteryDay, MasteryDiscipline, MasteryHub, MasteryScreen, MasterySleep,
 import { SpeechLab } from './screens/Speech'
 import { More } from './screens/More'
 import { navigate } from './lib/router'
-import { Evening, Morning, maybeMorning } from './screens/Daybook'
+import { syncReminders } from './lib/push'
+import { remindersOf } from './lib/mastery'
+import { Evening, Morning, Read, Tomorrow, maybeMorning } from './screens/Daybook'
 import { Guard } from './ui/Guard'
 import { UrgeScreen } from './screens/Urge'
 import { SituationScreen } from './screens/Situation'
@@ -73,6 +75,9 @@ export function App() {
   const ui = useUI()
   const p = usePlayer()
   const main = useRef<HTMLElement>(null)
+
+  // Reminders: hand the sender the current list on every open (it changes with each task edit too).
+  useEffect(() => syncReminders(remindersOf(store.get())), [])
 
   // New route: start at the top, and move focus for screen readers.
   useEffect(() => {
@@ -184,6 +189,12 @@ export function App() {
       break
     case 'evening':
       screen = <Evening />
+      break
+    case 'tomorrow':
+      screen = <Tomorrow />
+      break
+    case 'texts':
+      screen = <Read />
       break
     case 'pause':
       screen = <ScrollPause app={route.app} />

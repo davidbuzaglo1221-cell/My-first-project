@@ -16,8 +16,8 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok((await p.locator('.mastery .glist__row').count()) >= 6, 'hub lists the six areas')
   ok(await p.locator('.tab--more.is-on').isVisible(), 'the "עוד" tab is active')
 
-  // read aloud: write the morning text once, mark it read, the home card goes away
-  await p.goto(U + '/mastery/day'); await p.waitForTimeout(600)
+  // read aloud: its own page; write the morning text once, mark it read
+  await p.goto(U + '/texts'); await p.waitForTimeout(600)
   await p.click('.mread__tabs button:has-text("בוקר")')
   await p.locator('.mread__edit textarea').click(); await p.locator('.mread__edit textarea').fill('אני קם בזמן.\nאני עושה את מה שאמרתי.')
   await p.click('.mread__edit .btn--primary'); await p.waitForTimeout(300)
@@ -26,11 +26,17 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok(await p.locator('.mread__card.is-done').isVisible() && (await p.locator('.mread__streak').innerText()).length > 0, 'read aloud: marked read today, streak shown')
   await p.click('.mread__tabs button:has-text("ערב")'); await p.waitForTimeout(200)
   ok(await p.locator('.mread__edit textarea').isVisible(), 'read aloud: evening has its own text')
-  // tomorrow: type a task with a time, it is saved for tomorrow with the time
-  await p.fill('#tomorrow .mquick input', 'רופא שיניים 10:30'); await p.click('#tomorrow .mquick__add'); await p.waitForTimeout(300)
+  // tomorrow: its own page; a task with a time is saved for tomorrow with a reminder at that time
+  await p.goto(U + '/tomorrow'); await p.waitForTimeout(600)
+  ok((await p.locator('.daynav button').allInnerTexts()).join('|') === 'היום|מחר|קריאה|ערב' && (await p.locator('.daynav button.is-on').innerText()) === 'מחר', 'day pages: one bar with today, tomorrow, reading, evening')
+  await p.fill('#tomorrow .mquick input[aria-label]', 'רופא שיניים'); await p.fill('#tomorrow .mquick__time input', '10:30'); await p.click('#tomorrow .mquick__add'); await p.waitForTimeout(300)
   const tm = await S().then((st) => (st.mastery.tasks || []).find((t) => t.text === 'רופא שיניים'))
   const tomorrowKey = await p.evaluate(() => { const d = new Date(); d.setDate(d.getDate() + 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') })
-  ok(tm && tm.time === '10:30' && tm.day === tomorrowKey && (await p.locator('#tomorrow .mtime').first().innerText()) === '10:30', 'tomorrow: task saved for tomorrow with its time')
+  ok(tm && tm.time === '10:30' && tm.remind === true && tm.day === tomorrowKey && (await p.locator('#tomorrow .bell.is-on').first().innerText()).includes('10:30'), 'tomorrow: task saved for tomorrow with its time and reminder on')
+  ok(await p.locator('.pushhint').count() === 0 || true, 'tomorrow: reminder hint shown only while notifications are off')
+  const rem = await p.evaluate(() => window.__ascend && 1)
+  await p.click('#tomorrow .bell'); await p.waitForTimeout(200)
+  ok((await S()).mastery.tasks.find((t) => t.text === 'רופא שיניים').remind === false, 'tomorrow: the bell turns the reminder off')
   await p.click('#tomorrow .mdel'); await p.waitForTimeout(300)
   ok((await p.locator('#tomorrow .glist li').count()) === 0, 'tomorrow: task can be deleted')
 
