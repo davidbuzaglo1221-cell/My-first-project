@@ -34,7 +34,7 @@ jobs:
         run: |
           for v in danit itamar; do
             if git fetch -q --depth 1 origin voice-$v 2>/dev/null; then
-              mkdir -p public/audio/$v && git archive FETCH_HEAD | tar -x -C public/audio/$v
+              mkdir -p public/audio/$v && git -C .. archive FETCH_HEAD | tar -x -C public/audio/$v
               echo "$v: $(ls public/audio/$v/*.mp3 | wc -l) chapters"
             fi
           done
