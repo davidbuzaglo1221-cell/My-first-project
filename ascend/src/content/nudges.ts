@@ -55,18 +55,12 @@ export const questionOfDay = (d: Date = new Date()) => checkinQuestions[mod(dayN
 
 export function morningNudge(d: Date = new Date()): Nudge {
   const n = dayN(d)
-  const s = situationOfDay(d)
-  const day = programDays[mod(n, programDays.length)]
-  const kind = mod(n, 3)
-  if (kind === 0) return { title: 'מה היית עושה?', body: `${s.title}. שלוש דרכים להגיב, ורק אחת עובדת באמת.`, url: '#/situation' }
-  if (kind === 1) return { title: 'התרגול של היום מחכה לך', body: `${day.title}. שתי דקות שמשנות את היום.`, url: '#/freedom' }
-  return { title: 'בוקר טוב. צעד אחד קטן להיום', body: 'פרק אחד, תרגול אחד ורעיון אחד. שלושה צעדים, והיום שלך כבר אחר.', url: '#/' }
+  const lines = ['קרא אותו בקול, ותראה מה מחכה לך היום.', 'דקה אחת בקול רם, ואז היום שלך.', 'הטקסט שלך והמשימות של היום, במקום אחד.']
+  return { title: 'בוקר טוב. הטקסט שלך מחכה', body: lines[mod(n, lines.length)], url: '#/morning' }
 }
 
 export function eveningNudge(d: Date = new Date()): Nudge {
   const n = dayN(d)
-  const q = questionOfDay(d)
-  const kind = mod(n, 4)
-  if (kind === 3) return { title: 'התקדמת היום מספיק?', body: 'גם עשר דקות נחשבות. בוא נסגור את היום עם פרק אחד.', url: '#/' }
-  return { title: 'איך אתה מרגיש?', body: q, url: '#/checkin' }
+  const lines = ['דקה אחת: מה עשית, מה עובר למחר, וטקסט הערב שלך.', 'סוגרים את היום ורושמים את המשימות של מחר.', 'מה עשית היום? ומה מחכה לך מחר?']
+  return { title: 'ערב. סוגרים את היום', body: lines[mod(n, lines.length)], url: '#/evening' }
 }

@@ -34,6 +34,20 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   await p.click('#tomorrow .mdel'); await p.waitForTimeout(300)
   ok((await p.locator('#tomorrow .glist li').count()) === 0, 'tomorrow: task can be deleted')
 
+  // clean morning: the morning text and today's tasks; evening: move the rest to tomorrow and close the day
+  await p.goto(U + '/morning'); await p.waitForTimeout(600)
+  ok((await p.locator('.dbook--morning .mread__text').innerText()).includes('אני קם בזמן') && !(await p.locator('.dbook--morning .mread__tabs').count()), 'morning: shows only the morning text')
+  await p.fill('.dbook--morning .mquick input', 'לשלם חשמל'); await p.click('.dbook--morning .mquick__add'); await p.waitForTimeout(300)
+  ok((await p.locator('.dbook--morning .glist li').count()) === 1, 'morning: a task for today added in place')
+  await p.goto(U + '/evening'); await p.waitForTimeout(600)
+  ok(await p.locator('text=עשית 0 מתוך 1').isVisible(), 'evening: counts what was done today')
+  await p.click('.dbook--evening .glist .btn--text:has-text("למחר")'); await p.waitForTimeout(300)
+  ok((await p.locator('#tomorrow .glist li').count()) === 1, 'evening: an open task moves to tomorrow')
+  await p.click('.dbook__go'); await p.waitForTimeout(500)
+  const dk2 = await p.evaluate(() => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') })
+  ok(!!(await S()).mastery.days[dk2].closed && (await p.evaluate(() => location.hash)) === '#/', 'evening: the day is closed and home opens')
+  await p.evaluate(() => { const st = window.__ascend.store; st.set({ mastery: { ...st.get().mastery, tasks: [] } }, { immediate: true }) })
+
   // the day: focus, slots, spoken tasks parsed and confirmed, cap of three
   await p.goto(U + '/mastery/day'); await p.waitForTimeout(600)
   await p.fill('.mday > .block .mfield >> nth=0', 'לסיים את המצגת')

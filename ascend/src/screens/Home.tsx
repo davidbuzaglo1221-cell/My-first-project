@@ -11,7 +11,7 @@ import {
   lessonIndex,
 } from "../content";
 import { usePlayer } from "../engine/player";
-import { greeting } from "../lib/dates";
+import { dayKey, greeting } from "../lib/dates";
 import { currentStreak, todaySeconds } from "../lib/insights";
 import { bookPercent, bookStatus, dueCards, libraryStats } from "../lib/learn";
 import { navigate } from "../lib/router";
@@ -325,6 +325,16 @@ export function Home() {
           </button>
         );
       })()}
+
+      {new Date().getHours() >= 17 && !mastery(s).days?.[dayKey()]?.closed && (
+        <button className="readcard readcard--evening" onClick={() => navigate("/evening")}>
+          <span className="readcard__ic" aria-hidden="true">✓</span>
+          <span className="readcard__t">
+            <small>סיכום הערב</small>
+            <strong>דקה אחת: מה עשית, ומה מחר</strong>
+          </span>
+        </button>
+      )}
 
       <button className="toptask" onClick={() => navigate("/mastery/day")}>
         <span className="toptask__k">{top ? "החשוב ביותר היום" : "היום שלך"}</span>

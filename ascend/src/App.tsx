@@ -17,6 +17,8 @@ import { Coach } from './screens/Coach'
 import { MasteryDay, MasteryDiscipline, MasteryHub, MasteryScreen, MasterySleep, ScrollPause } from './screens/Mastery'
 import { SpeechLab } from './screens/Speech'
 import { More } from './screens/More'
+import { navigate } from './lib/router'
+import { Evening, Morning, maybeMorning } from './screens/Daybook'
 import { Guard } from './ui/Guard'
 import { UrgeScreen } from './screens/Urge'
 import { SituationScreen } from './screens/Situation'
@@ -61,7 +63,13 @@ export function App() {
       /* private mode: the opening simply shows again next time */
     }
     setOpened(true)
+    if (maybeMorning()) navigate('/morning')
   }
+  // Already inside (the opening was passed this session): the first open of a morning still lands on the morning screen.
+  useEffect(() => {
+    if (opened && location.hash.replace(/^#\/?/, '') === '' && maybeMorning()) navigate('/morning')
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const ui = useUI()
   const p = usePlayer()
   const main = useRef<HTMLElement>(null)
@@ -170,6 +178,12 @@ export function App() {
       break
     case 'more':
       screen = <More />
+      break
+    case 'morning':
+      screen = <Morning />
+      break
+    case 'evening':
+      screen = <Evening />
       break
     case 'pause':
       screen = <ScrollPause app={route.app} />

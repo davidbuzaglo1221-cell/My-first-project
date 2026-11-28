@@ -24,6 +24,7 @@ export interface DayPlan {
   stretch?: string // one thing out of the comfort zone
   done?: { action?: boolean; skill?: boolean; stretch?: boolean }
   review?: { went: string; learn: string; adjust: string; at: number }
+  closed?: number // the evening summary was done
 }
 export interface SleepLog {
   bed: string // HH:MM actual

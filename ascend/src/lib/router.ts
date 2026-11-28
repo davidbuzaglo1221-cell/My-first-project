@@ -23,6 +23,8 @@ export type Route =
   | { name: 'mastery'; sub?: string }
   | { name: 'pause'; app: string }
   | { name: 'more' }
+  | { name: 'morning' }
+  | { name: 'evening' }
 
 export function parse(hash: string): Route {
   const parts = hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent)
@@ -55,6 +57,10 @@ export function parse(hash: string): Route {
       return { name: 'mastery', sub: parts[1] }
     case 'more':
       return { name: 'more' }
+    case 'morning':
+      return { name: 'morning' }
+    case 'evening':
+      return { name: 'evening' }
     case 'pause':
       return { name: 'pause', app: parts[1] ?? 'instagram' }
     case 'situation':
@@ -89,7 +95,7 @@ export const back = (fallback = '/') => (history.length > 1 ? history.back() : n
 export const tabOf = (r: Route): string =>
   r.name === 'home'
     ? 'home'
-    : r.name === 'mastery' && r.sub === 'day'
+    : (r.name === 'mastery' && r.sub === 'day') || r.name === 'morning' || r.name === 'evening'
       ? 'today'
       : r.name === 'coach'
         ? 'coach'

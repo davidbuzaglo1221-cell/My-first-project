@@ -231,6 +231,14 @@ export function MasteryDay() {
         )}
       </section>
 
+      <button className="readcard" onClick={() => navigate('/evening')}>
+        <span className="readcard__ic" aria-hidden="true">✓</span>
+        <span className="readcard__t">
+          <small>סיכום הערב</small>
+          <strong>מה עשית היום, ומה עובר למחר</strong>
+        </span>
+      </button>
+
       <section className="block mcapture">
         <h2 className="glist__title">לדבר את היום</h2>
         <p className="mnote">לדוגמה: "מחר אני רוצה להתאמן ב-7, לקרוא, ולחפש דירה. חשוב לשלם חשבון חשמל". שום דבר לא נשמר בלי אישור.</p>
@@ -779,7 +787,7 @@ export function MasteryDiscipline() {
 }
 
 /* ====================== quick add and read aloud ====================== */
-function QuickAdd({ day, placeholder }: { day: string; placeholder: string }) {
+export function QuickAdd({ day, placeholder }: { day: string; placeholder: string }) {
   const [v, setV] = useState('')
   const add = () => {
     if (!v.trim()) return
@@ -798,9 +806,10 @@ function QuickAdd({ day, placeholder }: { day: string; placeholder: string }) {
 }
 
 /** The user's own text for the morning and the evening, written once and read aloud every day. */
-export function ReadAloud() {
+export function ReadAloud({ fixed }: { fixed?: ReadWhen } = {}) {
   const s = useStore((x) => x)
-  const [when, setWhen] = useState<ReadWhen>(readWhenNow())
+  const [picked, setWhen] = useState<ReadWhen>(readWhenNow())
+  const when = fixed ?? picked
   const text = mastery(s).texts?.[when] ?? ''
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
@@ -811,13 +820,13 @@ export function ReadAloud() {
     <section className="block mread" id="read">
       <div className="mread__head">
         <h2 className="glist__title">קריאה בקול</h2>
-        <div className="mread__tabs" role="tablist">
+        {!fixed && <div className="mread__tabs" role="tablist">
           {(['morning', 'evening'] as const).map((w) => (
             <button key={w} role="tab" aria-selected={when === w} className={`chip ${when === w ? 'is-on' : ''}`} onClick={() => (setWhen(w), setEditing(false))}>
               {w === 'morning' ? 'בוקר' : 'ערב'}
             </button>
           ))}
-        </div>
+        </div>}
       </div>
       {editing || !text ? (
         <div className="mread__edit">
