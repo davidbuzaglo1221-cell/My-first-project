@@ -12,7 +12,9 @@ subprocess.run([sys.executable, '-m', 'pip', 'uninstall', '-y', '-q', 'torchcode
 procs = []
 for gpu, v in enumerate(['danit', 'itamar']):
     done = set()
+    # Full quality everywhere: re-record chapters the CPU runners made at lower precision.
     try:
+        raise RuntimeError('re-record all')
         t = json.load(urllib.request.urlopen(f'https://api.github.com/repos/davidbuzaglo1221-cell/My-first-project/git/trees/voice-{v}'))
         done = {x['path'][:-4] for x in t.get('tree', []) if x['path'].endswith('.mp3')}
     except Exception as e:
