@@ -5810,3 +5810,26 @@ html, body { background: #080A09; }
 .opening__enter { color: #1c1813 !important; background: linear-gradient(180deg, #efe4d0, #dccbad) !important; border: 0.5px solid rgba(255, 245, 225, 0.7) !important; box-shadow: 0 14px 34px -14px rgba(220, 200, 165, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6) !important; }
 .opening__enter:active { transform: scale(0.97); }
 .vcard__ready { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--champ); }
+
+/* v15 · Apple Music grade player: living artwork colours, bigger art, calmer chrome */
+.np2 { background: #0a0a0a; }
+.np2__bg { opacity: 0.55; }
+.np2__mesh { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: var(--c2); transition: background 1.2s ease; }
+.np2__mesh i { position: absolute; width: 90vmax; height: 90vmax; border-radius: 50%; filter: blur(70px); opacity: 0.9; transition: background 1.2s ease; will-change: transform; }
+.np2__mesh i:nth-child(1) { background: var(--c1); top: -35vmax; inset-inline-start: -30vmax; animation: np-drift1 24s ease-in-out infinite alternate; }
+.np2__mesh i:nth-child(2) { background: var(--c3); bottom: -40vmax; inset-inline-end: -35vmax; animation: np-drift2 30s ease-in-out infinite alternate; }
+.np2__mesh i:nth-child(3) { background: var(--c1); width: 60vmax; height: 60vmax; top: 30%; inset-inline-start: 20%; opacity: 0.55; animation: np-drift3 36s ease-in-out infinite alternate; }
+@keyframes np-drift1 { to { transform: translate(18vmax, 14vmax) scale(1.15); } }
+@keyframes np-drift2 { to { transform: translate(-16vmax, -18vmax) scale(1.1); } }
+@keyframes np-drift3 { to { transform: translate(-14vmax, 10vmax) scale(0.85); } }
+.np2:not(.is-playing) .np2__mesh i { animation-play-state: paused; }
+.np2::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0.12), rgba(0, 0, 0, 0.18) 45%, rgba(0, 0, 0, 0.5)); }
+.np2__cover.cover { height: min(41vh, 400px); max-width: 80vw; border-radius: 12px; box-shadow: 0 34px 70px -16px rgba(0, 0, 0, 0.7), 0 0 0 0.5px rgba(255, 255, 255, 0.08); }
+.np2__cover .cover__img { border-radius: inherit; }
+.np2__title { font-size: 23px; }
+.np2__scrub input::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(to left, rgba(255, 255, 255, 0.85) var(--v), rgba(255, 255, 255, 0.2) var(--v)); }
+.np2__scrub.is-active input::-webkit-slider-runnable-track { height: 11px; }
+.np2__tool { color: rgba(255, 255, 255, 0.72); }
+@media (prefers-reduced-motion: reduce) { .np2__mesh i { animation: none; } }
+.np2--art .np2__art { height: 100%; }
+.np2--art .np2__cover.cover { height: calc(100% - 6px); max-height: 440px; width: auto; max-width: 80vw; aspect-ratio: 2 / 3; }

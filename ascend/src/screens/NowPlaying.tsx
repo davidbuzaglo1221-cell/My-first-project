@@ -3,7 +3,8 @@ import { bookById, formatClock, lessonIndex } from '../content'
 import { currentVoice, setNarrator, jumpToSegment, neighbours, nextChapter, previousChapter, seek, setRate, setSleep, skip, toggle, usePlayer, load } from '../engine/player'
 import { navigate } from '../lib/router'
 import { toggleSaved, useStore } from '../lib/store'
-import { Backdrop, Cover, bookHue } from '../ui/Cover'
+import { Backdrop, Cover, bookHue, coverUrl, hasRealCover } from '../ui/Cover'
+import { useArtColors } from '../ui/artColors'
 import { IconBack, IconBookmark, IconDown, IconForward, IconHeadphones, IconLyrics, IconMoon, IconNextTrack, IconPrevTrack, IconQueue } from '../ui/Icons'
 import { PlayGlyph, Sheet } from '../ui/Kit'
 import { closePlayer, showComplete, toast, useUI } from '../ui/uiState'
@@ -44,6 +45,7 @@ export function NowPlaying() {
 
   const t = p.track
   const book = t?.bookId ? bookById[t.bookId] : undefined
+  const [c1, c2, c3] = useArtColors(book && hasRealCover(book.id) ? coverUrl(book.id) : undefined)
   const ref = t ? lessonIndex[t.id] : undefined
   const playing = p.status === 'playing'
   const pos = scrub ?? p.position
@@ -78,6 +80,12 @@ export function NowPlaying() {
         <>
           <div className="np2__bg" aria-hidden="true">
             {book ? <Backdrop book={book} /> : <div className="backdrop backdrop--tone" />}
+          </div>
+          {/* Apple Music style: the artwork's own colours, drifting slowly behind everything */}
+          <div className="np2__mesh" aria-hidden="true" style={{ ['--c1' as string]: c1, ['--c2' as string]: c2, ['--c3' as string]: c3 }}>
+            <i />
+            <i />
+            <i />
           </div>
 
           <header className="np2__head" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
