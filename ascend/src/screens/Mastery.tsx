@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { addDays, dayKey } from '../lib/dates'
 import { todaySeconds } from '../lib/insights'
 import {
-  addTasks, dayPlan, fmtMin, LADDER, ladderState, logChallenge, logPause, logSleep, MAX_TASKS_PER_DAY, mastery, moveTask, nextWakeTarget, parseSpoken,
+  addTasks, dayPlan, markRead, quickTask, readStreak, readToday, readWhenNow, setReadText, type ReadWhen, fmtMin, LADDER, ladderState, logChallenge, logPause, logSleep, MAX_TASKS_PER_DAY, mastery, moveTask, nextWakeTarget, parseSpoken,
   pauseStats, planFollowThrough, rank, removeTask, routines, setDay, setLimits, setRoutineItems, setSleep, setUsage, sleepStats, tasksFor, toggleRoutine,
   toggleTask, weekUsage, type Task,
 } from '../lib/mastery'
@@ -148,6 +148,8 @@ export function MasteryDay() {
     <div className="screen mday">
       <Hero img="summit" kicker="היום שלי" title="אחוז אחד טוב יותר" line="לא שלושים משימות. מעט דברים נכונים, שבאמת קורים." back={null} coach="clarity" />
 
+      <ReadAloud />
+
       <section className="block">
         <h2 className="glist__title">המטרה המרכזית של היום</h2>
         <input className="mfield" value={plan.focus ?? ''} onChange={(e) => setDay({ focus: e.target.value })} placeholder="משפט אחד. מה הכי חשוב היום?" />
@@ -179,9 +181,10 @@ export function MasteryDay() {
         </ul>
       </section>
 
-      <section className="block">
+      <section className="block mtop">
         <h2 className="glist__title">שלושת הדברים של היום</h2>
-        {top.length === 0 && <p className="mempty">עוד אין משימות להיום. דבר או כתוב למטה מה אתה רוצה לעשות.</p>}
+        {top.length === 0 && <p className="mempty">עוד אין משימות להיום.</p>}
+        <QuickAdd day={dayKey()} placeholder="משימה להיום" />
         <ul className="glist">
           {top.map((t) => (
             <TaskRow key={t.id} t={t} tomorrow={tomorrow} />
@@ -198,6 +201,33 @@ export function MasteryDay() {
               ))}
             </ul>
           </>
+        )}
+      </section>
+
+      <section className="block mtomorrow" id="tomorrow">
+        <h2 className="glist__title">מחר</h2>
+        <QuickAdd day={tomorrow} placeholder="מה מחר? למשל: רופא שיניים 10:30" />
+        {tasksFor(s, tomorrow).length > 0 && (
+          <ul className="glist">
+            {tasksFor(s, tomorrow)
+              .sort((a, b) => (a.time ?? '99').localeCompare(b.time ?? '99'))
+              .map((t) => (
+                <li key={t.id}>
+                  <div className="glist__row">
+                    <span className="mtime">{t.time ?? ''}</span>
+                    <span className="glist__body">
+                      <strong>{t.text}</strong>
+                    </span>
+                    <button className="btn btn--text" onClick={() => moveTask(t.id, dayKey())}>
+                      להיום
+                    </button>
+                    <button className="btn btn--text mdel" onClick={() => removeTask(t.id)} aria-label={`מחק ${t.text}`}>
+                      מחק
+                    </button>
+                  </div>
+                </li>
+              ))}
+          </ul>
         )}
       </section>
 
@@ -745,5 +775,84 @@ export function MasteryDiscipline() {
         </section>
       )}
     </div>
+  )
+}
+
+/* ====================== quick add and read aloud ====================== */
+function QuickAdd({ day, placeholder }: { day: string; placeholder: string }) {
+  const [v, setV] = useState('')
+  const add = () => {
+    if (!v.trim()) return
+    quickTask(v, day)
+    setV('')
+    toast('נוסף')
+  }
+  return (
+    <form className="mquick" onSubmit={(e) => (e.preventDefault(), add())}>
+      <input value={v} onChange={(e) => setV(e.target.value)} placeholder={placeholder} enterKeyHint="done" aria-label={placeholder} />
+      <button type="submit" className="mquick__add" disabled={!v.trim()} aria-label="הוסף">
+        +
+      </button>
+    </form>
+  )
+}
+
+/** The user's own text for the morning and the evening, written once and read aloud every day. */
+export function ReadAloud() {
+  const s = useStore((x) => x)
+  const [when, setWhen] = useState<ReadWhen>(readWhenNow())
+  const text = mastery(s).texts?.[when] ?? ''
+  const [editing, setEditing] = useState(false)
+  const [draft, setDraft] = useState('')
+  const done = readToday(s, when)
+  const streak = readStreak(s)
+  const label = when === 'morning' ? 'טקסט הבוקר' : 'טקסט הערב'
+  return (
+    <section className="block mread" id="read">
+      <div className="mread__head">
+        <h2 className="glist__title">קריאה בקול</h2>
+        <div className="mread__tabs" role="tablist">
+          {(['morning', 'evening'] as const).map((w) => (
+            <button key={w} role="tab" aria-selected={when === w} className={`chip ${when === w ? 'is-on' : ''}`} onClick={() => (setWhen(w), setEditing(false))}>
+              {w === 'morning' ? 'בוקר' : 'ערב'}
+            </button>
+          ))}
+        </div>
+      </div>
+      {editing || !text ? (
+        <div className="mread__edit">
+          <textarea rows={6} value={editing ? draft : ''} onChange={(e) => (setEditing(true), setDraft(e.target.value))} onFocus={() => !editing && (setEditing(true), setDraft(text))} placeholder={when === 'morning' ? 'כתוב כאן את הטקסט שתקרא בקול כל בוקר' : 'כתוב כאן את הטקסט שתקרא בקול כל ערב'} />
+          <div className="mread__bar">
+            {text && (
+              <button className="btn btn--ghost" onClick={() => setEditing(false)}>
+                ביטול
+              </button>
+            )}
+            <button className="btn btn--primary" disabled={!draft.trim()} onClick={() => (setReadText(when, draft.trim()), setEditing(false), toast(`${label} נשמר`))}>
+              שמור
+            </button>
+          </div>
+        </div>
+      ) : (
+        <article className={`mread__card ${done ? 'is-done' : ''}`}>
+          <p className="mread__text">{text}</p>
+          <div className="mread__bar">
+            <button className={`btn ${done ? 'btn--done' : 'btn--primary'}`} onClick={() => markRead(when)}>
+              {done ? (
+                <>
+                  <IconCheck size={14} /> קראתי היום
+                </>
+              ) : (
+                'קראתי בקול'
+              )}
+            </button>
+            <button className="btn btn--text" onClick={() => (setDraft(text), setEditing(true))}>
+              עריכה
+            </button>
+          </div>
+          {streak > 0 && <p className="mread__streak">{streak === 1 ? 'יום ראשון ברצף' : `${streak} ימים ברצף`}</p>}
+        </article>
+      )}
+    </section>
   )
 }

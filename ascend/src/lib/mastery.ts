@@ -39,6 +39,8 @@ export interface Mastery {
   limits?: { app: string; daily: number; weekly?: number }[]
   usage?: Record<string, Record<string, number>> // minutes per app per day, copied by the user from iOS Screen Time
   ladder?: { level: number; log: { at: number; id: string; ok: boolean; minutes?: number }[] }
+  /** The user's own morning and evening text, read aloud, and the days it was read. */
+  texts?: { morning?: string; evening?: string; read?: Record<string, { m?: number; e?: number }> }
 }
 
 export const MAX_TASKS_PER_DAY = 3 // the most important things; the rest waits
@@ -261,4 +263,38 @@ export function logChallenge(id: string, ok: boolean, minutes?: number) {
     else if (last3.length >= 3 && last3.filter((x) => !x.ok).length >= 2) level = Math.max(1, level - 1)
     return { ...m, ladder: { level, log } }
   })
+}
+
+/* ---------- morning and evening text, read aloud ---------- */
+export type ReadWhen = 'morning' | 'evening'
+export const readWhenNow = (d = new Date()): ReadWhen => (d.getHours() >= 4 && d.getHours() < 15 ? 'morning' : 'evening')
+export const setReadText = (when: ReadWhen, text: string) => set((m) => ({ ...m, texts: { ...m.texts, [when]: text } }))
+export const readToday = (s: AppState, when: ReadWhen, day = dayKey()) => !!mastery(s).texts?.read?.[day]?.[when === 'morning' ? 'm' : 'e']
+export function markRead(when: ReadWhen, day = dayKey()) {
+  const k = when === 'morning' ? 'm' : 'e'
+  set((m) => {
+    const read = { ...m.texts?.read }
+    const cur = { ...read[day] }
+    if (cur[k]) delete cur[k]
+    else cur[k] = Date.now()
+    read[day] = cur
+    return { ...m, texts: { ...m.texts, read } }
+  })
+}
+/** Days in a row (ending today or yesterday) on which the text was read at least once. */
+export function readStreak(s: AppState, today = new Date()) {
+  const r = mastery(s).texts?.read ?? {}
+  const had = (k: string) => !!(r[k]?.m || r[k]?.e)
+  let n = 0
+  let d = new Date(today)
+  if (!had(dayKey(d))) d = addDays(d, -1)
+  while (had(dayKey(d))) (n++, (d = addDays(d, -1)))
+  return n
+}
+/** One task, typed: "רופא שיניים 10:30" keeps the time. */
+export function quickTask(text: string, day: string) {
+  const t = text.trim()
+  if (!t) return
+  const m = t.match(/(?:ב-?|בשעה\s*)?(\d{1,2}:\d{2})/)
+  addTasks([{ text: m ? t.replace(m[0], '').replace(/\s{2,}/g, ' ').trim() || t : t, day, time: m?.[1], important: false, urgent: false, kind: 'task' }])
 }

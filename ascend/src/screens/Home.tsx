@@ -33,7 +33,7 @@ import { load } from "../engine/player";
 import { coachNotes } from "../lib/coach";
 import { nextProgramDay, todayChecks } from "../lib/daily";
 import { openPlayer } from "../ui/uiState";
-import { rank, tasksFor } from "../lib/mastery";
+import { mastery, rank, readToday, readWhenNow, tasksFor } from "../lib/mastery";
 import { voiceLine } from "../lib/voice";
 
 const fmtListen = (sec: number) => {
@@ -310,6 +310,21 @@ export function Home() {
           </span>
         </button>
       </header>
+
+      {(() => {
+        const w = readWhenNow();
+        const txt = mastery(s).texts?.[w];
+        if (txt && readToday(s, w)) return null;
+        return (
+          <button className="readcard" onClick={() => navigate("/mastery/day")}>
+            <span className="readcard__ic" aria-hidden="true">{w === "morning" ? "☀" : "☾"}</span>
+            <span className="readcard__t">
+              <small>{w === "morning" ? "טקסט הבוקר" : "טקסט הערב"}</small>
+              <strong>{txt ? txt.split("\n")[0] : "לכתוב את הטקסט שתקרא בקול"}</strong>
+            </span>
+          </button>
+        );
+      })()}
 
       <button className="toptask" onClick={() => navigate("/mastery/day")}>
         <span className="toptask__k">{top ? "החשוב ביותר היום" : "היום שלך"}</span>
