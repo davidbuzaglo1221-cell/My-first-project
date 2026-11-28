@@ -16,14 +16,18 @@ NFE = int(os.environ.get('NFE', '20'))
 CHAIN = 'highpass=f=70,equalizer=f=3200:t=q:w=1.1:g=2.5,highshelf=f=7000:g=3,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=160:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=9'
 REF_TEXT = 'שלום, אני דוד, וזה המסע שלי. כל הרגל גדול מתחיל בצעד קטן, כמעט מגוחך. שתי דקות ביום, עמוד אחד, נשימה אחת עמוקה.'
 
-# balanced shards: tracks sorted by size, greedily given to the lightest shard
+# chapter order: the first chapter of every book comes first, then the second chapters, and so on,
+# so the earliest shards make every book start in the cloned voice. Shard k takes a contiguous slice.
 books = json.load(open(os.path.join(HERE, 'books.json')))
-tracks = [tr for bk in books for tr in bk['tracks']]
+order = []
+for bi, bk in enumerate(books):
+    for ci, tr in enumerate(bk['tracks']): order.append((ci, bi, tr))
+order.sort(key=lambda x: (x[0], x[1]))
+tracks = [x[2] for x in order]
+per = -(-len(tracks) // SHARDS)
+mine = tracks[SHARD * per:(SHARD + 1) * per]
 size = lambda tr: sum(len(s) for p in tr['paras'] for s in p)
-load = [0] * SHARDS; mine = []
-for tr in sorted(tracks, key=size, reverse=True):
-    k = load.index(min(load)); load[k] += size(tr)
-    if k == SHARD: mine.append(tr)
+load = [sum(size(t) for t in mine)] * (SHARD + 1)
 print(f'shard {SHARD}/{SHARDS}: {len(mine)} tracks, {load[SHARD]} chars', flush=True)
 
 ckpt = hf_hub_download('Yzamari/f5tts-hebrew-v2', 'model.safetensors')
