@@ -11,6 +11,7 @@ import { load } from '../engine/player'
 import { openPlayer, toast } from '../ui/uiState'
 import { IconCheck, IconPlay } from '../ui/Icons'
 import { DayTools, QuickAdd, TaskRow } from './Mastery'
+import { journey } from '../lib/journey'
 
 /* ======================================================================
    One day, one place. Morning, the things you said you would do, what
@@ -50,7 +51,7 @@ export function dayItems(s: AppState): Item[] {
   const c = todayChecks(s)
   const med = meditatedToday(s) || c.practice
   const plan = mastery(s).days?.[k]
-  const chapterId = nextChapterId()
+  const chapterId = journey(s).current?.id ?? nextChapterId()
   const ref = lessonIndex[chapterId]
   const idea = ideaOfDay()
   const items: Item[] = [
@@ -78,8 +79,8 @@ export function dayItems(s: AppState): Item[] {
     {
       id: 'chapter',
       part: 'learn',
-      title: ref ? `${ref.book.title} · פרק ${ref.index + 1}` : 'פרק אחד',
-      sub: c.chapter ? 'שמעת היום פרק' : ref?.lesson.title,
+      title: ref ? `שלב ${journey(s).current?.n ?? ''} · ${ref.lesson.title}`.replace('שלב  · ', '') : 'פרק אחד',
+      sub: c.chapter ? 'שמעת היום פרק' : ref?.book.title,
       done: c.chapter,
       open: () => (load(chapterId, { autoplay: true }), openPlayer()),
     },

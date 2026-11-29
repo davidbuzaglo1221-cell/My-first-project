@@ -24,6 +24,7 @@ import {
 import { Eq, Ring, SectionHead, startLesson } from "../ui/Kit";
 import { Learned } from "../ui/Books";
 import { TodayPeek } from "./Today";
+import { JourneyCard } from "./Journey";
 import { load } from "../engine/player";
 import { nextProgramDay, todayChecks } from "../lib/daily";
 import { openPlayer, setMenu } from "../ui/uiState";
@@ -343,6 +344,7 @@ export function Home() {
           action="לכל הספרייה"
           onAction={() => navigate("/explore")}
         />
+        <JourneyCard />
         <Showcase ids={featured} />
       </section>
 

@@ -23,6 +23,7 @@ import { remindersOf } from './lib/mastery'
 import { Evening, Morning, Read, Tomorrow, maybeMorning } from './screens/Daybook'
 import { Hub } from './screens/Hub'
 import { TodayScreen } from './screens/Today'
+import { JourneyScreen } from './screens/Journey'
 import { BodyScreen, HistoryScreen, WealthScreen } from './screens/Life'
 import { Guard } from './ui/Guard'
 import { Drawer, MenuButton } from './ui/Drawer'
@@ -199,6 +200,9 @@ export function App() {
       break
     case 'hub':
       screen = <Hub />
+      break
+    case 'journey':
+      screen = <JourneyScreen />
       break
     case 'body':
       screen = <BodyScreen />
