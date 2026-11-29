@@ -56,6 +56,19 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok(!!(await S()).mastery.days[dk2].closed && (await p.evaluate(() => location.hash)) === '#/', 'evening: the day is closed and home opens')
   await p.evaluate(() => { const st = window.__ascend.store; st.set({ mastery: { ...st.get().mastery, tasks: [] } }, { immediate: true }) })
 
+  // the two-dot page: glowing circles for what is still waiting; meditation marked first thing
+  await p.goto(U + '/'); await p.waitForTimeout(700)
+  await p.click('.hubbtn'); await p.waitForTimeout(600)
+  ok((await p.evaluate(() => location.hash)) === '#/hub' && (await p.locator('.stories').first().locator('.story').count()) === 5, 'hub: two dots open five circles for today')
+  ok((await p.locator('.stories').nth(1).locator('.story').count()) === 10, 'hub: a circle for every learning world')
+  const due0 = await p.locator('.stories').first().locator('.story.is-due').count()
+  await p.click('.story[aria-label^="מדיטציה"]'); await p.waitForTimeout(300)
+  ok((await p.locator('.stories').first().locator('.story.is-due').count()) === due0 - 1, 'hub: marking meditation stops its glow')
+  await p.goto(U + '/mastery/day'); await p.waitForTimeout(600)
+  ok(await p.locator('.medrow.is-on').isVisible(), 'today: meditation shows as done, first on the page')
+  await p.click('.medrow'); await p.waitForTimeout(200)
+  ok(!(await p.locator('.medrow.is-on').count()), 'today: the meditation mark can be undone')
+
   // the day: focus, slots, spoken tasks parsed and confirmed, cap of three
   await p.goto(U + '/mastery/day'); await p.waitForTimeout(600)
   await p.fill('.mday > .block .mfield >> nth=0', 'לסיים את המצגת')

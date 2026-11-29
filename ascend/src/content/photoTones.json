@@ -1,8 +1,8 @@
 {
   "inner-power": "#010101",
   "mastery": "#3f423d",
-  "sleep": "#070a09",
-  "summit": "#2c2926",
+  "sleep": "#111114",
+  "summit": "#3a3528",
   "presence": "#060908",
   "city": "#10181c",
   "business": "#151210",
@@ -11,14 +11,14 @@
   "attraction": "#1b1c1a",
   "communication": "#242320",
   "confidence": "#040403",
-  "discipline": "#141414",
+  "discipline": "#040302",
   "leadership": "#201911",
-  "focus": "#423317",
+  "focus": "#191a19",
   "situation": "#332c20",
   "wealth": "#292d2f",
   "welcome": "#282c2d",
   "assistant": "#2f2f2c",
-  "entrance": "#191b18",
+  "entrance": "#15110c",
   "library": "#271c13",
   "evening2": "#110d07",
   "progress": "#1c2225",
@@ -26,5 +26,5 @@
   "calm": "#23231f",
   "evening": "#4b3723",
   "notebook": "#343434",
-  "home": "#090c06"
+  "home": "#1d1712"
 }
