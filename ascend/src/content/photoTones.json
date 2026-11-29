@@ -1,15 +1,15 @@
 {
   "inner-power": "#010101",
-  "mastery": "#3f423d",
+  "mastery": "#0a0a0a",
   "sleep": "#111114",
   "summit": "#3a3528",
   "presence": "#060908",
-  "city": "#10181c",
+  "city": "#222222",
   "business": "#151210",
   "psych": "#070706",
-  "mindset": "#0b181c",
+  "mindset": "#060707",
   "attraction": "#1b1c1a",
-  "communication": "#242320",
+  "communication": "#54544e",
   "confidence": "#040403",
   "discipline": "#040302",
   "leadership": "#201911",
@@ -25,8 +25,9 @@
   "coach": "#393939",
   "calm": "#23231f",
   "evening": "#4b3723",
-  "notebook": "#343434",
+  "notebook": "#3a3937",
   "home": "#1d1712",
   "fitness": "#182121",
-  "savings": "#2a1d10"
+  "savings": "#2a1d10",
+  "climb": "#434342"
 }

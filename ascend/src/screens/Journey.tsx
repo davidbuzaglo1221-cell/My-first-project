@@ -94,7 +94,7 @@ export function JourneyScreen() {
   return (
     <div className="screen jmap" ref={root}>
       <header className="jhero">
-        <img src="photos/summit.webp" alt="" decoding="async" fetchPriority="high" />
+        <img src="photos/climb.webp" alt="" decoding="async" fetchPriority="high" />
         <div className="jhero__text">
           <span className="jhero__k">מפת המסע</span>
           <h1>שלב אחרי שלב</h1>
