@@ -1,0 +1,28 @@
+{
+  "name": "emerald-journey",
+  "direction": "Premium emerald, dark-first (MY JOURNEY, DECISIONS 28.11.2026): near-black green base, one deep emerald accent, ivory text.",
+  "fonts": {
+    "display": "\"Frank Ruhl Libre\", serif",
+    "text": "\"Assistant\", system-ui, sans-serif"
+  },
+  "default": "dark",
+  "color": {
+    "dark": {
+      "bg": "#080A09",
+      "surface": "#151B17",
+      "surface-2": "#1C241F",
+      "border": "#26302A",
+      "border-strong": "#5F6B63",
+      "text": "#F0F3F0",
+      "text-muted": "#929B94",
+      "accent": "#185B3B",
+      "accent-hover": "#1F6E49",
+      "on-accent": "#F0F3F0",
+      "accent-ink": "#8CCBA5",
+      "focus": "#8CCBA5",
+      "success": "#8CCBA5",
+      "warning": "#E2B45C",
+      "danger": "#EF8A7E"
+    }
+  }
+}

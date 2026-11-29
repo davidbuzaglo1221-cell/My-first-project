@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בדיקת מערכת עיצוב</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  /* Specimen: renders every token so a theme can be judged on a real screen (390px and 1440px). */
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--c-bg); color: var(--c-text); font-family: var(--font-text); font-size: var(--text-body); line-height: var(--leading-body); padding: var(--space-8) var(--gutter-phone); }
+  main { max-width: var(--prose); margin-inline: auto; display: grid; gap: var(--space-12); }
+  .eyebrow { font-size: var(--text-caption); letter-spacing: 0.12em; color: var(--c-text-muted); text-transform: uppercase; }
+  h1 { font-family: var(--font-display); font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); font-weight: var(--weight-display); }
+  h2 { font-size: var(--text-title-2); line-height: var(--leading-title-2); font-weight: var(--weight-title-2); letter-spacing: var(--tracking-title-2); }
+  p.muted { color: var(--c-text-muted); }
+  .group { background: var(--c-surface); border-radius: var(--radius-lg); overflow: hidden; }
+  .row { display: flex; justify-content: space-between; align-items: center; min-height: var(--touch-target); padding: var(--space-3) var(--space-4); }
+  .row + .row { box-shadow: inset 0 var(--hairline) 0 var(--c-border); }
+  .row span:last-child { color: var(--c-text-muted); }
+  .actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+  button { font: inherit; font-weight: 600; min-height: var(--touch-target); padding-inline: var(--space-6); border-radius: var(--radius-full); border: 0; cursor: pointer;
+    transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
+  button:active { transform: scale(0.97); }
+  button:focus-visible { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+  .primary { background: var(--c-accent); color: var(--c-on-accent); }
+  .primary:hover { background: var(--c-accent-hover); }
+  .secondary { background: var(--c-surface-2); color: var(--c-text); box-shadow: inset 0 0 0 1px var(--c-border); }
+  a { color: var(--c-accent-ink); }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-2); }
+  .sw { border-radius: var(--radius-md); padding: var(--space-3); font-size: var(--text-caption); min-height: 64px; display: flex; align-items: end; box-shadow: inset 0 0 0 1px var(--c-border); }
+  .scale > * { display: block; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">Design system</p>
+    <h1>שקט, דיוק, נוכחות.</h1>
+    <p class="muted">טקסט משני בגודל גוף. היררכיה ברורה: כותרת אחת דומיננטית, הכל השאר מאחוריה. <a href="#">קישור בצבע המבטא</a>.</p>
+  </header>
+  <section class="actions"><button class="primary">קביעת תור</button><button class="secondary">פרטים</button></section>
+  <section>
+    <h2>רשימה מקובצת</h2>
+    <div class="group">
+      <div class="row"><span>תספורת ועיצוב זקן</span><span>45 דק׳</span></div>
+      <div class="row"><span>תספורת בלבד</span><span>30 דק׳</span></div>
+      <div class="row"><span>עיצוב זקן</span><span>20 דק׳</span></div>
+    </div>
+  </section>
+  <section class="scale">
+    <span style="font-size:var(--text-title-1);font-weight:700">כותרת 1</span>
+    <span style="font-size:var(--text-title-3);font-weight:600">כותרת 3</span>
+    <span style="font-size:var(--text-callout)">הדגשה</span>
+    <span style="font-size:var(--text-footnote);color:var(--c-text-muted)">הערת שוליים</span>
+  </section>
+  <section class="swatches">
+    <div class="sw" style="background:var(--c-bg)">bg</div>
+    <div class="sw" style="background:var(--c-surface)">surface</div>
+    <div class="sw" style="background:var(--c-surface-2)">surface-2</div>
+    <div class="sw" style="background:var(--c-accent);color:var(--c-on-accent)">accent</div>
+    <div class="sw" style="background:var(--c-success);color:var(--c-bg)">success</div>
+    <div class="sw" style="background:var(--c-danger);color:var(--c-bg)">danger</div>
+  </section>
+</main>
+</body>
+</html>

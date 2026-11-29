@@ -43,3 +43,27 @@
 - **Canva** (כבר מחובר): תמונות ריאליסטיות + create-video גנרטיבי. צורך ממכסת ה-AI, רק באישור.
 - **FluidSynth + FluidR3_GM**: כלים מוקלטים אמיתיים למוזיקה, חינם, הותקן.
 - **Firecrawl** (מחובר): מחקר שוק עם מקורות אמיתיים.
+
+## שדרוג הנדסי (29.11.2026)
+נבדקו: מקור רשמי או מוכר, תחזוקה פעילה, רישיון, כפילות מול הקיים, ותוכן (אין סקריפטי התקנה, אין קריאות רשת בטעינה, אין סודות). מקור, גרסה ורישיון בקובץ `SOURCE.md` בתוך כל סקיל.
+
+| סקיל | מקור | רישיון | תחום |
+|---|---|---|---|
+| vercel-react-best-practices | vercel-labs/agent-skills | MIT | ריאקט ו-Next.js: ביצועים, רינדורים, גודל חבילה |
+| vercel-composition-patterns | vercel-labs/agent-skills | MIT | ארכיטקטורת רכיבים, React 19 |
+| vercel-react-view-transitions | vercel-labs/agent-skills | MIT | מעברי מסך ואנימציות טבעיות |
+| vercel-react-native-skills | vercel-labs/agent-skills | MIT | אפליקציות מובייל (React Native / Expo) |
+| accessibility | addyosmani/web-quality-skills | MIT | נגישות WCAG 2.2 |
+| performance | addyosmani/web-quality-skills | MIT | מהירות אתרים |
+| core-web-vitals | addyosmani/web-quality-skills | MIT | LCP, INP, CLS |
+| best-practices | addyosmani/web-quality-skills | MIT | אבטחת אתרים, כותרות, תאימות |
+| supabase-postgres-best-practices | supabase/agent-skills | MIT | מסדי נתונים, סכמות, הרשאות שורה |
+| sharp-edges | trailofbits/skills | CC BY-SA 4.0 | זיהוי ממשקים והגדרות מסוכנים |
+| differential-review | trailofbits/skills | CC BY-SA 4.0 | ביקורת אבטחה לשינויים בקוד |
+| design-system (בית) | נכתב כאן | — | טוקנים, 4 ערכות, מחולל CSS, שער ניגודיות |
+
+**לא הותקן, ולמה:** web-design-guidelines של Vercel (מוריד הוראות מהרשת בזמן ריצה; חופף ל-impeccable) · 25 סקילי Expo (האפליקציות שלנו הן PWA; react-native-skills מספיק עד שיהיה פרויקט מובייל נייטיב) · semgrep/codeql (כלים כבדים שלא מותקנים; security-review + differential-review מכסים) · supply-chain-risk-auditor (סקריפטים עם קריאות רשת; `npm audit` מכסה בינתיים) · seo של Addy (כפילות ל-seo-audit).
+
+**חיבורים חיצוניים (MCP):** GitHub, Firecrawl (כולל חיפוש תיעוד למפתחים), Canva, Hugging Face, Notion, Gmail, יומן ו-Drive כבר מחוברים. דפדפן: Playwright + agent-browser מותקנים. Context7 (חיפוש תיעוד) לא נוסף: חסום ברשת, ו-Firecrawl כבר נותן את אותה יכולת. Figma לא נוסף: דורש חשבון Figma של דוד; נחבר כשיהיה צורך אמיתי.
+
+**כפילויות ישנות שנשארו (למחיקה רק באישור דוד):** `social` מול `social-content`, `video` מול `fast-video`, `frontend-design` (תוסף) מול `impeccable`.

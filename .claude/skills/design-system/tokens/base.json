@@ -1,0 +1,37 @@
+{
+  "_about": "Fixed foundation shared by every project. Themes (themes/*.json) change colour and fonts only. Sizes in px; the build converts to rem.",
+  "space": { "0": 0, "1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "12": 48, "16": 64, "20": 80, "24": 96, "32": 128 },
+  "radius": { "xs": 4, "sm": 8, "md": 12, "lg": 16, "xl": 24, "2xl": 32, "full": 9999 },
+  "type": {
+    "_about": "Fluid scale: [min px at 360px viewport, max px at 1440px viewport, line-height, weight, tracking em]. Ratio ~1.25 on phone, ~1.333 on desktop.",
+    "caption":  [12, 13, 1.4, 500, 0.01],
+    "footnote": [13, 14, 1.45, 400, 0],
+    "body":     [16, 17, 1.6, 400, 0],
+    "callout":  [17, 19, 1.5, 500, 0],
+    "title-3":  [20, 24, 1.3, 600, -0.005],
+    "title-2":  [24, 32, 1.2, 650, -0.01],
+    "title-1":  [30, 44, 1.12, 700, -0.015],
+    "display":  [40, 72, 1.02, 700, -0.025],
+    "hero":     [52, 112, 0.96, 700, -0.035]
+  },
+  "motion": {
+    "duration": { "instant": 90, "micro": 160, "fast": 220, "base": 300, "slow": 420, "scene": 600 },
+    "ease": {
+      "out": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "in": "cubic-bezier(0.64, 0, 0.78, 0)",
+      "in-out": "cubic-bezier(0.65, 0, 0.35, 1)",
+      "emphasized": "cubic-bezier(0.2, 0, 0, 1)",
+      "spring-snappy": "linear(0, 0.25 7.5%, 0.86 22%, 1.04 32%, 1.06 38%, 1.01 52%, 0.995 66%, 1)",
+      "spring-gentle": "linear(0, 0.13 9%, 0.5 22%, 0.86 38%, 0.98 52%, 1.01 64%, 1)"
+    },
+    "stagger": 40
+  },
+  "elevation": {
+    "1": "0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px rgb(0 0 0 / 0.04)",
+    "2": "0 4px 12px -2px rgb(0 0 0 / 0.10), 0 2px 4px -2px rgb(0 0 0 / 0.06)",
+    "3": "0 16px 40px -12px rgb(0 0 0 / 0.22), 0 4px 12px -4px rgb(0 0 0 / 0.08)"
+  },
+  "z": { "base": 0, "raised": 10, "sticky": 100, "overlay": 400, "modal": 500, "toast": 600 },
+  "layout": { "container": 1200, "prose": 680, "gutter-phone": 16, "gutter-desktop": 32, "touch-target": 44, "hairline": 0.5 },
+  "breakpoints": { "sm": 480, "md": 768, "lg": 1024, "xl": 1440 }
+}

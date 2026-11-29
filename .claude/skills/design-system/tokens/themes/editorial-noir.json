@@ -1,0 +1,45 @@
+{
+  "name": "editorial-noir",
+  "direction": "Editorial noir: intimate, confident. David's barber brand (david-brand): cream paper, deep black, warm brown, muted sepia photography.",
+  "fonts": {
+    "display": "\"Frank Ruhl Libre\", \"David Libre\", serif",
+    "text": "\"Assistant\", \"Heebo\", system-ui, sans-serif"
+  },
+  "default": "light",
+  "color": {
+    "light": {
+      "bg": "#F4EFE6",
+      "surface": "#FBF8F2",
+      "surface-2": "#ECE5D8",
+      "border": "#DDD3C2",
+      "border-strong": "#8A7E6C",
+      "text": "#16130F",
+      "text-muted": "#5E554A",
+      "accent": "#16130F",
+      "accent-hover": "#2E2820",
+      "on-accent": "#F4EFE6",
+      "accent-ink": "#7A4E2A",
+      "focus": "#7A4E2A",
+      "success": "#2F6B45",
+      "warning": "#8A5A00",
+      "danger": "#A3362C"
+    },
+    "dark": {
+      "bg": "#0E0C0A",
+      "surface": "#171411",
+      "surface-2": "#211D18",
+      "border": "#2E2922",
+      "border-strong": "#7D7262",
+      "text": "#F1EADF",
+      "text-muted": "#A99E8E",
+      "accent": "#E6D8C2",
+      "accent-hover": "#F4EBDD",
+      "on-accent": "#16130F",
+      "accent-ink": "#C99A6B",
+      "focus": "#C99A6B",
+      "success": "#7CC496",
+      "warning": "#E2B45C",
+      "danger": "#EF8A7E"
+    }
+  }
+}

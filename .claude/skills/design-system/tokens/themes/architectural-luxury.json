@@ -1,0 +1,28 @@
+{
+  "name": "architectural-luxury",
+  "direction": "Modern architectural luxury (DECISIONS 27.11.2026): charcoal black, smoked glass, champagne gold, ivory type. Glass interface family.",
+  "fonts": {
+    "display": "\"Frank Ruhl Libre\", serif",
+    "text": "\"Heebo\", system-ui, sans-serif"
+  },
+  "default": "dark",
+  "color": {
+    "dark": {
+      "bg": "#0B0B0C",
+      "surface": "#161618",
+      "surface-2": "#1F1F22",
+      "border": "#2A2A2E",
+      "border-strong": "#6A6862",
+      "text": "#F3EEE4",
+      "text-muted": "#A39E94",
+      "accent": "#CDB27A",
+      "accent-hover": "#DCC491",
+      "on-accent": "#141210",
+      "accent-ink": "#CDB27A",
+      "focus": "#E3CE9F",
+      "success": "#86C49B",
+      "warning": "#E2B45C",
+      "danger": "#EF8A7E"
+    }
+  }
+}
