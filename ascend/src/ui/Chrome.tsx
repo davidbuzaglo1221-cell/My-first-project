@@ -1,9 +1,6 @@
 import { bookById } from '../content'
 import { neighbours, nextChapter, usePlayer, toggle } from '../engine/player'
 import { coachNotes } from '../lib/coach'
-import { todayChecks } from '../lib/daily'
-import { currentStreak } from '../lib/insights'
-import { tasksFor } from '../lib/mastery'
 import { navigate, type Route, tabOf } from '../lib/router'
 import { useStore } from '../lib/store'
 import { Cover } from './Cover'
@@ -11,111 +8,69 @@ import { IconHeadphones, IconLotus, IconNextTrack } from './Icons'
 import { PlayGlyph } from './Kit'
 import { openPlayer } from './uiState'
 
-/* ---------- the signature tab bar: drawn for this app, two states each, live from real data ---------- */
-type TI = { on: boolean }
-const sv = { width: 26, height: 26, viewBox: '0 0 26 26', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
-/** Home: an arch with a lamp lit inside. */
-const TIHome = ({ on }: TI) => (
+/* ---------- the tab bar: five quiet destinations, one line weight, colour marks where you are ---------- */
+const sv = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
+const TIHome = () => (
   <svg {...sv}>
-    <path d="M6 21.5V12a7 7 0 0 1 14 0v9.5" fill={on ? 'url(#tg-fill)' : 'none'} />
-    <path d="M3.5 21.5h19" />
-    <circle cx="13" cy="12.2" r={on ? 1.9 : 1.3} fill="currentColor" stroke="none" className="ti-lamp" />
+    <path d="M4.5 10.2 12 4l7.5 6.2V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z" />
   </svg>
 )
-/** Today: the sun coming up over the line. */
-const TIToday = ({ on }: TI) => (
+const TIToday = () => (
   <svg {...sv}>
-    <path d="M7.5 18.5a5.5 5.5 0 0 1 11 0" fill={on ? 'url(#tg-fill)' : 'none'} />
-    <path d="M3.5 18.5h19M13 6.5v2.2M6.6 9.6l1.5 1.5M19.4 9.6l-1.5 1.5" className="ti-rays" />
-    <path d="M9 22h8" opacity="0.5" />
+    <circle cx="12" cy="12" r="3.6" />
+    <path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M6 18l1.3-1.3M16.7 7.3 18 6" />
   </svg>
 )
-/** Progress: a ridge with the summit marked. */
-const TIProgress = ({ on }: TI) => (
+const TILibrary = () => (
   <svg {...sv}>
-    <path d="M3 21.5 9.5 12l4 5 3.2-4.3 6.3 8.8z" fill={on ? 'url(#tg-fill)' : 'none'} />
-    <path d="M16.7 12.7V6.2l3.3 1.3-3.3 1.3" className="ti-flag" />
+    <path d="M5 4.5v15M9 4.5v15M13 5.5l4.6 13.6" />
   </svg>
 )
-/** More: three points that join into a line when open. */
-const TIMore = ({ on }: TI) => (
-  <svg {...sv} stroke="none" fill="currentColor">
-    <rect x={on ? 5 : 5.6} y="11.6" width={on ? 3.6 : 2.8} height="2.8" rx="1.4" />
-    <rect x={on ? 11 : 11.6} y="11.6" width={on ? 4 : 2.8} height="2.8" rx="1.4" />
-    <rect x={on ? 17.4 : 17.6} y="11.6" width={on ? 3.6 : 2.8} height="2.8" rx="1.4" />
+const TICoach = () => (
+  <svg {...sv}>
+    <path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H9z" />
+    <path d="M12 7.8c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6z" />
   </svg>
 )
-/** The coach: a four-point spark, the app's own mark. */
-const Spark = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="currentColor" />
-    <circle cx="18.6" cy="18.4" r="1.4" fill="currentColor" opacity="0.7" />
+const TIProgress = () => (
+  <svg {...sv}>
+    <path d="M4 19.5h16M7 16v-4M12 16V8M17 16v-6.5" />
   </svg>
 )
 
 const tabs = [
   { id: 'home', label: 'בית', path: '/', Icon: TIHome },
   { id: 'today', label: 'היום', path: '/mastery/day', Icon: TIToday },
-  { id: 'coach', label: 'מאמן', path: '/coach', Icon: null },
+  { id: 'library', label: 'ספרייה', path: '/explore', Icon: TILibrary },
+  { id: 'coach', label: 'מאמן', path: '/coach', Icon: TICoach },
   { id: 'progress', label: 'התקדמות', path: '/progress', Icon: TIProgress },
-  { id: 'more', label: 'עוד', path: '/more', Icon: TIMore },
 ] as const
 
 export function TabBar({ route }: { route: Route }) {
   const active = tabOf(route)
-  const s = useStore((x) => x)
-  const idx = Math.max(0, tabs.findIndex((t) => t.id === active))
-  // Real signals only: how much of today is done, the streak, and whether the coach has something to raise.
-  const tasks = tasksFor(s)
-  const c = todayChecks(s)
-  const dayRatio = tasks.length ? tasks.filter((t) => t.done).length / tasks.length : (Number(c.practice) + Number(c.chapter) + Number(c.idea)) / 3
-  const streak = currentStreak(s)
-  const notes = coachNotes(s).length
+  // A real signal only: the coach has something from your own data to raise.
+  const notes = useStore((s) => coachNotes(s).length)
   return (
-    <nav className="tabbar tabbar--sig" aria-label="ניווט ראשי" style={{ ['--i' as string]: idx }}>
-      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
-        <defs>
-          <linearGradient id="tg-fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#8CCBA5" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#185B3B" stopOpacity="0.15" />
-          </linearGradient>
-        </defs>
-      </svg>
-      <span className={`tabbar__light ${active === 'coach' ? 'is-hidden' : ''}`} aria-hidden="true" />
+    <nav className="tabbar tabbar--v23" aria-label="ניווט ראשי">
       {tabs.map(({ id, label, path, Icon }) => {
         const on = active === id
         const go = () => {
           if (on) window.scrollTo({ top: 0, behavior: 'smooth' })
           else navigate(path)
-          try {
-            navigator.vibrate?.(6)
-          } catch {
-            /* no haptics here */
-          }
         }
-        if (id === 'coach')
-          return (
-            <button key={id} className={`tab tab--coach ${on ? 'is-on' : ''}`} aria-current={on ? 'page' : undefined} onClick={go} aria-label={notes ? `מאמן, ${notes} דברים לדבר עליהם` : 'מאמן'}>
-              <span className="orb">
-                <Spark />
-                {notes > 0 && !on && <i className="orb__dot" aria-hidden="true" />}
-              </span>
-              <span>{label}</span>
-            </button>
-          )
-        const I = Icon!
         return (
-          <button key={id} className={`tab tab--${id} ${on ? 'is-on' : ''}`} aria-current={on ? 'page' : undefined} onClick={go}>
+          <button
+            key={id}
+            className={`tab tab--${id} ${on ? 'is-on' : ''}`}
+            aria-current={on ? 'page' : undefined}
+            onClick={go}
+            aria-label={id === 'coach' && notes ? `מאמן, ${notes} דברים לדבר עליהם` : label}
+          >
             <span className="tab__icon">
-              {id === 'today' && dayRatio > 0 && (
-                <svg className="tab__ring" viewBox="0 0 36 36" aria-hidden="true">
-                  <circle cx="18" cy="18" r="16" pathLength="100" strokeDasharray={`${Math.round(dayRatio * 100)} 100`} />
-                </svg>
-              )}
-              <I on={on} />
-              {id === 'progress' && streak > 1 && <b className="tab__badge">{streak}</b>}
+              <Icon />
+              {id === 'coach' && notes > 0 && !on && <i className="tab__dot" aria-hidden="true" />}
             </span>
-            <span>{label}</span>
+            <span className="tab__label">{label}</span>
           </button>
         )
       })}

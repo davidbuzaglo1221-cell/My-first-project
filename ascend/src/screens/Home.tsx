@@ -269,15 +269,8 @@ export function Home() {
               <IconFlame size={13} />{" "}
               {streak ? `${streak} ימים ברצף` : "היום מתחיל רצף"}
             </span>
-            <span className="hchip">
-              <span
-                className="hchip__ring"
-                style={{ ["--p" as string]: `${(dayDone / 3) * 100}%` }}
-              />{" "}
-              {dayDone}/3 היום
-            </span>
+
           </div>
-          <span className="homehero__kicker">MY JOURNEY</span>
           <p className="homehero__greet">
             {greeting()}
             {s.name ? `, ${s.name}` : ""}

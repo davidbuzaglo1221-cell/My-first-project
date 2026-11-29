@@ -109,14 +109,16 @@ export const navigate = (path: string) => {
 }
 export const back = (fallback = '/') => (history.length > 1 ? history.back() : navigate(fallback))
 
-/** Tab a route belongs to: home, today, coach, progress; every other world lives under "עוד". */
+/** Tab a route belongs to: home, today, library, coach, progress. Every other world is reached from the side menu and marks no tab. */
 export const tabOf = (r: Route): string =>
   r.name === 'home' || r.name === 'hub'
     ? 'home'
     : (r.name === 'mastery' && r.sub === 'day') || r.name === 'morning' || r.name === 'evening' || r.name === 'tomorrow' || r.name === 'texts'
       ? 'today'
-      : r.name === 'coach'
-        ? 'coach'
-        : ['progress', 'growth', 'settings', 'voices', 'library', 'history'].includes(r.name)
-          ? 'progress'
-          : 'more'
+      : ['explore', 'category', 'library', 'book', 'read', 'quiz', 'ask'].includes(r.name)
+        ? 'library'
+        : r.name === 'coach'
+          ? 'coach'
+          : ['progress', 'growth', 'history'].includes(r.name)
+            ? 'progress'
+            : 'none'

@@ -37,6 +37,7 @@ const ICON: Record<string, ReactNode> = {
   library: sv(<path d="M5 4v16M9.5 4v16M14 5l4.5 14.5" />),
   notes: sv(<><path d="M6 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6z" /><path d="M9 3.5v17M12 8h3.5M12 11.5h3.5" /></>),
   voices: sv(<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" />),
+  grid: sv(<><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></>),
   body: sv(<path d="M3.5 12h2M18.5 12h2M6 8.5v7M18 8.5v7M8.5 10v4M15.5 10v4M8.5 12h7" />),
   wealth: sv(<><ellipse cx="12" cy="7" rx="6.5" ry="2.6" /><path d="M5.5 7v5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6V7M5.5 12v5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6v-5" /></>),
   history: sv(<><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5" /><path d="M4 4.5v4h4M12 8v4.5l3 2" /></>),
@@ -77,6 +78,7 @@ export const MENU: MenuGroup[] = [
       { id: 'history', title: 'היסטוריית פעילות', to: '/history', icon: ICON.history },
       { id: 'growth', title: 'מטרות והרגלים', to: '/growth', icon: ICON.growth },
       { id: 'coach', title: 'עוזר אישי', to: '/coach', icon: ICON.coach },
+      { id: 'more', title: 'כל העולמות', to: '/more', icon: ICON.grid, hint: 'בתמונות' },
     ],
   },
   {
