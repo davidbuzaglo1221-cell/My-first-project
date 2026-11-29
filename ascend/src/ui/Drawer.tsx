@@ -37,6 +37,7 @@ const ICON: Record<string, ReactNode> = {
   library: sv(<path d="M5 4v16M9.5 4v16M14 5l4.5 14.5" />),
   notes: sv(<><path d="M6 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6z" /><path d="M9 3.5v17M12 8h3.5M12 11.5h3.5" /></>),
   voices: sv(<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" />),
+  journey: sv(<><path d="M6 20c0-4 4-4 6-7s1-6 6-9" /><circle cx="6" cy="20" r="1.6" /><path d="M15.5 3.5h3v3" /></>),
   grid: sv(<><rect x="4" y="4" width="7" height="7" rx="2" /><rect x="13" y="4" width="7" height="7" rx="2" /><rect x="4" y="13" width="7" height="7" rx="2" /><rect x="13" y="13" width="7" height="7" rx="2" /></>),
   body: sv(<path d="M3.5 12h2M18.5 12h2M6 8.5v7M18 8.5v7M8.5 10v4M15.5 10v4M8.5 12h7" />),
   wealth: sv(<><ellipse cx="12" cy="7" rx="6.5" ry="2.6" /><path d="M5.5 7v5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6V7M5.5 12v5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6v-5" /></>),
@@ -101,6 +102,7 @@ export const MENU: MenuGroup[] = [
     id: 'knowledge',
     title: 'ידע ולמידה',
     items: [
+      { id: 'journey', title: 'מפת המסע', to: '/journey', icon: ICON.journey, hint: '7 רמות' },
       { ...topic('library'), hint: `${books.length} ספרים` },
       topic('psychology'),
       topic('productivity'),
@@ -150,6 +152,8 @@ export function activeItem(r: Route): string | undefined {
     case 'explore':
     case 'library':
       return 'library'
+    case 'journey':
+      return 'journey'
     case 'breathe':
       return 'freedom'
     case 'morning':

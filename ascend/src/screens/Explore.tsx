@@ -1,3 +1,4 @@
+import { JourneyCard } from './Journey'
 import { useMemo, useState } from 'react'
 import { CATEGORY_PHOTO } from '../content/topics'
 import { bookSeconds, books, booksByCategory, categories, categoryById, curatedPaths, formatMinutes, lessonIndex } from '../content'
@@ -89,6 +90,7 @@ export function Explore() {
           </p>
         </div>
       </header>
+      <JourneyCard />
 
       <div className="lib__bar">
         <label className="search search--lib">
