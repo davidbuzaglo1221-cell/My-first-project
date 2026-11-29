@@ -14,7 +14,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   // hub and tab
   await p.goto(U + '/mastery'); await p.waitForTimeout(700)
   ok((await p.locator('.mastery .glist__row').count()) >= 6, 'hub lists the six areas')
-  ok(await p.locator('.tab--more.is-on').isVisible(), 'the "עוד" tab is active')
+  ok((await p.locator('.tab.is-on').count()) === 0, 'a world from the side menu lights no tab')
 
   // read aloud: one text, written once, kept; read morning and evening; it survives "delete all data"
   await p.goto(U + '/texts'); await p.waitForTimeout(600)
