@@ -104,8 +104,10 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
     ok((await p.evaluate(() => location.hash)) === h && (await p.locator('.tab--' + t + '.is-on').count()) === 1, 'tab ' + t + ' opens ' + h + ' and lights up')
   }
   ok((await p.locator('.tabbar .orb, .tabbar__light, .tab__badge, .tab__ring').count()) === 0, 'tab bar: no decorative circles, lights or badges')
-  const barH = await p.evaluate(() => document.querySelector('.tabbar').getBoundingClientRect().height)
-  ok(barH <= 60, 'tab bar: thin (' + Math.round(barH) + 'px)')
+  await p.waitForTimeout(500)
+  const bar = await p.evaluate(() => { const r = document.querySelector('.tabbar').getBoundingClientRect(); const l = document.querySelector('.tabbar__lens').getBoundingClientRect(); const on = document.querySelector('.tab.is-on').getBoundingClientRect(); return { h: r.height, floatGap: innerHeight - r.bottom, side: r.left, lensOff: Math.abs((l.left + l.width / 2) - (on.left + on.width / 2)) } })
+  ok(bar.h <= 64 && bar.floatGap >= 10 && bar.side >= 10, 'tab bar: floating glass above the home indicator (' + JSON.stringify(bar) + ')')
+  ok(bar.lensOff < 2, 'tab bar: the glass lens sits exactly under the open tab')
   await p.goto('http://localhost:4173/#/book/atomic-habits'); await p.waitForTimeout(600)
   ok((await p.locator('.tab--library.is-on').count()) === 1, 'tab bar: a book lights the library tab')
   // "עוד": every world, grouped, searchable, each card a real screen with a loaded photo
