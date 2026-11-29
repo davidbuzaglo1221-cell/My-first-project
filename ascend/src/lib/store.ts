@@ -213,7 +213,10 @@ export const store = {
     persistNow()
   },
   reset() {
+    // The user's own read-aloud text survives a reset: it is theirs, not app progress.
+    const texts = state.mastery?.texts
     state = initialState()
+    if (texts?.morning || texts?.evening) state = { ...state, mastery: { texts: { morning: texts.morning, evening: texts.evening } } }
     listeners.forEach((l) => l())
     persistNow()
   },

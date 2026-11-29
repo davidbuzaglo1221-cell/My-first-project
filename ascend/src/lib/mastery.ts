@@ -288,7 +288,27 @@ export function logChallenge(id: string, ok: boolean, minutes?: number) {
 /* ---------- morning and evening text, read aloud ---------- */
 export type ReadWhen = 'morning' | 'evening'
 export const readWhenNow = (d = new Date()): ReadWhen => (d.getHours() >= 4 && d.getHours() < 15 ? 'morning' : 'evening')
-export const setReadText = (when: ReadWhen, text: string) => set((m) => ({ ...m, texts: { ...m.texts, [when]: text } }))
+/** The user's one text, read morning and evening. Kept in the app data and in its own backup slot, never erased. */
+const TEXT_KEY = 'hamasa:mytext'
+export const myText = (s: AppState): string => {
+  const t = mastery(s).texts
+  if (t?.morning || t?.evening) return t.morning || t.evening || ''
+  try {
+    return localStorage.getItem(TEXT_KEY) ?? ''
+  } catch {
+    return ''
+  }
+}
+export const setMyText = (text: string) => {
+  try {
+    localStorage.setItem(TEXT_KEY, text)
+  } catch {
+    /* storage blocked: the app data still holds it */
+  }
+  set((m) => ({ ...m, texts: { ...m.texts, morning: text, evening: text } }))
+}
+/** Kept for older callers: one text now serves both. */
+export const setReadText = (_when: ReadWhen, text: string) => setMyText(text)
 export const readToday = (s: AppState, when: ReadWhen, day = dayKey()) => !!mastery(s).texts?.read?.[day]?.[when === 'morning' ? 'm' : 'e']
 export function markRead(when: ReadWhen, day = dayKey()) {
   const k = when === 'morning' ? 'm' : 'e'

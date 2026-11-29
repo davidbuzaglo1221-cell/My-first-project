@@ -5882,3 +5882,13 @@ html, body { background: #080A09; }
 .pushhint { display: flex; align-items: center; gap: 8px; margin: -2px 0 12px; padding: 10px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600; color: var(--champ); background: rgba(24, 91, 59, 0.2); border: 0.5px dashed rgba(140, 203, 165, 0.4); width: 100%; }
 .pushhint span { font-size: 9px; }
 .dtimeline > li { position: relative; }
+/* one text, two marks */
+.mread__marks { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mread__mark { display: flex; align-items: center; justify-content: center; gap: 8px; height: 46px; border-radius: 14px; font-size: 14.5px; font-weight: 600; color: var(--text-2); background: rgba(240, 243, 240, 0.05); border: 0.5px solid var(--hair-2); transition: background 0.2s, color 0.2s, transform 0.15s; }
+.mread__mark.is-now { color: var(--text-1); border-color: rgba(140, 203, 165, 0.4); }
+.mread__mark.is-done { color: #06140d; background: #8ccba5; border-color: #8ccba5; }
+.mread__mark:active { transform: scale(0.97); }
+.mread__dot { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid currentColor; }
+.mread__mark.is-done .mread__dot { border-color: #06140d; }
+.mread__editbtn { display: block; margin: 12px auto 0; color: var(--text-3) !important; font-size: 13px; }
+.mread__head .mread__streak { margin: 0; }
