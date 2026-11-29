@@ -1,4 +1,3 @@
-import { PhotoTile } from '../ui/PhotoTile'
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -13,27 +12,22 @@ import {
 import { usePlayer } from "../engine/player";
 import { dayKey, greeting } from "../lib/dates";
 import { currentStreak, todaySeconds } from "../lib/insights";
-import { bookPercent, bookStatus, dueCards, libraryStats } from "../lib/learn";
+import { bookPercent, bookStatus, libraryStats } from "../lib/learn";
 import { navigate } from "../lib/router";
 import { useStore } from "../lib/store";
 import { Cover, bookHue } from "../ui/Cover";
 import {
-  AreaIcon,
-  IconBook,
-  IconChat,
   IconFlame,
-  IconLotus,
   IconPlay,
   IconSearch,
 } from "../ui/Icons";
 import { Eq, Ring, SectionHead, startLesson } from "../ui/Kit";
-import { BookTile, Learned } from "../ui/Books";
+import { Learned } from "../ui/Books";
 import { TodayCard } from "../ui/Daily";
 import { load } from "../engine/player";
-import { coachNotes } from "../lib/coach";
 import { nextProgramDay, todayChecks } from "../lib/daily";
-import { openPlayer } from "../ui/uiState";
-import { mastery, meditatedToday, rank, readToday, readWhenNow, tasksFor } from "../lib/mastery";
+import { openPlayer, setMenu } from "../ui/uiState";
+import { mastery, rank, readToday, readWhenNow, tasksFor } from "../lib/mastery";
 import { voiceLine } from "../lib/voice";
 
 const fmtListen = (sec: number) => {
@@ -172,8 +166,6 @@ export function Home() {
   const stats = libraryStats(s);
   const streak = currentStreak(s);
   const today = Math.round(todaySeconds(s) / 60);
-  const due = dueCards(s).length;
-  const initial = (s.name || "A").trim().charAt(0);
 
   // Books in progress, most recent first
   const recent = (b: (typeof books)[number]) =>
@@ -191,7 +183,6 @@ export function Home() {
     b.lessons[0];
 
   // The one most valuable thing right now: continue the book you are in, else today's practice, else begin.
-  const notes = coachNotes(s);
   const checks = todayChecks(s);
   const dayDone =
     Number(checks.practice) + Number(checks.chapter) + Number(checks.idea);
@@ -225,8 +216,6 @@ export function Home() {
     .filter((t) => !t.done)
     .sort((a, b) => rank(b) - rank(a))[0];
   const openTasks = tasksFor(s).filter((t) => !t.done).length;
-  // How many of today's five must-dos are still waiting: the two-dot button glows while any are.
-  const hubDue = [!(meditatedToday(s) || checks.practice), !readToday(s, readWhenNow()), !checks.chapter].filter(Boolean).length;
   const heroLine = top
     ? openTasks > 1
       ? `${openTasks} דברים פתוחים היום. מתחילים בחשוב מכולם.`
@@ -262,15 +251,7 @@ export function Home() {
         </div>
         {createPortal(
           <div className={`homebar ${stuck ? "is-on" : ""}`}>
-            <button
-              className="hubbtn"
-              onClick={() => navigate("/hub")}
-              aria-label="הכל במקום אחד"
-            >
-              <i />
-              <i />
-              {hubDue > 0 && <span className="hubbtn__glow" aria-hidden="true" />}
-            </button>
+            <span className="homebar__slot" aria-hidden="true" />
             <span className="wordmark wordmark--he">המסע שלי</span>
             <button
               className="icon-btn icon-btn--glass"
@@ -364,17 +345,6 @@ export function Home() {
         <Learned value={stats.percent} />
       </button>
 
-      <section className="block">
-        <SectionHead title="העולמות שלך" sub="כל אחד מהם הוא דקה שמשנה את היום" />
-        <div className="ptiles" role="list">
-          <PhotoTile size="lg" img="assistant" kicker="עוזר אישי" title={notes.length ? `${notes.length} דברים לדבר עליהם` : 'שיחה של חמש דקות'} line="ישיר, כן, ולעניין" to="/coach" />
-          <PhotoTile size="lg" img="calm" kicker="מהישרדות לחופש" title="נשימה, גוף ושקט" line="30 יום שמלמדים את הגוף להירגע" to="/freedom" pos="50% 62%" />
-          <PhotoTile size="lg" img="situation" kicker="מצב מהחיים" title="מה היית עושה?" line="שלוש תגובות, רק אחת עובדת" to="/situation" pos="38% 50%" />
-          <PhotoTile size="lg" img="evening" kicker="עצירה של דקה" title="איך אתה מרגיש?" line="השאלה של היום" to="/checkin" pos="50% 70%" />
-          <PhotoTile size="lg" img="notebook" kicker="המחברת" title={due ? `${due} כרטיסים לחזרה` : 'מה שחשוב לזכור'} line="מה שכתבת, אהבת והקלטת" to="/notes" />
-        </div>
-      </section>
-
       {active.length > 0 && (
         <section className="block">
           <SectionHead title="ממשיכים ללמוד" sub="הספרים שאתה באמצע" />
@@ -406,32 +376,22 @@ export function Home() {
 
       <section className="block">
         <SectionHead
-          title="מהמדף היום"
-          sub={`${books.length} ספרים, בכל יום מדף אחר`}
+          title="מה ללמוד היום"
+          sub={`בכל יום מדף אחר מתוך ${books.length} ספרים`}
           action="לכל הספרייה"
           onAction={() => navigate("/explore")}
         />
         <Showcase ids={featured} />
       </section>
 
-      {categories.map((c) => {
-        const list = books.filter((b) => b.category === c.id);
-        return (
-          <section key={c.id} className="block">
-            <SectionHead
-              title={c.name}
-              sub={`${list.length} ספרים · ${c.promise}`}
-              action="לכל התחום"
-              onAction={() => navigate(`/explore/${c.id}`)}
-            />
-            <div className="tiles tiles--row">
-              {list.map((b) => (
-                <BookTile key={b.id} id={b.id} />
-              ))}
-            </div>
-          </section>
-        );
-      })}
+      <button className="homemenu" onClick={() => setMenu(true)}>
+        <span className="homemenu__lines" aria-hidden="true"><i /><i /></span>
+        <span className="homemenu__t">
+          <strong>כל העולמות</strong>
+          <small>{books.length} ספרים, שליטה עצמית, גוף ונפש, כסף והצלחה</small>
+        </span>
+        <span className="toptask__go" aria-hidden="true">‹</span>
+      </button>
     </div>
   );
 }

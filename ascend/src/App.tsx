@@ -23,6 +23,7 @@ import { remindersOf } from './lib/mastery'
 import { Evening, Morning, Read, Tomorrow, maybeMorning } from './screens/Daybook'
 import { Hub } from './screens/Hub'
 import { Guard } from './ui/Guard'
+import { Drawer, MenuButton } from './ui/Drawer'
 import { UrgeScreen } from './screens/Urge'
 import { SituationScreen } from './screens/Situation'
 import { Progress } from './screens/Progress'
@@ -213,13 +214,15 @@ export function App() {
 
   return (
     <div className={`app ${p.track ? 'has-mini' : ''} ${ui.playerOpen ? 'player-open' : ''} ${route.name === 'read' ? 'is-reading' : ''} ${route.name === 'breathe' ? 'is-breathing' : ''}`}>
-      <main ref={main} tabIndex={-1} key={hash} className="view" inert={ui.playerOpen || undefined}>
+      <main ref={main} tabIndex={-1} key={hash} className="view" inert={ui.playerOpen || ui.menuOpen || undefined}>
         <Guard resetKey={hash}>{screen}</Guard>
       </main>
-      <div className="dock" inert={ui.playerOpen || undefined}>
+      {opened && onboarded && !ui.playerOpen && route.name !== 'breathe' && <MenuButton hash={hash} />}
+      <div className="dock" inert={ui.playerOpen || ui.menuOpen || undefined}>
         <MiniPlayer />
         <TabBar route={route} />
       </div>
+      <Drawer route={route} />
       <NowPlaying />
       <LessonComplete />
       {ui.toast && <Toast text={ui.toast} onDone={() => toast(undefined)} />}

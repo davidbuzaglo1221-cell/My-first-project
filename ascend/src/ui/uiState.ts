@@ -4,6 +4,7 @@ interface UI {
   playerOpen: boolean
   completeId?: string
   toast?: string
+  menuOpen?: boolean
 }
 
 let ui: UI = { playerOpen: false }
@@ -39,3 +40,9 @@ if (typeof window !== 'undefined')
 
 export const showComplete = (id?: string) => set({ completeId: id })
 export const toast = (text?: string) => set({ toast: text })
+
+/** The side menu: one open at a time, and it closes itself whenever the page changes. */
+export const setMenu = (open: boolean) => {
+  if (!!ui.menuOpen !== open) set({ menuOpen: open })
+}
+if (typeof window !== 'undefined') window.addEventListener('hashchange', () => setMenu(false))
