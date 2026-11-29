@@ -7,9 +7,6 @@ on:
     inputs:
       voice: { description: 'danit or itamar', default: 'danit' }
       parallel: { description: 'runners for this voice', default: '9' }
-  push:
-    branches: [claude/ascend-app-build-52sxwe]
-    paths: ['ascend/voice-lab/render.py', '.github/workflows/voice-render.yml']
 permissions:
   contents: write
   actions: write
