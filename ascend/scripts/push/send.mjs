@@ -111,7 +111,7 @@ for (const [ep, r] of Object.entries(rems)) {
     const key = `${x.id}@${x.at}`
     if (r.sent[key] || x.at > nowMs || x.at < nowMs - 25 * 60000) continue
     try {
-      await webpush.sendNotification(s.sub, JSON.stringify({ title: x.time ? `תזכורת · ${x.time}` : 'תזכורת', body: x.text, url: '#/mastery/day', tag: `rem-${x.id}` }), { TTL: 3600, urgency: 'high' })
+      await webpush.sendNotification(s.sub, JSON.stringify({ title: x.title || (x.time ? `תזכורת · ${x.time}` : 'תזכורת'), body: x.text, url: x.url || '#/mastery/day', tag: `rem-${x.id}` }), { TTL: 3600, urgency: 'high' })
       r.sent[key] = nowMs; reminded++
     } catch (e) {
       if (e.statusCode === 404 || e.statusCode === 410) { delete subs[ep]; delete rems[ep]; break }

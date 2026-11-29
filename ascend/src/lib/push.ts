@@ -47,6 +47,8 @@ export interface Reminder {
   id: string
   at: number // epoch ms
   time?: string // HH:MM, for the title
+  title?: string
+  url?: string
   text: string
 }
 const enc64 = (b: ArrayBuffer | Uint8Array) => btoa(String.fromCharCode(...new Uint8Array(b instanceof Uint8Array ? b : new Uint8Array(b))))

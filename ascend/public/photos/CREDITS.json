@@ -54,12 +54,6 @@
     "license": "Unsplash License"
   },
   {
-    "file": "photos/home.webp",
-    "photographer": "Dmitry Spravko",
-    "source": "https://unsplash.com/photos/yFP97uD27QI",
-    "license": "Unsplash License"
-  },
-  {
     "file": "photos/assistant.webp",
     "photographer": "Bundo Kim",
     "source": "https://unsplash.com/photos/1bxmZtj8D-g",
@@ -70,12 +64,6 @@
     "photographer": "Akshat Jhingran",
     "source": "https://unsplash.com/photos/YPF-1AaXNWY",
     "license": "Unsplash License"
-  },
-  {
-    "file": "photos/entrance.webp",
-    "photographer": "supplied by the owner (David)",
-    "source": "owner upload, 27.11.2026",
-    "license": "owner-supplied; upscaled 4x locally (Real-ESRGAN ONNX)"
   },
   {
     "file": "voices/*.m4a",
@@ -96,12 +84,6 @@
     "license": "Unsplash License"
   },
   {
-    "file": "photos/sleep.webp",
-    "photographer": "Cloris Ying",
-    "source": "https://unsplash.com/photos/P3gnY-0uYBM",
-    "license": "Unsplash License"
-  },
-  {
     "file": "photos/presence.webp",
     "photographer": "Hermes Rivera",
     "source": "https://unsplash.com/photos/UbOfi152Z6k",
@@ -111,18 +93,6 @@
     "file": "photos/communication.webp",
     "photographer": "Denis Volkov",
     "source": "https://unsplash.com/photos/DJpe7J4Mstk",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "photos/discipline.webp",
-    "photographer": "Kristjan Kotar",
-    "source": "https://unsplash.com/photos/KFcGFDX13x8",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "photos/focus.webp",
-    "photographer": "G",
-    "source": "https://unsplash.com/photos/R9tPheZuGnA",
     "license": "Unsplash License"
   },
   {
@@ -156,12 +126,6 @@
     "license": "Unsplash License"
   },
   {
-    "file": "photos/summit.webp",
-    "photographer": "Matthias Schröder",
-    "source": "https://unsplash.com/photos/Ov7Sedf31OM",
-    "license": "Unsplash License"
-  },
-  {
     "file": "photos/mindset.webp",
     "photographer": "Nadine Marfurt",
     "source": "https://unsplash.com/photos/8CunQ9GcUwo",
@@ -177,6 +141,42 @@
     "file": "photos/leadership.webp",
     "photographer": "Fahad Bin Kamal Anik",
     "source": "https://unsplash.com/photos/vfB_Z6NSXm4",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/home.webp",
+    "photographer": "Vincent Yap",
+    "source": "https://unsplash.com/photos/gl5a7zrkE-I",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/entrance.webp",
+    "photographer": "Nathalie Lays",
+    "source": "https://unsplash.com/photos/ARiUuLQXouo",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/focus.webp",
+    "photographer": "Sou Jest",
+    "source": "https://unsplash.com/photos/Yi6rZmM8BXI",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/summit.webp",
+    "photographer": "Venti Views",
+    "source": "https://unsplash.com/photos/RGK94EGaj4g",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/discipline.webp",
+    "photographer": "Anastase Maragos",
+    "source": "https://unsplash.com/photos/9dzWZQWZMdE",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/sleep.webp",
+    "photographer": "Birti",
+    "source": "https://unsplash.com/photos/TPIIsLp2wZ4",
     "license": "Unsplash License"
   }
 ]

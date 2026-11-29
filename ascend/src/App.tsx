@@ -21,6 +21,7 @@ import { navigate } from './lib/router'
 import { syncReminders } from './lib/push'
 import { remindersOf } from './lib/mastery'
 import { Evening, Morning, Read, Tomorrow, maybeMorning } from './screens/Daybook'
+import { Hub } from './screens/Hub'
 import { Guard } from './ui/Guard'
 import { UrgeScreen } from './screens/Urge'
 import { SituationScreen } from './screens/Situation'
@@ -192,6 +193,9 @@ export function App() {
       break
     case 'tomorrow':
       screen = <Tomorrow />
+      break
+    case 'hub':
+      screen = <Hub />
       break
     case 'texts':
       screen = <Read />

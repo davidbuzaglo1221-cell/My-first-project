@@ -33,7 +33,7 @@ import { load } from "../engine/player";
 import { coachNotes } from "../lib/coach";
 import { nextProgramDay, todayChecks } from "../lib/daily";
 import { openPlayer } from "../ui/uiState";
-import { mastery, rank, readToday, readWhenNow, tasksFor } from "../lib/mastery";
+import { mastery, meditatedToday, rank, readToday, readWhenNow, tasksFor } from "../lib/mastery";
 import { voiceLine } from "../lib/voice";
 
 const fmtListen = (sec: number) => {
@@ -225,6 +225,8 @@ export function Home() {
     .filter((t) => !t.done)
     .sort((a, b) => rank(b) - rank(a))[0];
   const openTasks = tasksFor(s).filter((t) => !t.done).length;
+  // How many of today's five must-dos are still waiting: the two-dot button glows while any are.
+  const hubDue = [!(meditatedToday(s) || checks.practice), !readToday(s, readWhenNow()), !checks.chapter].filter(Boolean).length;
   const heroLine = top
     ? openTasks > 1
       ? `${openTasks} דברים פתוחים היום. מתחילים בחשוב מכולם.`
@@ -261,11 +263,13 @@ export function Home() {
         {createPortal(
           <div className={`homebar ${stuck ? "is-on" : ""}`}>
             <button
-              className="avatar"
-              onClick={() => navigate("/settings")}
-              aria-label="פרופיל והגדרות"
+              className="hubbtn"
+              onClick={() => navigate("/hub")}
+              aria-label="הכל במקום אחד"
             >
-              {initial}
+              <i />
+              <i />
+              {hubDue > 0 && <span className="hubbtn__glow" aria-hidden="true" />}
             </button>
             <span className="wordmark wordmark--he">המסע שלי</span>
             <button

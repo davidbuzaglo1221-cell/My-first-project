@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { addDays, dayKey } from '../lib/dates'
 import { todaySeconds } from '../lib/insights'
 import {
-  addTasks, dayPlan, markRead, quickTask, readStreak, readToday, readWhenNow, setMyText, myText, type ReadWhen, fmtMin, LADDER, ladderState, logChallenge, logPause, logSleep, MAX_TASKS_PER_DAY, mastery, moveTask, nextWakeTarget, parseSpoken,
+  addTasks, dayPlan, meditatedToday, toggleMeditated, markRead, quickTask, readStreak, readToday, readWhenNow, setMyText, myText, type ReadWhen, fmtMin, LADDER, ladderState, logChallenge, logPause, logSleep, MAX_TASKS_PER_DAY, mastery, moveTask, nextWakeTarget, parseSpoken,
   pauseStats, planFollowThrough, rank, removeTask, routines, setDay, setLimits, setRoutineItems, setSleep, setUsage, sleepStats, tasksFor, toggleRoutine,
   toggleTask, weekUsage, type Task,
 } from '../lib/mastery'
 import { navigate } from '../lib/router'
+import { todayChecks } from '../lib/daily'
 import { useStore } from '../lib/store'
 import { vaultExists } from '../lib/vault'
 import { IconCheck, IconChevron } from '../ui/Icons'
@@ -149,6 +150,8 @@ export function MasteryDay() {
     <div className="screen mday">
       <DayNav />
       <Hero img="summit" kicker="היום שלי" title="אחוז אחד טוב יותר" line="לא שלושים משימות. מעט דברים נכונים, שבאמת קורים." back={null} coach="clarity" />
+
+      <MeditationRow />
 
       <section className="block mtop">
         <h2 className="glist__title">שלושת הדברים של היום</h2>
@@ -843,5 +846,28 @@ export function ReadAloud({ fixed }: { fixed?: ReadWhen } = {}) {
         </article>
       )}
     </section>
+  )
+}
+
+/** The first thing each day: did I meditate today? Marked by hand, or by finishing today's guided practice. */
+export function MeditationRow() {
+  const s = useStore((x) => x)
+  const auto = todayChecks(s).practice
+  const on = meditatedToday(s) || auto
+  return (
+    <button className={`medrow ${on ? 'is-on' : ''}`} onClick={() => !auto && toggleMeditated()} aria-pressed={on}>
+      <span className="medrow__ring" aria-hidden="true">
+        <span>{on ? '✓' : ''}</span>
+      </span>
+      <span className="medrow__t">
+        <strong>{on ? 'עשית מדיטציה היום' : 'מדיטציה'}</strong>
+        <small>{on ? (auto ? 'סומן אוטומטית מהתרגול של היום' : 'הדבר הראשון של היום. סומן') : 'הדבר הראשון של היום. לחץ כשסיימת'}</small>
+      </span>
+      {!on && (
+        <span className="medrow__go" role="link" onClick={(e) => (e.stopPropagation(), navigate('/freedom'))}>
+          לתרגול
+        </span>
+      )}
+    </button>
   )
 }

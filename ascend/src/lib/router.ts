@@ -25,6 +25,7 @@ export type Route =
   | { name: 'more' }
   | { name: 'morning' }
   | { name: 'tomorrow' }
+  | { name: 'hub' }
   | { name: 'texts' }
   | { name: 'evening' }
 
@@ -63,6 +64,8 @@ export function parse(hash: string): Route {
       return { name: 'morning' }
     case 'tomorrow':
       return { name: 'tomorrow' }
+    case 'hub':
+      return { name: 'hub' }
     case 'texts':
       return { name: 'texts' }
     case 'evening':
@@ -99,7 +102,7 @@ export const back = (fallback = '/') => (history.length > 1 ? history.back() : n
 
 /** Tab a route belongs to: home, today, coach, progress; every other world lives under "עוד". */
 export const tabOf = (r: Route): string =>
-  r.name === 'home'
+  r.name === 'home' || r.name === 'hub'
     ? 'home'
     : (r.name === 'mastery' && r.sub === 'day') || r.name === 'morning' || r.name === 'evening' || r.name === 'tomorrow' || r.name === 'texts'
       ? 'today'

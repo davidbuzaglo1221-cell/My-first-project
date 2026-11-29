@@ -5,7 +5,7 @@ import { useStore } from '../lib/store'
 import { voiceLine } from '../lib/voice'
 import { IconCheck } from '../ui/Icons'
 import { toast } from '../ui/uiState'
-import { QuickAdd, ReadAloud } from './Mastery'
+import { MeditationRow, QuickAdd, ReadAloud } from './Mastery'
 import { Bell, DayNav } from '../ui/DayNav'
 import { readStreak, removeTask } from '../lib/mastery'
 
@@ -23,6 +23,7 @@ export function Morning() {
           <p>{voiceLine()}</p>
         </div>
       </header>
+      <MeditationRow />
       <ReadAloud fixed="morning" />
       <section className="block">
         <h2 className="glist__title">המשימות של היום</h2>

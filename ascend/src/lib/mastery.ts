@@ -27,6 +27,7 @@ export interface DayPlan {
   done?: { action?: boolean; skill?: boolean; stretch?: boolean }
   review?: { went: string; learn: string; adjust: string; at: number }
   closed?: number // the evening summary was done
+  meditated?: number // the daily meditation was done
 }
 export interface SleepLog {
   bed: string // HH:MM actual
@@ -52,8 +53,24 @@ const set = (fn: (m: Mastery) => Mastery) => {
   store.set((s) => ({ mastery: fn(s.mastery ?? {}) }), { immediate: true })
   syncReminders(remindersOf(store.get()))
 }
-/** Upcoming reminders: open tasks with a time and the bell on, in the next seven days. */
+/** Meditation, the first thing each day: marked by hand, or by finishing today's guided practice. */
+export const meditatedToday = (s: AppState, day = dayKey()) => !!mastery(s).days?.[day]?.meditated
+export const toggleMeditated = (day = dayKey()) =>
+  set((m) => ({ ...m, days: { ...m.days, [day]: { ...m.days?.[day], meditated: m.days?.[day]?.meditated ? undefined : Date.now() } } }))
+
+/** Upcoming reminders: open tasks with a time and the bell on, in the next seven days, plus one evening message with what is still open today. */
 export function remindersOf(s: AppState, now = Date.now()): Reminder[] {
+  const today = dayKey(new Date(now))
+  const open = (mastery(s).tasks ?? []).filter((t) => t.day === today && !t.done && t.kind === 'task')
+  const evening = (s.push?.hours?.[1] ?? 21)
+  const [y, mo, d] = today.split('-').map(Number)
+  const eveAt = new Date(y, mo - 1, d, evening, 0).getTime()
+  const left = [...open.map((t) => t.text), ...(meditatedToday(s, today) ? [] : ['מדיטציה'])]
+  const summary: Reminder[] =
+    left.length && eveAt > now ? [{ id: `left-${today}`, at: eveAt, title: 'סוגרים את היום', url: '#/evening', text: `נשארו ${left.length}: ${left.slice(0, 4).join(', ')}${left.length > 4 ? '...' : ''}` }] : []
+  return [...summary, ...taskReminders(s, now)].sort((a, b) => a.at - b.at)
+}
+function taskReminders(s: AppState, now: number): Reminder[] {
   return (mastery(s).tasks ?? [])
     .filter((t) => t.time && t.remind !== false && !t.done && t.kind === 'task')
     .map((t) => {
