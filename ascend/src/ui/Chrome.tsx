@@ -8,33 +8,44 @@ import { IconHeadphones, IconLotus, IconNextTrack } from './Icons'
 import { PlayGlyph } from './Kit'
 import { openPlayer } from './uiState'
 
-/* ---------- the tab bar: five quiet destinations, one line weight, colour marks where you are ---------- */
-const sv = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
-const TIHome = () => (
+/* ---------- the tab bar: dark liquid glass, five destinations, an emerald light under the one you are on ---------- */
+type TI = { on: boolean }
+const sv = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
+const tint = (on: boolean) => ({ fill: on ? 'currentColor' : 'none', fillOpacity: on ? 0.18 : 0 })
+/** Home: the house, its door. */
+const TIHome = ({ on }: TI) => (
   <svg {...sv}>
-    <path d="M4.5 10.2 12 4l7.5 6.2V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z" />
+    <path d="M4 10.6 12 4.2l8 6.4v8.2a1.7 1.7 0 0 1-1.7 1.7h-3.1v-4.6a1.4 1.4 0 0 0-1.4-1.4h-3.6a1.4 1.4 0 0 0-1.4 1.4v4.6H5.7A1.7 1.7 0 0 1 4 18.8z" {...tint(on)} />
   </svg>
 )
-const TIToday = () => (
+/** Today: the sun rising over the line. */
+const TIToday = ({ on }: TI) => (
   <svg {...sv}>
-    <circle cx="12" cy="12" r="3.6" />
-    <path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M6 18l1.3-1.3M16.7 7.3 18 6" />
+    <path d="M7.3 16.6a4.7 4.7 0 0 1 9.4 0" {...tint(on)} />
+    <path d="M3.5 16.6h17M8.6 20h6.8M12 6.2v2.1M6 8.8l1.5 1.5M18 8.8l-1.5 1.5" />
   </svg>
 )
-const TILibrary = () => (
+/** Library: three spines, the last one leaning. */
+const TILibrary = ({ on }: TI) => (
   <svg {...sv}>
-    <path d="M5 4.5v15M9 4.5v15M13 5.5l4.6 13.6" />
+    <rect x="4" y="5" width="3.6" height="15" rx="1.1" {...tint(on)} />
+    <rect x="9.4" y="3.8" width="3.6" height="16.2" rx="1.1" {...tint(on)} />
+    <path d="m15.1 6.6 3-.8a.9.9 0 0 1 1.1.6l3.3 12.4a.9.9 0 0 1-.6 1.1l-3 .8a.9.9 0 0 1-1.1-.6L14.5 7.7a.9.9 0 0 1 .6-1.1z" transform="translate(-1.2 0)" {...tint(on)} />
   </svg>
 )
-const TICoach = () => (
+/** Coach: a conversation with a spark inside. */
+const TICoach = ({ on }: TI) => (
   <svg {...sv}>
-    <path d="M5 18.5V7a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 7v6.5a2.5 2.5 0 0 1-2.5 2.5H9z" />
-    <path d="M12 7.8c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6z" />
+    <path d="M4.5 6.6A2.6 2.6 0 0 1 7.1 4h9.8a2.6 2.6 0 0 1 2.6 2.6v7.2a2.6 2.6 0 0 1-2.6 2.6h-6.1l-4.2 3.4v-3.4a2.6 2.6 0 0 1-2.1-2.6z" {...tint(on)} />
+    <path d="M12 7.1c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z" fill="currentColor" stroke="none" />
   </svg>
 )
-const TIProgress = () => (
+/** Progress: three rising bars. */
+const TIProgress = ({ on }: TI) => (
   <svg {...sv}>
-    <path d="M4 19.5h16M7 16v-4M12 16V8M17 16v-6.5" />
+    <rect x="4.2" y="13" width="3.6" height="7" rx="1.2" {...tint(on)} />
+    <rect x="10.2" y="9" width="3.6" height="11" rx="1.2" {...tint(on)} />
+    <rect x="16.2" y="4.6" width="3.6" height="15.4" rx="1.2" {...tint(on)} />
   </svg>
 )
 
@@ -48,15 +59,22 @@ const tabs = [
 
 export function TabBar({ route }: { route: Route }) {
   const active = tabOf(route)
+  const idx = tabs.findIndex((t) => t.id === active)
   // A real signal only: the coach has something from your own data to raise.
   const notes = useStore((s) => coachNotes(s).length)
   return (
-    <nav className="tabbar tabbar--v23" aria-label="ניווט ראשי">
+    <nav className="tabbar tabbar--glass" aria-label="ניווט ראשי" style={{ ['--i' as string]: Math.max(0, idx) }}>
+      <span className={`tabbar__lens ${idx < 0 ? 'is-off' : ''}`} aria-hidden="true" />
       {tabs.map(({ id, label, path, Icon }) => {
         const on = active === id
         const go = () => {
           if (on) window.scrollTo({ top: 0, behavior: 'smooth' })
           else navigate(path)
+          try {
+            navigator.vibrate?.(5)
+          } catch {
+            /* no haptics here */
+          }
         }
         return (
           <button
@@ -67,7 +85,7 @@ export function TabBar({ route }: { route: Route }) {
             aria-label={id === 'coach' && notes ? `מאמן, ${notes} דברים לדבר עליהם` : label}
           >
             <span className="tab__icon">
-              <Icon />
+              <Icon on={on} />
               {id === 'coach' && notes > 0 && !on && <i className="tab__dot" aria-hidden="true" />}
             </span>
             <span className="tab__label">{label}</span>
