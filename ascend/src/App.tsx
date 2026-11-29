@@ -14,7 +14,7 @@ import { NowPlaying } from './screens/NowPlaying'
 import { Opening } from './screens/Opening'
 import { Checkin } from './screens/Checkin'
 import { Coach } from './screens/Coach'
-import { MasteryDay, MasteryDiscipline, MasteryHub, MasteryScreen, MasterySleep, ScrollPause } from './screens/Mastery'
+import { MasteryDiscipline, MasteryHub, MasteryScreen, MasterySleep, ScrollPause } from './screens/Mastery'
 import { SpeechLab } from './screens/Speech'
 import { More } from './screens/More'
 import { navigate } from './lib/router'
@@ -22,6 +22,7 @@ import { syncReminders } from './lib/push'
 import { remindersOf } from './lib/mastery'
 import { Evening, Morning, Read, Tomorrow, maybeMorning } from './screens/Daybook'
 import { Hub } from './screens/Hub'
+import { TodayScreen } from './screens/Today'
 import { BodyScreen, HistoryScreen, WealthScreen } from './screens/Life'
 import { Guard } from './ui/Guard'
 import { Drawer, MenuButton } from './ui/Drawer'
@@ -182,7 +183,7 @@ export function App() {
       break
     case 'mastery':
       screen =
-        route.sub === 'day' ? <MasteryDay /> : route.sub === 'sleep' ? <MasterySleep /> : route.sub === 'screen' ? <MasteryScreen /> : route.sub === 'urge' ? <UrgeScreen /> : route.sub === 'discipline' ? <MasteryDiscipline /> : route.sub === 'speech' ? <SpeechLab /> : <MasteryHub />
+        route.sub === 'day' ? <TodayScreen /> : route.sub === 'sleep' ? <MasterySleep /> : route.sub === 'screen' ? <MasteryScreen /> : route.sub === 'urge' ? <UrgeScreen /> : route.sub === 'discipline' ? <MasteryDiscipline /> : route.sub === 'speech' ? <SpeechLab /> : <MasteryHub />
       break
     case 'more':
       screen = <More />
