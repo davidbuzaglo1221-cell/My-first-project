@@ -178,5 +178,17 @@
     "photographer": "Birti",
     "source": "https://unsplash.com/photos/TPIIsLp2wZ4",
     "license": "Unsplash License"
+  },
+  {
+    "file": "photos/fitness.webp",
+    "photographer": "Redd Francisco",
+    "source": "https://unsplash.com/photos/t9DxAo7VOCg",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/savings.webp",
+    "photographer": "Ash _ Ismail",
+    "source": "https://unsplash.com/photos/OLRWjFIRvxY",
+    "license": "Unsplash License"
   }
 ]

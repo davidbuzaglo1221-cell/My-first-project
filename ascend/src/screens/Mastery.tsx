@@ -17,7 +17,7 @@ import { toast } from '../ui/uiState'
 
 const APP_URL = 'https://davidbuzaglo1221-cell.github.io/My-first-project/'
 
-function Hero({ img, kicker, title, line, back = '/more', pos, coach }: { img: string; kicker: string; title: string; line?: string; back?: string | null; pos?: string; coach?: string }) {
+export function Hero({ img, kicker, title, line, back = '/more', pos, coach }: { img: string; kicker: string; title: string; line?: string; back?: string | null; pos?: string; coach?: string }) {
   return (
     <header className="photohero">
       <img src={`photos/${img}.webp`} alt="" decoding="async" style={pos ? { objectPosition: pos } : undefined} />

@@ -35,6 +35,7 @@ export const TOPIC_GROUPS: TopicGroup[] = [
     id: 'body',
     title: 'גוף ונפש',
     topics: [
+      { id: 'body', title: 'כושר ואנרגיה', line: 'אימונים, אנרגיה ומים', to: '/body', img: 'fitness', pos: '50% 35%' },
       { id: 'sleep', title: 'שינה ושגרה', line: 'לקום בזמן מתחיל בערב', to: '/mastery/sleep', img: 'sleep' },
       { id: 'freedom', title: 'מהישרדות לחופש', line: 'מדיטציות ותוכנית של 30 יום', to: '/freedom', img: 'calm', pos: '50% 62%' },
       { id: 'checkin', title: 'איך אתה מרגיש', line: 'עצירה של דקה ביום', to: '/checkin', img: 'evening', pos: '50% 70%' },
@@ -67,6 +68,7 @@ export const TOPIC_GROUPS: TopicGroup[] = [
     id: 'money',
     title: 'כסף וקריירה',
     topics: [
+      { id: 'wealth', title: 'כסף וחיסכון', line: 'מטרה, חיסכון ומכירות', to: '/wealth', img: 'savings', pos: '50% 60%' },
       { id: 'money', title: 'כסף ועושר', line: 'איך כסף באמת עובד', to: '/explore/money', img: 'city', category: 'money' },
       { id: 'business', title: 'עסקים ויזמות', line: 'לבנות משהו משלך', to: '/explore/business', img: 'business', category: 'business' },
       { id: 'persuasion', title: 'מכירות ומשא ומתן', line: 'להשיג הסכמה בלי לוותר על עצמך', to: '/explore/persuasion', img: 'wealth', category: 'persuasion' },

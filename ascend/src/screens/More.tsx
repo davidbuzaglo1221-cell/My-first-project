@@ -8,6 +8,7 @@ import { ladderState, pauseStats, planFollowThrough, sleepStats } from '../lib/m
 import { navigate } from '../lib/router'
 import { useStore, type AppState } from '../lib/store'
 import { IconSearch } from '../ui/Icons'
+import { bodyStats, moneyStats, nis } from '../lib/life'
 
 const DAY = 86400000
 const ago = (t?: number) => {
@@ -41,6 +42,14 @@ function status(t: Topic, s: AppState): { line?: string; pct?: number; last?: st
     case 'hub': {
       const f = planFollowThrough(s)
       return f.planned ? { pct: f.done / f.planned, line: `${f.done} מתוך ${f.planned} השבוע` } : {}
+    }
+    case 'body': {
+      const b = bodyStats(s)
+      return b.total ? { pct: b.count / b.goal, line: `${b.count} מתוך ${b.goal} אימונים השבוע` } : {}
+    }
+    case 'wealth': {
+      const m = moneyStats(s)
+      return m.saved ? { pct: m.goalPct, line: `${nis(m.saved)} נחסך` } : {}
     }
     case 'sleep': {
       const st = sleepStats(s)
