@@ -37,6 +37,9 @@ const ICON: Record<string, ReactNode> = {
   library: sv(<path d="M5 4v16M9.5 4v16M14 5l4.5 14.5" />),
   notes: sv(<><path d="M6 3.5h11a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H6z" /><path d="M9 3.5v17M12 8h3.5M12 11.5h3.5" /></>),
   voices: sv(<path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" />),
+  body: sv(<path d="M3.5 12h2M18.5 12h2M6 8.5v7M18 8.5v7M8.5 10v4M15.5 10v4M8.5 12h7" />),
+  wealth: sv(<><ellipse cx="12" cy="7" rx="6.5" ry="2.6" /><path d="M5.5 7v5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6V7M5.5 12v5c0 1.4 2.9 2.6 6.5 2.6s6.5-1.2 6.5-2.6v-5" /></>),
+  history: sv(<><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5" /><path d="M4 4.5v4h4M12 8v4.5l3 2" /></>),
   settings: sv(<><circle cx="12" cy="12" r="3" /><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" /></>),
 }
 
@@ -71,6 +74,7 @@ export const MENU: MenuGroup[] = [
       { id: 'tomorrow', title: 'מחר', to: '/tomorrow', icon: ICON.tomorrow },
       { id: 'evening', title: 'סיכום ערב', to: '/evening', icon: ICON.evening },
       { id: 'progress', title: 'ההתקדמות שלי', to: '/progress', icon: ICON.progress },
+      { id: 'history', title: 'היסטוריית פעילות', to: '/history', icon: ICON.history },
       { id: 'growth', title: 'מטרות והרגלים', to: '/growth', icon: ICON.growth },
       { id: 'coach', title: 'עוזר אישי', to: '/coach', icon: ICON.coach },
     ],
@@ -83,7 +87,13 @@ export const MENU: MenuGroup[] = [
   {
     id: 'body',
     title: 'גוף ונפש',
-    items: [topic('freedom', 'מדיטציות · מהישרדות לחופש'), topic('sleep'), topic('checkin'), topic('mindset')],
+    items: [
+      { id: 'body', title: 'כושר ואנרגיה', to: '/body', icon: ICON.body, hint: 'אימונים, מים' },
+      topic('freedom', 'מדיטציות · מהישרדות לחופש'),
+      topic('sleep'),
+      topic('checkin'),
+      topic('mindset'),
+    ],
   },
   {
     id: 'knowledge',
@@ -105,7 +115,7 @@ export const MENU: MenuGroup[] = [
   {
     id: 'money',
     title: 'כסף והצלחה',
-    items: [topic('money'), topic('business'), topic('persuasion')],
+    items: [{ id: 'wealth', title: 'כסף וחיסכון', to: '/wealth', icon: ICON.wealth, hint: 'מטרה, מכירות' }, topic('money'), topic('business'), topic('persuasion')],
   },
   {
     id: 'app',

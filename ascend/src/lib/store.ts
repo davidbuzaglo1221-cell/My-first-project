@@ -142,6 +142,10 @@ export interface AppState {
   speech?: { id: string; at: number; drill: string; m: SpeechMetrics }[]
   /** Your day: the day the idea of the day was opened, and the daily reminder time (HH:MM) once set. */
   daily?: { idea?: string; remindAt?: string }
+  /** Training, energy and water you logged. */
+  body?: import('./life').Body
+  /** Savings, sales and professional steps you logged. */
+  money?: import('./life').Money
 }
 
 const KEY = 'ascend:v1'

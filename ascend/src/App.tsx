@@ -22,6 +22,7 @@ import { syncReminders } from './lib/push'
 import { remindersOf } from './lib/mastery'
 import { Evening, Morning, Read, Tomorrow, maybeMorning } from './screens/Daybook'
 import { Hub } from './screens/Hub'
+import { BodyScreen, HistoryScreen, WealthScreen } from './screens/Life'
 import { Guard } from './ui/Guard'
 import { Drawer, MenuButton } from './ui/Drawer'
 import { UrgeScreen } from './screens/Urge'
@@ -197,6 +198,15 @@ export function App() {
       break
     case 'hub':
       screen = <Hub />
+      break
+    case 'body':
+      screen = <BodyScreen />
+      break
+    case 'wealth':
+      screen = <WealthScreen />
+      break
+    case 'history':
+      screen = <HistoryScreen />
       break
     case 'texts':
       screen = <Read />
