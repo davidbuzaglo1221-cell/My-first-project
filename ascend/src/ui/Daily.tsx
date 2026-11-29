@@ -13,10 +13,10 @@ import { IconCheck, IconPlay } from './Icons'
 import { Ring, Sheet } from './Kit'
 import { openPlayer, toast } from './uiState'
 
-const playDay = (id: string) => (load(`calm:${id}`, { autoplay: true, from: 0 }), openPlayer())
+export const playDay = (id: string) => (load(`calm:${id}`, { autoplay: true, from: 0 }), openPlayer())
 
 /** Open the reader at the chapter the idea of the day comes from. */
-function openIdea() {
+export function openIdea() {
   const idea = ideaOfDay()
   markDailyIdea()
   store.set((x) => ({ reading: { ...x.reading, [idea.bookId]: { ch: idea.chapter, y: 0, last: Date.now() } } }), { immediate: true })
@@ -24,7 +24,7 @@ function openIdea() {
 }
 
 /** The next chapter to listen to: continue the book you were in, or start the first book. */
-function nextChapterId() {
+export function nextChapterId() {
   const s = store.get()
   const last = s.lastTrack && !s.lastTrack.startsWith('calm:') ? s.lastTrack : undefined
   const book = (last && books.find((b) => last.startsWith(b.id + '-'))) || books[0]

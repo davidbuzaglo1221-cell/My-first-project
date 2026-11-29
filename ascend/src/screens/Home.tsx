@@ -23,7 +23,7 @@ import {
 } from "../ui/Icons";
 import { Eq, Ring, SectionHead, startLesson } from "../ui/Kit";
 import { Learned } from "../ui/Books";
-import { TodayCard } from "../ui/Daily";
+import { TodayPeek } from "./Today";
 import { load } from "../engine/player";
 import { nextProgramDay, todayChecks } from "../lib/daily";
 import { openPlayer, setMenu } from "../ui/uiState";
@@ -289,38 +289,7 @@ export function Home() {
         </button>
       </header>
 
-      {(() => {
-        const w = readWhenNow();
-        const txt = mastery(s).texts?.[w];
-        if (txt && readToday(s, w)) return null;
-        return (
-          <button className="readcard" onClick={() => navigate("/texts")}>
-            <span className="readcard__ic" aria-hidden="true">{w === "morning" ? "☀" : "☾"}</span>
-            <span className="readcard__t">
-              <small>{w === "morning" ? "טקסט הבוקר" : "טקסט הערב"}</small>
-              <strong>{txt ? txt.split("\n")[0] : "לכתוב את הטקסט שתקרא בקול"}</strong>
-            </span>
-          </button>
-        );
-      })()}
-
-      {new Date().getHours() >= 17 && !mastery(s).days?.[dayKey()]?.closed && (
-        <button className="readcard readcard--evening" onClick={() => navigate("/evening")}>
-          <span className="readcard__ic" aria-hidden="true">✓</span>
-          <span className="readcard__t">
-            <small>סיכום הערב</small>
-            <strong>דקה אחת: מה עשית, ומה מחר</strong>
-          </span>
-        </button>
-      )}
-
-      <button className="toptask" onClick={() => navigate("/mastery/day")}>
-        <span className="toptask__k">{top ? "החשוב ביותר היום" : "היום שלך"}</span>
-        <strong>{top ? top.text : "לבחור את הדבר האחד שחשוב היום"}</strong>
-        <span className="toptask__go" aria-hidden="true">‹</span>
-      </button>
-
-      <TodayCard />
+      <TodayPeek />
 
       <button
         className="learnrow"

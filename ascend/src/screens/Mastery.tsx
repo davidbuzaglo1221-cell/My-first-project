@@ -132,7 +132,8 @@ const SLOTS = [
   { k: 'stretch', label: 'צעד אחד מחוץ לנוחות', ph: 'שיחה, בקשה, החלטה שאתה דוחה' },
 ] as const
 
-export function MasteryDay() {
+/** The deeper planning tools of the day: the one goal, spoken capture, ideas, and the written review. Lives folded inside the Today screen. */
+export function DayTools() {
   const s = useStore((x) => x)
   const plan = dayPlan(s)
   const all = tasksFor(s).sort((a, b) => rank(b) - rank(a) || a.at - b.at)
@@ -147,34 +148,7 @@ export function MasteryDay() {
   const [review, setReview] = useState(plan.review ?? { went: '', learn: '', adjust: '', at: 0 })
   const tomorrow = dayKey(addDays(new Date(), 1))
   return (
-    <div className="screen mday">
-      <DayNav />
-      <Hero img="summit" kicker="היום שלי" title="אחוז אחד טוב יותר" line="לא שלושים משימות. מעט דברים נכונים, שבאמת קורים." back={null} coach="clarity" />
-
-      <MeditationRow />
-
-      <section className="block mtop">
-        <h2 className="glist__title">שלושת הדברים של היום</h2>
-        {top.length === 0 && <p className="mempty">עוד אין משימות להיום.</p>}
-        <QuickAdd day={dayKey()} placeholder="משימה להיום" />
-        <ul className="glist">
-          {top.map((t) => (
-            <TaskRow key={t.id} t={t} tomorrow={tomorrow} />
-          ))}
-        </ul>
-        {rest.length > 0 && (
-          <>
-            <p className="mnote">
-              יש עוד {rest.length} משימות להיום. שלוש זה מה שבאמת נכנס ביום. את השאר אפשר להעביר למחר בלחיצה.
-            </p>
-            <ul className="glist glist--quiet">
-              {rest.map((t) => (
-                <TaskRow key={t.id} t={t} tomorrow={tomorrow} />
-              ))}
-            </ul>
-          </>
-        )}
-      </section>
+    <div className="mtools">
 
       <section className="block">
         <h2 className="glist__title">המטרה המרכזית של היום</h2>
@@ -321,7 +295,7 @@ export function MasteryDay() {
   )
 }
 
-function TaskRow({ t, tomorrow }: { t: Task; tomorrow: string }) {
+export function TaskRow({ t, tomorrow }: { t: Task; tomorrow: string }) {
   return (
     <li className={t.done ? 'is-done' : ''}>
       <div className="glist__row">

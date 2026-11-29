@@ -6188,3 +6188,118 @@ html { scroll-padding-top: calc(var(--safe-t) + 64px); scroll-padding-bottom: ca
 /* the menu button is cut from the same glass as the bar */
 .menubtn { background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.01) 55%), rgba(13, 17, 15, 0.62); border: 0.5px solid rgba(240, 243, 240, 0.14); -webkit-backdrop-filter: blur(24px) saturate(185%); backdrop-filter: blur(24px) saturate(185%); box-shadow: inset 0 0.5px 0 rgba(255, 255, 255, 0.16), 0 10px 24px -12px rgba(0, 0, 0, 0.8); }
 .menubtn:active { transform: scale(0.92); background: rgba(24, 91, 59, 0.5); }
+
+/* ======================================================================
+   v25 — Today: one timeline. A rail runs down the start edge; the part of
+   the day happening now lights it; the next thing to do glows; a check
+   lands with a small burst. Everything else is quiet.
+   ====================================================================== */
+.tday { padding-top: 0; }
+.thero { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: 300px; margin: 0 calc(-1 * var(--gutter)) 8px; padding: calc(var(--safe-t) + 70px) var(--gutter) 22px; overflow: hidden; }
+.thero > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: saturate(0.8) brightness(0.8); animation: v23-in 0.7s ease both; }
+.thero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(8, 10, 9, 0.5), rgba(8, 10, 9, 0) 30%, rgba(8, 10, 9, 0.45) 62%, #080a09 98%); }
+.thero__text { width: 100%; }
+.thero__date { display: block; font-size: 13px; font-weight: 600; color: var(--em-soft); }
+.thero h1 { margin: 4px 0 14px; font-family: var(--serif); font-size: 44px; font-weight: 500; line-height: 1; color: var(--ink); }
+.thero__progress { display: flex; align-items: center; gap: 12px; }
+.thero__bar { flex: 1; height: 5px; border-radius: 99px; background: rgba(240, 243, 240, 0.12); overflow: hidden; }
+.thero__bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f8c5f, var(--em-soft)); box-shadow: 0 0 14px rgba(140, 203, 165, 0.7); transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.thero__n { flex: none; font-size: 14px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.ttimeline { position: relative; display: grid; gap: 30px; margin-top: 18px; padding-inline-start: 22px; }
+/* the rail */
+.ttimeline::before { content: ''; position: absolute; top: 10px; bottom: 10px; inset-inline-start: 5px; width: 1.5px; border-radius: 2px; background: rgba(240, 243, 240, 0.09); }
+.tpart { position: relative; }
+.tpart__head { position: relative; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.tpart__node { position: absolute; inset-inline-start: -22px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #0c100e; border: 1.5px solid rgba(240, 243, 240, 0.22); }
+.tpart__head h2 { margin: 0; font-size: 19px; font-weight: 700; color: var(--ink); }
+.tpart__now { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; color: #07150d; background: var(--em-soft); }
+.tpart__count { margin-inline-start: auto; font-size: 13px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+/* the part happening now: its node glows and a light runs down its stretch of the rail */
+.tpart.is-now .tpart__node { border-color: var(--em-soft); background: var(--em-soft); box-shadow: 0 0 0 4px rgba(140, 203, 165, 0.16), 0 0 16px rgba(140, 203, 165, 0.8); animation: tnode 2.6s ease-in-out infinite; }
+.tpart.is-now::before { content: ''; position: absolute; top: 14px; bottom: -24px; inset-inline-start: -17px; width: 1.5px; border-radius: 2px; background: linear-gradient(180deg, var(--em-soft), rgba(140, 203, 165, 0)); box-shadow: 0 0 8px rgba(140, 203, 165, 0.6); }
+@keyframes tnode { 50% { box-shadow: 0 0 0 7px rgba(140, 203, 165, 0.06), 0 0 22px rgba(140, 203, 165, 0.95); } }
+
+.tlist { margin: 0; padding: 0 14px; list-style: none; border-radius: var(--r-lg); background: var(--card); border: 0.5px solid var(--card-line); }
+.tlist > li + li { border-top: 0.5px solid var(--hairline); }
+.trow { position: relative; display: flex; align-items: center; gap: 12px; min-height: 58px; animation: trise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(min(var(--n, 0), 14) * 35ms); }
+@keyframes trise { from { opacity: 0.001; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.trow__body { flex: 1; display: flex; align-items: center; gap: 10px; min-width: 0; padding: 12px 0; text-align: start; color: inherit; background: none; border: 0; font: inherit; cursor: pointer; }
+div.trow__body { cursor: default; }
+.trow__t { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.trow__t strong { font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.35; transition: color 0.3s ease; }
+.trow__t small { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trow__time { flex: none; font-size: 12.5px; font-weight: 600; color: var(--em-soft); font-variant-numeric: tabular-nums; }
+.trow__go { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font-size: 18px; color: var(--faint); }
+.trow.is-due .trow__go { color: #07150d; background: var(--em-soft); font-size: 15px; }
+.trow.is-done .trow__t strong { color: var(--faint); }
+.trow.is-done .trow__t small { color: var(--faint); opacity: 0.8; }
+.trow.is-due { }
+.trow.is-due::before { content: ''; position: absolute; inset: 6px -8px; z-index: -1; border-radius: 14px; background: radial-gradient(120% 140% at 100% 50%, rgba(140, 203, 165, 0.1), rgba(140, 203, 165, 0) 70%); }
+
+/* the circle */
+.tmark { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1.5px solid rgba(240, 243, 240, 0.24); background: transparent; color: #07150d; cursor: pointer; transition: border-color 0.25s ease, background 0.25s ease, transform 0.15s cubic-bezier(0.2, 0.8, 0.2, 1); }
+span.tmark { cursor: default; }
+.tmark:active { transform: scale(0.86); }
+.tmark.is-due { border-color: var(--em-soft); box-shadow: 0 0 0 0 rgba(140, 203, 165, 0.5); animation: tdue 2.4s ease-out infinite; }
+@keyframes tdue { 0% { box-shadow: 0 0 0 0 rgba(140, 203, 165, 0.45); } 70%, 100% { box-shadow: 0 0 0 9px rgba(140, 203, 165, 0); } }
+.tmark.is-done { border-color: transparent; background: radial-gradient(circle at 35% 30%, #c9ecd6, var(--em-soft) 55%, #3f9a6c); animation: tpop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.tmark.is-done::after { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 1.5px solid var(--em-soft); opacity: 0; animation: tburst 0.6s ease-out; }
+@keyframes tpop { 0% { transform: scale(0.6); } 100% { transform: scale(1); } }
+@keyframes tburst { 0% { opacity: 0.8; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.8); } }
+
+/* tasks reuse the task row (time, reminder bell, "למחר"), dressed as the timeline */
+.trow--task { display: block; min-height: 0; }
+.tlist__inner { margin: 0; padding: 0; list-style: none; }
+.trow--task .glist__row { gap: 12px; padding: 12px 0; min-height: 58px; }
+.trow--task .cbox { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid rgba(240, 243, 240, 0.24); background: transparent; color: #07150d; transition: border-color 0.25s ease, background 0.25s ease, transform 0.15s ease; }
+.trow--task .cbox:active { transform: scale(0.86); }
+.trow--task .cbox.is-on { border-color: transparent; background: radial-gradient(circle at 35% 30%, #c9ecd6, var(--em-soft) 55%, #3f9a6c); animation: tpop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.trow--task.is-due .cbox { border-color: var(--em-soft); animation: tdue 2.4s ease-out infinite; }
+.trow--task .glist__body strong { font-size: 15.5px; font-weight: 600; }
+.trow--task.is-done .glist__body strong { color: var(--faint); }
+.trow--task .btn--text { font-size: 13px; color: var(--muted); padding: 6px 8px; }
+
+.tadd { margin-top: 10px; }
+.tempty { margin: 0 0 4px; font-size: 14.5px; color: var(--muted); }
+.tquote { margin-top: 10px; padding: 16px 18px; border-radius: var(--r-lg); background: linear-gradient(160deg, rgba(24, 91, 59, 0.22), rgba(24, 91, 59, 0.04)); border: 0.5px solid rgba(140, 203, 165, 0.16); }
+.tquote span { font-size: 12px; font-weight: 600; color: var(--em-soft); }
+.tquote p { margin: 4px 0 10px; font-family: var(--serif); font-size: 18px; line-height: 1.45; color: var(--ink); }
+.tquote__link { padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: start; }
+.ttomorrow { margin-top: 12px; padding: 14px; border-radius: var(--r-lg); background: var(--card); border: 0.5px dashed rgba(240, 243, 240, 0.12); }
+.ttomorrow__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ttomorrow__head strong { font-size: 15px; }
+.ttomorrow__head button { padding: 0; border: 0; background: none; font: inherit; font-size: 13.5px; font-weight: 600; color: var(--em-soft); cursor: pointer; }
+.ttools { margin-top: 36px; }
+.ttools__toggle { display: flex; align-items: center; gap: 12px; width: 100%; padding: 16px 18px; border-radius: var(--r-lg); text-align: start; color: var(--ink); background: var(--card); border: 0.5px solid var(--card-line); font: inherit; cursor: pointer; }
+.ttools__toggle span { flex: 1; display: grid; gap: 2px; }
+.ttools__toggle strong { font-size: 15.5px; font-weight: 600; }
+.ttools__toggle small { font-size: 12.5px; color: var(--muted); }
+.ttools__toggle i { font-style: normal; font-size: 22px; color: var(--em-soft); width: 24px; text-align: center; }
+.mtools { animation: trise 0.4s ease both; }
+
+/* home: today in one card */
+.tpeek { margin: 0 0 14px; padding: 16px 16px 8px; border-radius: var(--r-lg); background: radial-gradient(120% 80% at 100% 0%, rgba(24, 91, 59, 0.2), transparent 60%), var(--card); border: 0.5px solid var(--card-line); }
+.tpeek__head { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; width: 100%; padding: 0 2px 12px; text-align: start; color: var(--ink); background: none; border: 0; font: inherit; cursor: pointer; }
+.tpeek__k { grid-column: 1; font-size: 12px; font-weight: 600; color: var(--em-soft); }
+.tpeek__head strong { grid-column: 1; font-size: 19px; font-weight: 700; }
+.tpeek__n { grid-column: 2; grid-row: 1 / span 2; font-family: var(--serif); font-size: 30px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tpeek__bar { grid-column: 1 / -1; height: 4px; margin-top: 8px; border-radius: 99px; background: rgba(240, 243, 240, 0.1); overflow: hidden; }
+.tpeek__bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f8c5f, var(--em-soft)); box-shadow: 0 0 12px rgba(140, 203, 165, 0.6); transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.tlist--peek { padding: 0 2px; background: none; border: 0; border-top: 0.5px solid var(--hairline); border-radius: 0; }
+.tpeek__all { display: block; width: 100%; padding: 12px 2px 6px; text-align: start; font: inherit; font-size: 14px; font-weight: 600; color: var(--em-soft); background: none; border: 0; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .trow, .mtools, .thero > img { animation: none; }
+  .tmark.is-due, .trow--task.is-due .cbox, .tpart.is-now .tpart__node, .tmark.is-done, .tmark.is-done::after, .trow--task .cbox.is-on { animation: none; }
+  .thero__bar i, .tpeek__bar i { transition: none; }
+}
+.ttimeline > *, .tpart, .tlist, .tlist > li, .trow__body, .tadd, .ttomorrow { min-width: 0; }
+.ttimeline { grid-template-columns: minmax(0, 1fr); }
+.tadd .mquick, .ttomorrow .mquick { min-width: 0; }
+.tadd .mquick input, .ttomorrow .mquick input { min-width: 0; }
+.tpush { display: flex; align-items: center; gap: 12px; width: 100%; margin: 6px 0 0; padding: 14px 16px; border-radius: var(--r-lg); text-align: start; font: inherit; color: var(--ink); background: linear-gradient(160deg, rgba(24, 91, 59, 0.3), rgba(24, 91, 59, 0.08)); border: 0.5px solid rgba(140, 203, 165, 0.22); cursor: pointer; }
+.tpush span { flex: 1; display: grid; gap: 2px; }
+.tpush strong { font-size: 15px; font-weight: 600; }
+.tpush small { font-size: 12.5px; color: var(--muted); }
+.tpush i { font-style: normal; font-size: 20px; color: var(--em-soft); }
