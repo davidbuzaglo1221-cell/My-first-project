@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { addDays, dayKey } from '../lib/dates'
 import { todaySeconds } from '../lib/insights'
 import {
-  addTasks, dayPlan, markRead, quickTask, readStreak, readToday, readWhenNow, setReadText, type ReadWhen, fmtMin, LADDER, ladderState, logChallenge, logPause, logSleep, MAX_TASKS_PER_DAY, mastery, moveTask, nextWakeTarget, parseSpoken,
+  addTasks, dayPlan, markRead, quickTask, readStreak, readToday, readWhenNow, setMyText, myText, type ReadWhen, fmtMin, LADDER, ladderState, logChallenge, logPause, logSleep, MAX_TASKS_PER_DAY, mastery, moveTask, nextWakeTarget, parseSpoken,
   pauseStats, planFollowThrough, rank, removeTask, routines, setDay, setLimits, setRoutineItems, setSleep, setUsage, sleepStats, tasksFor, toggleRoutine,
   toggleTask, weekUsage, type Task,
 } from '../lib/mastery'
@@ -783,61 +783,63 @@ export function QuickAdd({ day, placeholder }: { day: string; placeholder: strin
   )
 }
 
-/** The user's own text for the morning and the evening, written once and read aloud every day. */
+/** The user's one text, written once and read aloud every morning and every evening. It is kept, never erased. */
 export function ReadAloud({ fixed }: { fixed?: ReadWhen } = {}) {
   const s = useStore((x) => x)
-  const [picked, setWhen] = useState<ReadWhen>(readWhenNow())
-  const when = fixed ?? picked
-  const text = mastery(s).texts?.[when] ?? ''
+  const text = myText(s)
   const [editing, setEditing] = useState(false)
   const [draft, setDraft] = useState('')
-  const done = readToday(s, when)
+  const now = fixed ?? readWhenNow()
   const streak = readStreak(s)
-  const label = when === 'morning' ? 'טקסט הבוקר' : 'טקסט הערב'
+  const marks: { w: ReadWhen; label: string; done: string }[] = [
+    { w: 'morning', label: 'קראתי בבוקר', done: 'נקרא בבוקר' },
+    { w: 'evening', label: 'קראתי בערב', done: 'נקרא בערב' },
+  ]
   return (
     <section className="block mread" id="read">
       <div className="mread__head">
-        <h2 className="glist__title">קריאה בקול</h2>
-        {!fixed && <div className="mread__tabs" role="tablist">
-          {(['morning', 'evening'] as const).map((w) => (
-            <button key={w} role="tab" aria-selected={when === w} className={`chip ${when === w ? 'is-on' : ''}`} onClick={() => (setWhen(w), setEditing(false))}>
-              {w === 'morning' ? 'בוקר' : 'ערב'}
-            </button>
-          ))}
-        </div>}
+        <h2 className="glist__title">הטקסט שלי</h2>
+        {streak > 0 && <span className="mread__streak">{streak === 1 ? 'יום ראשון ברצף' : `${streak} ימים ברצף`}</span>}
       </div>
       {editing || !text ? (
         <div className="mread__edit">
-          <textarea rows={6} value={editing ? draft : ''} onChange={(e) => (setEditing(true), setDraft(e.target.value))} onFocus={() => !editing && (setEditing(true), setDraft(text))} placeholder={when === 'morning' ? 'כתוב כאן את הטקסט שתקרא בקול כל בוקר' : 'כתוב כאן את הטקסט שתקרא בקול כל ערב'} />
+          <textarea
+            rows={7}
+            value={editing ? draft : ''}
+            onChange={(e) => (setEditing(true), setDraft(e.target.value))}
+            onFocus={() => !editing && (setEditing(true), setDraft(text))}
+            placeholder="כתוב כאן את הטקסט שלך. אותו טקסט תקרא בקול בכל בוקר ובכל ערב, והוא נשמר תמיד."
+          />
           <div className="mread__bar">
             {text && (
               <button className="btn btn--ghost" onClick={() => setEditing(false)}>
                 ביטול
               </button>
             )}
-            <button className="btn btn--primary" disabled={!draft.trim()} onClick={() => (setReadText(when, draft.trim()), setEditing(false), toast(`${label} נשמר`))}>
+            <button className="btn btn--primary" disabled={!draft.trim()} onClick={() => (setMyText(draft.trim()), setEditing(false), toast('הטקסט נשמר'))}>
               שמור
             </button>
           </div>
         </div>
       ) : (
-        <article className={`mread__card ${done ? 'is-done' : ''}`}>
+        <article className="mread__card">
           <p className="mread__text">{text}</p>
-          <div className="mread__bar">
-            <button className={`btn ${done ? 'btn--done' : 'btn--primary'}`} onClick={() => markRead(when)}>
-              {done ? (
-                <>
-                  <IconCheck size={14} /> קראתי היום
-                </>
-              ) : (
-                'קראתי בקול'
-              )}
-            </button>
-            <button className="btn btn--text" onClick={() => (setDraft(text), setEditing(true))}>
-              עריכה
-            </button>
+          <div className="mread__marks">
+            {marks.map((m) => {
+              const done = readToday(s, m.w)
+              return (
+                <button key={m.w} className={`mread__mark ${done ? 'is-done' : ''} ${m.w === now ? 'is-now' : ''}`} onClick={() => markRead(m.w)} aria-pressed={done}>
+                  <span className="mread__dot" aria-hidden="true">
+                    {done && <IconCheck size={12} />}
+                  </span>
+                  {done ? m.done : m.label}
+                </button>
+              )
+            })}
           </div>
-          {streak > 0 && <p className="mread__streak">{streak === 1 ? 'יום ראשון ברצף' : `${streak} ימים ברצף`}</p>}
+          <button className="btn btn--text mread__editbtn" onClick={() => (setDraft(text), setEditing(true))}>
+            עריכת הטקסט
+          </button>
         </article>
       )}
     </section>

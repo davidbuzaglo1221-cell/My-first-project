@@ -19,6 +19,8 @@ createRoot(document.getElementById('root')!).render(
     </Guard>
   </StrictMode>,
 )
+// Ask the phone to keep this app's data even when storage runs low (the user's text and progress).
+navigator.storage?.persist?.().catch(() => {})
 // The app is up: the boot guard in index.html stands down.
 requestAnimationFrame(() => ((window as unknown as { __hamasaBooted?: boolean }).__hamasaBooted = true))
 

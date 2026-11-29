@@ -16,16 +16,18 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok((await p.locator('.mastery .glist__row').count()) >= 6, 'hub lists the six areas')
   ok(await p.locator('.tab--more.is-on').isVisible(), 'the "עוד" tab is active')
 
-  // read aloud: its own page; write the morning text once, mark it read
+  // read aloud: one text, written once, kept; read morning and evening; it survives "delete all data"
   await p.goto(U + '/texts'); await p.waitForTimeout(600)
-  await p.click('.mread__tabs button:has-text("בוקר")')
   await p.locator('.mread__edit textarea').click(); await p.locator('.mread__edit textarea').fill('אני קם בזמן.\nאני עושה את מה שאמרתי.')
   await p.click('.mread__edit .btn--primary'); await p.waitForTimeout(300)
-  ok((await p.locator('.mread__text').innerText()).includes('אני קם בזמן'), 'read aloud: morning text saved and shown large')
-  await p.click('.mread__card .btn--primary'); await p.waitForTimeout(300)
-  ok(await p.locator('.mread__card.is-done').isVisible() && (await p.locator('.mread__streak').innerText()).length > 0, 'read aloud: marked read today, streak shown')
-  await p.click('.mread__tabs button:has-text("ערב")'); await p.waitForTimeout(200)
-  ok(await p.locator('.mread__edit textarea').isVisible(), 'read aloud: evening has its own text')
+  ok((await p.locator('.mread__text').innerText()).includes('אני קם בזמן') && (await p.locator('.mread__mark').count()) === 2, 'read aloud: one text, with a morning mark and an evening mark')
+  await p.click('.mread__mark >> nth=0'); await p.waitForTimeout(200); await p.click('.mread__mark >> nth=1'); await p.waitForTimeout(300)
+  ok((await p.locator('.mread__mark.is-done').count()) === 2 && (await p.locator('.mread__streak').innerText()).length > 0, 'read aloud: read in the morning and in the evening, streak shown')
+  ok((await p.evaluate(() => localStorage.getItem('hamasa:mytext') || '')).includes('אני קם בזמן'), 'read aloud: the text is also kept in its own backup slot')
+  await p.evaluate(() => window.__ascend.store.reset()); await p.goto(U + '/texts'); await p.waitForTimeout(500)
+  ok((await p.locator('.mread__text').innerText()).includes('אני קם בזמן'), 'read aloud: the text survives deleting all app data')
+  await p.evaluate(() => { const st = window.__ascend.store; st.set({ onboarded: true }, { immediate: true }) })
+
   // tomorrow: its own page; a task with a time is saved for tomorrow with a reminder at that time
   await p.goto(U + '/tomorrow'); await p.waitForTimeout(600)
   ok((await p.locator('.daynav button').allInnerTexts()).join('|') === 'היום|מחר|קריאה|ערב' && (await p.locator('.daynav button.is-on').innerText()) === 'מחר', 'day pages: one bar with today, tomorrow, reading, evening')
