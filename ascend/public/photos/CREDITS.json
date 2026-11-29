@@ -48,12 +48,6 @@
     "license": "Unsplash License"
   },
   {
-    "file": "photos/notebook.webp",
-    "photographer": "Jose Manuel Esp",
-    "source": "https://unsplash.com/photos/rrPyZhPjZbE",
-    "license": "Unsplash License"
-  },
-  {
     "file": "photos/assistant.webp",
     "photographer": "Bundo Kim",
     "source": "https://unsplash.com/photos/1bxmZtj8D-g",
@@ -78,33 +72,15 @@
     "license": "music CC BY 4.0; ElevenLabs free-plan output, personal use"
   },
   {
-    "file": "photos/mastery.webp",
-    "photographer": "sayan Nath",
-    "source": "https://unsplash.com/photos/D8sDvuYxhjo",
-    "license": "Unsplash License"
-  },
-  {
     "file": "photos/presence.webp",
     "photographer": "Hermes Rivera",
     "source": "https://unsplash.com/photos/UbOfi152Z6k",
     "license": "Unsplash License"
   },
   {
-    "file": "photos/communication.webp",
-    "photographer": "Denis Volkov",
-    "source": "https://unsplash.com/photos/DJpe7J4Mstk",
-    "license": "Unsplash License"
-  },
-  {
     "file": "photos/inner-power.webp",
     "photographer": "Liam Arning",
     "source": "https://unsplash.com/photos/CQvy1NvIKZo",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "photos/city.webp",
-    "photographer": "Lukas Zischke",
-    "source": "https://unsplash.com/photos/jyhez-QQ7X0",
     "license": "Unsplash License"
   },
   {
@@ -123,12 +99,6 @@
     "file": "photos/confidence.webp",
     "photographer": "S'mile Vilakati",
     "source": "https://unsplash.com/photos/Q71uExlf89w",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "photos/mindset.webp",
-    "photographer": "Nadine Marfurt",
-    "source": "https://unsplash.com/photos/8CunQ9GcUwo",
     "license": "Unsplash License"
   },
   {
@@ -189,6 +159,42 @@
     "file": "photos/savings.webp",
     "photographer": "Ash _ Ismail",
     "source": "https://unsplash.com/photos/OLRWjFIRvxY",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/mastery.webp",
+    "photographer": "Martin Leitgeb",
+    "source": "https://unsplash.com/photos/XtfHUsPqgto",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/notebook.webp",
+    "photographer": "Tony Litvyak",
+    "source": "https://unsplash.com/photos/H-o28jg1mjw",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/communication.webp",
+    "photographer": "Bennie Bates",
+    "source": "https://unsplash.com/photos/BoJy-fvvn-k",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/mindset.webp",
+    "photographer": "Steven Erixon",
+    "source": "https://unsplash.com/photos/FxlYmu_To7o",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/city.webp",
+    "photographer": "Mohamed Benziane",
+    "source": "https://unsplash.com/photos/62UgQlC-ixU",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "photos/climb.webp",
+    "photographer": "Matthew LeJune",
+    "source": "https://unsplash.com/photos/w-XOwrAm8jc",
     "license": "Unsplash License"
   }
 ]
