@@ -16,7 +16,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok(await p.evaluate(() => { const i = document.querySelector('.ophero__pano img'); return i.complete && Math.max(i.naturalWidth, i.naturalHeight) >= 2000 }), 'entrance photo loaded in full resolution')
   ok(!(await p.locator('.opvoice, .opening__peek, .opinside__title').count()), 'entrance: no voice clip and no "what waits inside" line')
   await p.click('.opening__enter >> nth=0'); await p.waitForTimeout(900)
-  ok(await p.locator('h1:has-text("המסע שלך")').isVisible(), 'enters the home library')
+  ok(await p.locator('h1.ed-title').isVisible(), 'enters the home: the magazine cover')
   // 2. library: search + filters
   await p.goto('http://localhost:4173/#/explore'); await p.waitForTimeout(600)
   await p.fill('input[type=search]', 'הרגל'); await p.waitForTimeout(300)
@@ -150,7 +150,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   // every main screen leads with a photograph
   for (const r of ['/', '/explore', '/freedom', '/progress', '/coach', '/notes', '/situation', '/checkin', '/growth', '/settings', '/voices', '/library', '/mastery', '/mastery/day', '/mastery/sleep', '/mastery/screen', '/mastery/urge', '/mastery/discipline', '/mastery/speech', '/pause/instagram', '/morning', '/evening']) {
     await p.goto('http://localhost:4173/#' + r); await p.waitForTimeout(500)
-    const ok2 = await p.evaluate(() => [...document.querySelectorAll('.view img')].some((i) => i.src.includes('/photos/') && i.getBoundingClientRect().top < 300))
+    const ok2 = await p.evaluate(() => [...document.querySelectorAll('.view img')].some((i) => i.src.includes('/photos/') && i.getBoundingClientRect().top < (location.hash === '#/' ? 560 : 300)))
     ok(ok2, 'photograph at the top of ' + r)
   }
   // narrator screen: only Danit and Itamar, both preview and both can be chosen; a chosen voice keeps playing chapters
@@ -179,7 +179,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   await p.click('.sheet button:has-text("עשיתי")'); await p.waitForTimeout(500)
   ok((await S()).coach?.commits?.[0]?.status === 'done', 'coach: commitment marked done')
   await p.goto('http://localhost:4173/#/'); await p.waitForTimeout(600)
-  ok(await p.locator('.nownext').isVisible() && await p.locator('.homehero__img').isVisible(), 'home: photograph and the one next action')
+  ok(await p.locator('.ed-feature').isVisible() && await p.locator('.ed-feature img').isVisible(), 'home: photograph and the one next action')
   ok(errs.length === 0, 'no page errors ' + errs.join(' | '))
   await b.close()
 })()

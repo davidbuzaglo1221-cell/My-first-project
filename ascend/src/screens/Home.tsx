@@ -26,6 +26,7 @@ import {
 import { Eq, Ring, SectionHead, startLesson } from "../ui/Kit";
 import { Learned } from "../ui/Books";
 import { TodayPeek } from "./Today";
+import { CATEGORY_PHOTO } from "../content/topics";
 import { JourneyCard } from "./Journey";
 import { load } from "../engine/player";
 import { nextProgramDay, todayChecks } from "../lib/daily";
@@ -239,20 +240,11 @@ export function Home() {
   const rot = dayN % mixed.length;
   const featured = [...mixed.slice(rot), ...mixed.slice(0, rot)].slice(0, 12);
 
+  const featureImg = active[0] ? (CATEGORY_PHOTO[active[0].category]?.img ?? "library") : !checks.practice ? "calm" : "library";
+
   return (
-    <div className="screen home4">
-      <header className="homehero" ref={hero}>
-        <div className="homehero__scene" aria-hidden="true">
-          <div className="homehero__frame">
-            <img
-              className="homehero__img"
-              src="photos/home.webp"
-              alt=""
-              decoding="async"
-              fetchPriority="high"
-            />
-          </div>
-        </div>
+    <div className="screen home4 home5">
+      <header className="ed-head" ref={hero}>
         {createPortal(
           <div className={`homebar ${stuck ? "is-on" : ""}`}>
             <span className="homebar__slot" aria-hidden="true" />
@@ -267,32 +259,36 @@ export function Home() {
           </div>,
           document.body,
         )}
-        <div className="homehero__text">
-          <div className="homehero__chips">
-            <button className={`hchip hchip--streak ${st.todayDone ? "is-lit" : ""} ${st.best >= 30 ? "is-gold" : ""}`} onClick={() => navigate("/streak")}>
-              <Flame size={18} gold={st.best >= 30} lit={st.todayDone} />
-              {streak ? `${streak} ימים ברצף` : "היום מתחיל רצף"}
-              {st.next && <small>· עוד {st.next.days - streak} לפרס</small>}
-            </button>
-
-          </div>
-          <p className="homehero__greet">
-            {greeting()}
-            {s.name ? `, ${s.name}` : ""}
-          </p>
-          <h1 className="homehero__title">המסע שלך</h1>
-          <p className="homehero__line">{heroLine}</p>
+        <div className="ed-mast" aria-hidden="true">
+          <span>MY JOURNEY</span>
+          <span>N° {String(streak).padStart(2, "0")}</span>
         </div>
-        <button className="nownext" onClick={next.go}>
-          <span className="nownext__play" aria-hidden="true">
-            {p.status === "playing" ? <Eq /> : <IconPlay size={15} />}
-          </span>
-          <span className="nownext__body">
+        <p className="ed-date">
+          {greeting()}
+          {s.name ? `, ${s.name}` : ""} · {new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}
+        </p>
+        <h1 className="ed-title">היום.</h1>
+        <span className="ed-rule" aria-hidden="true" />
+        <p className="ed-quote">{heroLine}</p>
+        <button className={`ed-streak ${st.todayDone ? "is-lit" : ""} ${st.best >= 30 ? "is-gold" : ""}`} onClick={() => navigate("/streak")}>
+          <Flame size={16} gold={st.best >= 30} lit={st.todayDone} />
+          {streak ? `${streak} ימים ברצף` : "היום מתחיל רצף"}
+          {st.next && <small>עוד {st.next.days - streak} לפרס</small>}
+        </button>
+      </header>
+
+      <button className="ed-feature" onClick={next.go}>
+        <img src={`photos/${featureImg}.webp`} alt="" decoding="async" fetchPriority="high" />
+        <span className="ed-feature__glass">
+          <span className="ed-feature__t">
             <small>{next.kicker}</small>
             <strong>{next.title}</strong>
           </span>
-        </button>
-      </header>
+          <span className="ed-feature__play" aria-hidden="true">
+            {p.status === "playing" ? <Eq /> : <IconPlay size={15} />}
+          </span>
+        </span>
+      </button>
 
       <TodayPeek />
 

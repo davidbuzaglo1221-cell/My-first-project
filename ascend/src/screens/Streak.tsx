@@ -21,9 +21,9 @@ export function Flame({ size = 64, gold = false, lit = true }: { size?: number; 
             </>
           ) : (
             <>
-              <stop offset="0" stopColor="#185b3b" />
-              <stop offset="0.55" stopColor="#8ccba5" />
-              <stop offset="1" stopColor="#e6f7ec" />
+              <stop offset="0" stopColor="#5e4318" />
+              <stop offset="0.55" stopColor="#c9a15c" />
+              <stop offset="1" stopColor="#f3e2bf" />
             </>
           )}
         </linearGradient>
