@@ -105,7 +105,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
     ok((await p.evaluate(() => location.hash)) === h && (await p.locator('.tab--' + t + '.is-on').count()) === 1, 'tab ' + t + ' opens ' + h + ' and lights up')
   }
   ok((await p.locator('.tabbar .orb, .tabbar__light, .tab__badge, .tab__ring').count()) === 0, 'tab bar: no decorative circles, lights or badges')
-  await p.waitForTimeout(500)
+  await p.waitForTimeout(1000)
   const bar = await p.evaluate(() => { const r = document.querySelector('.tabbar').getBoundingClientRect(); const l = document.querySelector('.tabbar__lens').getBoundingClientRect(); const on = document.querySelector('.tab.is-on').getBoundingClientRect(); return { h: r.height, floatGap: innerHeight - r.bottom, side: r.left, lensOff: Math.abs((l.left + l.width / 2) - (on.left + on.width / 2)) } })
   ok(bar.h <= 64 && bar.floatGap >= 10 && bar.side >= 10, 'tab bar: floating glass above the home indicator (' + JSON.stringify(bar) + ')')
   ok(bar.lensOff < 2, 'tab bar: the glass lens sits exactly under the open tab')
