@@ -3,6 +3,13 @@ import { books } from '../content'
 import { store } from '../lib/store'
 import { Cover } from '../ui/Cover'
 
+/** The entrance wall: what this app is for, in pictures. Books, the watch, the training, the suit, the car. */
+const WALL = [
+  ['w1', 'k-atomic-habits', 'g1', 's1', 'k-cant-hurt-me', 'c1', 'w2', 'k-48-laws-of-power', 'r2', 's5', 'k-deep-work', 'w4', 'b1', 'k-psychology-of-money'],
+  ['s2', 'k-art-of-war', 'g2', 'w3', 'k-extreme-ownership', 'c2', 's4', 'k-rich-dad-poor-dad', 'g5', 'w5', 'k-obstacle-is-the-way', 'b2', 's6', 'k-zero-to-one'],
+  ['c3', 'k-think-and-grow-rich', 'w6', 'g3', 'k-never-split-the-difference', 's3', 'r1', 'k-meditations', 'w7', 's7', 'k-power-of-now', 'b3', 'g4', 'k-mindset', 's8'],
+]
+
 const INSIDE = [
   { img: 'library', kicker: 'הספרייה', title: `${books.length} ספרים גדולים, כל ספר במלואו`, line: 'לקרוא או להקשיב, בקריינות חיה. רק העיקר, בלי מילוי.', books: true },
   { img: 'assistant', kicker: 'עוזר אישי', title: 'שואל את השאלה הנכונה', line: 'מטרה אחת, התחייבויות שהוא חוזר אליהן, וכל שיחה נגמרת בצעד אחד.' },
@@ -12,19 +19,26 @@ const INSIDE = [
 ]
 
 /**
- * The entrance: the house from outside, in full, the camera gliding across it; the mark and the name;
+ * The entrance: three rows of pictures racing past (books, watches, training, suits, cars); the mark and the name;
  * then, scrolling down, what waits inside, one photograph per world. Shown once per launch.
  */
 export function Opening({ onEnter }: { onEnter: () => void }) {
   const [leaving, setLeaving] = useState(false)
   const [ready, setReady] = useState(false)
+  const [moving, setMoving] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const t = setTimeout(() => setReady(true), 500)
     const el = root.current
+    // The wall stands still on the poster until its first pictures are in, then it starts racing.
+    const imgs = [...(el?.querySelectorAll<HTMLImageElement>('.opwall img[loading="eager"]') ?? [])]
+    let gone = false
+    const go = () => !gone && setMoving(true)
+    const safety = setTimeout(go, 1600)
+    Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => ((i.onload = r), (i.onerror = r)))))).then(go)
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add('is-in')), { root: el, threshold: 0.22 })
     el?.querySelectorAll('.opin').forEach((n) => io.observe(n))
-    return () => (clearTimeout(t), io.disconnect())
+    return () => ((gone = true), clearTimeout(t), clearTimeout(safety), io.disconnect())
   }, [])
   const enter = () => {
     if (leaving) return
@@ -34,10 +48,18 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
   }
   const chapters = books.reduce((a, b) => a + b.lessons.length, 0)
   return (
-    <div ref={root} className={`opening ${leaving ? 'is-leaving' : ''} ${ready ? 'is-ready' : ''}`}>
-      <section className="ophero">
-        <div className="ophero__pano" aria-hidden="true">
-          <img src="photos/entrance.webp" alt="" fetchPriority="high" decoding="async" />
+    <div ref={root} className={`opening ${leaving ? 'is-leaving' : ''} ${ready ? 'is-ready' : ''} ${moving ? 'is-moving' : ''}`}>
+      <section className="ophero" style={{ backgroundImage: "url(wall/poster.webp)" }}>
+        <div className="opwall" aria-hidden="true">
+          {WALL.map((row, r) => (
+            <div key={r} className={`opwall__row opwall__row--${r + 1}`}>
+              {[...row, ...row].map((k, i) => (
+                <span key={i} className={`opwall__tile ${k.startsWith('k-') ? 'is-book' : ''}`}>
+                  <img src={`wall/${k}.webp`} alt="" decoding="async" loading={i < row.length ? 'eager' : 'lazy'} width={300} height={450} />
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
         <div className="ophero__shade" aria-hidden="true" />
         <p className="opening__kicker">MY JOURNEY</p>
