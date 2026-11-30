@@ -270,21 +270,9 @@
     "license": "Unsplash License"
   },
   {
-    "file": "wall/s1.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/mB1Qle6g0cs",
-    "license": "Unsplash License"
-  },
-  {
     "file": "wall/s2.webp",
     "photographer": "Unsplash contributor (see source)",
     "source": "https://unsplash.com/photos/I31Hcys3-NA",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/s3.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/ZoTW3pyLGP4",
     "license": "Unsplash License"
   },
   {
@@ -300,21 +288,9 @@
     "license": "Unsplash License"
   },
   {
-    "file": "wall/s6.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/0jpM9FCx8Q0",
-    "license": "Unsplash License"
-  },
-  {
     "file": "wall/s7.webp",
     "photographer": "Unsplash contributor (see source)",
     "source": "https://unsplash.com/photos/3qiAAttWBl8",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/s8.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/7WWCVO5hXNo",
     "license": "Unsplash License"
   },
   {
@@ -370,5 +346,71 @@
     "photographer": "Book covers (same as covers/)",
     "source": "covers/",
     "license": "as covers/"
+  },
+  {
+    "file": "wall/x2.webp",
+    "photographer": "Pete Alexopoulos",
+    "source": "https://unsplash.com/photos/nHDTLmC2kXQ",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/x4.webp",
+    "photographer": "Redd Francisco",
+    "source": "https://unsplash.com/photos/wEvO6fsQiG4",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/x5.webp",
+    "photographer": "Gabriel F Rodrigues",
+    "source": "https://unsplash.com/photos/YK_XyZrq_2E",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/x6.webp",
+    "photographer": "Zero Vo",
+    "source": "https://unsplash.com/photos/vPicLCXcHsA",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/x7.webp",
+    "photographer": "Bandan Mohammed",
+    "source": "https://unsplash.com/photos/_D4xIWAODgQ",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/x8.webp",
+    "photographer": "Marius Muresan",
+    "source": "https://unsplash.com/photos/JQa757PaDq4",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/x9.webp",
+    "photographer": "Unsplash contributor (see source)",
+    "source": "https://unsplash.com/photos/30_qBpYERpI",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/x10.webp",
+    "photographer": "Unsplash contributor (see source)",
+    "source": "https://unsplash.com/photos/qpzG3V88XJI",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/x11.webp",
+    "photographer": "Unsplash contributor (see source)",
+    "source": "https://unsplash.com/photos/luFYsmvX5sA",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/y1.webp",
+    "photographer": "Nick Jones",
+    "source": "https://unsplash.com/photos/FD7q02XZ5FY",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/y2.webp",
+    "photographer": "noir.",
+    "source": "https://unsplash.com/photos/RzgZ5BCreXg",
+    "license": "Unsplash License"
   }
 ]
