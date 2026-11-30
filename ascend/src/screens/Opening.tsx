@@ -59,7 +59,7 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
             <div key={r} className={`opwall__row opwall__row--${r + 1}`}>
               {[...row, ...row].map((k, i) => (
                 <span key={i} className={`opwall__tile ${k.startsWith('k-') ? 'is-book' : ''}`}>
-                  <img src={`wall/${k}.webp`} alt="" decoding="async" loading={i < row.length ? 'eager' : 'lazy'} width={300} height={450} />
+                  <img src={`wall/${k}.webp`} alt="" decoding="async" loading="eager" width={300} height={450} />
                 </span>
               ))}
             </div>
