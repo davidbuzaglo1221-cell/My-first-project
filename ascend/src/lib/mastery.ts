@@ -1,3 +1,4 @@
+import { streakOf } from './streak'
 /**
  * Self-mastery: the day (1% better), tasks spoken in Hebrew, sleep and routines, scroll pauses and the discipline
  * ladder. Every number shown comes from what the user did or entered; nothing is estimated or invented.
@@ -68,7 +69,11 @@ export function remindersOf(s: AppState, now = Date.now()): Reminder[] {
   const left = [...open.map((t) => t.text), ...(meditatedToday(s, today) ? [] : ['מדיטציה'])]
   const summary: Reminder[] =
     left.length && eveAt > now ? [{ id: `left-${today}`, at: eveAt, title: 'סוגרים את היום', url: '#/evening', text: `נשארו ${left.length}: ${left.slice(0, 4).join(', ')}${left.length > 4 ? '...' : ''}` }] : []
-  return [...summary, ...taskReminders(s, now)].sort((a, b) => a.at - b.at)
+  const st = streakOf(s, now)
+  const sAt = new Date(now)
+  sAt.setHours(20, 30, 0, 0)
+  const keep = st.count > 0 && !st.todayDone && sAt.getTime() > now ? [{ id: `streak-${today}`, at: sAt.getTime(), title: 'הרצף שלך מחכה', url: '#/mastery/day', text: `${st.count} ימים ברצף. דקה אחת היום וזה נשמר.` }] : []
+  return [...summary, ...keep, ...taskReminders(s, now)].sort((a, b) => a.at - b.at)
 }
 function taskReminders(s: AppState, now: number): Reminder[] {
   return (mastery(s).tasks ?? [])

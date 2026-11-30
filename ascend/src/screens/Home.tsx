@@ -11,7 +11,9 @@ import {
 } from "../content";
 import { usePlayer } from "../engine/player";
 import { dayKey, greeting } from "../lib/dates";
-import { currentStreak, todaySeconds } from "../lib/insights";
+import { todaySeconds } from "../lib/insights";
+import { streakOf } from "../lib/streak";
+import { Flame } from "./Streak";
 import { bookPercent, bookStatus, libraryStats } from "../lib/learn";
 import { navigate } from "../lib/router";
 import { useStore } from "../lib/store";
@@ -165,7 +167,8 @@ export function Home() {
   const s = useStore((x) => x);
   const p = usePlayer();
   const stats = libraryStats(s);
-  const streak = currentStreak(s);
+  const st = streakOf(s);
+  const streak = st.count;
   const today = Math.round(todaySeconds(s) / 60);
 
   // Books in progress, most recent first
@@ -266,10 +269,11 @@ export function Home() {
         )}
         <div className="homehero__text">
           <div className="homehero__chips">
-            <span className="hchip">
-              <IconFlame size={13} />{" "}
+            <button className={`hchip hchip--streak ${st.todayDone ? "is-lit" : ""} ${st.best >= 30 ? "is-gold" : ""}`} onClick={() => navigate("/streak")}>
+              <Flame size={18} gold={st.best >= 30} lit={st.todayDone} />
               {streak ? `${streak} ימים ברצף` : "היום מתחיל רצף"}
-            </span>
+              {st.next && <small>· עוד {st.next.days - streak} לפרס</small>}
+            </button>
 
           </div>
           <p className="homehero__greet">

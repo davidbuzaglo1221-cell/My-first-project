@@ -1,4 +1,5 @@
 import { Scene, calmPhoto } from '../ui/Scene'
+import { streakOf } from '../lib/streak'
 import { CATEGORY_PHOTO } from '../content/topics'
 import { useEffect, useRef, useState } from 'react'
 import { bookById, formatClock, lessonIndex } from '../content'
@@ -23,6 +24,7 @@ export function NowPlaying() {
   const p = usePlayer()
   const skipBy = useStore((s) => s.settings.skip)
   const saved = useStore((s) => s.saved)
+  const scenes = useStore((s) => streakOf(s).best >= 14)
   const [pane, setPane] = useState<Pane>('art')
   const [sheet, setSheet] = useState<null | 'sleep' | 'speed' | 'voice'>(null)
   useStore((s) => s.narrator)
@@ -81,7 +83,7 @@ export function NowPlaying() {
       {t && (
         <>
           <div className="np2__bg" aria-hidden="true">
-            {book ? <Backdrop book={book} /> : t.kind === 'calm' ? <Scene img={calmPhoto(t.id)} live={playing} breath={0.6} dur={5} className="scene--np" /> : <div className="backdrop backdrop--tone" />}
+            {book ? <Backdrop book={book} /> : t.kind === 'calm' ? <Scene img={calmPhoto(t.id, scenes)} live={playing} breath={0.6} dur={5} className="scene--np" /> : <div className="backdrop backdrop--tone" />}
           </div>
           {/* Apple Music style: the artwork's own colours, drifting slowly behind everything */}
           <div className="np2__mesh" aria-hidden="true" style={{ ['--c1' as string]: c1, ['--c2' as string]: c2, ['--c3' as string]: c3 }}>
@@ -120,7 +122,7 @@ export function NowPlaying() {
                   <Cover book={book} size="xl" className="np2__cover" />
                 ) : t.kind === 'calm' ? (
                   <div className={`np__calmart ${playing ? 'is-on' : ''}`} aria-hidden="true">
-                    <img src={`photos/${calmPhoto(t.id)}.webp`} alt="" decoding="async" />
+                    <img src={`photos/${calmPhoto(t.id, scenes)}.webp`} alt="" decoding="async" />
                     <span className="np__calmart__glow" />
                   </div>
                 ) : (

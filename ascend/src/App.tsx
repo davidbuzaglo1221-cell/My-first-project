@@ -24,6 +24,7 @@ import { Evening, Morning, Read, Tomorrow, maybeMorning } from './screens/Dayboo
 import { Hub } from './screens/Hub'
 import { TodayScreen } from './screens/Today'
 import { JourneyScreen } from './screens/Journey'
+import { StreakCelebration, StreakScreen } from './screens/Streak'
 import { BodyScreen, HistoryScreen, WealthScreen } from './screens/Life'
 import { Guard } from './ui/Guard'
 import { Drawer, MenuButton } from './ui/Drawer'
@@ -201,6 +202,9 @@ export function App() {
     case 'hub':
       screen = <Hub />
       break
+    case 'streak':
+      screen = <StreakScreen />
+      break
     case 'journey':
       screen = <JourneyScreen />
       break
@@ -238,6 +242,7 @@ export function App() {
         <TabBar route={route} />
       </div>
       <Drawer route={route} />
+      {opened && <StreakCelebration />}
       <NowPlaying />
       <LessonComplete />
       {ui.toast && <Toast text={ui.toast} onDone={() => toast(undefined)} />}

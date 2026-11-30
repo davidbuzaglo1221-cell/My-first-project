@@ -6425,3 +6425,80 @@ span.tmark { cursor: default; }
   .scene__motes i, .np__calmart.is-on .np__calmart__glow { animation: none; }
   .scene__img, .scene__light, .breathe__line { transition: none; }
 }
+
+/* ======================================================================
+   v29 — the streak. A flame drawn for the app, a number that climbs,
+   embers rising, medals that open on milestone days.
+   ====================================================================== */
+.flame.is-lit .flame__outer { filter: drop-shadow(0 0 10px rgba(140, 203, 165, 0.65)); transform-origin: 50% 90%; animation: fflick 2.4s ease-in-out infinite; }
+.flame:not(.is-lit) { opacity: 0.45; filter: grayscale(0.6); }
+.flame.is-lit .flame__inner { transform-origin: 50% 90%; animation: fflick 1.6s ease-in-out infinite reverse; }
+@keyframes fflick { 0%, 100% { transform: scale(1, 1) skewX(0); } 30% { transform: scale(0.97, 1.04) skewX(-1.5deg); } 65% { transform: scale(1.02, 0.98) skewX(1.5deg); } }
+
+.hchip--streak { gap: 4px; padding-inline: 8px 12px; cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600; }
+.hchip--streak small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.hchip--streak.is-lit { border-color: rgba(140, 203, 165, 0.4); box-shadow: 0 0 18px -6px rgba(140, 203, 165, 0.7); }
+.hchip--streak.is-gold { border-color: rgba(231, 183, 101, 0.5); }
+
+.sscreen { padding-top: calc(var(--safe-t) + 70px); }
+.shero { position: relative; display: grid; justify-items: center; text-align: center; padding: 10px 0 8px; }
+.shero__glow { position: absolute; top: -40px; left: 50%; width: 320px; height: 320px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(140, 203, 165, 0.28), transparent 70%); pointer-events: none; }
+.shero__n { margin-top: 6px; font-family: var(--serif); font-size: 84px; font-weight: 500; line-height: 0.95; font-variant-numeric: tabular-nums; }
+.shero__l { font-size: 15px; font-weight: 600; color: var(--em-soft); }
+.shero__line { max-width: 30ch; margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+.shero__go { margin-top: 16px; }
+.sweek { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.sweek li { display: grid; justify-items: center; gap: 6px; font-size: 12px; color: var(--faint); }
+.sweek i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; font-style: normal; font-size: 12px; color: #07150d; border: 1px solid rgba(240, 243, 240, 0.1); background: rgba(240, 243, 240, 0.03); }
+.sweek li.is-active i { border-color: transparent; background: linear-gradient(150deg, #d8f2e2, var(--em-soft) 52%, #3f9a6c); box-shadow: 0 0 14px rgba(140, 203, 165, 0.5); }
+.sweek li.is-shield i { border-color: rgba(140, 203, 165, 0.5); color: var(--em-soft); }
+.sweek li.is-today i { border: 1.5px dashed rgba(140, 203, 165, 0.6); }
+.sweek li.is-today span, .sweek li.is-active:last-child span { color: var(--ink); font-weight: 700; }
+.sfacts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 18px 0 0; padding: 0; list-style: none; border-block: 0.5px solid var(--hairline); }
+.sfacts li { display: grid; justify-items: center; padding: 12px 0; }
+.sfacts li + li { border-inline-start: 0.5px solid var(--hairline); }
+.sfacts strong { font-family: var(--serif); font-size: 26px; font-weight: 500; }
+.sfacts span { font-size: 12px; color: var(--muted); }
+.snext { display: grid; gap: 3px; padding: 18px; border-radius: var(--r-lg); background: radial-gradient(120% 90% at 100% 0%, rgba(24, 91, 59, 0.28), transparent 60%), var(--card); border: 0.5px solid rgba(140, 203, 165, 0.2); }
+.snext__k { font-size: 12px; font-weight: 600; color: var(--em-soft); }
+.snext strong { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.snext small { font-size: 13.5px; color: var(--muted); }
+.snext__bar { height: 5px; margin-top: 10px; border-radius: 99px; background: rgba(240, 243, 240, 0.1); overflow: hidden; }
+.snext__bar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #2f8c5f, var(--em-soft)); box-shadow: 0 0 12px rgba(140, 203, 165, 0.7); }
+.snext__left { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+.smedals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 10px; }
+.smedal { display: grid; justify-items: center; gap: 4px; text-align: center; }
+.smedal strong { font-size: 13px; font-weight: 600; color: var(--muted); }
+.smedal small { font-size: 11px; color: var(--faint); line-height: 1.35; }
+.smedal.is-on strong { color: var(--ink); }
+.smedal.is-on small { color: var(--muted); }
+.smedal__disc { position: relative; display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #1a211d, #0b0e0c); border: 1px solid rgba(240, 243, 240, 0.1); }
+.smedal__disc b { font-family: var(--serif); font-size: 22px; font-weight: 500; color: var(--faint); }
+.smedal.is-on .smedal__disc, .smedal__disc.is-on { background: radial-gradient(circle at 35% 30%, #f6e2b8, #d3a35c 45%, #7d5420); border-color: rgba(255, 230, 180, 0.6); box-shadow: 0 0 24px rgba(231, 183, 101, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.6); overflow: hidden; }
+.smedal.is-on .smedal__disc b, .smedal__disc.is-on b { color: #3a2508; }
+.smedal.is-on .smedal__disc::after, .smedal__disc.is-on::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%); transform: translateX(-120%); animation: mshine 3.6s ease-in-out infinite; }
+@keyframes mshine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.srules .glist__row { padding: 14px 0; }
+
+/* the celebration */
+.scele { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 24px; background: radial-gradient(70% 50% at 50% 45%, rgba(24, 91, 59, 0.45), rgba(5, 6, 6, 0.92) 70%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: sfade 0.4s ease both; }
+@keyframes sfade { from { opacity: 0; } }
+.scele__embers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.scele__embers i { position: absolute; bottom: -10px; width: 4px; height: 4px; border-radius: 50%; background: #c9f0d8; box-shadow: 0 0 10px #8ccba5; animation: srise linear infinite; }
+@keyframes srise { 0% { transform: translateY(0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-105vh) scale(0.4); opacity: 0; } }
+.scele__card { position: relative; display: grid; justify-items: center; gap: 2px; width: min(100%, 360px); padding: 30px 22px 22px; border-radius: 30px; text-align: center; background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01)), rgba(13, 17, 15, 0.82); border: 0.5px solid rgba(140, 203, 165, 0.3); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.9); animation: spop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+@keyframes spop { from { transform: scale(0.85) translateY(20px); opacity: 0; } }
+.scele__glow { position: absolute; top: -30px; left: 50%; width: 240px; height: 240px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(140, 203, 165, 0.45), transparent 70%); pointer-events: none; }
+.scele__n { position: relative; font-family: var(--serif); font-size: 96px; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; animation: sflip 0.55s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes sflip { from { transform: translateY(30%) scale(0.7); opacity: 0; filter: blur(6px); } }
+.scele__l { font-size: 16px; font-weight: 700; color: var(--em-soft); }
+.scele__next { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.scele__reward { display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 18px; padding: 14px; border-radius: 18px; text-align: start; background: rgba(231, 183, 101, 0.08); border: 0.5px solid rgba(231, 183, 101, 0.35); animation: spop 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.5s both; }
+.scele__reward > span:last-child { display: grid; gap: 1px; }
+.scele__reward small { font-size: 11.5px; font-weight: 700; color: #e7b765; }
+.scele__reward strong { font-size: 17px; }
+.scele__reward em { font-style: normal; font-size: 13px; color: var(--muted); }
+.scele__actions { display: grid; gap: 6px; width: 100%; margin-top: 20px; }
+@media (prefers-reduced-motion: reduce) {
+  .flame.is-lit .flame__outer, .flame.is-lit .flame__inner, .scele__embers i, .smedal__disc::after, .scele__n, .scele__card, .scele__reward { animation: none; }
+}

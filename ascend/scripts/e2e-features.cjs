@@ -3,7 +3,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
 ;(async () => {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
   const p = await b.newPage({ viewport: { width: 390, height: 844 } })
-  await p.addInitScript(() => { try { sessionStorage.setItem("hasifria:opened", "1") } catch {} }) // the opening is tested on its own
+  await p.addInitScript(() => { try { sessionStorage.setItem("hasifria:opened", "1"); sessionStorage.setItem("hamasa:quiet", "1") } catch {} }) // the opening is tested on its own
   const errs = []; p.on('pageerror', (e) => errs.push(e.message))
   const S = () => p.evaluate(() => window.__ascend.store.get())
   await p.goto('http://localhost:4173/#/')
