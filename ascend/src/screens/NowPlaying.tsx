@@ -193,19 +193,12 @@ export function NowPlaying() {
             )}
 
             <div className={`np2__scrub ${scrub != null ? 'is-active' : ''}`}>
-              <input
-                type="range"
-                min={0}
-                max={Math.max(1, p.duration)}
-                step={0.25}
-                value={Math.min(pos, p.duration || 1)}
-                aria-label="מיקום בפרק"
-                aria-valuetext={`${formatClock(pos)} מתוך ${formatClock(p.duration)}`}
-                onChange={(e) => setScrub(Number(e.target.value))}
-                onPointerUp={() => scrub != null && (seek(scrub), setScrub(null))}
-                onTouchEnd={() => scrub != null && (seek(scrub), setScrub(null))}
-                onKeyUp={() => scrub != null && (seek(scrub), setScrub(null))}
-                style={{ ['--v' as string]: `${ratio * 100}%` }}
+              <Scrubber
+                ratio={ratio}
+                duration={p.duration}
+                label={`${formatClock(pos)} מתוך ${formatClock(p.duration)}`}
+                onScrub={(t) => setScrub(t)}
+                onCommit={(t) => (seek(t), setScrub(null))}
               />
               <div className="np2__times">
                 <span>{formatClock(pos)}</span>
@@ -307,6 +300,52 @@ export function NowPlaying() {
           </Sheet>
         </>
       )}
+    </div>
+  )
+}
+
+/** The scrubber, like Spotify's: a round handle you can grab anywhere on the bar, that grows under the finger,
+ * follows it smoothly, and jumps there when you let go. Right to left, like the language. */
+function Scrubber({ ratio, duration, label, onScrub, onCommit }: { ratio: number; duration: number; label: string; onScrub: (t: number) => void; onCommit: (t: number) => void }) {
+  const bar = useRef<HTMLDivElement>(null)
+  const last = useRef(0)
+  const at = (x: number) => {
+    const r = bar.current!.getBoundingClientRect()
+    const f = Math.min(1, Math.max(0, (r.right - x) / r.width))
+    return (last.current = f * (duration || 0))
+  }
+  return (
+    <div
+      ref={bar}
+      className="scrub"
+      role="slider"
+      tabIndex={0}
+      aria-label="מיקום בפרק"
+      aria-valuemin={0}
+      aria-valuemax={Math.round(duration)}
+      aria-valuenow={Math.round(ratio * duration)}
+      aria-valuetext={label}
+      style={{ ['--v' as string]: String(ratio) }}
+      onPointerDown={(e) => {
+        e.currentTarget.setPointerCapture(e.pointerId)
+        onScrub(at(e.clientX))
+      }}
+      onPointerMove={(e) => e.currentTarget.hasPointerCapture(e.pointerId) && onScrub(at(e.clientX))}
+      onPointerUp={(e) => {
+        if (!e.currentTarget.hasPointerCapture(e.pointerId)) return
+        e.currentTarget.releasePointerCapture(e.pointerId)
+        onCommit(at(e.clientX))
+      }}
+      onPointerCancel={() => onCommit(last.current)}
+      onKeyDown={(e) => {
+        const d = e.key === 'ArrowLeft' ? 5 : e.key === 'ArrowRight' ? -5 : 0
+        if (d) (e.preventDefault(), onCommit(Math.max(0, Math.min(duration, ratio * duration + d))))
+      }}
+    >
+      <span className="scrub__track">
+        <span className="scrub__fill" />
+      </span>
+      <span className="scrub__knob" />
     </div>
   )
 }
