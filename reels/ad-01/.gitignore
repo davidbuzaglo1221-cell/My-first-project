@@ -2,3 +2,4 @@ node_modules/
 build/
 out/stills*/
 out/sheet*.png
+out/audio.png
