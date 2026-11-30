@@ -66,7 +66,8 @@ def ready(voice, bk):
 
 def build(voice, only_ready=False):
     out = f'{OUT}/{voice}'; os.makedirs(out, exist_ok=True)
-    for bk in books:
+    k, n = int(os.environ.get('PART', '0')), int(os.environ.get('PARTS', '1'))
+    for bk in books[k::n]:
         bid = bk['book']; mp3, meta = f'{out}/{bid}.mp3', f'{out}/{bid}.json'
         if os.path.exists(mp3) and os.path.exists(meta) and not os.environ.get('FORCE'): continue
         if only_ready and not ready(voice, bk): continue
