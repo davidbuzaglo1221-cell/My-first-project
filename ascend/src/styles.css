@@ -6880,3 +6880,9 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
   radial-gradient(85% 26% at 50% 82%, rgba(4, 4, 3, 0.5), transparent 80%) !important; }
 .ophero .opening__brand { text-shadow: 0 3px 22px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 1) !important; }
 .ophero .opening__lead { text-shadow: 0 1px 8px rgba(0, 0, 0, 1), 0 0 18px rgba(0, 0, 0, 0.9) !important; color: #f6f1e6 !important; }
+/* v44 (David): rows touch, no space between them; a hairline between pictures in a row only */
+.ophero { --th: calc(100vh / 5); }
+@supports (height: 100svh) { .ophero { --th: calc(100svh / 5); } }
+.opwall { gap: 0; padding: 0; }
+.opwall__row { gap: 4px; }
+.opwall__tile { border-radius: 0; }
