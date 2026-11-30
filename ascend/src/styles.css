@@ -6731,3 +6731,45 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 200; pointer-even
   .rv { opacity: 1; transform: none; }
 }
 .libprog__big strong, .libprog__big { font-size: 34px !important; line-height: 1.1; }
+
+/* ======================================================================
+   v32 — locked and fast. The app behaves like a native app: no bounce,
+   no zoom, no sideways drift, nothing selectable by accident. Effects
+   that cost a repaint every frame are replaced by GPU-only ones.
+   ====================================================================== */
+html, body { overscroll-behavior: none; overflow-x: clip; touch-action: manipulation; -webkit-text-size-adjust: 100%; }
+.app { overflow-x: clip; }
+body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea, [contenteditable], .reader__body, .reader__text, .mread__text { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+input, textarea, select { font-size: max(16px, 1em); }
+img { -webkit-user-drag: none; }
+
+/* the entrance shows at once: no fade from black */
+.ophero__pano { opacity: 1 !important; transition: none; }
+
+/* background light: soft gradients only, moved on the GPU */
+body::before { filter: none; will-change: transform; animation-duration: 60s; }
+body::after { mix-blend-mode: normal; opacity: 0.035; }
+
+/* glass blur only where something real moves behind it */
+.readcard, .toptask, .homemenu, .learnrow, .life-goal, .life-water, .glist, .myday, .cnote, .tlist, .tpeek, .ttools__toggle, .ttomorrow, .snext, .tquote, .tpush, .jhero__stats, .sfacts, .cfacts, .stories, .fr-lead, .prog__next, .life-form .field input { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* pulses without repainting: a ring that scales and fades, composited */
+.tmark.is-due, .trow--task.is-due .cbox { animation: none; box-shadow: none; position: relative; }
+.tmark.is-due::before, .trow--task.is-due .cbox::before { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 1.5px solid var(--gold); opacity: 0; animation: ringpulse 2.4s ease-out infinite; will-change: transform, opacity; pointer-events: none; }
+@keyframes ringpulse { 0% { transform: scale(1); opacity: 0.7; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+.jnode--current .jnode__tile { animation: none; }
+.jnode--current .jnode__tile::after { content: ''; position: absolute; inset: -8px; border-radius: 28px; border: 1px solid rgba(201, 161, 92, 0.5); animation: ringpulse 2.8s ease-out infinite; will-change: transform, opacity; pointer-events: none; }
+.jnode__tile { position: relative; }
+.jbadge.is-on { animation: none; }
+
+/* screens change by a short crossfade only: nothing slides, scales or blurs out of place */
+::view-transition-old(root) { animation: vtfade 0.18s ease-out both; }
+::view-transition-new(root) { animation: vtfadein 0.24s ease-out both; }
+@keyframes vtfade { to { opacity: 0; } }
+@keyframes vtfadein { from { opacity: 0; } }
+
+/* cards come in by fading and a short lift, never jumping */
+.rv { opacity: 0.001; transform: translateY(10px); }
+.rv.rv-in { transition: opacity 0.6s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.ed-title, .photohero h1, .thero h1, .jhero h1, .shero__n, .tpeek__head strong { animation-duration: 0.8s; }

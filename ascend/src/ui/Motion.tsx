@@ -32,13 +32,4 @@ export function useMotion(key: string) {
     return () => (io.disconnect(), clearTimeout(t))
   }, [key])
 
-  useEffect(() => {
-    let raf = 0
-    const on = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => document.documentElement.style.setProperty('--sheen', `${(window.scrollY * 0.35) % 600}px`))
-    }
-    window.addEventListener('scroll', on, { passive: true })
-    return () => (window.removeEventListener('scroll', on), cancelAnimationFrame(raf))
-  }, [])
 }

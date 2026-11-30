@@ -1,6 +1,6 @@
 // Instant launches: the app shell is served from cache and refreshed in the background.
 // Audio streams straight from the network (range requests for seeking are never cached).
-const CACHE = 'hamasa-v31'
+const CACHE = 'hamasa-v32'
 // Hashed build files never change, so they live in their own cache that survives updates:
 // a page that is still running the previous version can always finish loading its own files.
 const ASSETS = 'hamasa-assets'
@@ -34,7 +34,7 @@ self.addEventListener('fetch', (e) => {
       return r
     })
     e.respondWith(
-      Promise.race([net, timeout(4000)]).catch(() => caches.match('./index.html').then((hit) => hit || net)),
+      Promise.race([net, timeout(1200)]).catch(() => caches.match('./index.html').then((hit) => hit || net)),
     )
     e.waitUntil(net.catch(() => {}))
     return
