@@ -2,8 +2,9 @@
 <html lang="he" dir="rtl">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#080A09" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <link rel="preload" as="image" href="./photos/entrance.webp" fetchpriority="high" />
+    <meta name="theme-color" content="#070706" />
     <meta name="color-scheme" content="dark" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -22,13 +23,16 @@
     <title>המסע שלי</title>
   </head>
   <body>
-    <div id="root"><div class="boot" aria-label="טוען"><span class="boot__mark">MY JOURNEY</span><span class="boot__name">המסע שלי</span><i class="boot__line"></i></div></div>
+    <div id="root"><div class="boot" aria-label="טוען"><img class="boot__img" src="./photos/entrance.webp" alt="" fetchpriority="high" /><span class="boot__mark">MY JOURNEY</span><span class="boot__name">המסע שלי</span><i class="boot__line"></i></div></div>
     <style>
       html, body { margin: 0; background: #080a09; }
-      .boot { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: radial-gradient(60% 40% at 50% 45%, rgba(24, 91, 59, 0.35), transparent 70%), #080a09; color: #f0f3f0; font-family: -apple-system, system-ui, sans-serif; }
-      .boot__mark { font-size: 11px; letter-spacing: 0.4em; color: #8ccba5; }
-      .boot__name { font-size: 34px; font-family: 'Times New Roman', serif; }
-      .boot__line { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, #8ccba5, transparent); animation: bootp 1.6s ease-in-out infinite; }
+      .boot { background-image: url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA0JCgsKCA0LCgsODg0PEyAVExISEyccHhcgLikxMC4pLSwzOko+MzZGNywtQFdBRkxOUlNSMj5aYVpQYEpRUk//2wBDAQ4ODhMREyYVFSZPNS01T09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0//wAARCAAyABwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDzkClIrRt9JuprZZo48hulQy2sluxWRDvHUHtUXRVisEwMtwP50m8j7vAp7Ak5brTcUwN6wvpbe7tomfMTKAQDwM1Y1SLdPIy8gmufhmT5DyGUjNaN7fEkhSBg+vWs2tSk9CtJbSHJCmoDA+fuGrcFwJCVkY7D3FPaFlYhQSPUVdyTHTAkXPTPNWbudWuW2qNmeKqUp5pgWfMU52JtB709L6aJdiPxVRWKnINKzljnApWC4yiiimIWkoooA//Z) !important; background-size: cover !important; background-position: center !important; position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 14px; padding-bottom: 22vh; background: #070706; color: #efe9dc; font-family: -apple-system, system-ui, sans-serif; overflow: hidden; }
+      .boot__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: sepia(0.14) saturate(0.88) contrast(1.08) brightness(0.62); }
+      .boot::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,7,6,.35), rgba(7,7,6,0) 30%, rgba(7,7,6,.85) 85%); }
+      .boot > span, .boot > i { position: relative; z-index: 1; }
+      .boot__mark { font-size: 11px; letter-spacing: 0.4em; color: #c9a15c; direction: ltr; }
+      .boot__name { font-size: 56px; font-family: 'Frank Ruhl Libre', 'Times New Roman', serif; font-weight: 500; }
+      .boot__line { width: 64px; height: 1px; background: linear-gradient(90deg, transparent, #c9a15c, transparent); animation: bootp 1.6s ease-in-out infinite; }
       @keyframes bootp { 50% { opacity: 0.3; transform: scaleX(0.5); } }
     </style>
     <script>
