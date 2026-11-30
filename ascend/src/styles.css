@@ -6886,3 +6886,5 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .opwall { gap: 0; padding: 0; }
 .opwall__row { gap: 4px; }
 .opwall__tile { border-radius: 0; }
+/* v45: one primary button across the app — ivory with dark text (the last green ones: workout, saving, breathing) */
+.btn--primary, .glist__add button { color: #12110e !important; background: linear-gradient(180deg, #f4eee2, #ddd2bd) !important; border: 0.5px solid rgba(255, 250, 240, 0.7) !important; box-shadow: 0 12px 30px -14px rgba(230, 210, 170, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important; }
