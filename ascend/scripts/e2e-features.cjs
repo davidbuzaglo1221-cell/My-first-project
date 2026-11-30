@@ -153,17 +153,17 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
     const ok2 = await p.evaluate(() => [...document.querySelectorAll('.view img')].some((i) => i.src.includes('/photos/') && i.getBoundingClientRect().top < (location.hash === '#/' ? 560 : 300)))
     ok(ok2, 'photograph at the top of ' + r)
   }
-  // narrator screen: only Danit and Itamar, both preview and both can be chosen; a chosen voice keeps playing chapters
+  // narrator screen: only Hila and Avri (native Hebrew), both preview and both can be chosen; a chosen voice keeps playing chapters
   await p.goto('http://localhost:4173/#/voices'); await p.waitForTimeout(700)
   const names = await p.locator('.vcard__body strong').allInnerTexts()
-  ok(names.join('|') === 'דנית|איתמר', 'voices: only Danit and Itamar (' + names.join(' · ') + ')')
+  ok(names.join('|') === 'הילה|אברי', 'voices: only Hila and Avri (' + names.join(' · ') + ')')
   await p.locator('.vcard__play').first().click(); await p.waitForTimeout(2500)
-  ok(await p.locator('.vcard.is-playing').count() === 1, 'voices: Danit preview plays')
+  ok(await p.locator('.vcard.is-playing').count() === 1, 'voices: Hila preview plays')
   await p.locator('.vcard__play').first().click()
   await p.locator('.vcard').nth(1).locator('button:has-text("בחר")').click(); await p.waitForTimeout(300)
-  ok((await p.evaluate(() => window.__ascend.store.get().narrator)) === 'itamar' && (await p.locator('.vcard.is-chosen strong').innerText()) === 'איתמר', 'voices: Itamar can be chosen')
+  ok((await p.evaluate(() => window.__ascend.store.get().narrator)) === 'avri' && (await p.locator('.vcard.is-chosen strong').innerText()) === 'אברי', 'voices: Avri can be chosen')
   await p.locator('.vcard').nth(0).locator('button:has-text("בחר")').click(); await p.waitForTimeout(300)
-  ok((await p.locator('.vcard.is-chosen strong').innerText()) === 'דנית', 'voices: Danit can be chosen')
+  ok((await p.locator('.vcard.is-chosen strong').innerText()) === 'הילה', 'voices: Hila can be chosen')
   // coach: a full clarity session becomes a goal and a commitment, and the commitment can be closed
   await p.goto('http://localhost:4173/#/coach'); await p.waitForTimeout(700)
   ok(await p.locator('.cnote').first().isVisible(), 'coach: notices there is no goal yet')

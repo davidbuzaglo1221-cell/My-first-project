@@ -6,13 +6,12 @@ import { BackButton, PlayGlyph } from '../ui/Kit'
 import { toast } from '../ui/uiState'
 
 /**
- * The two narrators: Danit and Itamar, cloned from David's recordings with F5-TTS Hebrew (Apache-2.0) and checked with
- * Hebrew speech recognition (2.3% word errors). Chapters still being recorded play in the earlier voice of the same
- * gender until their recording lands, so choosing never leaves a chapter silent.
+ * The two narrators: Hila and Avri, Microsoft's native Hebrew neural voices (30.11.2026). The cloned voices did not
+ * sound like native speakers, so every chapter was recorded again in these.
  */
 export const NARRATORS = [
-  { id: 'danit', name: 'דנית', desc: 'קול נשי טבעי, צלול ורגוע. הקול מהמדיטציה, מקריא את כל הספרים.', sample: 'voices/danit-clone.mp3' },
-  { id: 'itamar', name: 'איתמר', desc: 'קול גברי עמוק וברור, מלא הבעה. מקריא את כל הספרים בביטחון.', sample: 'voices/itamar-clone.mp3' },
+  { id: 'hila', name: 'הילה', desc: 'קול נשי בעברית טבעית, צלול וחם. מקריאה את כל הספרים.', sample: 'voices/hila.mp3' },
+  { id: 'avri', name: 'אברי', desc: 'קול גברי בעברית טבעית, ברור ובטוח. מקריא את כל הספרים.', sample: 'voices/avri.mp3' },
 ]
 
 export function Voices() {

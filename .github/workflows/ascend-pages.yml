@@ -30,14 +30,6 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: ascend/package-lock.json
-      - name: Add the cloned-voice chapters recorded so far
-        run: |
-          for v in danit itamar; do
-            if git fetch -q --depth 1 origin voice-$v 2>/dev/null; then
-              mkdir -p public/audio/$v && git -C .. archive FETCH_HEAD | tar -x -C public/audio/$v
-              echo "$v: $(ls public/audio/$v/*.mp3 | wc -l) chapters"
-            fi
-          done
       - run: npm ci
       - run: npm test
       - run: npm run build:pwa

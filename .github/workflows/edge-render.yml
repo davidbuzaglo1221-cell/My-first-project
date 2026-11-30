@@ -1,0 +1,30 @@
+name: Edge narration
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: number of shards per voice
+        default: '12'
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [hila, avri]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ascend
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q edge-tts==7.3.1
+      - run: python ascend/scripts/narration/edge_shard.py ${{ matrix.voice }} ${{ matrix.shard }} 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: edge-${{ matrix.voice }}-${{ matrix.shard }}
+          path: out
+          retention-days: 3
