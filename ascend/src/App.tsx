@@ -27,6 +27,7 @@ import { JourneyScreen } from './screens/Journey'
 import { StreakCelebration, StreakScreen } from './screens/Streak'
 import { BodyScreen, HistoryScreen, WealthScreen } from './screens/Life'
 import { Guard } from './ui/Guard'
+import { useMotion } from './ui/Motion'
 import { Drawer, MenuButton } from './ui/Drawer'
 import { UrgeScreen } from './screens/Urge'
 import { SituationScreen } from './screens/Situation'
@@ -81,6 +82,7 @@ export function App() {
   const ui = useUI()
   const p = usePlayer()
   const main = useRef<HTMLElement>(null)
+  useMotion(hash)
 
   // Reminders: hand the sender the current list on every open (it changes with each task edit too).
   useEffect(() => syncReminders(remindersOf(store.get())), [])

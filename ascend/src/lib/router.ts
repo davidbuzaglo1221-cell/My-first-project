@@ -108,9 +108,32 @@ const subscribe = (f: () => void) => {
 }
 
 export const useHash = () => useSyncExternalStore(subscribe, () => location.hash || '#/')
+/** Cinematic screen changes where the browser can do them (Safari 18, Chrome): the old screen settles back, the new one rises. */
+const withTransition = (go: () => void) => {
+  const d = document as Document & { startViewTransition?: (cb: () => Promise<void> | void) => unknown }
+  const still = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  if (!d.startViewTransition || still || document.visibilityState !== 'visible') return go()
+  if (busy) return go()
+  busy = true
+  type VT = { ready?: Promise<void>; finished?: Promise<void>; updateCallbackDone?: Promise<void> }
+  const vt = d.startViewTransition(
+    () =>
+      new Promise<void>((r) => {
+        go()
+        // The new screen paints within two frames; never hold the transition longer than a beat.
+        requestAnimationFrame(() => requestAnimationFrame(() => r()))
+        setTimeout(r, 120)
+      }),
+  ) as VT
+  const done = () => (busy = false)
+  vt.ready?.catch(() => {})
+  vt.updateCallbackDone?.catch(() => {})
+  vt.finished ? vt.finished.then(done, done) : done()
+}
+let busy = false
 export const navigate = (path: string) => {
   const next = '#' + path
-  if (location.hash !== next) location.hash = next
+  if (location.hash !== next) withTransition(() => (location.hash = next))
   else window.dispatchEvent(new HashChangeEvent('hashchange'))
 }
 export const back = (fallback = '/') => (history.length > 1 ? history.back() : navigate(fallback))
