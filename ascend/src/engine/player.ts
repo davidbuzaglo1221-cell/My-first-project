@@ -5,7 +5,7 @@ import { getFile } from '../lib/idb'
 import { calmLines, meditationById } from '../content/calm'
 import { completeProgramDay } from '../lib/store'
 import { addCalm, addListening, completeLesson, setLessonPosition, store } from '../lib/store'
-import { offsets, toSegments } from './sentences'
+import { asSpoken, offsets, toSegments } from './sentences'
 import { pickVoice, speechSupported } from './voices'
 
 export type TrackKind = 'lesson' | 'quick' | 'file' | 'calm'
@@ -324,7 +324,7 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
     a.playbackRate = rate
     ;(a as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true
     const n = narrationFor(id)
-    const segments = n && track.script ? (track.kind === 'calm' ? track.script.split('\n') : toSegments(track.script)) : []
+    const segments = n && track.script ? (track.kind === 'calm' ? track.script.split('\n') : toSegments(track.script).map(asSpoken)) : []
     fileTimes = n && segments.length === n.s.length ? n.s : []
     emit({
       track,
