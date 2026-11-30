@@ -228,72 +228,6 @@
     "license": "Unsplash License"
   },
   {
-    "file": "wall/w1.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/BR8cE2jTU4Q",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/w2.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/miLQOt3_sMQ",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/w3.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/fxRFdAnf5iI",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/w4.webp",
-    "photographer": "Ruru Lulu",
-    "source": "https://unsplash.com/photos/KznwqIfu6rY",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/w5.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/SB-t4H08ppI",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/w6.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/GJA03lSDHOw",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/w7.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/HZLDDosA96U",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/s2.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/I31Hcys3-NA",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/s4.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/3PhsSDx9hKI",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/s5.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/QjE3Cqk8BfY",
-    "license": "Unsplash License"
-  },
-  {
-    "file": "wall/s7.webp",
-    "photographer": "Unsplash contributor (see source)",
-    "source": "https://unsplash.com/photos/3qiAAttWBl8",
-    "license": "Unsplash License"
-  },
-  {
     "file": "wall/c1.webp",
     "photographer": "Wassim Chouak",
     "source": "https://unsplash.com/photos/keBp2WcK86U",
@@ -340,12 +274,6 @@
     "photographer": "Amirr Zolfaghari",
     "source": "https://unsplash.com/photos/QkwEYs0AUd4",
     "license": "Unsplash License"
-  },
-  {
-    "file": "wall/k-*.webp",
-    "photographer": "Book covers (same as covers/)",
-    "source": "covers/",
-    "license": "as covers/"
   },
   {
     "file": "wall/x2.webp",
@@ -411,6 +339,36 @@
     "file": "wall/y2.webp",
     "photographer": "noir.",
     "source": "https://unsplash.com/photos/RzgZ5BCreXg",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/d1.webp",
+    "photographer": "Joshua Jordan",
+    "source": "https://unsplash.com/photos/ZfiV8EgglsY",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/d2.webp",
+    "photographer": "Lopez Robin",
+    "source": "https://unsplash.com/photos/1JS6n1uT-uI",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/d4.webp",
+    "photographer": "corey oconnell",
+    "source": "https://unsplash.com/photos/vnSqj7bHQQA",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/d6.webp",
+    "photographer": "Lifephotography",
+    "source": "https://unsplash.com/photos/G1-Zzxo1jmU",
+    "license": "Unsplash License"
+  },
+  {
+    "file": "wall/d7.webp",
+    "photographer": "Levi Arnold",
+    "source": "https://unsplash.com/photos/lXFvE9UdFh0",
     "license": "Unsplash License"
   }
 ]
