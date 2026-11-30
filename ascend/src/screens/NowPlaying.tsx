@@ -1,3 +1,5 @@
+import { Scene, calmPhoto } from '../ui/Scene'
+import { CATEGORY_PHOTO } from '../content/topics'
 import { useEffect, useRef, useState } from 'react'
 import { bookById, formatClock, lessonIndex } from '../content'
 import { currentVoice, setNarrator, jumpToSegment, neighbours, nextChapter, previousChapter, seek, setRate, setSleep, skip, toggle, usePlayer, load } from '../engine/player'
@@ -79,7 +81,7 @@ export function NowPlaying() {
       {t && (
         <>
           <div className="np2__bg" aria-hidden="true">
-            {book ? <Backdrop book={book} /> : <div className="backdrop backdrop--tone" />}
+            {book ? <Backdrop book={book} /> : t.kind === 'calm' ? <Scene img={calmPhoto(t.id)} live={playing} breath={0.6} dur={5} className="scene--np" /> : <div className="backdrop backdrop--tone" />}
           </div>
           {/* Apple Music style: the artwork's own colours, drifting slowly behind everything */}
           <div className="np2__mesh" aria-hidden="true" style={{ ['--c1' as string]: c1, ['--c2' as string]: c2, ['--c3' as string]: c3 }}>
@@ -87,6 +89,11 @@ export function NowPlaying() {
             <i />
             <i />
           </div>
+          {book && CATEGORY_PHOTO[book.category] && (
+            <div className="np2__world" aria-hidden="true">
+              <img src={`photos/${CATEGORY_PHOTO[book.category].img}.webp`} alt="" decoding="async" />
+            </div>
+          )}
 
           <header className="np2__head" onTouchStart={onTouchStart} onTouchMove={onTouchMove} onTouchEnd={onTouchEnd}>
             <span className="np2__grab" aria-hidden="true" />
@@ -112,11 +119,9 @@ export function NowPlaying() {
                 {book ? (
                   <Cover book={book} size="xl" className="np2__cover" />
                 ) : t.kind === 'calm' ? (
-                  <div className={`np__calm ${playing ? 'is-on' : ''}`} aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <span />
+                  <div className={`np__calmart ${playing ? 'is-on' : ''}`} aria-hidden="true">
+                    <img src={`photos/${calmPhoto(t.id)}.webp`} alt="" decoding="async" />
+                    <span className="np__calmart__glow" />
                   </div>
                 ) : (
                   <div className="cover cover--xl np2__cover np__cover--file">

@@ -1,3 +1,4 @@
+import { Scene } from '../ui/Scene'
 import { useEffect, useRef, useState } from 'react'
 import { breathById, breaths, meditations, type Meditation } from '../content/calm'
 import { hasNarration, load, usePlayer } from '../engine/player'
@@ -146,6 +147,9 @@ export function Freedom() {
 }
 
 /** The breathing trainer: an orb that grows and shrinks with the pattern. */
+/** The photograph each breathing practice happens in. */
+const BREATH_PHOTO: Record<string, string> = { calm: 'evening', box: 'calm', '478': 'sleep', coherent: 'welcome', sigh: 'evening2', circular: 'inner-power' }
+
 export function Breathe({ id }: { id: string }) {
   const b = breathById[id]
   const [run, setRun] = useState(false)
@@ -196,12 +200,12 @@ export function Breathe({ id }: { id: string }) {
   const dur = run ? b.pattern[phase] || 0.3 : 0.8
   return (
     <div className="screen breathe">
+      <Scene img={BREATH_PHOTO[b.id] ?? 'calm'} breath={!run ? 0.35 : phase === 0 || phase === 1 ? 1 : 0.15} dur={dur} live={run} />
       <BackButton fallback="/freedom" />
       <h1 className="breathe__title">{b.title}</h1>
       <p className="breathe__sub">{b.sub}</p>
-      <div className="orbwrap" aria-live="polite">
-        <div className="orb" style={{ transform: `scale(${scale})`, transitionDuration: `${dur}s` }} />
-        <div className="orb__ring" />
+      <div className="orbwrap breathe__stage" aria-live="polite">
+        <span className="breathe__line" style={{ transform: `scaleX(${scale})`, transitionDuration: `${dur}s` }} aria-hidden="true" />
         <div className="orb__text">
           {run ? (
             <>
