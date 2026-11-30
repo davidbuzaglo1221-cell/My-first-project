@@ -244,6 +244,9 @@ export function Home() {
 
   return (
     <div className="screen home4 home5">
+      <section className="ed-cover">
+      <img className="ed-cover__img" src={`photos/${featureImg}.webp`} alt="" decoding="async" fetchPriority="high" />
+      <span className="ed-cover__shade" aria-hidden="true" />
       <header className="ed-head" ref={hero}>
         {createPortal(
           <div className={`homebar ${stuck ? "is-on" : ""}`}>
@@ -278,8 +281,8 @@ export function Home() {
       </header>
 
       <button className="ed-feature" onClick={next.go}>
-        <img src={`photos/${featureImg}.webp`} alt="" decoding="async" fetchPriority="high" />
         <span className="ed-feature__glass">
+          <img src={active[0] ? `covers/${active[0].id}.jpg` : `photos/${featureImg}.webp`} alt="" decoding="async" />
           <span className="ed-feature__t">
             <small>{next.kicker}</small>
             <strong>{next.title}</strong>
@@ -289,6 +292,7 @@ export function Home() {
           </span>
         </span>
       </button>
+      </section>
 
       <TodayPeek />
 
