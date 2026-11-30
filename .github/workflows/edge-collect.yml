@@ -1,0 +1,28 @@
+name: Edge narration collect
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: run id of the Edge narration run
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: art
+          merge-multiple: true
+      - name: Push the sentences to the edge-cache branch
+        run: |
+          mkdir repo && cd repo && git init -q && git checkout -q -b edge-cache
+          mv ../art/hila ../art/avri . 2>/dev/null || true
+          echo "hila: $(ls hila 2>/dev/null | wc -l)  avri: $(ls avri 2>/dev/null | wc -l)"
+          git config user.name "edge-collect" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Edge narration sentences from run ${{ inputs.run_id }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" edge-cache
