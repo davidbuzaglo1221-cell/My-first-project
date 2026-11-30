@@ -43,6 +43,10 @@ The rule for every genre: **attention-grabbing but effortless**. Real moments, c
 `npx remotion render src/index.ts Reel out/reel.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --concurrency=2 --timeout=120000`
 Notes: edge-tts cannot connect from the cloud container (the proxy blocks WebSockets); ElevenLabs currently rejects the key. Until fixed, reels are music + kinetic text, or narration rendered elsewhere.
 
+## Music and SFX (David, 30.11.2026)
+- Music = a real producer's track with a license that allows ads (archive.org items uploaded by the artist, CC BY / CC0; credit line in the post). Tempo-match to the edit with ffmpeg atempo and land the song's drop on the first cut and its second drop on the logo. Never compose the music in code unless David asks.
+- SFX = real recordings (FSD50K on Hugging Face, CC0/CC BY only): camera shutter on reveals, keyboard under typed lines, swooshes on every cut, zipper on fast scrolls, wind under big moves, tape stop into one beat of silence. Reference: `reels/ad-01/tools/music3.py`.
+
 ## Looks human, not AI (David's rule — reel-02 is the reference)
 The "AI look" = gold-on-black luxury, centred giant word on every beat, chroma split, synthetic beeps. Avoid it. Human editors:
 - **Breathe**: not every beat is a cut. Mix fast cuts with one hold, one freeze, one silence.
