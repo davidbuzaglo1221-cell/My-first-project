@@ -6859,3 +6859,24 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .opwall__row--5 { animation-name: opwall; animation-duration: 49s; margin-inline-start: -60px; }
 .opwall__tile { height: calc((112svh - 32px) / 5); border-radius: 12px; background: #0b0a08; }
 .opening.is-leaving .opwall { transform: rotate(-7deg) scale(1.12); }
+
+/* v42 entrance (David: "two empty black rows"): straight rows (no rotated giant layer for iPhone to drop), fixed tile sizes
+   with fallbacks for older iPhones, five rows exactly filling the screen, small gaps over a blurred photo instead of black */
+.ophero { --gap: 7px; --th: calc((100vh - 6 * var(--gap)) / 5); }
+@supports (height: 100svh) { .ophero { --th: calc((100svh - 6 * var(--gap)) / 5); } }
+.ophero::before { content: ''; position: absolute; inset: -40px; z-index: 0; background: url(/wall/poster.webp) center / cover no-repeat, #15110c; filter: blur(22px) brightness(0.55) saturate(0.8); pointer-events: none; }
+.opwall { position: absolute; inset: 0; top: 0; height: auto; z-index: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: var(--gap); padding: var(--gap) 0; transform: none; overflow: hidden; }
+.opening.is-leaving .opwall { transform: scale(1.08); }
+.opwall__row { gap: var(--gap); flex: none; height: var(--th); }
+.opwall__row--1, .opwall__row--2, .opwall__row--3, .opwall__row--4, .opwall__row--5 { margin-inline-start: 0; }
+.opwall__row--2 { margin-inline-start: -40px; }
+.opwall__row--4 { margin-inline-start: -70px; }
+.opwall__tile { flex: none; height: var(--th); width: calc(var(--th) * 0.7); aspect-ratio: auto; border-radius: 12px; background: #1a150f; }
+.opwall__tile img { width: 100%; height: 100%; object-fit: cover; }
+.ophero .ophero__shade, .ophero .opening__body, .ophero .opening__kicker { z-index: 2; }
+/* the bottom rows stay pictures: only a light veil behind the words, the words carry their own shadow */
+.ophero .ophero__shade { background:
+  linear-gradient(180deg, rgba(4, 4, 3, 0.45) 0%, rgba(4, 4, 3, 0) 12%, rgba(4, 4, 3, 0) 52%, rgba(4, 4, 3, 0.3) 70%, rgba(4, 4, 3, 0.45) 100%),
+  radial-gradient(85% 26% at 50% 82%, rgba(4, 4, 3, 0.5), transparent 80%) !important; }
+.ophero .opening__brand { text-shadow: 0 3px 22px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 1) !important; }
+.ophero .opening__lead { text-shadow: 0 1px 8px rgba(0, 0, 0, 1), 0 0 18px rgba(0, 0, 0, 0.9) !important; color: #f6f1e6 !important; }
