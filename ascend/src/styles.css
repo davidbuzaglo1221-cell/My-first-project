@@ -6792,3 +6792,23 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .opening.is-moving .opwall__row { animation-play-state: running; }
 .opening.is-moving .ophero { background-image: none !important; }
 .opening__kicker { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8); }
+
+/* v34 entrance: edge to edge, six rows, faster; the words stay readable from the first frame */
+.opwall { inset: -9% -60% auto; top: -9%; height: 118%; justify-content: space-between; gap: 0; transform: rotate(-9deg); transform-origin: 50% 50%; }
+.opwall__row { gap: 7px; animation-duration: 19s; }
+.opwall__row--2 { animation-duration: 15s; margin-inline-start: -60px; }
+.opwall__row--3 { animation-duration: 21s; margin-inline-start: -120px; }
+.opwall__row--4 { animation-name: opwall-r; animation-duration: 17s; margin-inline-start: -30px; }
+.opwall__row--5 { animation-duration: 14s; margin-inline-start: -90px; }
+.opwall__row--6 { animation-name: opwall-r; animation-duration: 20s; margin-inline-start: -150px; }
+.opwall__tile { height: calc((118svh - 36px) / 7.1); width: auto; aspect-ratio: 2 / 3; border-radius: 10px; }
+.opening.is-leaving .opwall { transform: rotate(-9deg) scale(1.12); }
+.ophero .ophero__shade { background:
+  linear-gradient(180deg, rgba(4, 4, 3, 0.62) 0%, rgba(4, 4, 3, 0.12) 13%, rgba(4, 4, 3, 0) 30%, rgba(4, 4, 3, 0.1) 46%, rgba(4, 4, 3, 0.5) 62%, rgba(4, 4, 3, 0.66) 80%, rgba(4, 4, 3, 0.78) 100%),
+  radial-gradient(100% 38% at 50% 80%, rgba(4, 4, 3, 0.74), transparent 78%); }
+.opwall__row--7 { animation-duration: 16s; margin-inline-start: -70px; }
+.ophero .opening__body > *, .ophero .opening__kicker { opacity: 1 !important; transform: none !important; transition: none !important; }
+.ophero .opening__brand { font-size: clamp(60px, 18vw, 84px); text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9); }
+.ophero .opening__lead { color: rgba(244, 239, 230, 0.92); text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+.ophero .opening__kicker { color: #efe9dc; font-weight: 700; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.95); }
+.opening.is-leaving .ophero .opening__body > * { opacity: 0 !important; transition: opacity 0.4s ease !important; }

@@ -5,9 +5,13 @@ import { Cover } from '../ui/Cover'
 
 /** The entrance wall: what this app is for, in pictures. Books, the watch, the training, the suit, the car. */
 const WALL = [
-  ['w1', 'k-atomic-habits', 'g1', 's1', 'k-cant-hurt-me', 'c1', 'w2', 'k-48-laws-of-power', 'r2', 's5', 'k-deep-work', 'w4', 'b1', 'k-psychology-of-money'],
-  ['s2', 'k-art-of-war', 'g2', 'w3', 'k-extreme-ownership', 'c2', 's4', 'k-rich-dad-poor-dad', 'g5', 'w5', 'k-obstacle-is-the-way', 'b2', 's6', 'k-zero-to-one'],
-  ['c3', 'k-think-and-grow-rich', 'w6', 'g3', 'k-never-split-the-difference', 's3', 'r1', 'k-meditations', 'w7', 's7', 'k-power-of-now', 'b3', 'g4', 'k-mindset', 's8'],
+  ['x6', 'k-cant-hurt-me', 'w1', 'x11', 'c1', 'k-48-laws-of-power', 'x2', 's5', 'w4'],
+  ['x8', 'y1', 'k-art-of-war', 'b3', 'w2', 'x10', 'k-extreme-ownership', 'g1', 'r2'],
+  ['x5', 'k-atomic-habits', 'w3', 'x9', 'y2', 'k-rich-dad-poor-dad', 's2', 'b1', 'k-deep-work'],
+  ['g5', 'w5', 'k-never-split-the-difference', 'x4', 'c2', 'k-think-and-grow-rich', 'x7', 's4', 'k-mindset'],
+  ['b2', 'k-psychology-of-money', 'w7', 'x11', 'g2', 'k-obstacle-is-the-way', 'c3', 'r1', 'k-zero-to-one'],
+  ['g3', 'k-meditations', 'w6', 's7', 'g4', 'k-power-of-now', 'x6', 'y1', 'x2'],
+  ['x9', 'c1', 'k-cant-hurt-me', 'x5', 'w2', 'b1', 'k-atomic-habits', 'x8', 'y2'],
 ]
 
 const INSIDE = [
@@ -19,7 +23,7 @@ const INSIDE = [
 ]
 
 /**
- * The entrance: three rows of pictures racing past (books, watches, training, suits, cars); the mark and the name;
+ * The entrance: seven rows of pictures racing past, edge to edge (books, watches, training, suits, cars); the mark and the name;
  * then, scrolling down, what waits inside, one photograph per world. Shown once per launch.
  */
 export function Opening({ onEnter }: { onEnter: () => void }) {

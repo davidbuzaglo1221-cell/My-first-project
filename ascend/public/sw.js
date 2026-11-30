@@ -1,6 +1,6 @@
 // Instant launches: the app shell is served from cache and refreshed in the background.
 // Audio streams straight from the network (range requests for seeking are never cached).
-const CACHE = 'hamasa-v33'
+const CACHE = 'hamasa-v34'
 // Hashed build files never change, so they live in their own cache that survives updates:
 // a page that is still running the previous version can always finish loading its own files.
 const ASSETS = 'hamasa-assets'
