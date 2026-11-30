@@ -2,7 +2,9 @@
 the median slightly (shift), with Praat PSOLA resynthesis. Chosen by a preference model trained on Hebrew listener votes."""
 import parselmouth, numpy as np
 from parselmouth.praat import call
-PARAMS = {'maya': dict(k=1.4, shift=1.02, lo=100, hi=450), 'yoav': dict(k=1.4, shift=1.035, lo=70, hi=300)}
+PARAMS = {'maya': dict(k=1.4, shift=1.02, lo=100, hi=450), 'yoav': dict(k=1.4, shift=1.035, lo=70, hi=300),
+          # native voices: only a touch more lift, so the Hebrew stays natural
+          'hila': dict(k=1.15, shift=1.0, lo=100, hi=450), 'avri': dict(k=1.15, shift=1.01, lo=70, hi=300)}
 
 def liven(w, sr, voice):
     p = PARAMS[voice]
