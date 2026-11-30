@@ -39,12 +39,18 @@ async def synth_one(sem, voice, text, rate='+0%'):
         print('FAILED', voice, text[:40], flush=True)
 
 async def synth_all(texts_by_voice):
-    sem = asyncio.Semaphore(int(os.environ.get('CONC', '8')))
-    jobs = [synth_one(sem, v, t, r) for v, items in texts_by_voice.items() for (t, r) in items]
-    done = 0
-    for f in asyncio.as_completed(jobs):
-        await f; done += 1
-        if done % 250 == 0: print(f'{done}/{len(jobs)}', flush=True)
+    # workers take sentences strictly in book order, so whole books finish early and can ship
+    n = int(os.environ.get('CONC', '8'))
+    queue = [(v, t, r) for v, items in texts_by_voice.items() for (t, r) in items]
+    total, done = len(queue), 0
+    it = iter(queue)
+    async def worker():
+        nonlocal done
+        sem = asyncio.Semaphore(1)
+        for v, t, r in it:
+            await synth_one(sem, v, t, r); done += 1
+            if done % 250 == 0: print(f'{done}/{total}', flush=True)
+    await asyncio.gather(*[worker() for _ in range(n)])
 
 def pcm(path):
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
