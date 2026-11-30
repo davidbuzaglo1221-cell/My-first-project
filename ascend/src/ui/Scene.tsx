@@ -2,10 +2,13 @@ import type { CSSProperties } from 'react'
 
 /** Calm photographs the meditations live in: a candle, a window, the city at night, lanterns, light on stone. */
 export const CALM_PHOTOS = ['evening', 'calm', 'sleep', 'evening2', 'welcome', 'inner-power']
-export const calmPhoto = (id: string) => {
+/** Opened by the fourteen-day streak reward. */
+export const UNLOCKED_PHOTOS = ['home', 'entrance', 'summit', 'focus']
+export const calmPhoto = (id: string, unlocked = false) => {
   let h = 0
   for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0
-  return CALM_PHOTOS[h % CALM_PHOTOS.length]
+  const pool = unlocked ? [...CALM_PHOTOS, ...UNLOCKED_PHOTOS] : CALM_PHOTOS
+  return pool[h % pool.length]
 }
 
 /* Dust in the light: fixed positions so it never jumps between renders. */

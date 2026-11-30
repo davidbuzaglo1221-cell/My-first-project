@@ -146,6 +146,8 @@ export interface AppState {
   body?: import('./life').Body
   /** Savings, sales and professional steps you logged. */
   money?: import('./life').Money
+  /** The day the streak celebration was last shown. */
+  streakSeen?: string
 }
 
 const KEY = 'ascend:v1'

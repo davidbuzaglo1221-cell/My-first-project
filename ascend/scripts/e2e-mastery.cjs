@@ -7,7 +7,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, permissions: ['microphone'] })
   const p = await ctx.newPage()
   const errs = []; p.on('pageerror', (e) => errs.push(e.message))
-  await p.addInitScript(() => { try { sessionStorage.setItem('hasifria:opened', '1'); if (!localStorage.getItem('ascend:v1')) localStorage.setItem('ascend:v1', JSON.stringify({ onboarded: true })) } catch {} })
+  await p.addInitScript(() => { try { sessionStorage.setItem('hasifria:opened', '1'); sessionStorage.setItem('hamasa:quiet', '1'); if (!localStorage.getItem('ascend:v1')) localStorage.setItem('ascend:v1', JSON.stringify({ onboarded: true })) } catch {} })
   const S = () => p.evaluate(() => window.__ascend.store.get())
   const U = 'http://localhost:4173/#'
 

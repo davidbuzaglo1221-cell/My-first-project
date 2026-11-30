@@ -5,7 +5,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] })
   const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage()
   const errs = []; p.on('pageerror', (e) => errs.push(e.message))
-  await p.addInitScript(() => { try { sessionStorage.setItem('hasifria:opened', '1'); if (!localStorage.getItem('ascend:v1')) localStorage.setItem('ascend:v1', JSON.stringify({ onboarded: true })) } catch {} })
+  await p.addInitScript(() => { try { sessionStorage.setItem('hasifria:opened', '1'); sessionStorage.setItem('hamasa:quiet', '1'); if (!localStorage.getItem('ascend:v1')) localStorage.setItem('ascend:v1', JSON.stringify({ onboarded: true })) } catch {} })
   const U = 'http://localhost:4173/#'
   await p.goto(U + '/journey'); await p.waitForTimeout(900)
   ok((await p.locator('.jlevel').count()) === 7, 'map: seven worlds, each with its photograph')
