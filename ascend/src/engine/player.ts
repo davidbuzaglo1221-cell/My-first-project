@@ -239,6 +239,25 @@ function next(i: number) {
   else speakSegment(i + 1)
 }
 
+/** The sentence being said at time t: it lights up the moment its first sound plays. */
+function fileSegmentAt(t: number) {
+  if (!fileTimes.length) return snap.segment
+  let i = 0
+  while (i + 1 < fileTimes.length && fileTimes[i + 1] <= t + 0.03) i++
+  return i
+}
+let captionRaf = 0
+function captionLoop() {
+  cancelAnimationFrame(captionRaf)
+  const step = () => {
+    if (snap.status !== 'playing' || snap.mode !== 'file' || !audio) return
+    const i = fileSegmentAt(filePos())
+    if (i !== snap.segment) emit({ segment: i })
+    captionRaf = requestAnimationFrame(step)
+  }
+  captionRaf = requestAnimationFrame(step)
+}
+
 function tick() {
   const now = performance.now()
   const dt = Math.min(2, (now - lastTick) / 1000)
@@ -253,9 +272,9 @@ function tick() {
       return finish()
     }
     if (fileTimes.length) {
-      let i = 0
-      while (i + 1 < fileTimes.length && fileTimes[i + 1] <= position + 0.05) i++
+      const i = fileSegmentAt(position)
       if (i !== snap.segment) emit({ segment: i })
+      if (!captionRaf || document.hidden) captionLoop()
     }
   } else {
     position = voicePosition()
@@ -292,6 +311,7 @@ function persistPosition() {
 
 function startTicker() {
   lastTick = performance.now()
+  captionRaf = 0
   clearInterval(ticker)
   ticker = setInterval(tick, 250)
 }
@@ -411,8 +431,9 @@ export function seek(t: number, andPlay = snap.status === 'playing') {
   const target = Math.max(0, Math.min(t, snap.duration || 0))
   if (snap.mode === 'file') {
     if (audio) audio.currentTime = base + target
-    emit({ position: target, status: andPlay ? 'playing' : snap.status === 'ended' ? 'paused' : snap.status })
+    emit({ position: target, segment: fileSegmentAt(target), status: andPlay ? 'playing' : snap.status === 'ended' ? 'paused' : snap.status })
     if (andPlay && audio?.paused) play()
+    persistPosition()
     return
   }
   let i = 0
@@ -533,7 +554,7 @@ function updatePositionState() {
 }
 
 /** Test and automation hook. */
-if (typeof window !== 'undefined') (window as unknown as { __ascend: unknown }).__ascend = { player, load, play, pause, seek, skip, setRate, store, books: Object.values(bookById) }
+if (typeof window !== 'undefined') (window as unknown as { __ascend: unknown }).__ascend = { player, load, play, pause, seek, skip, setRate, store, books: Object.values(bookById), clock: () => filePos() }
 
 /** Switch narrator: the current lesson continues from the same point in the new voice. */
 export function setNarrator(voice: string) {

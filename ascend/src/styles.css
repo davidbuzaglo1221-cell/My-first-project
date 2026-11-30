@@ -6840,3 +6840,12 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .home5 .jcard > img { filter: contrast(1.1) saturate(0.85) brightness(0.95) !important; }
 .home5 .homemenu__lines { background: rgba(201, 161, 92, 0.16); color: var(--gold-hi); }
 .home5 .showcase__glow { background: radial-gradient(50% 50% at 50% 50%, rgba(201, 161, 92, 0.22), transparent 70%) !important; opacity: 1; }
+
+/* v39 scrubber: a real round handle, grab anywhere, grows while held (Spotify-like); RTL fill from the right */
+.scrub { position: relative; height: 34px; margin: 0 -2px; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
+.scrub__track { position: absolute; inset-inline: 0; top: 50%; height: 5px; margin-top: -2.5px; border-radius: 5px; background: rgba(255, 255, 255, 0.2); overflow: hidden; transition: height 0.18s, margin-top 0.18s; }
+.scrub__fill { position: absolute; inset-block: 0; right: 0; width: calc(var(--v) * 100%); background: var(--ivory, #efe9dc); border-radius: inherit; }
+.scrub__knob { position: absolute; top: 50%; right: calc(var(--v) * 100%); width: 16px; height: 16px; margin: -8px -8px 0 0; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 0 0.5px rgba(0, 0, 0, 0.2); transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.np2__scrub.is-active .scrub__knob { transform: scale(1.45); }
+.np2__scrub.is-active .scrub__track { height: 7px; margin-top: -3.5px; }
+.scrub:focus-visible .scrub__knob { box-shadow: 0 0 0 3px rgba(201, 161, 92, 0.6); }
