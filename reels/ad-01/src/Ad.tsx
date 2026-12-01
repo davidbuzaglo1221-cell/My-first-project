@@ -1,20 +1,20 @@
 import { AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from 'remotion'
 import type { CSSProperties, ReactNode } from 'react'
 
-const FONTS = `
+export const FONTS = `
 @font-face { font-family: 'Frank'; src: url(${staticFile('fonts/frank-ruhl-libre-hebrew-900-normal.woff2')}) format('woff2'); font-weight: 900; }
 @font-face { font-family: 'Heebo'; src: url(${staticFile('fonts/heebo-hebrew-700-normal.woff2')}) format('woff2'); font-weight: 700; }
 @font-face { font-family: 'Heebo'; src: url(${staticFile('fonts/heebo-hebrew-400-normal.woff2')}) format('woff2'); font-weight: 400; }`
-const IVORY = '#f1ebdf'
-const GOLD = '#c9a15c'
-const SW = 720 // screen width inside the phone, px
+export const IVORY = '#f1ebdf'
+export const GOLD = '#c9a15c'
+export const SW = 720 // screen width inside the phone, px
 const K = SW / 1170 // screenshot scale
-const SH = Math.round(2532 * K)
+export const SH = Math.round(2532 * K)
 const ease = Easing.bezier(0.22, 1, 0.36, 1)
-const lerp = (f: number, a: number[], b: number[], e = ease) => interpolate(f, a, b, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e })
+export const lerp = (f: number, a: number[], b: number[], e = ease) => interpolate(f, a, b, { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: e })
 
 /** A real phone: titanium edge, black bezel, the island, a glass reflection that moves with the tilt. */
-function Phone({ children, ry = 0, rx = 0, rz = 0, x = 0, y = 0, s = 1, blur = 0, glare = 0 }: { children: ReactNode; ry?: number; rx?: number; rz?: number; x?: number; y?: number; s?: number; blur?: number; glare?: number }) {
+export function Phone({ children, ry = 0, rx = 0, rz = 0, x = 0, y = 0, s = 1, blur = 0, glare = 0 }: { children: ReactNode; ry?: number; rx?: number; rz?: number; x?: number; y?: number; s?: number; blur?: number; glare?: number }) {
   const W = SW + 40, H = SH + 40
   return (
     <div style={{ position: 'absolute', left: '50%', top: '50%', width: W, height: H, marginLeft: -W / 2, marginTop: -H / 2, transformStyle: 'preserve-3d', transform: `translate3d(${x}px, ${y}px, 0) scale(${s}) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`, filter: blur ? `blur(${blur}px)` : undefined }}>
@@ -33,10 +33,10 @@ function Phone({ children, ry = 0, rx = 0, rz = 0, x = 0, y = 0, s = 1, blur = 0
 }
 
 /** A real screenshot inside the phone, scrolled to `y` (in screenshot pixels at phone scale). */
-const Screen = ({ name, y = 0 }: { name: string; y?: number }) => <Img src={staticFile(`screens/${name}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: SW, transform: `translateY(${-y}px)` }} />
+export const Screen = ({ name, y = 0 }: { name: string; y?: number }) => <Img src={staticFile(`screens/${name}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: SW, transform: `translateY(${-y}px)` }} />
 
 /** The entrance as it lives in the app: five rows of dark pictures gliding, the name, the button. */
-function Entrance({ f, tapAt }: { f: number; tapAt?: number }) {
+export function Entrance({ f, tapAt }: { f: number; tapAt?: number }) {
   const rows = [['d4', 'x5', 'c2', 'g5', 'd1', 'x8', 'y2', 'b3'], ['d6', 'x4', 'g1', 'y1', 'b1', 'd2', 'x10', 'c3'], ['x2', 'd7', 'c1', 'g4', 'x9', 'b2', 'r2', 'g3'], ['x8', 'y2', 'd1', 'x7', 'g2', 'c2', 'x5', 'r1'], ['b3', 'x11', 'd2', 'g5', 'y1', 'x4', 'd7', 'x6']]
   const th = SH / 5, tw = th * 0.7
   const pressed = tapAt != null && f >= tapAt ? lerp(f, [tapAt, tapAt + 8], [1, 0]) : 0
@@ -55,14 +55,14 @@ function Entrance({ f, tapAt }: { f: number; tapAt?: number }) {
 }
 
 /** A finger tap: a soft ring that opens where the thumb lands. */
-function Tap({ f, at, x, y }: { f: number; at: number; x: number; y: number }) {
+export function Tap({ f, at, x, y }: { f: number; at: number; x: number; y: number }) {
   if (f < at - 4 || f > at + 14) return null
   const p = lerp(f, [at - 4, at + 14], [0, 1])
   return <div style={{ position: 'absolute', left: x - 70, top: y - 70, width: 140, height: 140, borderRadius: '50%', border: `4px solid rgba(255,255,255,${0.9 - p * 0.9})`, background: `rgba(255,255,255,${f < at + 2 ? 0.28 : 0.1 * (1 - p)})`, transform: `scale(${0.5 + p * 0.9})` }} />
 }
 
 /** Kinetic Hebrew line: words land one after another with a spring, right to left. */
-function Line({ text, at, size = 104, y = 250, gold }: { text: string; at: number; size?: number; y?: number; gold?: string }) {
+export function Line({ text, at, size = 104, y = 250, gold }: { text: string; at: number; size?: number; y?: number; gold?: string }) {
   const f = useCurrentFrame(), { fps } = useVideoConfig()
   const words = text.split(' ')
   return (
@@ -82,7 +82,7 @@ const Underline = ({ at, x, y, w }: { at: number; x: number; y: number; w: numbe
 }
 
 /** Studio: a warm key light, vignette, film grain that moves every frame. */
-function Studio({ children, light = 0.5 }: { children: ReactNode; light?: number }) {
+export function Studio({ children, light = 0.5 }: { children: ReactNode; light?: number }) {
   const f = useCurrentFrame()
   return (
     <AbsoluteFill style={{ background: '#080706', overflow: 'hidden' }}>
@@ -113,7 +113,7 @@ function Inner({ children, dur, whipIn, dir }: { children: (f: number) => ReactN
 }
 
 /** White flash frames on the hits. */
-const Flash = ({ at }: { at: number[] }) => {
+export const Flash = ({ at }: { at: number[] }) => {
   const f = useCurrentFrame(); const hit = at.find((a) => f >= a && f < a + 3)
   return hit != null ? <AbsoluteFill style={{ background: '#fff', opacity: 1 - (f - hit) / 3 }} /> : null
 }
