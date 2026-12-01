@@ -7,6 +7,7 @@
 | כלי | מקור | רישיון | מה הותקן | בדיקה |
 |---|---|---|---|---|
 | Superpowers | obra/superpowers | MIT | brainstorming, writing-plans, executing-plans, systematic-debugging, test-driven-development, verification-before-completion, subagent-driven-development, dispatching-parallel-agents | נטען ✓ |
+| Claudex Loop | chaseai-yt/claudex-loop (v2.1.0) | MIT | claudex-loop, claudex-route, codex-review, codex-build — בדיקה של תוכנית וקוד על ידי מודל שני (קודקס של OpenAI) | 37 בדיקות עברו ✓; הלולאה המלאה מחכה לקודקס מחובר (01.12.2026) |
 | find-skills + CLI | vercel-labs/skills | MIT | find-skills; ה-CLI רץ ב-`npx skills` | נטען ✓ |
 | UI UX Pro Max | nextlevelbuilder/ui-ux-pro-max-skill | MIT | ui-ux-pro-max (מאגר סגנונות, פלטות, פונטים) | חיפוש רץ ✓ |
 | Emil Kowalski | emilkowalski/skills | MIT | apple-design, emil-design-eng, improve-animations, review-animations, animation-vocabulary, choreograph, learn-taste | נטען ✓ |
