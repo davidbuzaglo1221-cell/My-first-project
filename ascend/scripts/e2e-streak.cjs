@@ -8,7 +8,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   await p.addInitScript(() => { try { sessionStorage.setItem('hasifria:opened', '1'); if (!localStorage.getItem('ascend:v1')) localStorage.setItem('ascend:v1', JSON.stringify({ onboarded: true })) } catch {} })
   const U = 'http://localhost:4173/#'
   await p.goto(U + '/streak'); await p.waitForTimeout(800)
-  ok((await p.locator('.shero__n').innerText()) === '0' && (await p.locator('.smedal').count()) === 7, 'streak: starts at zero with seven rewards to earn')
+  ok((await p.locator('.shero__n').innerText()) === '0' && (await p.locator('.smedal').count()) === 8, 'streak: starts at zero with eight rewards to earn')
   ok((await p.locator('.scele').count()) === 0, 'no celebration before a real step')
   await p.evaluate(() => { const st = window.__ascend.store; const D = 86400000, now = Date.now(); const k = (t) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }; const c = {}; for (let i = 1; i <= 2; i++) c[k(now - i * D)] = { mood: 4, q: '', a: '', at: now - i * D }; st.set({ checkins: c }, { immediate: true }) })
   await p.goto(U + '/mastery/day'); await p.waitForTimeout(800)

@@ -313,7 +313,7 @@ function HabitCurve({ checks }: { checks: string[] }) {
       <span className="habit__bar">
         <i style={{ transform: `scaleX(${Math.max(0.02, st.ratio)})` }} />
       </span>
-      <span className="habit__count">{st.automatic ? 'נעשה טבעי' : `${st.days}/${HABIT_DAYS}`}</span>
+      <span className="habit__count">{st.automatic ? 'נעשה טבעי' : `${st.days} מתוך ${HABIT_DAYS}`}</span>
     </span>
   )
 }
