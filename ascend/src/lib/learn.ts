@@ -78,6 +78,21 @@ export function chapterQuiz(lessonId: string): Question[] {
   return questionsFor(ref.book, ref.lesson, ref.index, r)
 }
 
+/** One retrieval question before the chapter's idea is shown: trying to recall it is what makes it stick. */
+export function recallQuestion(lessonId: string): Question | undefined {
+  return chapterQuiz(lessonId).find((q) => q.id.endsWith(':core'))
+}
+
+/**
+ * Habit strength on the research curve (Lally et al., 2010): automaticity rose fastest early and
+ * plateaued after 66 days on average; one missed day barely mattered. Counted in days done, not in a row.
+ */
+export const HABIT_DAYS = 66
+export function habitStrength(checks: string[]) {
+  const n = new Set(checks).size
+  return { days: Math.min(n, HABIT_DAYS), ratio: Math.min(1, n / HABIT_DAYS), automatic: n >= HABIT_DAYS }
+}
+
 export function bookQuiz(b: Book, count = 10): Question[] {
   const r = rng(b.id + new Date().toDateString())
   const all = b.lessons.flatMap((l, i) => questionsFor(b, l, i, r))
