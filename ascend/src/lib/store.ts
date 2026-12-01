@@ -118,6 +118,10 @@ export interface AppState {
   /** Where the reader stopped in each book. */
   reading?: Record<string, { ch: number; y: number; last: number }>
   readerPrefs?: { size: number; paper: 'night' | 'ivory' }
+  /** Caption size in the player (1 = the default). */
+  captionScale?: number
+  /** Chapters saved on the device for listening without a network: chapter id -> the audio file saved. */
+  offline?: Record<string, string>
   /** Chapters read to the end in the reader. */
   readDone?: Record<string, number>
   notes?: Note[]

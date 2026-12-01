@@ -3,7 +3,9 @@ import { load, usePlayer } from '../engine/player'
 import { navigate } from '../lib/router'
 import { store, toggleSaved, useStore } from '../lib/store'
 import { Backdrop, Cover, bookHue } from '../ui/Cover'
-import { IconBook, IconBookmark, IconSpark } from '../ui/Icons'
+import { IconBook, IconBookmark, IconDownload, IconSpark } from '../ui/Icons'
+import { bookFiles, bookSaved, downloadBook, removeBook, useDownload } from '../lib/offline'
+import { toast } from '../ui/uiState'
 import { fullTexts } from '../content/fulltext'
 import { BackButton, LessonRow, PlayGlyph, SectionHead, startLesson } from '../ui/Kit'
 import { openPlayer } from '../ui/uiState'
@@ -63,6 +65,7 @@ export function BookScreen({ id }: { id: string }) {
             <IconBook size={18} />
             {reading ? 'המשך קריאה' : full ? 'קרא את הספר' : 'קריאה'}
           </button>
+          <OfflineButton bookId={b.id} />
           <button className={`icon-btn icon-btn--ring ${saved ? 'is-on' : ''}`} onClick={() => toggleSaved(b.id)} aria-pressed={saved} aria-label={saved ? 'הסר משמורים' : 'שמור לספרייה'}>
             <IconBookmark filled={saved} size={20} />
           </button>
@@ -196,5 +199,36 @@ export function BookScreen({ id }: { id: string }) {
         {b.complete ? 'הפרקים מסכמים את כל הספר בניסוח מקורי של המסע שלי, רק העיקר ובלי מילוי. הם אינם תרגום או קריינות של הטקסט המקורי.' : 'השיעורים הם הסברים מקוריים של הספריה על הרעיונות שבספר, ואינם קריינות או תרגום שלו.'}
       </p>
     </div>
+  )
+}
+
+/** Save the whole book on the phone for listening without a network: a ring fills while it downloads. */
+function OfflineButton({ bookId }: { bookId: string }) {
+  const offline = useStore((x) => x.offline)
+  const p = useDownload(bookId)
+  if (!bookFiles(bookId).length || typeof caches === 'undefined') return null
+  const on = bookSaved(bookId, offline ?? {})
+  const busy = typeof p === 'number'
+  const label = busy ? `מוריד, ${Math.round(p! * 100)} אחוז` : on ? 'שמור במכשיר. לחיצה מסירה' : 'הורד להאזנה בלי רשת'
+  const go = async () => {
+    if (busy) return
+    if (on) {
+      if (!window.confirm('להסיר את הספר מהמכשיר? אפשר להוריד שוב בכל רגע.')) return
+      await removeBook(bookId)
+      return toast('הספר הוסר מהמכשיר')
+    }
+    toast('מוריד את הספר. אפשר להמשיך להשתמש באפליקציה')
+    const ok = await downloadBook(bookId)
+    toast(ok ? 'הספר שמור במכשיר. אפשר להאזין גם בלי רשת' : 'ההורדה נעצרה. בדוק את החיבור ונסה שוב')
+  }
+  return (
+    <button className={`icon-btn icon-btn--ring dlbtn ${on ? 'is-on' : ''} ${busy ? 'is-busy' : ''}`} onClick={go} aria-label={label} title={label} style={{ ['--p' as string]: String(busy ? p! : on ? 1 : 0) }}>
+      {busy && (
+        <svg className="dlbtn__ring" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" pathLength={1} />
+        </svg>
+      )}
+      <IconDownload size={20} done={on} />
+    </button>
   )
 }
