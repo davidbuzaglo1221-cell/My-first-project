@@ -19,6 +19,8 @@ export interface Habit {
   createdAt: number
   checks: string[]
   archived?: boolean
+  /** The if-then cue: the moment in the day that triggers the habit ("after my morning coffee"). */
+  cue?: string
 }
 
 export interface JournalEntry {
@@ -269,12 +271,19 @@ export function toggleSaved(bookId: string) {
   store.set((s) => ({ saved: s.saved.includes(bookId) ? s.saved.filter((x) => x !== bookId) : [...s.saved, bookId] }), { immediate: true })
 }
 
-export function addHabit(text: string, lessonId?: string) {
+export function addHabit(text: string, lessonId?: string, cue?: string) {
   const existing = store.get().habits.find((h) => h.text === text && !h.archived)
-  if (existing) return existing.id
+  if (existing) {
+    if (cue && existing.cue !== cue) setHabitCue(existing.id, cue)
+    return existing.id
+  }
   const id = uid()
-  store.set((s) => ({ habits: [...s.habits, { id, text, lessonId, createdAt: Date.now(), checks: [] }] }), { immediate: true })
+  store.set((s) => ({ habits: [...s.habits, { id, text, lessonId, cue, createdAt: Date.now(), checks: [] }] }), { immediate: true })
   return id
+}
+
+export function setHabitCue(id: string, cue?: string) {
+  store.set((s) => ({ habits: s.habits.map((h) => (h.id === id ? { ...h, cue } : h)) }), { immediate: true })
 }
 
 export function toggleHabitToday(id: string) {

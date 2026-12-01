@@ -6888,3 +6888,33 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .opwall__tile { border-radius: 0; }
 /* v45: one primary button across the app — ivory with dark text (the last green ones: workout, saving, breathing) */
 .btn--primary, .glist__add button { color: #12110e !important; background: linear-gradient(180deg, #f4eee2, #ddd2bd) !important; border: 0.5px solid rgba(255, 250, 240, 0.7) !important; box-shadow: 0 12px 30px -14px rgba(230, 210, 170, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important; }
+
+/* ---------- v43: retrieval before reveal, if-then plans, the 66-day habit curve ---------- */
+.recall { margin-top: 14px; display: grid; gap: 10px; }
+.recall__ask { text-align: center; font-family: var(--serif); font-size: 21px; line-height: 1.35; text-wrap: balance; }
+.recall__opts { display: grid; gap: 8px; margin-top: 4px; }
+.recall__opt {
+  text-align: start; padding: 13px 16px; border-radius: var(--r-control);
+  background: rgba(242, 237, 228, 0.04); border: 1px solid var(--hair-2);
+  font-size: 15.5px; line-height: 1.45; color: var(--text-1);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s var(--ease-out);
+}
+.recall__opt:active { transform: scale(0.985); background: rgba(242, 237, 228, 0.08); }
+.recall__skip { justify-self: center; padding: 6px 12px; font-size: 14px; color: var(--text-3); }
+.recall.is-open { animation: recall-in 0.5s var(--ease-out) both; }
+.recall__verdict { text-align: center; font-size: 14px; font-weight: 600; color: var(--text-2); }
+.recall__verdict.is-right { color: var(--gold-hi); }
+@keyframes recall-in { from { opacity: 0; transform: translateY(6px); } }
+
+.done__habit { flex-wrap: wrap; }
+.done__habit > div { flex: 1 1 100%; }
+.plan__why { flex: 1 1 100%; font-size: 13.5px; color: var(--text-3); margin-top: -4px; }
+.plan__cues { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+.plan__line { flex: 1 1 100%; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+.plan__line span, .habit__cue { color: var(--gold-hi); font-style: normal; }
+
+.habit__curve { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.habit__bar { position: relative; flex: 1; max-width: 140px; height: 3px; border-radius: 3px; background: rgba(242, 237, 228, 0.08); overflow: hidden; }
+.habit__bar i { position: absolute; inset: 0; transform-origin: right center; background: linear-gradient(270deg, var(--gold), var(--gold-hi)); border-radius: 3px; transition: transform 0.6s var(--ease-out); }
+.habit__count { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--text-3); }
+@media (prefers-reduced-motion: reduce) { .recall.is-open { animation: none; } .habit__bar i { transition: none; } }

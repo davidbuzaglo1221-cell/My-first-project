@@ -32,9 +32,10 @@ export const MILESTONES: { days: number; title: string; reward: string; icon: 's
   { days: 3, title: 'ניצוץ', reward: 'התג הראשון שלך', icon: 'spark' },
   { days: 7, title: 'שבוע של אש', reward: 'מגן רצף ראשון', icon: 'flame' },
   { days: 14, title: 'שבועיים בלי לעצור', reward: 'סצנות מדיטציה חדשות נפתחות', icon: 'scene' },
-  { days: 21, title: 'הרגל', reward: '21 יום: זה כבר מי שאתה', icon: 'shield' },
+  { days: 21, title: 'שלושה שבועות', reward: 'שליש מהדרך להרגל אוטומטי', icon: 'shield' },
   { days: 30, title: 'חודש שלם', reward: 'להבה זהובה בבית', icon: 'crown' },
   { days: 50, title: 'חמישים', reward: 'תג יהלום', icon: 'gem' },
+  { days: 66, title: 'אוטומטי', reward: '66 יום: הממוצע שבו הרגל נעשה טבעי', icon: 'crown' },
   { days: 100, title: 'מאה ימים', reward: 'התג הנדיר ביותר באפליקציה', icon: 'sun' },
 ]
 

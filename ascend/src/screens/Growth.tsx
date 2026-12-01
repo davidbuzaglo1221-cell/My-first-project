@@ -3,6 +3,7 @@ import { booksByCategory, categories, categoryById, estimateSeconds, formatMinut
 import type { CategoryId } from '../content/types'
 import { dayKey, lastNDays } from '../lib/dates'
 import { growthIndex, pathProgress, resolvePath } from '../lib/insights'
+import { HABIT_DAYS, habitStrength } from '../lib/learn'
 import { navigate } from '../lib/router'
 import { addHabit, archiveHabit, store, toggleHabitToday, useStore } from '../lib/store'
 import { CoverFan } from '../ui/Cover'
@@ -126,7 +127,14 @@ export function Growth() {
                 <button className={`check ${on ? 'is-on' : ''}`} onClick={() => toggleHabitToday(h.id)} aria-pressed={on}>
                   <span className="check__box">{on && <IconCheck size={15} />}</span>
                   <span className="check__text">
-                    {h.text}
+                    {h.cue ? (
+                      <>
+                        <em className="habit__cue">{h.cue}</em> {h.text}
+                      </>
+                    ) : (
+                      h.text
+                    )}
+                    <HabitCurve checks={h.checks} />
                     {ref && <small>מתוך ״{ref.book.title}״</small>}
                   </span>
                 </button>
@@ -296,3 +304,16 @@ export function PathScreen({ id }: { id: string }) {
   )
 }
 
+
+/** Progress toward automaticity: days done out of 66 (Lally et al., 2010). A missed day doesn't reset it. */
+function HabitCurve({ checks }: { checks: string[] }) {
+  const st = habitStrength(checks)
+  return (
+    <span className="habit__curve" aria-label={`${st.days} ימים מתוך ${HABIT_DAYS} עד שההרגל נעשה טבעי`}>
+      <span className="habit__bar">
+        <i style={{ transform: `scaleX(${Math.max(0.02, st.ratio)})` }} />
+      </span>
+      <span className="habit__count">{st.automatic ? 'נעשה טבעי' : `${st.days} מתוך ${HABIT_DAYS}`}</span>
+    </span>
+  )
+}

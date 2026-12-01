@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { lessonIndex } from '../content'
 import { load } from '../engine/player'
-import { addHabit, markActionDone, saveJournal, useStore } from '../lib/store'
+import { recallQuestion } from '../lib/learn'
+import { addHabit, gradeCard, markActionDone, saveJournal, useStore } from '../lib/store'
 import { IconCheck, IconPlay, IconPlus } from '../ui/Icons'
 import { Sheet } from '../ui/Kit'
 import { openPlayer, showComplete, toast, useUI } from '../ui/uiState'
@@ -20,6 +21,10 @@ export function LessonComplete() {
   const existing = useStore((s) => (id && ref?.lesson.exercise.reflect ? s.journal.find((j) => j.lessonId === id)?.text ?? '' : ''))
   const [text, setText] = useState('')
   useEffect(() => setText(existing), [existing, id])
+  const habitCue = useStore((s) => (ref?.lesson.exercise.habit ? s.habits.find((h) => h.text === ref.lesson.exercise.habit && !h.archived)?.cue : undefined))
+  const [cue, setCue] = useState<string>()
+  const [picked, setPicked] = useState<number>()
+  useEffect(() => (setPicked(undefined), setCue(undefined)), [id])
 
   if (!ref) return null
   const { lesson, book, index } = ref
@@ -33,7 +38,7 @@ export function LessonComplete() {
           <IconCheck size={30} />
         </div>
         <p className="done__kicker">{done ? 'הפרק הושלם' : `פרק ${index + 1} ב״${book.title}״`}</p>
-        <blockquote className="done__quote">{lesson.takeaway}</blockquote>
+        <Recall lessonId={lesson.id} takeaway={lesson.takeaway} picked={picked} onPick={setPicked} />
 
         <div className="done__task">
           <h3>התרגיל שלך</h3>
@@ -55,10 +60,26 @@ export function LessonComplete() {
               <h3>להפוך את זה להרגל</h3>
               <p>{lesson.exercise.habit}</p>
             </div>
+            <p className="plan__why">בחר רגע קבוע ביום. מחקרים מראים שתוכנית של ״אחרי ש... אני...״ מגדילה משמעותית את הסיכוי לבצע.</p>
+            <div className="plan__cues" role="radiogroup" aria-label="מתי תעשה את זה">
+              {CUES.map((c) => {
+                const on = (cue ?? habitCue) === c
+                return (
+                  <button key={c} role="radio" aria-checked={on} className={`chip ${on ? 'is-on' : ''}`} onClick={() => (setCue(c), habitAdded && addHabit(lesson.exercise.habit!, lesson.id, c))}>
+                    {c}
+                  </button>
+                )
+              })}
+            </div>
+            {(cue ?? habitCue) && (
+              <p className="plan__line">
+                <span>{cue ?? habitCue},</span> {lesson.exercise.habit}
+              </p>
+            )}
             <button
-              className={`btn btn--ghost ${habitAdded ? 'btn--done' : ''}`}
+              className={`btn btn--wide ${habitAdded ? 'btn--done' : 'btn--ghost'}`}
               disabled={habitAdded}
-              onClick={() => (addHabit(lesson.exercise.habit!, lesson.id), toast('ההרגל נוסף. תסמן אותו כל יום במסך צמיחה.'))}
+              onClick={() => (addHabit(lesson.exercise.habit!, lesson.id, cue), toast(cue ? 'התוכנית נקבעה. נתראה ברגע שבחרת.' : 'ההרגל נוסף. תסמן אותו כל יום במסך צמיחה.'))}
             >
               {habitAdded ? (
                 <>
@@ -66,7 +87,7 @@ export function LessonComplete() {
                 </>
               ) : (
                 <>
-                  <IconPlus size={16} /> הוסף למעקב
+                  <IconPlus size={16} /> {cue ? 'קבע את התוכנית' : 'הוסף למעקב'}
                 </>
               )}
             </button>
@@ -97,5 +118,37 @@ export function LessonComplete() {
         </div>
       </div>
     </Sheet>
+  )
+}
+
+/** If-then anchors: moments that already happen every day. */
+const CUES = ['אחרי הקפה של הבוקר', 'אחרי ארוחת הצהריים', 'כשאני חוזר הביתה', 'לפני השינה']
+
+/** Retrieval first: try to recall the idea, then see it. Feeds the spaced memory cards. */
+function Recall({ lessonId, takeaway, picked, onPick }: { lessonId: string; takeaway: string; picked?: number; onPick: (i: number) => void }) {
+  const q = recallQuestion(lessonId)
+  if (!q) return <blockquote className="done__quote">{takeaway}</blockquote>
+  if (picked === undefined)
+    return (
+      <div className="recall">
+        <p className="recall__ask">לפני שנזכיר — מה היה הרעיון המרכזי?</p>
+        <div className="recall__opts">
+          {q.options.map((o, i) => (
+            <button key={i} className="recall__opt" onClick={() => (onPick(i), gradeCard(lessonId, i === q.answer))}>
+              {o}
+            </button>
+          ))}
+        </div>
+        <button className="recall__skip" onClick={() => onPick(-1)}>
+          הצג לי
+        </button>
+      </div>
+    )
+  const right = picked === q.answer
+  return (
+    <div className="recall is-open">
+      {picked >= 0 && <p className={`recall__verdict ${right ? 'is-right' : ''}`}>{right ? 'נכון. הניסיון להיזכר הוא מה שמקבע.' : 'קרוב. עכשיו זה ייזכר טוב יותר.'}</p>}
+      <blockquote className="done__quote">{takeaway}</blockquote>
+    </div>
   )
 }
