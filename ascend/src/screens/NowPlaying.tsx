@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { bookById, formatClock, lessonIndex } from '../content'
 import { currentVoice, setNarrator, jumpToSegment, neighbours, nextChapter, previousChapter, seek, setRate, setSleep, skip, toggle, usePlayer, load } from '../engine/player'
 import { navigate } from '../lib/router'
-import { toggleSaved, useStore } from '../lib/store'
+import { store, toggleSaved, useStore } from '../lib/store'
 import { Backdrop, Cover, bookHue, coverUrl, hasRealCover } from '../ui/Cover'
 import { useArtColors } from '../ui/artColors'
 import { IconBack, IconBookmark, IconDown, IconForward, IconHeadphones, IconLyrics, IconMoon, IconNextTrack, IconPrevTrack, IconQueue } from '../ui/Icons'
@@ -26,7 +26,8 @@ export function NowPlaying() {
   const saved = useStore((s) => s.saved)
   const scenes = useStore((s) => streakOf(s).best >= 14)
   const [pane, setPane] = useState<Pane>('art')
-  const [sheet, setSheet] = useState<null | 'sleep' | 'speed' | 'voice'>(null)
+  const [sheet, setSheet] = useState<null | 'sleep' | 'speed' | 'voice' | 'text'>(null)
+  const cap = useStore((x) => x.captionScale ?? 1)
   useStore((s) => s.narrator)
   const voiceNow = NARRATORS.find((n) => n.id === currentVoice())
   const [scrub, setScrub] = useState<number | null>(null)
@@ -78,7 +79,7 @@ export function NowPlaying() {
       inert={!playerOpen || undefined}
       role="dialog"
       aria-label="מתנגן עכשיו"
-      style={{ ['--hue' as string]: hue, transform: drag ? `translateY(${drag}px)` : undefined, transition: drag ? 'none' : undefined }}
+      style={{ ['--hue' as string]: hue, ['--cap' as string]: String(cap), transform: drag ? `translateY(${drag}px)` : undefined, transition: drag ? 'none' : undefined }}
     >
       {t && (
         <>
@@ -133,6 +134,11 @@ export function NowPlaying() {
               </div>
             )}
 
+            {pane === 'lyrics' && p.segments.length > 0 && (
+              <button className="np2__aa" onClick={() => setSheet('text')} aria-label="גודל הכתוביות">
+                <span className="np2__aa-t" aria-hidden="true"><small>א</small>א</span>
+              </button>
+            )}
             {pane === 'lyrics' && (
               <div className="np2__lyrics" ref={lyricsRef}>
                 {p.segments.length ? (
@@ -269,6 +275,21 @@ export function NowPlaying() {
             </div>
           </Sheet>
 
+          <Sheet open={sheet === 'text'} onClose={() => setSheet(null)} label="גודל הכתוביות">
+            <h3 className="sheet__title">גודל הכתוביות</h3>
+            <div className="capsize" role="radiogroup" aria-label="גודל הכתוביות">
+              {CAPTION_SIZES.map((c) => (
+                <button key={c.v} role="radio" aria-checked={cap === c.v} className={`capsize__opt ${cap === c.v ? 'is-on' : ''}`} onClick={() => store.set({ captionScale: c.v }, { immediate: true })}>
+                  <span className="capsize__a" style={{ fontSize: `${Math.round(17 * c.v)}px` }}>א</span>
+                  <span>{c.label}</span>
+                </button>
+              ))}
+            </div>
+            <p className="capsize__preview" style={{ ['--cap' as string]: String(cap) }}>
+              {p.segments[p.segment] ?? 'כך ייראו הכתוביות בזמן ההאזנה.'}
+            </p>
+          </Sheet>
+
           <Sheet open={sheet === 'speed'} onClose={() => setSheet(null)} label="מהירות השמעה">
             <h3 className="sheet__title">מהירות השמעה</h3>
             <div className="choice-grid">
@@ -303,6 +324,14 @@ export function NowPlaying() {
     </div>
   )
 }
+
+/** Caption sizes: the default and three larger steps, for reading from arm's length or in the car. */
+const CAPTION_SIZES = [
+  { v: 0.85, label: 'קטן' },
+  { v: 1, label: 'רגיל' },
+  { v: 1.2, label: 'גדול' },
+  { v: 1.45, label: 'גדול מאוד' },
+]
 
 /** The scrubber, like Spotify's: a round handle you can grab anywhere on the bar, that grows under the finger,
  * follows it smoothly, and jumps there when you let go. Right to left, like the language. */

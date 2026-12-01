@@ -7,6 +7,7 @@ import { achievementList, categoryMastery, completedIds, consistency, currentStr
 import { PhotoTile } from '../ui/PhotoTile'
 import { navigate } from '../lib/router'
 import { useStore } from '../lib/store'
+import { weekReview } from '../lib/weekly'
 import { IconAscend, IconLock } from '../ui/Icons'
 import { Bar, SectionHead } from '../ui/Kit'
 
@@ -92,6 +93,7 @@ export function Progress() {
             </div>
           ))}
         </div>
+        <WeekReview />
       </section>
 
       <section className="block">
@@ -201,5 +203,64 @@ function ProgressBooks() {
         </div>
       </section>
     </>
+  )
+}
+
+/** The weekly review, inside "this week": what you did, against the week before, and which habits got stronger. */
+function WeekReview() {
+  const s = useStore((x) => x)
+  const w = weekReview(s)
+  const delta = (now: number, before: number) => {
+    const d = now - before
+    if (!before && !now) return null
+    if (d === 0) return <span className="wk__d">כמו בשבוע שעבר</span>
+    return <span className={`wk__d ${d > 0 ? 'is-up' : 'is-down'}`}>{d > 0 ? `${d} יותר מבשבוע שעבר` : `${-d} פחות מבשבוע שעבר`}</span>
+  }
+  return (
+    <div className="wk" aria-label="הסיכום השבועי">
+      <h3 className="wk__title">מה עשית השבוע</h3>
+      {w.empty ? (
+        <p className="wk__empty">השבוע עוד ריק. פרק אחד או סימון של הרגל, וזה יתחיל להתמלא.</p>
+      ) : (
+        <ol className="wk__rows">
+          {w.rows.map((r, i) => (
+            <li key={r.id}>
+              <span className="wk__n">{String(i + 1).padStart(2, '0')}</span>
+              <span className="wk__label">{r.label}</span>
+              <span className="wk__v">
+                <strong>{r.now}</strong>
+                {delta(r.now, r.before)}
+              </span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {w.habits.length > 0 && (
+        <>
+          <h3 className="wk__title">
+            ההרגלים שלך {w.stronger > 0 && <small>{w.stronger === 1 ? 'הרגל אחד התחזק השבוע' : `${w.stronger} הרגלים התחזקו השבוע`}</small>}
+          </h3>
+          <ul className="wk__habits">
+            {w.habits.map((h) => (
+              <li key={h.id}>
+                <button className="wk__habit" onClick={() => navigate('/growth')}>
+                  <span className="wk__htext">
+                    {h.cue && <em>{h.cue}</em>} {h.text}
+                  </span>
+                  <span className="wk__hmeta">
+                    <span className="wk__bar" aria-hidden="true">
+                      <i style={{ transform: `scaleX(${Math.max(0.02, h.ratio)})` }} />
+                    </span>
+                    <span className="wk__count">{h.automatic ? 'נעשה טבעי' : `${h.days} מתוך ${w.total}`}</span>
+                    <span className="wk__week">{h.now} מתוך 7 השבוע</span>
+                    {h.stronger && <span className="wk__tag">התחזק</span>}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
   )
 }

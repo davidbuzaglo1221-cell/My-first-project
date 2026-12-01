@@ -4,7 +4,8 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) process
 const U = (process.env.URL || 'http://localhost:4173/') + '#'
 const SHOTS = process.env.SHOTS
 ;(async () => {
-  const b = await chromium.launch()
+  const live = U.startsWith('https')
+  const b = await chromium.launch(live && process.env.HTTPS_PROXY ? { proxy: { server: process.env.HTTPS_PROXY } } : {})
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: SHOTS ? 2 : 1 })
   const p = await ctx.newPage()
   const errs = []; p.on('pageerror', (e) => errs.push(e.message))

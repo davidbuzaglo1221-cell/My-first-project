@@ -240,3 +240,9 @@ export const IconMore = (p: P) => (
     <circle cx="18" cy="12" r="1.7" />
   </svg>
 )
+export const IconDownload = ({ done, ...p }: P & { done?: boolean }) => (
+  <svg {...base(p)}>{done ? <><circle cx="12" cy="12" r="8.5" /><path d="m8.5 12.2 2.4 2.4 4.6-5" /></> : <><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5v8M8.6 12.3 12 15.7l3.4-3.4" /></>}</svg>
+)
+export const IconShare = (p: P) => (
+  <svg {...base(p)}><path d="M12 14.5V3.8M8.2 7.4 12 3.6l3.8 3.8M7 10.5H5.5v9.5h13v-9.5H17" /></svg>
+)

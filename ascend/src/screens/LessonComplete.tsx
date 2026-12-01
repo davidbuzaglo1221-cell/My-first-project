@@ -3,7 +3,8 @@ import { lessonIndex } from '../content'
 import { load } from '../engine/player'
 import { recallQuestion } from '../lib/learn'
 import { addHabit, gradeCard, markActionDone, saveJournal, useStore } from '../lib/store'
-import { IconCheck, IconPlay, IconPlus } from '../ui/Icons'
+import { IconCheck, IconPlay, IconPlus, IconShare } from '../ui/Icons'
+import { drawQuoteCard, shareCard } from '../lib/shareCard'
 import { Sheet } from '../ui/Kit'
 import { openPlayer, showComplete, toast, useUI } from '../ui/uiState'
 
@@ -39,6 +40,7 @@ export function LessonComplete() {
         </div>
         <p className="done__kicker">{done ? 'הפרק הושלם' : `פרק ${index + 1} ב״${book.title}״`}</p>
         <Recall lessonId={lesson.id} takeaway={lesson.takeaway} picked={picked} onPick={setPicked} />
+        {(picked !== undefined || !recallQuestion(lesson.id)) && <QuoteShare key={lesson.id} quote={lesson.takeaway} book={book.title} author={book.author} />}
 
         <div className="done__task">
           <h3>התרגיל שלך</h3>
@@ -149,6 +151,36 @@ function Recall({ lessonId, takeaway, picked, onPick }: { lessonId: string; take
     <div className="recall is-open">
       {picked >= 0 && <p className={`recall__verdict ${right ? 'is-right' : ''}`}>{right ? 'נכון. הניסיון להיזכר הוא מה שמקבע.' : 'קרוב. עכשיו זה ייזכר טוב יותר.'}</p>}
       <blockquote className="done__quote">{takeaway}</blockquote>
+    </div>
+  )
+}
+
+/** The idea as a card to share: black, ivory and gold. Previewed first, so the share sheet opens on one tap. */
+function QuoteShare({ quote, book, author }: { quote: string; book: string; author: string }) {
+  const [file, setFile] = useState<File>()
+  const [url, setUrl] = useState<string>()
+  const [busy, setBusy] = useState(false)
+  useEffect(() => () => void (url && URL.revokeObjectURL(url)), [url])
+  const make = async () => {
+    setBusy(true)
+    const blob = await drawQuoteCard(quote, book, author)
+    setBusy(false)
+    if (!blob) return toast('לא הצלחתי ליצור את הכרטיס')
+    setFile(new File([blob], 'hamasa-quote.png', { type: 'image/png' }))
+    setUrl(URL.createObjectURL(blob))
+  }
+  if (!url)
+    return (
+      <button className="qshare__open" onClick={make} disabled={busy}>
+        <IconShare size={17} /> {busy ? 'מכין את הכרטיס' : 'כרטיס לשיתוף'}
+      </button>
+    )
+  return (
+    <div className="qshare">
+      <img src={url} alt={`כרטיס עם המשפט: ${quote}`} className="qshare__img" />
+      <button className="btn btn--primary btn--wide" onClick={async () => { const r = await shareCard(file!); if (r === 'saved') toast('הכרטיס נשמר בהורדות') }}>
+        <IconShare size={17} /> שתף
+      </button>
     </div>
   )
 }

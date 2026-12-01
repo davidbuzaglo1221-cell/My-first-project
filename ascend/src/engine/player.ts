@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import { BASE_CPS, bookById, lessonIndex, spokenIdeas, spokenScript } from '../content'
 import audioManifest from '../content/audioManifest.json'
 import { getFile } from '../lib/idb'
+import { isSavedSrc, playableSrc } from '../lib/offline'
 import { calmLines, meditationById } from '../content/calm'
 import { completeProgramDay } from '../lib/store'
 import { addCalm, addListening, completeLesson, setLessonPosition, store } from '../lib/store'
@@ -340,6 +341,8 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
     base = n0?.o ?? 0
     fixedDur = !!n0
     // Chapters of the same book share one file: switching chapters only moves the playhead.
+    // A chapter saved on the device plays from there (only then is there anything to wait for).
+    if (track.kind !== 'file' && isSavedSrc(src!)) src = await playableSrc(src!)
     if (new URL(src!, location.href).href !== a.src) a.src = src!
     a.playbackRate = rate
     ;(a as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true
@@ -554,7 +557,7 @@ function updatePositionState() {
 }
 
 /** Test and automation hook. */
-if (typeof window !== 'undefined') (window as unknown as { __ascend: unknown }).__ascend = { player, load, play, pause, seek, skip, setRate, store, books: Object.values(bookById), clock: () => filePos() }
+if (typeof window !== 'undefined') (window as unknown as { __ascend: unknown }).__ascend = { player, load, play, pause, seek, skip, setRate, store, books: Object.values(bookById), clock: () => filePos(), audio: () => audio }
 
 /** Switch narrator: the current lesson continues from the same point in the new voice. */
 export function setNarrator(voice: string) {
