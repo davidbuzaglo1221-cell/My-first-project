@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הסוכן של דוד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500&family=Heebo:wght@400;500&display=swap">
+<style>
+/* VOICE quiet, certain, a barber's front desk at night
+   IDEA two phones on one dark counter: the client's chat and David's approvals
+   PICTURE the live conversation itself, full height
+   COLOUR near-black, ivory text, one champagne gold
+   TYPE Frank Ruhl Libre for the title, Heebo for chat; LAYOUT two columns, tabs under 820px */
+:root{color-scheme:dark;--bg:#0b0b0c;--panel:#141416;--line:#26262a;--ink:#efe9dc;--mute:#8f8a80;--gold:#c9a15c;--me:#2a2418;--them:#1b1b1e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#1d1810 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.5 Heebo,system-ui,sans-serif;overflow-x:clip}
+header{padding:28px max(5vw,16px) 14px;max-width:1240px;margin:auto}
+h1{font:500 clamp(32px,5vw,48px)/1.05 "Frank Ruhl Libre",serif;margin:0 0 8px}
+header p{margin:0;color:var(--mute);font-size:15px;max-width:62ch}
+.tabs{display:none;gap:8px;padding:0 max(5vw,16px) 12px}
+.tabs button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font:500 15px Heebo;position:relative}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gold)}
+.dot{position:absolute;top:8px;left:12px;width:8px;height:8px;border-radius:50%;background:var(--gold);display:none}
+.dot.on{display:block}
+main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;max-width:1240px;margin:auto;padding:0 max(5vw,16px) 28px}
+.phone{display:flex;flex-direction:column;height:min(78vh,760px);border:1px solid var(--line);border-radius:28px;background:var(--panel);overflow:hidden}
+.top{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#211c13;color:var(--gold);font:500 17px "Frank Ruhl Libre",serif;flex:none}
+.top b{display:block;font-weight:500}.top small{color:var(--mute);font-size:13px}
+.feed{flex:1;overflow-y:auto;padding:18px 14px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.msg{max-width:84%;padding:9px 13px;border-radius:16px;white-space:pre-line;animation:in .22s ease-out}
+.msg.out{align-self:flex-start;background:var(--me);border-bottom-right-radius:5px}
+.msg.in{align-self:flex-end;background:var(--them);border:1px solid var(--line);border-bottom-left-radius:5px}
+.msg .acts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.msg .acts button{height:40px;border-radius:10px;border:1px solid #3a3226;background:transparent;color:var(--gold);font:500 15px Heebo;cursor:pointer}
+.msg .acts button:hover:not(:disabled){background:#1f1a12}
+.msg .acts button:disabled{opacity:.4;cursor:default}
+.empty{margin:auto;color:var(--mute);text-align:center;font-size:15px;max-width:30ch}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+input{flex:1;height:46px;border-radius:23px;border:1px solid var(--line);background:#0f0f11;color:var(--ink);padding:0 18px;font:16px Heebo}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.send{width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#111;font:500 18px Heebo;cursor:pointer;flex:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 12px}
+.chips button{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--line);background:transparent;color:var(--mute);font:14px Heebo;cursor:pointer}
+.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet.on{display:flex}
+.sheet>div{width:min(520px,100%);max-height:80vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;padding:10px 0 18px;animation:up .25s ease-out}
+.sheet h3{margin:8px 20px 8px;font:500 17px Heebo;color:var(--mute)}
+.row{display:block;width:100%;text-align:right;padding:13px 20px;background:none;border:0;border-top:1px solid var(--line);color:var(--ink);font:16px Heebo;cursor:pointer}
+.row small{display:block;color:var(--mute);font-size:13px}
+.row:hover{background:#1a1a1d}
+.note{max-width:1240px;margin:auto;padding:0 max(5vw,16px) 32px;color:var(--mute);font-size:13px}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.msg,.sheet>div{animation:none}}
+@media(max-width:820px){.tabs{display:flex}main{grid-template-columns:1fr}.phone{height:calc(100dvh - 210px);min-height:460px}.phone.hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>הסוכן של דוד</h1>
+  <p>כתוב כאילו אתה לקוח, ותראה איך הוא עונה. כל בקשת תור מגיעה לטלפון של דוד לאישור, והלקוח מקבל אישור רק אחרי שדוד לוחץ.</p>
+</header>
+<div class="tabs" role="tablist">
+  <button role="tab" id="t-client" aria-selected="true">הלקוח</button>
+  <button role="tab" id="t-owner" aria-selected="false">הטלפון של דוד<span class="dot" id="dot"></span></button>
+</div>
+<main>
+  <section class="phone" id="p-client" aria-label="הלקוח">
+    <div class="top"><div class="av">ד</div><div><b>דוד בוזגלו</b><small>עונה עכשיו</small></div></div>
+    <div class="feed" id="f-client"><div class="empty">שלח "היי", או שאלה כמו "כמה עולה תספורת?"</div></div>
+    <div class="chips" id="chips"></div>
+    <form id="form"><input id="inp" autocomplete="off" placeholder="הודעה" aria-label="הודעה"><button class="send" aria-label="שליחה">↑</button></form>
+  </section>
+  <section class="phone hide-m" id="p-owner" aria-label="הטלפון של דוד">
+    <div class="top"><div class="av">ע</div><div><b>העוזר שלך</b><small>בקשות ושאלות שמחכות לך</small></div></div>
+    <div class="feed" id="f-owner"><div class="empty">כאן יופיעו בקשות תור לאישור, ושאלות שהסוכן לא ענה עליהן.</div></div>
+  </section>
+</main>
+<p class="note">עמוד ניסיון בלבד: המחירים והשעות לדוגמה, ושום הודעה לא נשלחת לאף אחד.</p>
+<div class="sheet" id="sheet"><div><h3 id="sh-t"></h3><div id="sh-rows"></div></div></div>
+<script>
+{
+// David's WhatsApp reply agent — the conversation brain.
+// Pure logic: takes one incoming message, returns the messages to send.
+// No network here, so the same code runs on the server, in tests and in the test page.
+//
+// Rules agreed with David (03.12.2026):
+// - answers questions alone (prices, hours, services, location);
+// - collects a booking request and sends it to David; the client gets a
+//   confirmation ONLY after David taps "אשר";
+// - anything it doesn't understand goes to David; it never invents answers.
+// Voice: short, certain, calm. No exclamation marks, no emojis.
+
+const LIMITS = { buttons: 3, buttonTitle: 20, rows: 10, rowTitle: 24, rowDesc: 72, listButton: 20 };
+
+const WEEKDAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+
+function emptyStore() {
+  return { clients: {}, requests: {}, seq: 0 };
+}
+
+// ---------- time (always in the business time zone) ----------
+
+function localParts(date, timeZone) {
+  const f = new Intl.DateTimeFormat('en-GB', {
+    timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23', weekday: 'short',
+  });
+  const p = Object.fromEntries(f.formatToParts(date).map((x) => [x.type, x.value]));
+  const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+  return { day: `${p.year}-${p.month}-${p.day}`, weekday: wd, minutes: Number(p.hour) * 60 + Number(p.minute) };
+}
+
+function addDays(dayKey, n) {
+  const d = new Date(`${dayKey}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function weekdayOf(dayKey) {
+  return new Date(`${dayKey}T12:00:00Z`).getUTCDay();
+}
+
+const toMin = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const toHHMM = (min) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+
+function dayLabel(dayKey, todayKey) {
+  if (dayKey === todayKey) return 'היום';
+  if (dayKey === addDays(todayKey, 1)) return 'מחר';
+  const [, m, d] = dayKey.split('-').map(Number);
+  return `יום ${WEEKDAYS[weekdayOf(dayKey)]} ${d}.${m}`;
+}
+
+// ---------- text understanding (Hebrew, no AI needed) ----------
+
+function normalize(text) {
+  return String(text || '')
+    .replace(/[֑-ׇ]/g, '') // niqqud
+    .replace(/[?!.,״"׳'()\-–—:;]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+const INTENTS = [
+  ['cancel', /(לבטל|ביטול|מבטל|לא אגיע|לא אוכל להגיע)/],
+  ['human', /(דוד|בן אדם|נציג|לדבר איתך|לדבר עם)/],
+  ['book', /(תור|לקבוע|להזמין|פנוי|יש מקום|מתי אפשר|אפשר לבוא|להגיע)/],
+  ['prices', /(מחיר|כמה עולה|כמה זה|עלות|מחירון|כמה לוקח|₪|שקל)/],
+  ['hours', /(שעות|פתוח|סגור|עד מתי|מאיזה שעה|ימים|שבת|שישי)/],
+  ['location', /(איפה|כתובת|מיקום|מגיעים|חניה|וויז|waze)/],
+  ['services', /(שירותים|מה אתה עושה|מה יש|זקן|ילד|פייד|fade)/],
+  ['thanks', /^(תודה|תודה רבה|סבבה|מעולה|אחלה|אוקיי|אוקי|ok|👍)$/],
+  ['greeting', /^(היי|הי|שלום|אהלן|הלו|בוקר טוב|ערב טוב|מה קורה|מה נשמע|יו)( .*)?$/],
+];
+
+function detectIntent(text) {
+  const t = normalize(text);
+  if (!t) return 'empty';
+  for (const [name, re] of INTENTS) if (re.test(t)) return name;
+  return 'unknown';
+}
+
+// ---------- the agent ----------
+
+function createAgent(config, store = emptyStore(), opts = {}) {
+  const now = opts.now || (() => new Date());
+  const ownerPhone = String(config.ownerPhone || opts.ownerPhone || 'owner');
+  const tz = config.timezone || 'Asia/Jerusalem';
+  const services = config.services;
+  const svc = (id) => services.find((s) => s.id === id);
+
+  // ----- messages -----
+  const text = (to, body) => ({ to, type: 'text', body });
+  const buttons = (to, body, btns) => ({ to, type: 'buttons', body, buttons: btns });
+  const list = (to, body, button, rows) => ({ to, type: 'list', body, button, rows });
+
+  const menuButtons = [
+    { id: 'menu:book', title: 'לקבוע תור' },
+    { id: 'menu:prices', title: 'מחירים' },
+    { id: 'menu:hours', title: 'שעות ומיקום' },
+  ];
+
+  function client(phone, profileName) {
+    const c = store.clients[phone] || (store.clients[phone] = { step: 'idle', name: null, profileName: null });
+    if (profileName && !c.profileName) c.profileName = profileName;
+    return c;
+  }
+
+  const firstName = (c) => (c.name || c.profileName || '').split(' ')[0];
+
+  function pricesText() {
+    const lines = services.map((s) => `${s.title} · ${s.price} ₪`);
+    return lines.join('\n');
+  }
+
+  function hoursText() {
+    const h = config.hours;
+    const fmt = (d) => (h[d] ? `${h[d][1]}–${h[d][0]}` : 'סגור');
+    const weekdaysSame = [0, 1, 2, 3].every((d) => fmt(d) === fmt(0));
+    const lines = [];
+    if (weekdaysSame) lines.push(`ראשון עד רביעי · ${fmt(0)}`);
+    else [0, 1, 2, 3].forEach((d) => lines.push(`${WEEKDAYS[d]} · ${fmt(d)}`));
+    lines.push(`חמישי · ${fmt(4)}`, `שישי · ${fmt(5)}`, `שבת · ${fmt(6)}`);
+    return lines.join('\n');
+  }
+
+  // ----- availability -----
+  function busy(dayKey) {
+    return Object.values(store.requests)
+      .filter((r) => r.day === dayKey && (r.status === 'approved' || r.status === 'pending'))
+      .map((r) => [toMin(r.time), toMin(r.time) + svc(r.serviceId).minutes]);
+  }
+
+  function freeSlots(dayKey, serviceId) {
+    const hours = config.hours[String(weekdayOf(dayKey))];
+    if (!hours) return [];
+    const [open, close] = hours.map(toMin);
+    const len = svc(serviceId).minutes;
+    const step = config.slotStepMinutes || 30;
+    const nowP = localParts(now(), tz);
+    const earliest = dayKey === nowP.day ? nowP.minutes + 60 : -1;
+    const taken = busy(dayKey);
+    const out = [];
+    for (let t = open; t + len <= close; t += step) {
+      if (t < earliest) continue;
+      if (taken.some(([a, b]) => t < b && t + len > a)) continue;
+      out.push(toHHMM(t));
+    }
+    return out;
+  }
+
+  function openDays(serviceId) {
+    const today = localParts(now(), tz).day;
+    const days = [];
+    for (let i = 0; i < (config.daysAhead || 7) + 1 && days.length < LIMITS.rows; i++) {
+      const d = addDays(today, i);
+      if (freeSlots(d, serviceId).length) days.push(d);
+    }
+    return days;
+  }
+
+  // ----- booking steps -----
+  function askService(phone, c) {
+    c.step = 'pick_service';
+    return [list(phone, 'מה עושים?', 'לבחירה', services.map((s) => ({
+      id: `svc:${s.id}`, title: s.title, description: `${s.minutes} דקות · ${s.price} ₪`,
+    })))];
+  }
+
+  function askDay(phone, c, lead = 'איזה יום נוח לך?') {
+    const today = localParts(now(), tz).day;
+    const days = openDays(c.serviceId);
+    if (!days.length) {
+      c.step = 'idle';
+      return [text(phone, 'השבוע מלא. העברתי לדוד, הוא יחזור אליך עם מקום.'), ...notifyOwner(phone, c, 'מבקש תור והשבוע מלא')];
+    }
+    c.step = 'pick_day';
+    return [list(phone, lead, 'ימים פנויים', days.map((d) => ({
+      id: `day:${d}`, title: dayLabel(d, today), description: `${freeSlots(d, c.serviceId).length} שעות פנויות`,
+    })))];
+  }
+
+  function askTime(phone, c, offset = 0) {
+    const slots = freeSlots(c.day, c.serviceId);
+    if (!slots.length) return askDay(phone, c, 'היום הזה כבר התמלא. יום אחר?');
+    c.step = 'pick_time';
+    const today = localParts(now(), tz).day;
+    const page = slots.slice(offset);
+    const more = page.length > LIMITS.rows;
+    const shown = more ? page.slice(0, LIMITS.rows - 1) : page;
+    const rows = shown.map((t) => ({ id: `time:${t}`, title: t }));
+    if (more) rows.push({ id: `more:${offset + shown.length}`, title: 'שעות מאוחרות יותר' });
+    return [list(phone, `${dayLabel(c.day, today)}. באיזו שעה?`, 'שעות פנויות', rows)];
+  }
+
+  function askNameOrSubmit(phone, c) {
+    if (c.name) return submitRequest(phone, c);
+    c.step = 'ask_name';
+    const guess = c.profileName ? c.profileName.split(' ')[0] : null;
+    if (guess) {
+      return [buttons(phone, `על איזה שם לרשום?`, [
+        { id: `name:${guess}`.slice(0, 200), title: guess.slice(0, LIMITS.buttonTitle) },
+        { id: 'name:other', title: 'שם אחר' },
+      ])];
+    }
+    return [text(phone, 'על איזה שם לרשום?')];
+  }
+
+  function submitRequest(phone, c) {
+    const id = `r${++store.seq}`;
+    const s = svc(c.serviceId);
+    const today = localParts(now(), tz).day;
+    store.requests[id] = {
+      id, phone, name: c.name, serviceId: c.serviceId, day: c.day, time: c.time,
+      status: 'pending', createdAt: now().toISOString(),
+    };
+    c.step = 'waiting_owner';
+    c.pending = id;
+    const when = `${dayLabel(c.day, today)} ב-${c.time}`;
+    return [
+      text(phone, `רשמתי. ${s.title}, ${when}.\nדוד מאשר ואני חוזר אליך עם אישור סופי.`),
+      buttons(ownerPhone, `בקשת תור חדשה\n${c.name} · ${s.title}\n${when}\n${pretty(phone)}`, [
+        { id: `approve:${id}`, title: 'אשר' },
+        { id: `decline:${id}`, title: 'לא מתאים' },
+      ]),
+    ];
+  }
+
+  function notifyOwner(phone, c, what, quote) {
+    const who = c.name || c.profileName || 'לקוח';
+    const body = quote ? `${who} (${pretty(phone)}) ${what}:\n"${quote}"` : `${who} (${pretty(phone)}) ${what}`;
+    return [text(ownerPhone, body)];
+  }
+
+  // ----- parsing free text inside the booking flow -----
+  function matchService(t) {
+    const n = normalize(t);
+    const sorted = [...services].sort((a, b) => b.title.length - a.title.length);
+    return sorted.find((s) => n.includes(normalize(s.title)))?.id
+      || (/(זקן)/.test(n) && /(תספורת|ו)/.test(n) ? 'cut_beard' : null)
+      || (/זקן/.test(n) ? 'beard' : null)
+      || (/ילד/.test(n) ? 'kid' : null)
+      || (/תספורת/.test(n) ? 'cut' : null);
+  }
+
+  function matchDay(t, serviceId) {
+    const n = normalize(t);
+    const today = localParts(now(), tz).day;
+    const days = openDays(serviceId);
+    if (/היום/.test(n)) return days.includes(today) ? today : null;
+    if (/מחר/.test(n)) { const d = addDays(today, 1); return days.includes(d) ? d : null; }
+    const wd = WEEKDAYS.findIndex((w) => n.includes(w));
+    if (wd >= 0) return days.find((d) => weekdayOf(d) === wd) || null;
+    return null;
+  }
+
+  function matchTime(t) {
+    const m = normalize(t).match(/\b([01]?\d|2[0-3])(?: ?(?:[: .]) ?([0-5]\d))?\b/);
+    if (!m) return null;
+    let h = Number(m[1]);
+    if (h >= 1 && h <= 7) h += 12; // "ב-5" in Hebrew means five in the afternoon
+    return `${String(h).padStart(2, '0')}:${m[2] || '00'}`;
+  }
+
+  // ----- client entry point -----
+  function onClient(phone, msg) {
+    const c = client(phone, msg.profileName);
+    const reply = msg.type === 'reply' ? msg.id : null;
+    const raw = msg.type === 'text' ? msg.text : (msg.title || '');
+
+    // voice notes, photos, stickers: the agent can't read them, so David gets them
+    if (msg.media) {
+      const kinds = { audio: 'הקלטה', image: 'תמונה', video: 'סרטון', sticker: 'מדבקה', document: 'קובץ' };
+      const k = kinds[msg.media] || 'הודעה';
+      return [text(phone, 'קיבלתי. העברתי לדוד, הוא יחזור אליך.'), ...notifyOwner(phone, c, `שלח ${k} (פתח את השיחה איתו)`)];
+    }
+
+    // global exits
+    if (!reply && /^(ביטול|עזוב|לא משנה|תפריט)$/.test(normalize(raw)) && c.step !== 'idle' && c.step !== 'waiting_owner') {
+      c.step = 'idle';
+      return [buttons(phone, 'בסדר. במה עוד אפשר לעזור?', menuButtons)];
+    }
+
+    if (reply) {
+      const [kind, value] = [reply.split(':')[0], reply.slice(reply.indexOf(':') + 1)];
+      if (kind === 'menu') return onIntent(phone, c, value, raw);
+      if (kind === 'svc' && svc(value)) { c.serviceId = value; return askDay(phone, c); }
+      if (kind === 'day' && c.serviceId) { c.day = value; return askTime(phone, c); }
+      if (kind === 'more' && c.day) return askTime(phone, c, Number(value));
+      if (kind === 'time' && c.day) {
+        if (!freeSlots(c.day, c.serviceId).includes(value)) return askTime(phone, c);
+        c.time = value;
+        return askNameOrSubmit(phone, c);
+      }
+      if (kind === 'name') {
+        if (value === 'other') return [text(phone, 'על איזה שם לרשום?')];
+        c.name = value;
+        return submitRequest(phone, c);
+      }
+    }
+
+    switch (c.step) {
+      case 'pick_service': {
+        const id = matchService(raw);
+        if (id) { c.serviceId = id; return askDay(phone, c); }
+        break;
+      }
+      case 'pick_day': {
+        const d = matchDay(raw, c.serviceId);
+        if (d) { c.day = d; const t = matchTime(raw); if (t && freeSlots(d, c.serviceId).includes(t)) { c.time = t; return askNameOrSubmit(phone, c); } return askTime(phone, c); }
+        break;
+      }
+      case 'pick_time': {
+        const t = matchTime(raw);
+        if (t && freeSlots(c.day, c.serviceId).includes(t)) { c.time = t; return askNameOrSubmit(phone, c); }
+        if (t) return [text(phone, `${t} לא פנויה.`), ...askTime(phone, c)];
+        break;
+      }
+      case 'ask_name': {
+        const name = String(raw).trim().replace(/\s+/g, ' ');
+        if (name && name.length <= 40 && detectIntent(name) === 'unknown') { c.name = name; return submitRequest(phone, c); }
+        break;
+      }
+      default:
+        break;
+    }
+
+    const intent = detectIntent(raw);
+    // inside a step, an unrelated question is answered, then the step is repeated
+    if (['pick_service', 'pick_day', 'pick_time', 'ask_name'].includes(c.step)) {
+      if (['prices', 'hours', 'location', 'services'].includes(intent)) {
+        return [...answer(phone, intent), ...repeatStep(phone, c)];
+      }
+      if (intent === 'human') { c.step = 'idle'; return onIntent(phone, c, 'human', raw); }
+      return [text(phone, 'אפשר לבחור מהרשימה, או לכתוב "ביטול".'), ...repeatStep(phone, c)];
+    }
+    return onIntent(phone, c, intent, raw);
+  }
+
+  function repeatStep(phone, c) {
+    if (c.step === 'pick_service') return askService(phone, c);
+    if (c.step === 'pick_day') return askDay(phone, c);
+    if (c.step === 'pick_time') return askTime(phone, c);
+    if (c.step === 'ask_name') return [text(phone, 'על איזה שם לרשום?')];
+    return [];
+  }
+
+  function answer(phone, intent) {
+    if (intent === 'prices') return [text(phone, pricesText())];
+    if (intent === 'services') return [text(phone, `${pricesText()}\n\nאפשר לקבוע ישר מכאן.`)];
+    if (intent === 'hours') return [text(phone, hoursText())];
+    if (intent === 'location') return [text(phone, config.location)];
+    return [];
+  }
+
+  function onIntent(phone, c, intent, raw) {
+    const name = firstName(c);
+    switch (intent) {
+      case 'book':
+        if (c.step === 'waiting_owner') return [text(phone, 'הבקשה הקודמת שלך אצל דוד. ברגע שהוא מאשר, אני חוזר אליך.')];
+        return askService(phone, c);
+      case 'prices':
+      case 'services':
+        return [buttons(phone, answer(phone, intent)[0].body, [{ id: 'menu:book', title: 'לקבוע תור' }])];
+      case 'hours':
+        return [buttons(phone, `${hoursText()}\n\n${config.location}`, [{ id: 'menu:book', title: 'לקבוע תור' }])];
+      case 'location':
+        return answer(phone, 'location');
+      case 'cancel': {
+        const mine = Object.values(store.requests).filter((r) => r.phone === phone && ['approved', 'pending'].includes(r.status));
+        if (!mine.length) return [text(phone, 'לא מצאתי תור פעיל על המספר הזה.')];
+        const r = mine[mine.length - 1];
+        r.status = 'cancelled';
+        c.step = 'idle';
+        const today = localParts(now(), tz).day;
+        return [
+          text(phone, 'ביטלתי. תודה שעדכנת.'),
+          text(ownerPhone, `ביטול: ${r.name} · ${svc(r.serviceId).title} · ${dayLabel(r.day, today)} ב-${r.time}`),
+        ];
+      }
+      case 'human':
+        return [text(phone, 'העברתי לדוד. הוא יחזור אליך בהקדם.'), ...notifyOwner(phone, c, 'מבקש לדבר איתך', raw)];
+      case 'thanks':
+        return [text(phone, 'בכיף.')];
+      case 'greeting':
+      case 'empty':
+        return [buttons(phone, `${name ? `היי ${name}` : 'היי'}, כאן העוזר של דוד. במה אפשר לעזור?`, menuButtons)];
+      default:
+        return [
+          buttons(phone, 'העברתי את זה לדוד, הוא יחזור אליך. בינתיים, אפשר גם מכאן:', menuButtons),
+          ...notifyOwner(phone, c, 'כתב', raw),
+        ];
+    }
+  }
+
+  // ----- owner (David) entry point -----
+  function onOwner(msg) {
+    const reply = msg.type === 'reply' ? msg.id : null;
+    const today = localParts(now(), tz).day;
+    if (reply && /^(approve|decline):/.test(reply)) {
+      const [kind, id] = reply.split(':');
+      const r = store.requests[id];
+      if (!r) return [text(ownerPhone, 'לא מצאתי את הבקשה הזו.')];
+      if (r.status !== 'pending') return [text(ownerPhone, `הבקשה של ${r.name} כבר טופלה.`)];
+      const c = client(r.phone);
+      const s = svc(r.serviceId);
+      const when = `${dayLabel(r.day, today)} ב-${r.time}`;
+      if (kind === 'approve') {
+        r.status = 'approved';
+        c.step = 'idle';
+        c.pending = null;
+        return [
+          text(r.phone, `התור אושר.\n${s.title} · ${when}\n${config.location}\n\nאם משהו משתנה, פשוט לכתוב "לבטל".`),
+          text(ownerPhone, `אושר. ${r.name} קיבל הודעה.`),
+        ];
+      }
+      r.status = 'declined';
+      c.pending = null;
+      c.serviceId = r.serviceId;
+      return [
+        ...askDay(r.phone, c, 'השעה הזו כבר לא מתאימה לדוד. נבחר זמן אחר?'),
+        text(ownerPhone, `עדכנתי את ${r.name} שיבחר זמן אחר.`),
+      ];
+    }
+    const pending = Object.values(store.requests).filter((r) => r.status === 'pending');
+    if (!pending.length) return [text(ownerPhone, 'אין בקשות שמחכות לך.')];
+    return pending.map((r) => buttons(ownerPhone,
+      `מחכה לאישור\n${r.name} · ${svc(r.serviceId).title}\n${dayLabel(r.day, today)} ב-${r.time}\n${pretty(r.phone)}`,
+      [{ id: `approve:${r.id}`, title: 'אשר' }, { id: `decline:${r.id}`, title: 'לא מתאים' }]));
+  }
+
+  function handle(from, msg) {
+    return String(from) === ownerPhone ? onOwner(msg) : onClient(String(from), msg);
+  }
+
+  return { handle, onClient, onOwner, freeSlots, openDays, store };
+}
+
+function pretty(phone) {
+  const p = String(phone);
+  if (/^9725\d{8}$/.test(p)) return `0${p.slice(3, 5)}-${p.slice(5)}`;
+  return p;
+}
+
+const config = {
+  "owner": { "name": "דוד", "fullName": "דוד בוזגלו" },
+  "timezone": "Asia/Jerusalem",
+  "location": "הכתובת המדויקת תישלח אליך לפני התור.",
+  "pricesAreDraft": true,
+  "services": [
+    { "id": "cut", "title": "תספורת", "minutes": 40, "price": 80 },
+    { "id": "cut_beard", "title": "תספורת וזקן", "minutes": 60, "price": 110 },
+    { "id": "beard", "title": "סידור זקן", "minutes": 20, "price": 40 },
+    { "id": "kid", "title": "תספורת ילד", "minutes": 30, "price": 60 }
+  ],
+  "hours": {
+    "0": ["10:00", "20:00"],
+    "1": ["10:00", "20:00"],
+    "2": ["10:00", "20:00"],
+    "3": ["10:00", "20:00"],
+    "4": ["10:00", "21:00"],
+    "5": ["09:00", "14:00"],
+    "6": null
+  },
+  "slotStepMinutes": 30,
+  "daysAhead": 7
+};
+const OWNER = 'owner', ME = '972541234567';
+let agent = createAgent({ ...config, ownerPhone: OWNER }, emptyStore());
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const feeds = { client: $('f-client'), owner: $('f-owner') };
+let tab = 'client';
+
+function bubble(where, cls, m) {
+  const f = feeds[where];
+  f.querySelector('.empty')?.remove();
+  const d = document.createElement('div');
+  d.className = `msg ${cls}`;
+  d.textContent = m.body;
+  if (m.type === 'buttons' || m.type === 'list') {
+    const a = document.createElement('div');
+    a.className = 'acts';
+    const btns = m.type === 'buttons' ? m.buttons : [{ id: '__list', title: m.button }];
+    for (const b of btns) {
+      const x = document.createElement('button');
+      x.textContent = b.title;
+      x.onclick = () => {
+        if (b.id === '__list') return openSheet(m, where);
+        if (where === 'owner') a.querySelectorAll('button').forEach((y) => (y.disabled = true));
+        tap(where, b.id, b.title);
+      };
+      a.append(x);
+    }
+    d.append(a);
+  }
+  f.append(d);
+  f.scrollTop = f.scrollHeight;
+}
+
+function openSheet(m, where) {
+  $('sh-t').textContent = m.body;
+  $('sh-rows').innerHTML = m.rows.map((r) => `<button class="row" data-id="${esc(r.id)}">${esc(r.title)}${r.description ? `<small>${esc(r.description)}</small>` : ''}</button>`).join('');
+  $('sh-rows').querySelectorAll('.row').forEach((b, i) => (b.onclick = () => { closeSheet(); tap(where, m.rows[i].id, m.rows[i].title); }));
+  $('sheet').classList.add('on');
+}
+function closeSheet() { $('sheet').classList.remove('on'); }
+$('sheet').onclick = (e) => { if (e.target.id === 'sheet') closeSheet(); };
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSheet(); });
+
+function deliver(out) {
+  out.forEach((m, i) => setTimeout(() => {
+    const where = m.to === OWNER ? 'owner' : 'client';
+    bubble(where, 'in', m);
+    if (where === 'owner' && tab !== 'owner') $('dot').classList.add('on');
+  }, 420 + i * 380));
+}
+
+function tap(where, id, title) {
+  bubble(where, 'out', { body: title });
+  deliver(agent.handle(where === 'owner' ? OWNER : ME, { type: 'reply', id, title, profileName: 'יוסי כהן' }));
+}
+
+$('form').onsubmit = (e) => {
+  e.preventDefault();
+  const t = $('inp').value.trim();
+  if (!t) return;
+  $('inp').value = '';
+  say(t);
+};
+function say(t) {
+  bubble('client', 'out', { body: t });
+  deliver(agent.handle(ME, { type: 'text', text: t, profileName: 'יוסי כהן' }));
+}
+const samples = ['היי', 'כמה עולה תספורת וזקן?', 'יש תור מחר ב-5?', 'עד מתי פתוח בשישי?', 'אתה עושה צבע?', 'אני צריך לבטל'];
+$('chips').innerHTML = samples.map((s) => `<button type="button">${esc(s)}</button>`).join('');
+$('chips').querySelectorAll('button').forEach((b, i) => (b.onclick = () => say(samples[i])));
+
+function show(which) {
+  tab = which;
+  $('t-client').setAttribute('aria-selected', which === 'client');
+  $('t-owner').setAttribute('aria-selected', which === 'owner');
+  $('p-client').classList.toggle('hide', which !== 'client');
+  $('p-owner').classList.toggle('hide', which !== 'owner');
+  if (which === 'owner') $('dot').classList.remove('on');
+}
+$('t-client').onclick = () => show('client');
+$('t-owner').onclick = () => show('owner');
+show('client');
+}
+</script>
+</body>
+</html>

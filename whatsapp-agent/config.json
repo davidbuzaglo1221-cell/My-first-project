@@ -1,0 +1,23 @@
+{
+  "owner": { "name": "דוד", "fullName": "דוד בוזגלו" },
+  "timezone": "Asia/Jerusalem",
+  "location": "הכתובת המדויקת תישלח אליך לפני התור.",
+  "pricesAreDraft": true,
+  "services": [
+    { "id": "cut", "title": "תספורת", "minutes": 40, "price": 80 },
+    { "id": "cut_beard", "title": "תספורת וזקן", "minutes": 60, "price": 110 },
+    { "id": "beard", "title": "סידור זקן", "minutes": 20, "price": 40 },
+    { "id": "kid", "title": "תספורת ילד", "minutes": 30, "price": 60 }
+  ],
+  "hours": {
+    "0": ["10:00", "20:00"],
+    "1": ["10:00", "20:00"],
+    "2": ["10:00", "20:00"],
+    "3": ["10:00", "20:00"],
+    "4": ["10:00", "21:00"],
+    "5": ["09:00", "14:00"],
+    "6": null
+  },
+  "slotStepMinutes": 30,
+  "daysAhead": 7
+}

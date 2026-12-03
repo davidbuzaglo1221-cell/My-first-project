@@ -1,0 +1,13 @@
+{
+  "name": "whatsapp-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "David's WhatsApp reply agent: answers clients, collects booking requests and asks David to approve them.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node src/server.js",
+    "sim": "node sim/build.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
