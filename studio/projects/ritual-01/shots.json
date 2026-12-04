@@ -13,10 +13,10 @@
   "shots": [
     {
       "id": "s01",
-      "image_prompt": "Night city street after rain, a tired man in a dark wool coat seen from behind walking toward the warm glowing window of a small classic barbershop, wet asphalt reflections, editorial film photograph, 35mm lens, Kodak Portra 400 pushed, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+      "image_prompt": "Night city street after rain, a tired man in a dark wool coat seen from behind walking toward the warm glowing window of a small classic barbershop with a plain dark unlettered facade, wet asphalt reflections, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
       "motion_prompt": "camera follows slowly behind the man as he walks toward the glowing window, light rain falls, reflections ripple",
       "seconds": 4,
-      "seed": 3101,
+      "seed": 3111,
       "weight": 3,
       "sfx": [
         {
@@ -50,7 +50,7 @@
     },
     {
       "id": "s02",
-      "image_prompt": "Close-up of a barber's hands lifting a steaming hot white towel from a copper warmer in a dark classic barbershop, thick steam curling into a single beam of warm light, editorial film photograph, 35mm lens, Kodak Portra 400 pushed, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+      "image_prompt": "Close-up of a barber's hands lifting a steaming hot white towel from a copper warmer in a dark classic barbershop, thick steam curling into a single beam of warm light, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
       "motion_prompt": "hands lift the towel, thick steam rises and curls through the light beam, slow push-in",
       "seconds": 3,
       "seed": 3102,
@@ -74,7 +74,7 @@
     },
     {
       "id": "s03",
-      "image_prompt": "Macro close-up of a straight razor gliding through white shaving lather on the side of a man's neck, seen from behind his shoulder, barber's steady hand, dark background, editorial film photograph, 35mm lens, Kodak Portra 400 pushed, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+      "image_prompt": "Macro close-up of a straight razor gliding through white shaving lather on the side of a man's neck, seen from behind his shoulder, barber's steady hand, dark background, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
       "motion_prompt": "the razor glides slowly through the lather in one clean stroke, tiny lather flecks, subtle focus breathing",
       "seconds": 3,
       "seed": 3103,
@@ -91,7 +91,7 @@
     },
     {
       "id": "s04",
-      "image_prompt": "Back of a man's head in a barber chair with a fresh sharp skin fade haircut, barber's soft brush sweeping cut hair off his neck, blurred mirror lights behind, editorial film photograph, 35mm lens, Kodak Portra 400 pushed, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+      "image_prompt": "Back of a man's head in a barber chair with a fresh sharp skin fade haircut, barber's soft brush sweeping cut hair off his neck, blurred mirror lights behind, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
       "motion_prompt": "the brush sweeps across the neck, a few hairs fall in the light, slow orbit around the head",
       "seconds": 3,
       "seed": 3104,
@@ -108,7 +108,7 @@
     },
     {
       "id": "s05",
-      "image_prompt": "Silhouette of a man in a dark coat seen from behind stepping out of a barbershop door into warm early morning light, standing tall, shoulders back, city street ahead, editorial film photograph, 35mm lens, Kodak Portra 400 pushed, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+      "image_prompt": "Silhouette of a man in a dark coat seen from behind stepping out of a barbershop door into warm early morning light, standing tall, shoulders back, city street ahead, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
       "motion_prompt": "the man steps out through the door into the light and stops, coat moves, dust glows in the light",
       "seconds": 4,
       "seed": 3105,
