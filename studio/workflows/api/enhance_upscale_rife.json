@@ -1,0 +1,10 @@
+{
+  "1": {"class_type": "LoadVideo", "inputs": {"file": "INPUT.mp4"}},
+  "2": {"class_type": "GetVideoComponents", "inputs": {"video": ["1", 0]}},
+  "3": {"class_type": "UpscaleModelLoader", "inputs": {"model_name": "RealESRGAN_x2.pth"}},
+  "4": {"class_type": "ImageUpscaleWithModel", "inputs": {"upscale_model": ["3", 0], "image": ["2", 0]}},
+  "5": {"class_type": "ImageScale", "inputs": {"image": ["4", 0], "upscale_method": "lanczos", "width": 1080, "height": 1920, "crop": "center"}},
+  "6": {"class_type": "RIFE VFI", "inputs": {"frames": ["5", 0], "ckpt_name": "rife47.pth", "clear_cache_after_n_frames": 10, "multiplier": 2, "fast_mode": true, "ensemble": true, "scale_factor": 1.0, "dtype": "float32", "torch_compile": false, "batch_size": 1}},
+  "7": {"class_type": "ImageSharpen", "inputs": {"image": ["6", 0], "sharpen_radius": 1, "sigma": 0.6, "alpha": 0.35}},
+  "8": {"class_type": "SaveImage", "inputs": {"images": ["7", 0], "filename_prefix": "studio/enhance/frame"}}
+}

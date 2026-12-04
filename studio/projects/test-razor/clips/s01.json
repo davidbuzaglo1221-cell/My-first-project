@@ -1,0 +1,7 @@
+{
+  "engine": "Wan 2.2 14B I2V (Lightning, ZeroGPU)",
+  "prompt": "Slow cinematic push-in. The barber's hands calmly open the straight razor and turn the blade so it catches the warm lamp light; thin steam curls upward from the towel and drifts; subtle handheld camera breathing, shallow focus, film grain.",
+  "seconds": 2.5,
+  "seed": 1221,
+  "start_image": "s01.png"
+}

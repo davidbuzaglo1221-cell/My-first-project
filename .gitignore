@@ -2,3 +2,5 @@ ascend/tsconfig.tsbuildinfo
 ascend/public/remind/
 ascend/.push-state/
 __pycache__/
+studio/projects/*/enhanced/_*/
+studio/projects/*/images/_*/

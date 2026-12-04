@@ -1,0 +1,20 @@
+{
+  "title": "test-razor",
+  "format": "9:16",
+  "look": "cinema",
+  "music": "",
+  "character": {
+    "name": "",
+    "sheet": "refs/character.png",
+    "description": ""
+  },
+  "shots": [
+    {
+      "id": "s01",
+      "image_prompt": "",
+      "motion_prompt": "",
+      "seconds": 4,
+      "seed": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "comfy-mcp": {
+      "command": "/home/user/My-first-project/studio/scripts/comfy-mcp.sh",
+      "env": { "COMFY_BIN": "/home/user/comfy-env/venv/bin/comfy" }
+    }
+  }
+}
