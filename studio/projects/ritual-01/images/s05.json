@@ -1,0 +1,10 @@
+{
+  "prompt": "Silhouette of a man in a dark coat seen from behind stepping out of a barbershop door into warm early morning light, standing tall, shoulders back, city street ahead, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+  "seed": 3105,
+  "size": [
+    720,
+    1280
+  ],
+  "model": "Z-Image-Turbo Q8 GGUF",
+  "steps": 8
+}

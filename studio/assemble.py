@@ -69,7 +69,21 @@ def plan_cuts(total, shots, cues, beats=()):
     return [(bounds[i], bounds[i + 1]) for i in range(len(shots)) if bounds[i + 1] - bounds[i] > 0.3]
 
 
-def render_shot(p, shot, seconds, out):
+LOOKS = {  # same grades as studio.py enhance, so stills and clips match
+    "sepia": "eq=contrast=1.06:saturation=0.55:gamma=0.98,colorbalance=rs=.06:gs=.02:bs=-.06:rm=.05:bm=-.05,curves=all='0/0.03 0.5/0.5 1/0.97'",
+    "cinema": "eq=contrast=1.08:saturation=0.92,colorbalance=rs=-.04:bs=.05:rh=.05:bh=-.04,curves=all='0/0.02 0.25/0.22 0.75/0.78 1/0.98'",
+    "clean": "eq=contrast=1.03:saturation=1.02",
+}
+MOVES = {  # camera move for a still keyframe (zoom expr, x expr, y expr); f = frames
+    "in": ("1+0.08*on/{f}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
+    "out": ("1.08-0.08*on/{f}", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"),
+    "up": ("1.08", "iw/2-(iw/zoom/2)", "(ih-ih/zoom)*(1-on/{f})"),
+    "down": ("1.08", "iw/2-(iw/zoom/2)", "(ih-ih/zoom)*on/{f}"),
+    "left": ("1.08", "(iw-iw/zoom)*(1-on/{f})", "ih/2-(ih/zoom/2)"),
+}
+
+
+def render_shot(p, shot, seconds, out, look=None):
     clip = next((c for c in [p / "enhanced" / f"{shot['id']}.mp4", p / "clips" / f"{shot['id']}.mp4"] if c.exists()), None)
     base = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},format=yuv420p"
     if clip:
@@ -81,8 +95,15 @@ def render_shot(p, shot, seconds, out):
     else:
         img = p / "images" / f"{shot['id']}.png"
         frames = int(round(seconds * FPS))
+        z, x, y = (e.format(f=frames) for e in MOVES[shot.get("move", "in")])
+        fr = shot.get("_frame")
+        if fr:  # punch-in framing: base zoom fr.z centred on (cx, cy), slow push on top
+            z = f"{fr['z']}*(1+0.04*on/{frames})"
+            x = f"max(0,min(iw-iw/zoom,iw*{fr['cx']}-iw/zoom/2))"
+            y = f"max(0,min(ih-ih/zoom,ih*{fr['cy']}-ih/zoom/2))"
+        grade = f"{LOOKS[look]},noise=alls=5:allf=t," if look else ""
         vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
-              f"zoompan=z='1+0.06*on/{frames}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps={FPS},format=yuv420p")
+              f"zoompan=z='{z}':x='{x}':y='{y}':d={frames}:s={W}x{H}:fps={FPS},{grade}format=yuv420p")
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(img), "-vf", vf, "-frames:v", str(frames), "-c:v", "libx264",
              "-crf", "16", "-preset", "medium", str(out)])
 
@@ -99,10 +120,19 @@ def main(project):
     tmp.mkdir(parents=True, exist_ok=True)
     parts = []
     for shot, (a, b) in zip(spec["shots"], cuts):
-        out = tmp / f"{shot['id']}.mp4"
-        render_shot(p, shot, b - a, out)
-        parts.append(out)
-        print(f"[assemble] {shot['id']}: {a:.2f}–{b:.2f}s")
+        frs = shot.get("frames")
+        if not frs:  # one continuous shot
+            segs = [(a, b, None)]
+        else:  # edit inside the shot: cut between framings of the same image on the beat
+            want = [a + (b - a) * k / len(frs) for k in range(1, len(frs))]
+            inner = [min((t for t in beats if a + 0.4 < t < b - 0.4), key=lambda t: abs(t - w), default=w) for w in want]
+            ed = [a] + sorted(set(inner)) + [b]
+            segs = [(ed[k], ed[k + 1], frs[k]) for k in range(len(ed) - 1)]
+        for k, (sa, sb, fr) in enumerate(segs):
+            out = tmp / f"{shot['id']}_{k}.mp4"
+            render_shot(p, dict(shot, _frame=fr), sb - sa, out, spec.get("look"))
+            parts.append(out)
+            print(f"[assemble] {shot['id']}.{k}: {sa:.2f}–{sb:.2f}s")
     lst = tmp / "list.txt"
     lst.write_text("".join(f"file '{x}'\n" for x in parts))
     picture = tmp / "picture.mp4"
