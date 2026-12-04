@@ -8,6 +8,10 @@ shots.json keys used here:
   "music": "audio/music.mp3"            licensed track (credit it); ducked under the voice
   "captions": true                       burn word-timed captions (English/Latin; Hebrew goes through Remotion)
   "shots": [{"id": "s01", "weight": 1}]  order of shots; weight = share of the voice-over length
+  "music_start": 12.0                    where in the track the film starts (seconds)
+  "beats": [..]                          beat times of the track (seconds); with no voice-over, cuts snap to them
+  shot "sfx": [{"file": "sfx/rain.wav", "at": 0.0, "from": 0.0, "dur": 3, "gain": 0.6}]
+                                         real recorded sounds placed relative to the shot start
 
 Rules: each shot is a Wan clip from enhanced/ (or clips/) if it exists, otherwise its keyframe image with a
 slow push-in (Ken Burns). Cut points snap to the nearest word boundary from the Fish Audio timings, so a
@@ -51,14 +55,14 @@ def ensure_voice(p, spec):
     return wav, cues
 
 
-def plan_cuts(total, shots, cues):
+def plan_cuts(total, shots, cues, beats=()):
     weights = [s.get("weight", 1) for s in shots]
     acc, bounds = 0.0, [0.0]
     for w in weights[:-1]:
         acc += total * w / sum(weights)
         bounds.append(acc)
     bounds.append(total)
-    edges = sorted({c["start"] / 1000 for c in cues} | {c["end"] / 1000 for c in cues})
+    edges = sorted({c["start"] / 1000 for c in cues} | {c["end"] / 1000 for c in cues}) or sorted(beats)
     if edges:  # snap inner cuts to the closest word/phrase boundary
         for i in range(1, len(bounds) - 1):
             bounds[i] = min(edges, key=lambda e: abs(e - bounds[i]))
@@ -88,7 +92,9 @@ def main(project):
     spec = json.loads((p / "shots.json").read_text())
     wav, cues = ensure_voice(p, spec)
     total = duration(wav) + 0.6 if wav else sum(s.get("seconds", 3) for s in spec["shots"])
-    cuts = plan_cuts(total, spec["shots"], cues)
+    m0 = float(spec.get("music_start", 0))
+    beats = [b - m0 for b in spec.get("beats", []) if 0 < b - m0 < total]
+    cuts = plan_cuts(total, spec["shots"], cues, beats)
     tmp = p / "final" / "_parts"
     tmp.mkdir(parents=True, exist_ok=True)
     parts = []
@@ -109,20 +115,63 @@ def main(project):
         amap = "[vo]"
     music = spec.get("music")
     if music:
-        inputs += ["-stream_loop", "-1", "-i", str(p / music)]
+        inputs += ["-ss", f"{m0:.3f}", "-stream_loop", "-1", "-i", str(p / music)]
         mi = len([x for x in inputs if x == "-i"]) - 1
-        filters.append(f"[{mi}:a]aresample=48000,volume=0.35[mu]")
+        mv = 0.35 if wav else float(spec.get("music_gain", 0.8))
+        filters.append(f"[{mi}:a]aresample=48000,volume={mv},afade=t=in:d=0.15,"
+                       f"afade=t=out:st={max(total - 1.2, 0):.3f}:d=1.2[mu]")
         if wav:
             filters.append("[vo]asplit=2[vo1][vo2];[mu][vo2]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=400[duck];"
                            "[vo1][duck]amix=inputs=2:duration=first:normalize=0[mix]")
             amap = "[mix]"
         else:
             amap = "[mu]"
+    sfx = []  # real recorded sounds, placed per shot
+    for shot, (a, b) in zip(spec["shots"], cuts):
+        for fx in shot.get("sfx", []):
+            n = len([x for x in inputs if x == "-i"])
+            inputs += ["-i", str(p / fx["file"])]
+            d = float(fx.get("dur", b - a))
+            at = a + float(fx.get("at", 0))
+            filters.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=start={fx.get('from', 0)}:duration={d:.3f},"
+                           f"asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={max(d - 0.3, 0):.3f}:d=0.3,"
+                           f"volume={fx.get('gain', 0.6)},adelay={int(at * 1000)}:all=1[fx{len(sfx)}]")
+            sfx.append(f"[fx{len(sfx)}]")
+    if sfx:
+        base = amap or None
+        ins = ([base] if base else []) + sfx
+        filters.append("".join(ins) + f"amix=inputs={len(ins)}:duration=longest:normalize=0,"
+                       "loudnorm=I=-14:TP=-1.5:LRA=11[fxmix]")
+        amap = "[fxmix]"
     vf = "null"
     if spec.get("captions") and wav and (p / "audio" / "vo.srt").exists():
         style = ("FontName=Inter Display,Bold=1,FontSize=13,PrimaryColour=&H00F0F4F5,OutlineColour=&H80000000,"
                  "BorderStyle=1,Outline=1.2,Shadow=0,Alignment=2,MarginV=62")
         vf = f"subtitles={p / 'audio' / 'vo.srt'}:force_style='{style}'"
+    et = spec.get("end_title")
+    if et:  # short serif title over the last seconds (Hebrew RTL is handled by libass + fribidi)
+        ass = p / "final" / "_parts" / "end_title.ass"
+        st = max(total - float(et.get("seconds", 2.2)), 0)
+        t0, t1 = f"0:00:{st:05.2f}", f"0:00:{total:05.2f}"
+        font = et.get("font", "David Libre")
+        lines = et["lines"]
+        ev = [f"Dialogue: 0,{t0},{t1},Title,,0,0,0,,{{\\fad(500,0)}}{lines[0]}"]
+        if len(lines) > 1:
+            ev.append(f"Dialogue: 0,{t0},{t1},Sub,,0,0,0,,{{\\fad(900,0)}}{lines[1]}")
+        ass.write_text(f"""[Script Info]
+ScriptType: v4.00+
+PlayResX: {W}
+PlayResY: {H}
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,{font},{et.get('size', 96)},&H00DCE9EF,&H00DCE9EF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,0,3,2,60,60,{et.get('margin', 300)},1
+Style: Sub,{font},{int(et.get("size", 96) * 0.5)},&H005CA1C9,&H005CA1C9,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,0,2,2,60,60,{et.get('margin', 300) - 90},1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+""" + "\n".join(ev) + "\n", encoding="utf-8")
+        vf = (vf + "," if vf != "null" else "") + f"subtitles={ass}:fontsdir={ROOT / 'fonts'}"
     filters.append(f"[0:v]{vf}[v]")
     dst = p / "final" / f"{project}.mp4"
     cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(filters), "-map", "[v]"]
