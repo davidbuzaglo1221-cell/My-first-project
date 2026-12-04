@@ -37,3 +37,10 @@ Bold = installed and tested in this studio.
 ## Not chosen
 - Comfy Cloud MCP (`cloud.comfy.org/mcp`): running generations needs an active paid subscription (5 free runs for new users). Host is allowed in the environment; connect only with David's approval.
 - 4x-UltraSharp upscaler: CC BY-NC-SA (non-commercial).
+- Fish Audio local models (checked 04.12.2026 on Hugging Face): `s1-mini` and `fish-speech-1.5` are CC BY-NC-SA 4.0 (non-commercial) and s1-mini lists no Hebrew; `s2-pro` (4.5B) and `drama-3` (36B) list Hebrew but carry a custom research licence and need a GPU. The free cloud model `s3-pro-free` (official API, proxy-injected key) is used instead.
+
+## Voice
+| Use | Engine | Where | Licence / cost |
+|---|---|---|---|
+| English narration, podcast quality | Fish Audio `s3-pro-free` | official API, `studio/voice/fish_voice.py`, ComfyUI node `FishAudioTTS` | free plan; commercial use unclear → paid plan for client work, with approval |
+| Hebrew narration | Fish `s3-pro-free` (Tier 2) or the `global-voice-intelligence` engines | same | David approves the voice by ear first |

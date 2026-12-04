@@ -54,6 +54,14 @@ Measured on 04.12.2026 (cloud container, 4 CPU, no GPU):
 - `--srt` writes SRT + VTT + cues.json with word timings: use them to cut shots on phrases and to drive Remotion captions; mix music under the voice (duck −12 dB) and loudnorm −14 LUFS for social.
 - Hebrew is Tier 2 on S3 Pro: David must approve the Hebrew voice by ear before any Hebrew project (LESSONS 30.11).
 - Commercial use on the free plan is not clearly allowed: client ads need a paid plan, with approval.
+- Inside ComfyUI: node `FishAudioTTS` (repo `studio/comfy_nodes/fish_audio_tts`, symlinked by setup.sh) → `workflows/api/voice_fish_tts.json` (voice → SaveAudio) and `video_with_voice.json` (clip + voice → SaveVideo). Free model only unless `allow_paid`.
+- Local Fish models (s1-mini, s2-pro, drama-3) were checked on 04.12.2026: non-commercial / research licences, s1-mini has no Hebrew, s2-pro (4.5B) and drama-3 (36B) are far too heavy for CPU. Not installed; the free cloud model is the better free option.
+
+## 7. Assemble (voice + shots + music + captions → one film)
+`studio.py assemble <p>` (= `assemble.py`). In shots.json: `voiceover {text, style, lang, voice}`, optional `music` (licensed producer track, credited), `captions: true`, `shots [{id, weight}]`.
+- Generates the voice once (audio/vo.wav + word timings), splits the length by weights, snaps every cut to a word boundary, uses enhanced/ → clips/ → keyframe with a slow push-in, slows short clips down to 0.6x then holds.
+- Voice loudnorm −14 LUFS, music ducked under the voice, captions burned low in the frame (English; Hebrew captions go through Remotion/HyperFrames).
+- Tested 04.12.2026 on test-razor: 1080×1920, 30 fps, 10.9 s, captions in sync.
 
 ## Money rules (hard)
 - Free only: local ComfyUI, ZeroGPU Spaces, open models. `studio.py` refuses workflows with paid partner nodes (`spends_credits`).

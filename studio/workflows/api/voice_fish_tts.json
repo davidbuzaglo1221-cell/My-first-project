@@ -1,0 +1,4 @@
+{
+  "1": {"class_type": "FishAudioTTS", "inputs": {"text": "[warm, relaxed podcast host] TEXT", "model": "s3-pro-free", "speed": 1.0, "sample_rate": 44100, "voice_id": "", "language": "en", "allow_paid": false}},
+  "2": {"class_type": "SaveAudio", "inputs": {"audio": ["1", 0], "filename_prefix": "studio/voice"}}
+}

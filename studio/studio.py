@@ -290,6 +290,8 @@ def main():
     s.add_argument("--w", type=int, default=1080); s.add_argument("--h", type=int, default=1920); s.set_defaults(f=cmd_enhance)
     s = sp.add_parser("produce"); s.add_argument("project"); s.set_defaults(f=cmd_produce)
     s = sp.add_parser("cut"); s.add_argument("project"); s.set_defaults(f=cmd_cut)
+    s = sp.add_parser("assemble", help="sync voice-over, shots, music and captions (assemble.py)")
+    s.add_argument("project"); s.set_defaults(f=lambda a: subprocess.run([sys.executable, str(Path(__file__).parent / "assemble.py"), a.project], check=True))
     a = ap.parse_args()
     a.f(a)
 

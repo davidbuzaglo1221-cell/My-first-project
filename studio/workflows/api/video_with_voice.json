@@ -1,0 +1,7 @@
+{
+  "1": {"class_type": "LoadVideo", "inputs": {"file": "CLIP.mp4"}},
+  "2": {"class_type": "GetVideoComponents", "inputs": {"video": ["1", 0]}},
+  "3": {"class_type": "FishAudioTTS", "inputs": {"text": "[warm, relaxed podcast host] TEXT", "model": "s3-pro-free", "speed": 1.0, "sample_rate": 44100, "voice_id": "", "language": "en", "allow_paid": false}},
+  "4": {"class_type": "CreateVideo", "inputs": {"images": ["2", 0], "fps": ["2", 2], "audio": ["3", 0]}},
+  "5": {"class_type": "SaveVideo", "inputs": {"video": ["4", 0], "filename_prefix": "studio/voiced", "format": "auto", "codec": "auto"}}
+}

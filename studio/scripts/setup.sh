@@ -35,7 +35,10 @@ done
 
 # 3. Free-GPU client (Hugging Face ZeroGPU Spaces)
 [ -x "$E/hfvenv/bin/python" ] || python3 -m venv "$E/hfvenv"
-"$E/hfvenv/bin/pip" -q install gradio_client
+"$E/hfvenv/bin/pip" -q install gradio_client fish-audio-sdk
+# Studio's own ComfyUI node (Fish Audio narration, free model only) — lives in the repo
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+[ -e "$C/custom_nodes/fish_audio_tts" ] || ln -s "$REPO/studio/comfy_nodes/fish_audio_tts" "$C/custom_nodes/fish_audio_tts"
 
 # 4. Models
 get(){ [ -s "$1" ] || { say "download $(basename "$1")"; mkdir -p "$(dirname "$1")"; curl -sSL --retry 4 -o "$1.part" "$2" && mv "$1.part" "$1"; }; }

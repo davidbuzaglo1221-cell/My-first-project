@@ -11,10 +11,21 @@
   "shots": [
     {
       "id": "s01",
-      "image_prompt": "",
-      "motion_prompt": "",
-      "seconds": 4,
-      "seed": 1
+      "weight": 1,
+      "motion_prompt": "slow push-in, razor glides",
+      "seconds": 2.5,
+      "seed": 1221
+    },
+    {
+      "id": "s02",
+      "weight": 1,
+      "note": "still keyframe, Ken Burns"
     }
-  ]
+  ],
+  "voiceover": {
+    "text": "Some men get a haircut. [short pause] Others get a ritual. Hot towel, a straight razor, and one steady hand. [slower, lower] This is the chair where the week ends.",
+    "style": "podcast",
+    "lang": "en"
+  },
+  "captions": true
 }

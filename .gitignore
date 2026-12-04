@@ -4,3 +4,4 @@ ascend/.push-state/
 __pycache__/
 studio/projects/*/enhanced/_*/
 studio/projects/*/images/_*/
+studio/projects/*/final/_parts/
