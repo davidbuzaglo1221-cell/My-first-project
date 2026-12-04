@@ -47,6 +47,14 @@ Measured on 04.12.2026 (cloud container, 4 CPU, no GPU):
 - Contact sheet every 0.5 s; look for melting hands, warped faces, flicker, text artefacts, a frozen first second. Regenerate the shot with a new seed rather than ship a flaw.
 - `ffprobe`: 1080×1920, ≥30 fps, no dropped frames. Then music, sound and Hebrew captions per `fast-video`.
 
+## 6. Voice (Fish Audio, official SDK)
+- `~/comfy-env/hfvenv/bin/python -I studio/voice/fish_voice.py say "<text>" --style podcast|ad|calm|energetic --lang en|he -o projects/<p>/audio/vo.wav --srt projects/<p>/audio/vo.srt`
+- Free model `s3-pro-free` only; `--paid` (s3-pro, drama-3) needs David's approval. Key = network secret for api.fish.audio (proxy-injected).
+- Delivery: `[bracket directions]` inside the text; `--speed 0.5–2`; `--voice <id>` from `voices`; `--clone sample.wav --clone-text "..."` for a one-off clone of David's sample (private, nothing stored).
+- `--srt` writes SRT + VTT + cues.json with word timings: use them to cut shots on phrases and to drive Remotion captions; mix music under the voice (duck −12 dB) and loudnorm −14 LUFS for social.
+- Hebrew is Tier 2 on S3 Pro: David must approve the Hebrew voice by ear before any Hebrew project (LESSONS 30.11).
+- Commercial use on the free plan is not clearly allowed: client ads need a paid plan, with approval.
+
 ## Money rules (hard)
 - Free only: local ComfyUI, ZeroGPU Spaces, open models. `studio.py` refuses workflows with paid partner nodes (`spends_credits`).
 - Comfy Cloud (`cloud.comfy.org/mcp`, needs a paid subscription), muapi, Kling/Veo/Runway nodes, HF Jobs: only after David approves the cost in Hebrew.
