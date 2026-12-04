@@ -61,7 +61,7 @@ fi
 
 # 5. Start ComfyUI (CPU unless an NVIDIA GPU exists) and check it
 if ! curl -s -m 2 http://127.0.0.1:8188/system_stats >/dev/null; then
-  ARGS="--listen 127.0.0.1 --port 8188"; command -v nvidia-smi >/dev/null || ARGS="$ARGS --cpu"
+  ARGS="--listen 127.0.0.1 --port 8188"; command -v nvidia-smi >/dev/null || ARGS="$ARGS --cpu --cache-none"
   nohup "$V/bin/python" "$C/main.py" $ARGS > "$E/comfyui.log" 2>&1 &
   for _ in $(seq 1 60); do curl -s -m 2 http://127.0.0.1:8188/system_stats >/dev/null && break; sleep 3; done
 fi

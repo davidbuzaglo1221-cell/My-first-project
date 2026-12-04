@@ -58,7 +58,7 @@ def ensure_comfy():
     info = mcp(("server_info", {}))[0]
     if not info.get("server", {}).get("running"):
         log("ComfyUI is not running: launching it")
-        mcp(("launch_comfyui", {"extra_args": ["--cpu"]} if not info.get("hardware", {}).get("gpu") else {}))
+        mcp(("launch_comfyui", {"extra_args": ["--cpu", "--cache-none"]} if not info.get("hardware", {}).get("gpu") else {}))
 
 
 def run_workflow(graph: dict, out_dir: Path, timeout=7200):
@@ -209,7 +209,7 @@ def cmd_enhance(a):
     p = project(a.project)
     src = p / "clips" / f"{a.shot}.mp4"
     fps = probe_fps(src)
-    # 1) ComfyUI (via comfy-mcp): AI upscale x2 -> 1080x1920, RIFE x2 frame interpolation, light sharpen
+    # 1) ComfyUI (via comfy-mcp): AI upscale x2 -> 1080x1920, RIFE x2 frame interpolation (before upscaling, to keep RAM low)
     up = mcp(("upload_file", {"paths": [str(src)], "overwrite": True}))[0]
     g = json.loads((WF / "enhance_upscale_rife.json").read_text())
     g["1"]["inputs"]["file"] = src.name
