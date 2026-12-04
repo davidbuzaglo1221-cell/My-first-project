@@ -54,7 +54,7 @@ Measured on 04.12.2026 (cloud container, 4 CPU, no GPU):
 - `--srt` writes SRT + VTT + cues.json with word timings: use them to cut shots on phrases and to drive Remotion captions; mix music under the voice (duck −12 dB) and loudnorm −14 LUFS for social.
 - Hebrew is Tier 2 on S3 Pro: David must approve the Hebrew voice by ear before any Hebrew project (LESSONS 30.11).
 - Commercial use on the free plan is not clearly allowed: client ads need a paid plan, with approval.
-- Inside ComfyUI: node `FishAudioTTS` (repo `studio/comfy_nodes/fish_audio_tts`, symlinked by setup.sh) → `workflows/api/voice_fish_tts.json` (voice → SaveAudio) and `video_with_voice.json` (clip + voice → SaveVideo). Free model only unless `allow_paid`.
+- Inside ComfyUI: node `FishAudioTTS` (repo `studio/comfy_nodes/fish_audio_tts`, symlinked by setup.sh) → `workflows/api/voice_fish_tts.json` (voice → SaveAudio) and `video_with_voice.json` (clip + voice → SaveVideo). Free model only unless `allow_paid`. Tested 04.12.2026 through comfy-mcp: clip + voice → H.264/AAC 1080×1920 in 17 s. The audio is cut to the clip length, so for a whole film use `assemble`. SaveVideo needs `format` and `format.codec` (dynamic combo). Restart ComfyUI with comfy-mcp `stop_comfyui` (not pkill) after adding a node.
 - Local Fish models (s1-mini, s2-pro, drama-3) were checked on 04.12.2026: non-commercial / research licences, s1-mini has no Hebrew, s2-pro (4.5B) and drama-3 (36B) are far too heavy for CPU. Not installed; the free cloud model is the better free option.
 
 ## 7. Assemble (voice + shots + music + captions → one film)
