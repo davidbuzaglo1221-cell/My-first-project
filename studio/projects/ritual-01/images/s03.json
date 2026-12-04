@@ -1,0 +1,10 @@
+{
+  "prompt": "Macro close-up of a straight razor gliding through white shaving lather on the side of a man's neck, seen from behind his shoulder, barber's steady hand, dark background, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+  "seed": 3103,
+  "size": [
+    720,
+    1280
+  ],
+  "model": "Z-Image-Turbo Q8 GGUF",
+  "steps": 8
+}

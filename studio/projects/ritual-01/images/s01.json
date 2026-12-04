@@ -1,0 +1,10 @@
+{
+  "prompt": "Night city street after rain, a tired man in a dark wool coat seen from behind walking toward the warm glowing window of a small classic barbershop with a plain dark unlettered facade, wet asphalt reflections, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+  "seed": 3111,
+  "size": [
+    720,
+    1280
+  ],
+  "model": "Z-Image-Turbo Q8 GGUF",
+  "steps": 8
+}

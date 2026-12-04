@@ -1,0 +1,10 @@
+{
+  "prompt": "Back of a man's head in a barber chair with a fresh sharp skin fade haircut, barber's soft brush sweeping cut hair off his neck, blurred mirror lights behind, editorial film photograph, 35mm lens, warm analog film look, muted sepia tones, deep shadows, single warm practical light, fine grain, shallow depth of field, no text, no logo",
+  "seed": 3104,
+  "size": [
+    720,
+    1280
+  ],
+  "model": "Z-Image-Turbo Q8 GGUF",
+  "steps": 8
+}
