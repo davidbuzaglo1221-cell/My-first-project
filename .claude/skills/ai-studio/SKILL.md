@@ -62,6 +62,10 @@ Measured on 04.12.2026 (cloud container, 4 CPU, no GPU):
 - Generates the voice once (audio/vo.wav + word timings), splits the length by weights, snaps every cut to a word boundary, uses enhanced/ → clips/ → keyframe with a slow push-in, slows short clips down to 0.6x then holds.
 - Voice loudnorm −14 LUFS, music ducked under the voice, captions burned low in the frame (English; Hebrew captions go through Remotion/HyperFrames).
 - Tested 04.12.2026 on test-razor: 1080×1920, 30 fps, 10.9 s, captions in sync.
+- No voice-over: cuts snap to the track's beats (`beats` from librosa, `music_start` puts the drop on a story beat).
+- Per-shot `sfx`: real recordings from FSD50K on Hugging Face (CC0/CC BY only, credits in `sfx/CREDITS.md`); final mix loudnorm −14 LUFS.
+- `end_title`: short Hebrew serif title (fonts in `studio/fonts`, David Libre / Frank Ruhl Libre, OFL), RTL via libass + fribidi.
+- Music source that works from the cloud: Mixkit (`assets.mixkit.co`, Mixkit Stock Music Free License, commercial use allowed); archive.org is blocked by the proxy.
 
 ## Money rules (hard)
 - Free only: local ComfyUI, ZeroGPU Spaces, open models. `studio.py` refuses workflows with paid partner nodes (`spends_credits`).
