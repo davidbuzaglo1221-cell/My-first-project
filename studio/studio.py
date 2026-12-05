@@ -210,7 +210,10 @@ def cmd_enhance(a):
     src = p / "clips" / f"{a.shot}.mp4"
     fps = probe_fps(src)
     # 1) ComfyUI (via comfy-mcp): AI upscale x2 -> 1080x1920, RIFE x2 frame interpolation (before upscaling, to keep RAM low)
+    ensure_comfy()  # upload needs a running server (it failed silently when ComfyUI was down)
     up = mcp(("upload_file", {"paths": [str(src)], "overwrite": True}))[0]
+    if not (Path(os.environ.get("COMFY_INPUT", "/home/user/comfy-env/ComfyUI/input")) / src.name).exists():
+        raise SystemExit(f"upload of {src.name} to ComfyUI failed: {str(up)[:300]}")
     g = json.loads((WF / "enhance_upscale_rife.json").read_text())
     g["1"]["inputs"]["file"] = src.name
     g["5"]["inputs"].update(width=a.w, height=a.h)
