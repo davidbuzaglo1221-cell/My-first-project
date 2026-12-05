@@ -85,7 +85,23 @@ export function App() {
   useMotion(hash)
 
   // Reminders: hand the sender the current list on every open (it changes with each task edit too).
-  useEffect(() => syncReminders(remindersOf(store.get())), [])
+  useEffect(() => {
+    // ...and again after anything changes (a meditation, a chapter, a habit), so check-ins only mention what is still open.
+    let t: ReturnType<typeof setTimeout> | undefined
+    const sync = () => {
+      clearTimeout(t)
+      t = setTimeout(() => syncReminders(remindersOf(store.get())), 2500)
+    }
+    sync()
+    const off = store.subscribe(sync)
+    const vis = () => document.visibilityState === 'visible' && sync()
+    document.addEventListener('visibilitychange', vis)
+    return () => {
+      off()
+      clearTimeout(t)
+      document.removeEventListener('visibilitychange', vis)
+    }
+  }, [])
 
   // New route: start at the top, and move focus for screen readers.
   useEffect(() => {

@@ -33,7 +33,7 @@ export async function enablePush(hours: number[] = [9, 21]): Promise<PushResult>
     const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(key.publicKey) }))
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jerusalem'
     await fetch(RELAY, { method: 'POST', body: JSON.stringify({ sub: sub.toJSON(), hours, tz, v: 1 }) })
-    store.set({ push: { on: true, hours } }, { immediate: true })
+    store.set((x) => ({ push: { on: true, hours, checks: x.push?.checks } }), { immediate: true })
     last = '' // send the reminder list again now that notifications are on
     reg.showNotification('המסע שלי', { body: 'מעולה. מעכשיו אשלח לך כל יום משהו קטן: מצב, שאלה, או רעיון.', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'welcome' })
     return 'on'
