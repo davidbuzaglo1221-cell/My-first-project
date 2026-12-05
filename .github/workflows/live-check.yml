@@ -1,0 +1,39 @@
+# Checks the live site after a deploy: book audio and word timings load, and the player's word-by-word captions and the
+# reader follow the voice (e2e-karaoke, e2e-reader-follow on one book). Results go to the live-check-out branch.
+name: Live check
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/live-check.yml']
+permissions:
+  contents: write
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE: https://davidbuzaglo1221-cell.github.io/My-first-project
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ascend/scripts }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: npm i --no-save --silent playwright && npx playwright install --with-deps chromium >/dev/null
+      - name: Files
+        run: |
+          mkdir -p out
+          for v in hila avri; do
+            curl -s -o /dev/null -w "$v m4a %{http_code} %{content_type} %{size_download}\n" $BASE/audio/$v/psychology-of-money.m4a
+            curl -s $BASE/audio/$v/psychology-of-money.json | python3 -c "import json,sys;t=json.load(sys.stdin)['tracks'];print('$v json tracks',len(t),'all have w:',all('w' in x for x in t.values()))"
+            curl -s -o /dev/null -w "$v sample %{http_code}\n" $BASE/voices/$v.mp3
+          done | tee out/files.txt
+      - run: node ascend/scripts/e2e-karaoke.cjs 2>&1 | tee out/karaoke.txt
+        continue-on-error: true
+      - run: BOOK=psychology-of-money node ascend/scripts/e2e-reader-follow.cjs 2>&1 | tee out/reader.txt
+        continue-on-error: true
+      - name: Publish results
+        run: |
+          cd out && git init -q && git checkout -q -b live-check-out
+          git config user.name "live-check" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Live check (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" live-check-out
