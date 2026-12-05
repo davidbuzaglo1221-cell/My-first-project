@@ -5,7 +5,8 @@ import type { Book } from '../content/types'
 import { load } from '../engine/player'
 import { navigate } from '../lib/router'
 import { addListening, markRead, store, toggleLove, useStore } from '../lib/store'
-import { paragraphStart } from '../engine/player'
+import { narratedParagraphs, paragraphSegments, paragraphStart, usePlayer } from '../engine/player'
+import { toSegments } from '../engine/sentences'
 import { NoteEditor } from './Notebook'
 import { IconHeart, IconPen } from '../ui/Icons'
 import { toast } from '../ui/uiState'
@@ -70,6 +71,64 @@ export function Reader({ id }: { id: string }) {
   const [ratio, setRatio] = useState(0)
   const restored = useRef(false)
   const data = useMemo(() => (b ? bookChapters(b) : undefined), [b])
+  const player = usePlayer()
+  const segLid = data?.chapters[ch]?.lessonId
+  const segMap = useMemo(() => (segLid ? paragraphSegments(segLid) : []), [segLid])
+  // The page follows the voice, unless the reader just scrolled by hand (then it waits 4 s before following again).
+  const handScroll = useRef(0)
+  useEffect(() => {
+    const mark = () => (handScroll.current = Date.now())
+    addEventListener('touchmove', mark, { passive: true })
+    addEventListener('wheel', mark, { passive: true })
+    return () => (removeEventListener('touchmove', mark), removeEventListener('wheel', mark))
+  }, [])
+  // Read-along: when the narration moves on from the chapter on screen to another chapter of this book, turn the page with it.
+  const lastTrack = useRef(player.track?.id)
+  useEffect(() => {
+    const was = lastTrack.current, now = player.track?.id
+    lastTrack.current = now
+    if (!data || !now || now === was || was !== data.chapters[ch]?.lessonId) return
+    const next = data.chapters.findIndex((c) => c.lessonId === now)
+    if (next >= 0 && next !== ch) {
+      setCh(next)
+      store.set((s) => ({ reading: { ...s.reading, [id]: { ch: next, y: 0, last: Date.now() } } }), { immediate: true })
+      scrollTo({ top: 0 })
+    }
+  }, [player.track?.id])
+  // One narrated chapter can span two pages (an intro page, then the chapter): turn to the page that holds the sentence.
+  useEffect(() => {
+    const tid = player.track?.id
+    if (!data || !tid || player.mode !== 'file' || !player.segments.length) return
+    const parasOf = (c: number) => [...data.chapters[c].paragraphs, ...(data.chapters[c].ideas ?? []).map((x) => x.t)]
+    const here = data.chapters[ch]
+    if (here?.lessonId !== tid) return
+    if (sameText(here.paragraphs, narratedParagraphs(tid))) return // the page is the narrated chapter itself
+    if (textAlign(player.segments, parasOf(ch))[player.segment]) return
+    let other = data.chapters.findIndex((c, k) => k !== ch && c.lessonId === tid && !!textAlign(player.segments, parasOf(k))[player.segment])
+    if (other < 0) {
+      // the bottom line and the steps come after the chapter's last sentence: they live on the page holding the end of the text
+      const lastOf = (k: number) => textAlign(player.segments, parasOf(k)).reduce((m, x, g) => (x ? g : m), -1)
+      const pages = data.chapters.map((c, k) => (c.lessonId === tid ? k : -1)).filter((k) => k >= 0)
+      const end = pages.reduce((best, k) => (lastOf(k) > lastOf(best) ? k : best), pages[0])
+      if (end !== ch && lastOf(end) < player.segment) other = end
+    }
+    if (other >= 0) (setCh(other), scrollTo({ top: 0 }))
+  }, [player.segment, player.track?.id, ch])
+  const shownCh = useRef(ch)
+  const jumped = useRef(player.position)
+  useEffect(() => {
+    if (!segLid || player.track?.id !== segLid) return
+    const turned = shownCh.current !== ch
+    shownCh.current = ch
+    const big = turned || Math.abs(player.position - jumped.current) > 3 // a seek or a page turn: follow at once
+    jumped.current = player.position
+    // paused: every change is a jump the reader asked for, so always follow; playing: follow unless they just scrolled by hand
+    if (player.status === 'playing' && !big && Date.now() - handScroll.current < 4000) return
+    // after the page has settled (a new page first scrolls to its top), bring the sentence being said to the middle
+    let f2 = 0
+    const f1 = requestAnimationFrame(() => (f2 = requestAnimationFrame(() => document.querySelector('.reader .rs.is-now')?.scrollIntoView({ block: 'center', behavior: big ? 'auto' : 'smooth' }))))
+    return () => (cancelAnimationFrame(f1), cancelAnimationFrame(f2))
+  }, [player.segment, player.track?.id, segLid, player.status, ch])
 
   // Resume the exact scroll position once, then save progress while reading.
   useEffect(() => {
@@ -119,11 +178,61 @@ export function Reader({ id }: { id: string }) {
     store.set((s) => ({ reading: { ...s.reading, [id]: { ch: n, y: 0, last: Date.now() } } }), { immediate: true })
   }
 
+  // Follow the narration: when this chapter is the one playing, the sentence being said lights up and the page follows it,
+  // also right after seeking forward or back (04.12.2026). Only where the page shows exactly the narrated paragraphs.
+  const lid = chapter.lessonId
+  const playingHere = !!lid && player.track?.id === lid && player.mode === 'file' && player.segments.length > 0
+  const follows = playingHere && segMap.length === chapter.paragraphs.length + (chapter.ideas?.length ?? 0) && sameText(chapter.paragraphs, narratedParagraphs(lid!))
+  // When the page splits the same text into different paragraphs (a full original text), match sentence by sentence.
+  const alignAll = playingHere && !follows ? textAlign(player.segments, [...chapter.paragraphs, ...(chapter.ideas ?? []).map((x) => x.t)]) : undefined
+  const aligned = alignAll?.[player.segment]
+  // in text-matched pages, sentences after the last matched one are the bottom line and the steps
+  const lastMatched = alignAll ? alignAll.reduce((m, x, g) => (x ? g : m), -1) : -1
+  const alignedAfter = alignAll && !aligned && lastMatched >= 0 && player.segment > lastMatched ? player.segment - lastMatched - 1 : -1
+  const allParas = [...chapter.paragraphs, ...(chapter.ideas ?? []).map((x) => x.t)]
+  let nowPara = follows ? segMap.reduce((at, m, k) => (m.first <= player.segment ? k : at), -1) : aligned ? aligned.para : -1
+  let nowSent = follows && nowPara >= 0 ? player.segment - segMap[nowPara].first - segMap[nowPara].skip : aligned ? aligned.sent : -1
+  // Safety net: the page may split a paragraph into sentences differently from the narration (numbers read as words,
+  // quotes). If the sentence we would light is not the one being said, find it by its text instead.
+  if (follows && nowPara >= 0 && nowSent >= 0) {
+    const pageSents = toSegments(allParas[nowPara] ?? '')
+    const lastClosing = nowPara === allParas.length - 1 && nowSent >= pageSents.length
+    const lettersOf = (s: string) => s.replace(/[^\u05d0-\u05ea]/g, '').slice(0, 8)
+    if (!lastClosing && lettersOf(pageSents[nowSent] ?? '') !== lettersOf(player.segments[player.segment] ?? '')) {
+      const fix = textAlign(player.segments, allParas)[player.segment]
+      if (fix) ((nowPara = fix.para), (nowSent = fix.sent))
+    }
+  }
+  // After the last paragraph the narrator says the bottom line ("השורה התחתונה") and the steps: light the brief instead.
+  const pastLast0 = (nowPara === allParas.length - 1 && nowSent >= toSegments(allParas[nowPara] ?? '').length) || alignedAfter >= 0
+  // which of the closing parts is being said: the bottom line, or one of the steps ("ובפועל, ...")
+  const after = alignedAfter >= 0 ? alignedAfter : pastLast0 ? nowSent - toSegments(allParas[nowPara] ?? '').length : -1
+  const takeSegs = chapter.takeaway ? toSegments(`השורה התחתונה: ${chapter.takeaway}`).length : 0
+  let nowStep = -1
+  if (pastLast0 && after >= takeSegs && chapter.steps?.length) {
+    let k = after - takeSegs
+    for (let j = 0; j < chapter.steps.length; j++) {
+      const c = toSegments(j === 0 ? `ובפועל, ${chapter.steps[j]}` : chapter.steps[j]).length
+      if (k < c) { nowStep = j; break }
+      k -= c
+    }
+    if (nowStep < 0) nowStep = chapter.steps.length - 1
+  }
+  const pastLast = pastLast0 && nowStep < 0
+
   const para = (p: string, i: number) => {
     const isLoved = !!chapter.lessonId && loved.some((n) => n.lessonId === chapter.lessonId && n.para === i)
     return (
-      <div key={i} className={`rpara ${sel === i ? 'is-sel' : ''} ${isLoved ? 'is-loved' : ''}`}>
-        <p onClick={() => setSel(sel === i ? null : i)}>{p}</p>
+      <div key={i} data-para={i} className={`rpara ${sel === i ? 'is-sel' : ''} ${isLoved ? 'is-loved' : ''} ${i === nowPara ? 'is-speaking' : ''}`}>
+        <p onClick={() => setSel(sel === i ? null : i)}>
+          {i === nowPara && !pastLast
+            ? toSegments(p).map((s, k) => (
+                <span key={k} className={k === nowSent ? 'rs is-now' : k < nowSent ? 'rs is-said' : 'rs'}>
+                  {s}{' '}
+                </span>
+              ))
+            : p}
+        </p>
         {sel === i && chapter.lessonId && (
           <div className="rpara__bar">
             <button onClick={() => (toast(toggleLove(id, chapter.lessonId!, i, p) ? 'נשמר באהבתי' : 'הוסר מאהבתי'), setSel(null))}>
@@ -174,7 +283,7 @@ export function Reader({ id }: { id: string }) {
           </button>
         )}
         {chapter.takeaway && (
-          <p className="reader__brief">
+          <p className={`reader__brief ${pastLast ? 'rs is-now' : ''}`}>
             <span>בקצרה</span>
             {chapter.takeaway}
           </p>
@@ -189,7 +298,7 @@ export function Reader({ id }: { id: string }) {
             </header>
             {chapter.ideas.map((idea, k) => (
               <div key={k} className="ridea">
-                <h4>
+                <h4 className={chapter.paragraphs.length + k === nowPara && nowSent < 0 ? 'rs is-now' : ''}>
                   <span className="ridea__n">{k + 1}</span>
                   {idea.h}
                 </h4>
@@ -205,7 +314,7 @@ export function Reader({ id }: { id: string }) {
             {chapter.steps?.length ? (
               <ol>
                 {chapter.steps.map((s, i) => (
-                  <li key={i}>{s}</li>
+                  <li key={i} className={i === nowStep ? 'rs is-now' : ''}>{s}</li>
                 ))}
               </ol>
             ) : null}
@@ -274,4 +383,42 @@ export function Reader({ id }: { id: string }) {
       </Sheet>
     </div>
   )
+}
+
+/** Map each narrated sentence to the same sentence on the page (by its letters), in order. Cached per chapter. */
+const alignCache = new Map<string, ({ para: number; sent: number } | undefined)[]>()
+function textAlign(spoken: string[], paras: string[]) {
+  const key = spoken.length + '|' + spoken[0] + '|' + paras[0]
+  const hit = alignCache.get(key)
+  if (hit) return hit
+  const letters = (s: string) => s.replace(/[^\u05d0-\u05ea]/g, '')
+  const page = paras.flatMap((p, para) => toSegments(p).map((s, sent) => ({ para, sent, l: letters(s) })))
+  let from = 0
+  const at: (number | undefined)[] = spoken.map((s) => {
+    const l = letters(s).slice(0, 14)
+    if (l.length < 6) return undefined // too short to recognise on its own ("אז לא."): placed by its neighbours below
+    // the same sentence, or a piece of a longer sentence on the page (stay on it: the next piece may be there too)
+    for (let j = from; j < page.length; j++) {
+      if (page[j].l.startsWith(l) || (page[j].l.length >= 6 && l.startsWith(page[j].l.slice(0, 14)))) return (from = j + 1), j
+      if (page[j].l.includes(l)) return (from = j), j
+    }
+    return undefined
+  })
+  // sentences not recognised (numbers read as words, very short lines) sit between the recognised ones around them
+  const known = at.flatMap((j, g) => (j == null ? [] : [g]))
+  at.forEach((j, g) => {
+    if (j != null) return
+    const gp = [...known].reverse().find((k) => k < g), gn = known.find((k) => k > g)
+    if (gp == null || gn == null) return // before the first or after the last match: not on this page's text
+    const jp = at[gp]!, jn = at[gn]!
+    at[g] = Math.min(jn, jp + Math.max(1, Math.round(((g - gp) * (jn - jp)) / (gn - gp))))
+  })
+  const out = at.map((j) => (j == null ? undefined : { para: page[j].para, sent: page[j].sent }))
+  alignCache.set(key, out)
+  return out
+}
+
+/** The page shows exactly the narrated paragraphs (same count, same first and last paragraph). */
+function sameText(a: string[], b: string[]) {
+  return a.length === b.length && a[0] === b[0] && a[a.length - 1] === b[b.length - 1]
 }

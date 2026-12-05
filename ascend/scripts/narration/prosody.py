@@ -4,7 +4,9 @@ import parselmouth, numpy as np
 from parselmouth.praat import call
 PARAMS = {'maya': dict(k=1.4, shift=1.02, lo=100, hi=450), 'yoav': dict(k=1.4, shift=1.035, lo=70, hi=300),
           # native voices: only a touch more lift, so the Hebrew stays natural
-          'hila': dict(k=1.15, shift=1.0, lo=100, hi=450), 'avri': dict(k=1.15, shift=1.01, lo=70, hi=300)}
+          'hila': dict(k=2.05, shift=1.0, lo=95, hi=470), 'avri': dict(k=1.95, shift=1.0, lo=65, hi=340)}
+# 04.12.2026: more life without lifting the voice (a lift sounded childish to David). Median pitch unchanged (avri 106 Hz,
+# hila 210 Hz); measured on the same chapter against the live site: pitch range avri 10.5->17.1 st, hila 7.0->12.2 st, pace +7%/+13%, ASR 98.6%
 
 def liven(w, sr, voice):
     p = PARAMS[voice]

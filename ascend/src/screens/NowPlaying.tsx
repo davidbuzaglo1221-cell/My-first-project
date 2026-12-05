@@ -1,9 +1,10 @@
+import { wordOnScreen } from '../engine/karaoke'
 import { Scene, calmPhoto } from '../ui/Scene'
 import { streakOf } from '../lib/streak'
 import { CATEGORY_PHOTO } from '../content/topics'
 import { useEffect, useRef, useState } from 'react'
 import { bookById, formatClock, lessonIndex } from '../content'
-import { currentVoice, setNarrator, jumpToSegment, neighbours, nextChapter, previousChapter, seek, setRate, setSleep, skip, toggle, usePlayer, load } from '../engine/player'
+import { captionAt, currentVoice, setNarrator, jumpToSegment, neighbours, nextChapter, previousChapter, seek, setRate, setSleep, skip, toggle, usePlayer, load } from '../engine/player'
 import { navigate } from '../lib/router'
 import { store, toggleSaved, useStore } from '../lib/store'
 import { Backdrop, Cover, bookHue, coverUrl, hasRealCover } from '../ui/Cover'
@@ -31,6 +32,8 @@ export function NowPlaying() {
   useStore((s) => s.narrator)
   const voiceNow = NARRATORS.find((n) => n.id === currentVoice())
   const [scrub, setScrub] = useState<number | null>(null)
+  // While the bar is dragged, the attions and the lit word follow the finger, before the audio jumps there.
+  const live = scrub != null && p.mode === 'file' ? captionAt(scrub) : { segment: p.segment, word: p.word, wordCount: p.wordCount }
   const [drag, setDrag] = useState(0)
   const startY = useRef<number | null>(null)
   const lyricsRef = useRef<HTMLDivElement>(null)
@@ -45,8 +48,9 @@ export function NowPlaying() {
   // Keep the current line in view, like synced lyrics.
   useEffect(() => {
     if (pane !== 'lyrics') return
-    lyricsRef.current?.querySelector('.is-now')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-  }, [p.segment, pane])
+    // Instant while the bar is dragged (the text must keep up with the finger), smooth while listening.
+    lyricsRef.current?.querySelector('.is-now')?.scrollIntoView({ block: 'center', behavior: scrub != null ? 'auto' : 'smooth' })
+  }, [live.segment, pane])
 
   const t = p.track
   const book = t?.bookId ? bookById[t.bookId] : undefined
@@ -143,8 +147,8 @@ export function NowPlaying() {
               <div className="np2__lyrics" ref={lyricsRef}>
                 {p.segments.length ? (
                   p.segments.map((s, i) => (
-                    <button key={i} className={i === p.segment ? 'is-now' : i < p.segment ? 'is-past' : ''} onClick={() => jumpToSegment(i)}>
-                      {s}
+                    <button key={i} className={i === live.segment ? 'is-now' : i < live.segment ? 'is-past' : ''} onClick={() => jumpToSegment(i)}>
+                      {i === live.segment ? <SpokenLine text={s} word={live.word} count={live.wordCount} /> : s}
                     </button>
                   ))
                 ) : (
@@ -194,7 +198,7 @@ export function NowPlaying() {
 
             {pane === 'art' && p.segments.length > 0 && (
               <button className="np2__line" onClick={() => setPane('lyrics')} aria-live="polite">
-                <span key={p.segment}>{p.segments[p.segment]}</span>
+                <span key={live.segment}><SpokenLine text={p.segments[live.segment]} word={live.word} count={live.wordCount} /></span>
               </button>
             )}
 
@@ -376,5 +380,21 @@ function Scrubber({ ratio, duration, label, onScrub, onCommit }: { ratio: number
       </span>
       <span className="scrub__knob" />
     </div>
+  )
+}
+
+/** The sentence being said, word by word: words already spoken are lit, the current word glows (karaoke-style). */
+function SpokenLine({ text, word, count }: { text: string; word: number; count: number }) {
+  const words = text.split(/\s+/).filter(Boolean)
+  if (!count) return <>{text}</>
+  const at = wordOnScreen(word, count, words.length)
+  return (
+    <>
+      {words.map((w, k) => (
+        <span key={k} className={k < at ? 'wd is-said' : k === at ? 'wd is-word' : 'wd'}>
+          {w}{k < words.length - 1 ? ' ' : ''}
+        </span>
+      ))}
+    </>
   )
 }

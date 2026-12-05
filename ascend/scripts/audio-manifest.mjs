@@ -7,7 +7,7 @@ if (existsSync(dir))
     const tracks = {}
     for (const f of readdirSync(`${dir}/${voice}`).filter((f) => f.endsWith('.json'))) {
       const id = f.slice(0, -5)
-      if (!existsSync(`${dir}/${voice}/${id}.mp3`)) continue
+      if (!existsSync(`${dir}/${voice}/${id}.mp3`) && !existsSync(`${dir}/${voice}/${id}.m4a`)) continue
       const m = JSON.parse(readFileSync(`${dir}/${voice}/${f}`, 'utf8'))
       // One file per book: every chapter points into it with its offset.
       if (m.tracks) for (const [tid, t] of Object.entries(m.tracks)) tracks[tid] = { f: id, o: t.o, d: t.d, s: t.s }

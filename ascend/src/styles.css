@@ -6975,3 +6975,21 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .np2__aa-t { font-family: var(--serif); font-size: 19px; line-height: 1; display: inline-flex; align-items: baseline; gap: 1px; }
 .np2__aa-t small { font-size: 12px; }
 .qshare__img { width: min(56%, 210px); }
+
+/* 04.12.2026 — karaoke captions: the current sentence lights up word by word, exactly with the voice
+   (word times come from the voice service's word boundaries, saved beside each book's audio). */
+.np2__lyrics button.is-now .wd, .np2__line .wd { color: rgba(239, 233, 220, 0.42); transition: color 0.18s linear, text-shadow 0.25s; }
+.np2__lyrics button.is-now .wd.is-said, .np2__line .wd.is-said { color: #efe9dc; }
+.np2__lyrics button.is-now .wd.is-word, .np2__line .wd.is-word { color: #fff; text-shadow: 0 0 18px rgba(201, 161, 92, 0.55), 0 0 2px rgba(201, 161, 92, 0.6); }
+@media (prefers-reduced-motion: reduce) { .np2__lyrics button.is-now .wd, .np2__line .wd { transition: none; } }
+
+/* 04.12.2026 — the reader follows the narration: the paragraph being read is marked, its sentence glows, and the
+   page scrolls with the voice (also after seeking forward or back). */
+.rpara.is-speaking p { box-shadow: inset -2px 0 0 rgba(201, 161, 92, 0.75); }
+.rpara.is-speaking .rs { transition: color 0.25s, background 0.25s; border-radius: 4px; }
+.rpara.is-speaking .rs.is-said { opacity: 0.62; }
+.rpara.is-speaking .rs.is-now { background: rgba(201, 161, 92, 0.16); box-shadow: 0 0 0 3px rgba(201, 161, 92, 0.16); }
+.reader--ivory .rpara.is-speaking .rs.is-now { background: rgba(151, 112, 31, 0.16); box-shadow: 0 0 0 3px rgba(151, 112, 31, 0.16); }
+@media (prefers-reduced-motion: reduce) { .rpara.is-speaking .rs { transition: none; } }
+.reader .ridea h4.rs.is-now, .reader .reader__brief.rs.is-now { background: rgba(201, 161, 92, 0.16); box-shadow: 0 0 0 4px rgba(201, 161, 92, 0.16); border-radius: 6px; transition: background 0.25s; }
+.reader .reader__practice li.rs.is-now { background: rgba(201, 161, 92, 0.16); box-shadow: 0 0 0 4px rgba(201, 161, 92, 0.16); border-radius: 6px; }

@@ -1,6 +1,8 @@
 // Exports every narration script (lessons and one-minute summaries) as JSON for the audio renderer.
 import { build } from 'esbuild'
-import { writeFileSync } from 'node:fs'
+import { writeFileSync, mkdirSync } from 'node:fs'
+const TTS = process.env.TTS_DIR || '/home/user/tts'
+mkdirSync(TTS, { recursive: true })
 const out = await build({ entryPoints: ['src/content/index.ts'], bundle: true, format: 'esm', write: false, platform: 'node' })
 const mod = await import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].text).toString('base64'))
 const { toSegments } = await import(
@@ -19,9 +21,9 @@ for (const b of mod.books) {
 const first = ['psychology-of-money', 'atomic-habits', 'how-to-win-friends', 'never-split-the-difference', 'think-and-grow-rich']
 const rank = (id) => { const i = first.findIndex((f) => id.startsWith(f)); return (i === -1 ? 99 : i) * 2 + (id.endsWith('-quick') ? 1 : 0) }
 items.sort((a, b) => rank(a.id) - rank(b.id))
-writeFileSync('/home/user/tts/scripts.json', JSON.stringify(items))
+writeFileSync(`${TTS}/scripts.json`, JSON.stringify(items))
 // One narration file per book: its chapters in order, then the one-minute summary.
 const byId = Object.fromEntries(items.map((x) => [x.id, x]))
 const booksOut = mod.books.map((b) => ({ book: b.id, tracks: [...b.lessons.map((l) => byId[l.id]), byId[`${b.id}-quick`]] }))
-writeFileSync('/home/user/tts/books.json', JSON.stringify(booksOut))
+writeFileSync(`${TTS}/books.json`, JSON.stringify(booksOut))
 console.log(items.length, 'items')

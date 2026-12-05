@@ -41,7 +41,10 @@ const narrationFor = (id: string) => {
   const v = voiceFor(id)
   return v ? byVoice[v][id] : undefined
 }
-const narrationSrc = (id: string) => (id.startsWith('calm:') ? `audio/calm/${id.slice(5)}.mp3` : `audio/${voiceFor(id)}/${narrationFor(id)?.f ?? id}.mp3`)
+/** Books are AAC in MP4 (.m4a): sample-exact seeking in Safari. Long MP3 files made iPhone Safari land seconds away from
+ *  the requested point, so the captions ran ahead of or behind the voice after a drag (04.12.2026). */
+const BOOK_EXT = 'm4a'
+const narrationSrc = (id: string) => (id.startsWith('calm:') ? `audio/calm/${id.slice(5)}.mp3` : `audio/${voiceFor(id)}/${narrationFor(id)?.f ?? id}.${BOOK_EXT}`)
 export const hasNarration = (id: string) => !!narrationFor(id)
 
 export interface Track {
@@ -67,6 +70,10 @@ export interface Snapshot {
   mode: Mode
   segment: number
   segments: string[]
+  /** The word being said inside the current sentence (-1 before its first word or when unknown). */
+  word: number
+  /** How many words the timings know in the current sentence (0 = no word timings). */
+  wordCount: number
   sleepAt?: number
   sleepEndOfTrack?: boolean
   notice?: string
@@ -113,7 +120,7 @@ export function trackFor(id: string): Track | undefined {
 
 /* ---------- state ---------- */
 
-let snap: Snapshot = { status: 'idle', position: 0, duration: 0, rate: store.get().settings.rate, mode: 'voice', segment: 0, segments: [] }
+let snap: Snapshot = { status: 'idle', position: 0, duration: 0, rate: store.get().settings.rate, mode: 'voice', segment: 0, segments: [], word: -1, wordCount: 0 }
 const subs = new Set<() => void>()
 const emit = (patch: Partial<Snapshot>) => {
   snap = { ...snap, ...patch }
@@ -147,6 +154,34 @@ let audio: HTMLAudioElement | undefined
 let keepAlive: HTMLAudioElement | undefined
 let objectUrl: string | undefined
 let fileTimes: number[] = []
+/** Start of every word, per sentence, relative to the sentence start (from the voice service's word boundaries). */
+let fileWords: number[][] = []
+const wordFiles = new Map<string, Promise<Record<string, { w?: number[][] }> | undefined>>()
+/** Word timings live beside each book's audio (audio/<voice>/<book>.json) and load only when that book plays. */
+function loadWords(id: string, src: string) {
+  const url = src.replace(/\.(mp3|m4a)($|\?)/, '.json$2')
+  if (!url.endsWith('.json') || url.startsWith('blob:')) return
+  if (!wordFiles.has(url))
+    wordFiles.set(url, fetch(url).then((r) => (r.ok ? r.json() : undefined)).then((j) => j?.tracks).catch(() => undefined))
+  wordFiles.get(url)!.then((tracks) => {
+    const w = tracks?.[id]?.w
+    if (snap.track?.id !== id || !w || w.length !== fileTimes.length) return
+    fileWords = w
+    const { segment, word, wordCount } = fileWordAt(filePos())
+    emit({ segment, word, wordCount })
+  })
+}
+/** The sentence and the word being said at time t. */
+export const captionAt = (t: number) => fileWordAt(t)
+function fileWordAt(t: number) {
+  const segment = fileSegmentAt(t)
+  const ws = fileWords[segment]
+  if (!ws || !ws.length) return { segment, word: -1, wordCount: 0 }
+  const rel = t - (fileTimes[segment] ?? 0)
+  let word = -1
+  while (word + 1 < ws.length && ws[word + 1] <= rel + 0.04) word++
+  return { segment, word, wordCount: ws.length }
+}
 /** Where the current chapter starts inside its book file, and whether its length comes from the manifest. */
 let base = 0
 let fixedDur = false
@@ -252,8 +287,8 @@ function captionLoop() {
   cancelAnimationFrame(captionRaf)
   const step = () => {
     if (snap.status !== 'playing' || snap.mode !== 'file' || !audio) return
-    const i = fileSegmentAt(filePos())
-    if (i !== snap.segment) emit({ segment: i })
+    const { segment, word, wordCount } = fileWordAt(filePos())
+    if (segment !== snap.segment || word !== snap.word || wordCount !== snap.wordCount) emit({ segment, word, wordCount })
     captionRaf = requestAnimationFrame(step)
   }
   captionRaf = requestAnimationFrame(step)
@@ -273,8 +308,8 @@ function tick() {
       return finish()
     }
     if (fileTimes.length) {
-      const i = fileSegmentAt(position)
-      if (i !== snap.segment) emit({ segment: i })
+      const { segment, word, wordCount } = fileWordAt(position)
+      if (segment !== snap.segment || word !== snap.word) emit({ segment, word, wordCount })
       if (!captionRaf || document.hidden) captionLoop()
     }
   } else {
@@ -349,11 +384,15 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
     const n = narrationFor(id)
     const segments = n && track.script ? (track.kind === 'calm' ? track.script.split('\n') : toSegments(track.script).map(asSpoken)) : []
     fileTimes = n && segments.length === n.s.length ? n.s : []
+    fileWords = []
+    if (fileTimes.length && track.kind !== 'file' && track.kind !== 'calm') loadWords(id, narrationSrc(id))
     emit({
       track,
       mode: 'file',
       segments: fileTimes.length ? segments : [],
       segment: 0,
+      word: -1,
+      wordCount: 0,
       status: 'paused',
       position: from,
       duration: n?.d ?? saved?.dur ?? 0,
@@ -434,7 +473,7 @@ export function seek(t: number, andPlay = snap.status === 'playing') {
   const target = Math.max(0, Math.min(t, snap.duration || 0))
   if (snap.mode === 'file') {
     if (audio) audio.currentTime = base + target
-    emit({ position: target, segment: fileSegmentAt(target), status: andPlay ? 'playing' : snap.status === 'ended' ? 'paused' : snap.status })
+    emit({ position: target, ...fileWordAt(target), status: andPlay ? 'playing' : snap.status === 'ended' ? 'paused' : snap.status })
     if (andPlay && audio?.paused) play()
     persistPosition()
     return
@@ -568,6 +607,25 @@ export function setNarrator(voice: string) {
   const wasPlaying = snap.status === 'playing'
   const n = narrationFor(t.id)
   load(t.id, { autoplay: wasPlaying, from: n ? ratio * n.d : snap.position })
+}
+
+/** For each paragraph the reader shows (text paragraphs, then one per key idea), the narration sentence where it starts
+ *  and how many sentences are spoken before its own text (an idea's heading). The reader uses it to light up and follow
+ *  the sentence being said, also after seeking forward or back. */
+/** The chapter's narrated text paragraphs, to tell whether a page shows exactly that text. */
+export const narratedParagraphs = (id: string) => lessonIndex[id]?.lesson.script.split(/\n+/) ?? []
+export function paragraphSegments(id: string) {
+  const ref = lessonIndex[id]
+  if (!ref) return []
+  const out: { first: number; skip: number }[] = []
+  let seg = 0
+  for (const p of ref.lesson.script.split(/\n+/)) (out.push({ first: seg, skip: 0 }), (seg += toSegments(p).length))
+  for (const idea of ref.lesson.ideas ?? []) {
+    const head = toSegments(`${idea.h}.`).length
+    out.push({ first: seg, skip: head })
+    seg += head + toSegments(idea.t).length
+  }
+  return out
 }
 
 /** Where a paragraph of a chapter begins in its narration, in seconds (0 when unknown). */

@@ -1,30 +1,48 @@
+# Records every narration sentence with Microsoft's Hebrew voices (Hila, Avri) across parallel runners, with word timings,
+# and pushes the sentence cache to the edge-cache-v2 branch. The books are then assembled from that cache
+# (render_edge.py build). Runs here because the voice service is reachable from GitHub's runners.
 name: Edge narration
 on:
   workflow_dispatch:
-    inputs:
-      shards:
-        description: number of shards per voice
-        default: '12'
+permissions:
+  contents: write
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:
-        voice: [hila, avri]
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: ascend
+        with: { sparse-checkout: ascend }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
       - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: pip install -q edge-tts==7.3.1
-      - run: python ascend/scripts/narration/edge_shard.py ${{ matrix.voice }} ${{ matrix.shard }} 12
+        with: { python-version: '3.12' }
+      - run: pip install -q edge-tts==7.3.1 praat-parselmouth numpy certifi
+      - run: cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+      - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts CONC=8 PART=${{ matrix.shard }} PARTS=16 python render_edge.py synth | tee $RUNNER_TEMP/log.txt
+      - run: "! grep -q FAILED $RUNNER_TEMP/log.txt"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: edge-${{ matrix.voice }}-${{ matrix.shard }}
-          path: out
+          name: edge-${{ matrix.shard }}
+          path: ${{ runner.temp }}/tts/edge_cache_v2
           retention-days: 3
+  collect:
+    needs: record
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art, merge-multiple: true }
+      - name: Push the sentences to the edge-cache-v2 branch
+        run: |
+          mkdir repo && cd repo && git init -q && git checkout -q -b edge-cache-v2
+          mv ../art/hila ../art/avri .
+          echo "hila: $(ls hila | wc -l)  avri: $(ls avri | wc -l)"
+          git config user.name "edge-collect" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Edge narration sentences (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" edge-cache-v2
