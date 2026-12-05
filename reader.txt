@@ -1,0 +1,9 @@
+PASS psychology-of-money-1: the lit sentence is the one being said and is on screen at every jump (14/14)
+PASS psychology-of-money-2: the lit sentence is the one being said and is on screen at every jump (13/13)
+PASS psychology-of-money-3: the lit sentence is the one being said and is on screen at every jump (13/13)
+PASS psychology-of-money-5: the lit sentence is the one being said and is on screen at every jump (13/13)
+PASS psychology-of-money-6: the lit sentence is the one being said and is on screen at every jump (12/12)
+PASS psychology-of-money-7: the lit sentence is the one being said and is on screen at every jump (14/14)
+PASS psychology-of-money-8: the lit sentence is the one being said and is on screen at every jump (13/13)
+PASS no page errors
+ALL PASS

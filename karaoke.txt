@@ -1,0 +1,18 @@
+PASS playing: word times exist for this chapter
+PASS playing: the lit sentence is the one being said and is on screen (18 = 18)
+PASS playing: the lit word matches the voice (5 ≈ 5)
+PASS back 15 s: word times exist for this chapter
+PASS back 15 s: the lit sentence is the one being said and is on screen (15 = 15)
+PASS back 15 s: the lit word matches the voice (2 ≈ 2)
+PASS forward 15 s: word times exist for this chapter
+PASS forward 15 s: the lit sentence is the one being said and is on screen (18 = 18)
+PASS forward 15 s: the lit word matches the voice (6 ≈ 6)
+PASS seek to 0:30: word times exist for this chapter
+PASS seek to 0:30: the lit sentence is the one being said and is on screen (9 = 9)
+PASS seek to 0:30: the lit word matches the voice (1 ≈ 1)
+PASS dragging back: the captions move back with the finger at every step (6/6)
+PASS after release: word times exist for this chapter
+PASS after release: the lit sentence is the one being said and is on screen (3 = 3)
+PASS after release: the lit word matches the voice (4 ≈ 4)
+PASS no page errors
+ALL PASS
