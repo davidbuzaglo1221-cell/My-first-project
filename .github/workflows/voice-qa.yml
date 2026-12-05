@@ -1,0 +1,38 @@
+# Hebrew ASR check of the book narration (ivrit-ai Whisper): word match and word-timing offset for chosen chapters in
+# both voices. Results go to the voice-qa-out branch. Runs here because the model host is reachable from GitHub's runners.
+name: Voice QA
+on:
+  workflow_dispatch:
+    inputs:
+      chapters: { description: 'chapter ids, space separated', default: 'psychology-of-money-1' }
+  push:
+    paths: ['.github/workflows/voice-qa.yml']
+permissions:
+  contents: write
+jobs:
+  asr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ascend }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q faster-whisper numpy
+      - run: cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+      - name: Transcribe and compare
+        run: |
+          mkdir -p $RUNNER_TEMP/out
+          for v in hila avri; do
+            python ascend/scripts/narration/qa_words.py ascend/public/audio/$v $RUNNER_TEMP/tts/books.json ${{ inputs.chapters || 'psychology-of-money-1' }} \
+              | sed "s/^{/{\"voice\": \"$v\", /" | tee -a $RUNNER_TEMP/out/qa.jsonl
+          done
+      - name: Publish results
+        run: |
+          cd $RUNNER_TEMP/out && git init -q && git checkout -q -b voice-qa-out
+          git config user.name "voice-qa" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Voice QA (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" voice-qa-out
