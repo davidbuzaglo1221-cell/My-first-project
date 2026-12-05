@@ -30,6 +30,7 @@ David gives the idea. You plan, generate, improve and deliver. He approves direc
 Measured on 04.12.2026 (cloud container, 4 CPU, no GPU):
 - Keyframe 720×1280 on CPU: ~23 min (8 steps × ~170 s). Always run `studio.py` with Bash `run_in_background` and a long timeout; the foreground limit is 10 min. If a client call dies, the ComfyUI job keeps running: read `/history` and `fetch_outputs` by prompt_id.
 - Wan 2.2 on ZeroGPU: a 2.5 s clip at 4 steps fits ~50 s of GPU. Daily quota is ~5 min for a free account (2 min anonymous), so plan 2–4 short clips a day; the error message says when it resets. More quota = HF PRO (paid) — only with David's approval.
+- 05.12.2026: after one ~50 s run the Space answered "exceeded your ZeroGPU runs limit. Authenticate with a Hugging Face token" for the rest of the day, so the injected token may not be recognised (it may be the anonymous IP quota that is being used). The Hugging Face MCP `dynamic_space invoke` is disabled (gradio=none). Plan one moving shot per day until this is solved, and finish the rest as graded stills with beat-synced punch-in cuts (`frames` in shots.json).
 - The HF token lives on the environment as a network secret for the Space host and is injected into the `Authorization` header. Send `headers={"Authorization": "Bearer placeholder"}`; never `token=` (gradio_client moves it to `x-hf-authorization`, which the proxy does not fill). New Space hosts need the host allowed and a credential of their own.
 
 ## 3. Character consistency
