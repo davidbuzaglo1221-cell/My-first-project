@@ -31,6 +31,7 @@ for cid in ids:
         matched += n
         for k in range(n):
             if when[a + k] is not None: offs.append(abs(hyp[b + k][1] - when[a + k]))
+    diff = [(' '.join(ref[i1:i2]), ' '.join(h[0] for h in hyp[j1:j2])) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != 'equal']
     print(json.dumps({'id': cid, 'words': len(ref), 'match': round(matched / len(ref), 4), 'timed': len(offs),
                       'median_off': round(float(np.median(offs)), 3) if offs else None,
-                      'p90_off': round(float(np.percentile(offs, 90)), 3) if offs else None}), flush=True)
+                      'p90_off': round(float(np.percentile(offs, 90)), 3) if offs else None, 'diff': diff}, ensure_ascii=False), flush=True)
