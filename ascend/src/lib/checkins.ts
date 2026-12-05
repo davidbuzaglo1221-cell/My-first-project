@@ -1,0 +1,99 @@
+/**
+ * Check-ins during the day: the app looks at what you already did today and what is still open, and tells you.
+ * Statements, not questions. Built on the device from your own data, then handed to the sender as reminders
+ * (encrypted), so a notification at 13:00 says exactly what was done and what was not when you last used the app.
+ * Every change in the app sends the list again, so a thing you finished stops being reminded.
+ */
+import { addDays, dayKey } from './dates'
+import { todayChecks } from './daily'
+import type { Reminder } from './push'
+import type { AppState } from './store'
+
+export const MIDDAY = [13, 0] as const
+export const AFTERNOON = [17, 30] as const
+
+export interface DayStatus {
+  done: string[]
+  left: { kind: 'meditation' | 'chapter' | 'text' | 'task' | 'habit'; label: string }[]
+}
+
+/** What was done today and what is still open, from the user's own data only. */
+export function dayStatus(s: AppState, now = Date.now()): DayStatus {
+  const d = new Date(now)
+  const day = dayKey(d)
+  const m = s.mastery ?? {}
+  const checks = todayChecks(s, d)
+  const done: string[] = []
+  const left: DayStatus['left'] = []
+  const meditated = !!m.days?.[day]?.meditated || checks.practice
+  ;(meditated ? done.push('מדיטציה') : left.push({ kind: 'meditation', label: 'מדיטציה' }))
+  ;(checks.chapter ? done.push('פרק') : left.push({ kind: 'chapter', label: 'פרק של היום' }))
+  if (m.texts?.morning) (m.texts.read?.[day]?.m ? done.push('טקסט הבוקר') : left.push({ kind: 'text', label: 'טקסט הבוקר' }))
+  for (const t of m.tasks ?? []) {
+    if (t.day !== day || t.kind !== 'task') continue
+    t.done ? done.push(t.text) : left.push({ kind: 'task', label: t.text })
+  }
+  for (const h of s.habits ?? []) {
+    if (h.archived) continue
+    h.checks.includes(day) ? done.push(h.text) : left.push({ kind: 'habit', label: h.text })
+  }
+  return { done, left }
+}
+
+const list = (xs: string[], n = 3) => xs.slice(0, n).join(', ') + (xs.length > n ? ` ועוד ${xs.length - n}` : '')
+const at = (day: string, [h, mi]: readonly [number, number]) => {
+  const [y, mo, d] = day.split('-').map(Number)
+  return new Date(y, mo - 1, d, h, mi).getTime()
+}
+
+/** The midday status line: what is done, what is not yet. */
+export function middayText(st: DayStatus): { title: string; text: string } {
+  if (!st.left.length) return { title: 'צהריים. הכל בוצע', text: `סגרת כבר: ${list(st.done)}. נשאר רק לשמור על הקצב.` }
+  if (!st.done.length) return { title: 'צהריים. היום עוד לא התחיל', text: `עוד לא עשית כלום מהיום: ${list(st.left.map((x) => x.label))}. חמש דקות עכשיו, ואתה בתנועה.` }
+  return { title: 'צהריים. בדיקת מצב', text: `בוצע: ${list(st.done, 2)}. עוד לא: ${list(st.left.map((x) => x.label))}.` }
+}
+
+/** The afternoon nudge: the one thing still open, said plainly, with a way to do it now. */
+export function afternoonText(st: DayStatus): { title: string; text: string } | undefined {
+  const x = st.left[0]
+  if (!x) return undefined
+  const more = st.left.length > 1 ? ` ויש עוד ${st.left.length - 1} פתוחים.` : ''
+  const lines: Record<DayStatus['left'][number]['kind'], string> = {
+    meditation: 'עוד לא עשית מדיטציה היום. חמש דקות עכשיו מחזירות את הראש למקום.',
+    chapter: 'עוד לא שמעת פרק היום. פרק אחד בדרך, ואתה סוגר את זה.',
+    text: 'עוד לא קראת את טקסט הבוקר שלך. דקה אחת בקול, גם עכשיו זה נחשב.',
+    task: `המשימה "${x.label}" עדיין פתוחה. זה הזמן לסגור אותה.`,
+    habit: `עוד לא סימנת היום: ${x.label}.`,
+  }
+  return { title: 'נשארו כמה שעות ליום', text: lines[x.kind] + more }
+}
+
+const routeOf = (k?: DayStatus['left'][number]['kind']) => (k === 'chapter' ? '#/library' : k === 'meditation' ? '#/morning' : '#/mastery/day')
+
+/**
+ * Today's two check-ins from the current state, and a midday check-in for the next two days in case the app is
+ * not opened (it is replaced the moment it is, since every open sends the list again).
+ */
+export function checkinReminders(s: AppState, now = Date.now()): Reminder[] {
+  if (s.push?.checks === false) return []
+  const today = dayKey(new Date(now))
+  const st = dayStatus(s, now)
+  const out: Reminder[] = []
+  const mid = at(today, MIDDAY)
+  if (mid > now) out.push({ id: `mid-${today}`, at: mid, url: routeOf(st.left[0]?.kind), ...middayText(st) })
+  const aft = at(today, AFTERNOON)
+  const a = afternoonText(st)
+  if (a && aft > now) out.push({ id: `aft-${today}`, at: aft, url: routeOf(st.left[0]?.kind), ...a })
+  for (const n of [1, 2]) {
+    const day = dayKey(addDays(new Date(now), n))
+    const tasks = (s.mastery?.tasks ?? []).filter((t) => t.day === day && t.kind === 'task' && !t.done).length
+    out.push({
+      id: `mid-${day}`,
+      at: at(day, MIDDAY),
+      url: '#/mastery/day',
+      title: 'צהריים. עוד לא פתחת היום',
+      text: `מדיטציה ופרק של היום מחכים לך${tasks ? `, ויש לך ${tasks === 1 ? 'משימה אחת' : `${tasks} משימות`} להיום` : ''}. דקה אחת, וזה מתחיל.`,
+    })
+  }
+  return out
+}

@@ -119,6 +119,7 @@ export function PushSheet({ open, onClose }: { open: boolean; onClose: () => voi
   const cur = useStore((x) => x.push)
   const [am, setAm] = useState(cur?.hours[0] ?? 9)
   const [pm, setPm] = useState(cur?.hours[1] ?? 21)
+  const checks = cur?.checks !== false
   const [state, setState] = useState<'idle' | 'busy' | 'install' | 'denied' | 'error' | 'unsupported'>('idle')
   const needInstall = isIOS() && !isStandalone()
   const go = async () => {
@@ -134,7 +135,7 @@ export function PushSheet({ open, onClose }: { open: boolean; onClose: () => voi
   return (
     <Sheet open={open} onClose={onClose} label="התראות">
       <h3 className="sheet__title">האפליקציה תפנה אליך</h3>
-      <p className="sheet__lead">פעמיים ביום, בלי שתצטרך לזכור: בבוקר מצב מהחיים או תרגול, ובערב שאלה קטנה על איך אתה מרגיש. כל יום משהו אחר.</p>
+      <p className="sheet__lead">בבוקר הטקסט והמשימות של היום. בצהריים ואחר הצהריים בדיקת מצב: מה כבר עשית ומה עוד פתוח. בערב סוגרים את היום.</p>
       {needInstall || state === 'install' ? (
         <ol className="install">
           <li>פותחים את הקישור בספארי</li>
@@ -157,6 +158,14 @@ export function PushSheet({ open, onClose }: { open: boolean; onClose: () => voi
             {EVENING.map((h) => (
               <button key={h} role="radio" aria-checked={pm === h} className={`chip ${pm === h ? 'is-on' : ''}`} onClick={() => setPm(h)}>
                 {hour(h)}
+              </button>
+            ))}
+          </div>
+          <span className="sheet__label">בדיקות במהלך היום</span>
+          <div className="chips chips--wrap" role="radiogroup" aria-label="בדיקות במהלך היום">
+            {[true, false].map((v) => (
+              <button key={String(v)} role="radio" aria-checked={checks === v} className={`chip ${checks === v ? 'is-on' : ''}`} onClick={() => store.set((x) => ({ push: { on: x.push?.on ?? false, hours: x.push?.hours ?? [am, pm], checks: v } }), { immediate: true })}>
+                {v ? '13:00 ו־17:30' : 'בלי'}
               </button>
             ))}
           </div>

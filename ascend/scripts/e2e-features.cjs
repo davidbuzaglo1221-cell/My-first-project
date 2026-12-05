@@ -95,7 +95,7 @@ const ok = (c, m) => console.log((c ? 'PASS ' : 'FAIL ') + m)
   ok((await p.locator('.ck__entry').count()) === 1, 'check-in shows in history')
   await p.goto('http://localhost:4173/#/mastery/day'); await p.waitForTimeout(600)
   await p.click('.tpush'); await p.waitForTimeout(500)
-  ok(await p.locator('.sheet button:has-text("הפעל התראות")').isVisible() && (await p.locator('.sheet .chip').count()) === 8, 'notification sheet: morning and evening hours')
+  ok(await p.locator('.sheet button:has-text("הפעל התראות")').isVisible() && (await p.locator('.sheet .chip').count()) === 10 && (await p.locator('.sheet [aria-label="בדיקות במהלך היום"] .chip').count()) === 2, 'notification sheet: morning and evening hours, and the daytime check-ins')
   // tab bar: five flat destinations, colour is the only state; no decorative orb, light or badge
   await p.keyboard.press('Escape'); await p.waitForTimeout(600)
   const tabs = await p.locator('.tabbar .tab > span:last-child').allInnerTexts()

@@ -140,7 +140,7 @@ export interface AppState {
   /** "What would you do?": the choice made for each situation. */
   situations?: Record<string, number>
   /** Notifications: whether this device subscribed, and the morning/evening hours chosen. */
-  push?: { on: boolean; hours: number[] }
+  push?: { on: boolean; hours: number[]; checks?: boolean }
   coach?: CoachState
   /** Self-mastery: the day, tasks, sleep, routines, scroll pauses, the discipline ladder. (Urges live in the encrypted vault, not here.) */
   mastery?: Mastery

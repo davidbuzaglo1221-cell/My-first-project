@@ -6,6 +6,7 @@ import { streakOf } from './streak'
 import { addDays, dayKey } from './dates'
 import { store, uid, type AppState } from './store'
 import { syncReminders, type Reminder } from './push'
+import { checkinReminders } from './checkins'
 
 /* ---------- types ---------- */
 export interface Task {
@@ -73,7 +74,7 @@ export function remindersOf(s: AppState, now = Date.now()): Reminder[] {
   const sAt = new Date(now)
   sAt.setHours(20, 30, 0, 0)
   const keep = st.count > 0 && !st.todayDone && sAt.getTime() > now ? [{ id: `streak-${today}`, at: sAt.getTime(), title: 'הרצף שלך מחכה', url: '#/mastery/day', text: `${st.count} ימים ברצף. דקה אחת היום וזה נשמר.` }] : []
-  return [...summary, ...keep, ...taskReminders(s, now)].sort((a, b) => a.at - b.at)
+  return [...checkinReminders(s, now), ...summary, ...keep, ...taskReminders(s, now)].sort((a, b) => a.at - b.at)
 }
 function taskReminders(s: AppState, now: number): Reminder[] {
   return (mastery(s).tasks ?? [])
