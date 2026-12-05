@@ -1,0 +1,7 @@
+{
+  "engine": "Wan 2.2 14B I2V (Lightning, ZeroGPU)",
+  "prompt": "hands lift the towel, thick steam rises and curls through the light beam, slow push-in",
+  "seconds": 2.5,
+  "seed": 7,
+  "start_image": "s02.png"
+}

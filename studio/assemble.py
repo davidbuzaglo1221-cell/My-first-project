@@ -120,7 +120,8 @@ def main(project):
     tmp.mkdir(parents=True, exist_ok=True)
     parts = []
     for shot, (a, b) in zip(spec["shots"], cuts):
-        frs = shot.get("frames")
+        has_clip = any((p / d / f"{shot['id']}.mp4").exists() for d in ("enhanced", "clips"))
+        frs = None if has_clip else shot.get("frames")  # a moving clip plays through; framings are for stills
         if not frs:  # one continuous shot
             segs = [(a, b, None)]
         else:  # edit inside the shot: cut between framings of the same image on the beat
