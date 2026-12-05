@@ -21,6 +21,11 @@
 
 **הערות התקנה:** agent-browser ו-HyperFrames צריכים `AGENT_BROWSER_EXECUTABLE_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`. ל-animate: Playwright באותה גרסה כמו הסביבה (1.63.0). אתרים חדשים צריכים אישור ברשימת הרשת של הסביבה.
 
+## מאגרים שהותקנו במלואם (05.12.2026)
+- **מחקר בינה מלאכותית** — `Orchestra-Research/AI-Research-SKILLs` (רישיון MIT, גרסה 773a529): 98 סקילים לאימון, כוונון, הערכה, הפעלה ושיפור של מודלים, סוכנים, חיפוש במסמכים (RAG), כתיבת מאמרים ומחקר אוטונומי (`autoresearch` הוא המתזמר). רובם צריכים מעבד גרפי, שאין בסביבה; שימושיים לתכנון, לקוד ולהרצה בשרתים חיצוניים. תיקייה לכל סקיל לפי השם שלו.
+- **שיווק** — `coreyhaines31/marketingskills` (רישיון MIT, גרסה 7f27586): כל 53 הסקילים. 20 שכבר היו מותקנים עודכנו לגרסה האחרונה (4 מהם השתנו), ו-33 חדשים: ab-testing, ads, analytics, aso, attribution, churn-prevention, co-marketing, community-marketing, competitor-profiling, conversion-tracking, copy-editing, directory-submissions, events, free-tools, image, influencer-marketing, link-building, marketing-council, marketing-loops, onboarding, paywalls, popups, product-marketing, programmatic-seo, prospecting, public-relations, referrals, reverse-engineer-marketing, revops, schema, signup, site-architecture, sms.
+- רישיונות: `.claude/skills/_licenses/`. נסרקו לפני ההתקנה: מסמכים והפניות בלבד, בלי סקריפטים שרצים לבד.
+
 ## סקילים של הבית (נכתבו כאן)
 | סקיל | תפקיד |
 |---|---|
