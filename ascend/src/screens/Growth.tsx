@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { booksByCategory, categories, categoryById, estimateSeconds, formatMinutes, lessonIndex } from '../content'
+import { categories, categoryById, estimateSeconds, formatMinutes, lessonIndex } from '../content'
 import type { CategoryId } from '../content/types'
 import { dayKey, lastNDays } from '../lib/dates'
-import { growthIndex, pathProgress, resolvePath } from '../lib/insights'
+import { areaStats, growthIndex, pathProgress, resolvePath } from '../lib/insights'
 import { HABIT_DAYS, habitStrength } from '../lib/learn'
 import { navigate } from '../lib/router'
 import { addHabit, archiveHabit, store, toggleHabitToday, useStore } from '../lib/store'
@@ -54,7 +54,7 @@ export function Growth() {
   const [newHabit, setNewHabit] = useState('')
   const areas = categories.map((c) => ({ id: c.id, score: growthIndex(s, c.id) }))
   const now = categories.map((c) => growthIndex(s, c.id))
-  const base = categories.map((c) => (s.initialAssessment[c.id] ?? s.assessment[c.id] ?? 3) * 14)
+  const base = categories.map((c) => (s.assessment[c.id] ?? 0) * 20)
   const path = resolvePath(s, 'personal')
   const pp = pathProgress(s, path)
   const habits = s.habits.filter((h) => !h.archived)
@@ -69,7 +69,7 @@ export function Growth() {
         <div className="photohero__text">
           <span className="photohero__kicker">הצמיחה</span>
           <h1>הצמיחה שלך</h1>
-          <p>לא כמה שמעת, אלא מה השתנה: מה למדת, מה תרגלת ומה הפך להרגל.</p>
+          <p>מה למדת, מה יישמת ומה הפך להרגל. רק מה שבאמת עשית.</p>
         </div>
       </header>
 
@@ -77,9 +77,9 @@ export function Growth() {
         <Radar now={now} base={base} />
         <div className="radarbox__legend">
           <span className="lg lg--now">היום</span>
-          <span className="lg lg--base">נקודת ההתחלה</span>
+          <span className="lg lg--base">איך דירגת את עצמך</span>
           <span className="radarbox__avg">
-            מדד ממוצע <strong>{avg}</strong>
+            שמעת ויישמת <strong>{avg}%</strong>
           </span>
         </div>
         <button className="link" onClick={() => setAssess(true)}>
@@ -88,7 +88,7 @@ export function Growth() {
       </section>
 
       <section className="block">
-        <SectionHead title="כל התחומים" sub="המדד שלך בכל תחום. אתה בוחר מה ללמוד" />
+        <SectionHead title="כל התחומים" sub="כמה מהפרקים שמעת ויישמת בכל תחום. מספרים אמיתיים בלבד" />
         <ul className="focus">
           {areas.map((a) => {
             const c = categoryById[a.id]
@@ -98,7 +98,7 @@ export function Growth() {
                   <span className="focus__score">{a.score}</span>
                   <span className="focus__body">
                     <strong>{c.name}</strong>
-                    <span>{booksByCategory(a.id).length} ספרים</span>
+                    <span>{(() => { const x = areaStats(s, a.id); return `שמעת ${x.learned} מתוך ${x.total} · יישמת ${x.applied}` })()}</span>
                   </span>
                 </button>
               </li>

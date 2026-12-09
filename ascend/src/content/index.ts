@@ -1,5 +1,5 @@
 import type { Book, CategoryId, LearningPath, Lesson } from './types'
-import { categories, categoryById } from './categories'
+import { categories as allCategories, categoryById } from './categories'
 import { moneyBooks } from './books/money'
 import { persuasionBooks } from './books/persuasion'
 import { psychologyBooks } from './books/psychology'
@@ -17,8 +17,7 @@ import { practice } from './practice'
 import { deeper } from './deeper'
 import { chapterIdeas } from './ideas'
 
-export { categories, categoryById }
-const order = categories.map((c) => c.id)
+const order = allCategories.map((c) => c.id)
 export type * from './types'
 
 const raw: Book[] = [
@@ -39,14 +38,28 @@ const raw: Book[] = [
 const REMOVED = new Set(['difficult-conversations', 'getting-to-yes', 'power-of-habit', 'eat-that-frog', 'predictably-irrational', 'magic-of-thinking-big', 'obstacle-is-the-way', 'leaders-eat-last', 'millionaire-next-door', 'simple-path-to-wealth'])
 
 /** Every book with a complete text gets one lesson per chapter: the whole book, only what matters. */
-export const books: Book[] = raw
+export const allBooks: Book[] = raw
+  // a relationships book, not a dating manual: it lives with communication
+  .map((b) => (b.id === 'attached' ? { ...b, category: 'communication' as CategoryId } : b))
   .filter((b) => !REMOVED.has(b.id))
   .map((b) => (completeBooks[b.id] ? { ...b, lessons: parseBook(b.id, completeBooks[b.id]), complete: true } : b))
   .map((b) => ({ ...b, lessons: b.lessons.map((l) => ({ ...l, script: deeper[l.id] ? `${l.script}\n${deeper[l.id]}` : l.script, steps: practice[l.id] ?? l.steps, ideas: chapterIdeas[l.id] })) }))
   .filter((b) => b.lessons.length > 0)
   .sort((a, b) => order.indexOf(a.category) - order.indexOf(b.category))
 
-export const bookById: Record<string, Book> = Object.fromEntries(books.map((b) => [b.id, b]))
+/**
+ * The main shelf: books that build the person (discipline, habits, mind, character, relationships, money sense).
+ * The rest stay readable on a separate shelf ("מדף נוסף"), with their progress, but out of the daily path:
+ * manipulation tactics, startup and investing manuals, team management.
+ */
+export const EXTRA_SHELF = new Set(['art-of-seduction', '48-laws-of-power', 'like-switch', 'models', 'art-of-war', 'intelligent-investor', 'think-and-grow-rich', 'lean-startup', 'zero-to-one', 'e-myth-revisited', 'good-to-great', 'hard-thing-about-hard-things', 'four-hour-workweek', 'blue-ocean-strategy', 'five-dysfunctions', '21-laws-of-leadership', 'awaken-the-giant'])
+export const books: Book[] = allBooks.filter((b) => !EXTRA_SHELF.has(b.id))
+export const extraBooks: Book[] = allBooks.filter((b) => EXTRA_SHELF.has(b.id))
+/** Only areas that still have books on the main shelf. */
+export const categories = allCategories.filter((c) => books.some((b) => b.category === c.id))
+export { categoryById }
+
+export const bookById: Record<string, Book> = Object.fromEntries(allBooks.map((b) => [b.id, b]))
 
 export interface LessonRef {
   lesson: Lesson
@@ -55,11 +68,15 @@ export interface LessonRef {
 }
 
 export const lessonIndex: Record<string, LessonRef> = {}
-for (const book of books) book.lessons.forEach((lesson, index) => (lessonIndex[lesson.id] = { lesson, book, index }))
+for (const book of allBooks) book.lessons.forEach((lesson, index) => (lessonIndex[lesson.id] = { lesson, book, index }))
 
 export const allLessons: LessonRef[] = books.flatMap((book) => book.lessons.map((lesson, index) => ({ lesson, book, index })))
 
-export const booksByCategory = (id: CategoryId) => books.filter((b) => b.category === id)
+/** The main-shelf books of an area; an area that lives only on the extra shelf shows those. */
+export const booksByCategory = (id: CategoryId) => {
+  const main = books.filter((b) => b.category === id)
+  return main.length ? main : extraBooks.filter((b) => b.category === id)
+}
 
 /** Hebrew narration pace, characters per second at 1× (calibrated at runtime). */
 export const BASE_CPS = 12.5
@@ -79,7 +96,7 @@ export const curatedPaths: LearningPath[] = [
     title: 'יסודות העושר',
     subtitle: 'מהתנהגות כלכלית להשקעה נבונה',
     description: 'מסלול שמתחיל באיך אתה חושב על כסף, עובר דרך חיסכון והרגלים, ומסתיים בעקרונות השקעה שמגינים עליך מעצמך.',
-    lessonIds: ids(['psychology-of-money', [1, 4, 7]], ['richest-man-in-babylon', [2]], ['rich-dad-poor-dad', [2]], ['think-and-grow-rich', [2]], ['intelligent-investor', [5, 7]]),
+    lessonIds: ids(['psychology-of-money', [1, 4, 7]], ['richest-man-in-babylon', [2]], ['rich-dad-poor-dad', [2]], ['psychology-of-money', [5]], ['richest-man-in-babylon', [5]]),
     hue: 152,
     motif: 'rings',
   },
@@ -88,7 +105,7 @@ export const curatedPaths: LearningPath[] = [
     title: 'לשכנע בלי ללחוץ',
     subtitle: 'השפעה, משא ומתן ואמון',
     description: 'הפסיכולוגיה של ה״כן״, הטכניקות של משא ומתן בבני ערובה, והדרך להגיע להסכמות בלי להרוס יחסים.',
-    lessonIds: ids(['influence', [2, 3, 4]], ['never-split-the-difference', [2, 3, 8]], ['48-laws-of-power', [4]], ['made-to-stick', [2]], ['how-to-win-friends', [4]]),
+    lessonIds: ids(['influence', [2, 3, 4]], ['never-split-the-difference', [2, 3, 8]], ['how-to-win-friends', [4]], ['crucial-conversations', [2]], ['nonviolent-communication', [2]]),
     hue: 164,
     motif: 'arc',
   },
@@ -115,7 +132,7 @@ export const curatedPaths: LearningPath[] = [
     title: 'להוביל אנשים',
     subtitle: 'אחריות, כוונה ותקשורת',
     description: 'מנהיגות שמתחילה באחריות מלאה, עוברת דרך חזון ברור, ומתבטאת בשיחות הקשות ביותר.',
-    lessonIds: ids(['extreme-ownership', [1, 2]], ['seven-habits', [2, 4]], ['start-with-why', [1]], ['five-dysfunctions', [2, 3]], ['crucial-conversations', [3]], ['21-laws-of-leadership', [2]]),
+    lessonIds: ids(['extreme-ownership', [1, 2]], ['seven-habits', [2, 4]], ['start-with-why', [1]], ['seven-habits', [5]], ['crucial-conversations', [3]], ['emotional-intelligence', [4]]),
     hue: 150,
     motif: 'pillar',
   },
@@ -130,10 +147,10 @@ export const curatedPaths: LearningPath[] = [
   },
   {
     id: 'path-builder',
-    title: 'לבנות משהו משלך',
-    subtitle: 'יזמות מהרעיון ועד המערכת',
-    description: 'לבדוק רעיון מהר, למצוא את מה שרק אתה רואה, ולבנות עסק שלא תלוי רק בך.',
-    lessonIds: ids(['lean-startup', [1, 3]], ['zero-to-one', [2, 4]], ['blue-ocean-strategy', [1, 3]], ['e-myth-revisited', [4]], ['good-to-great', [5]], ['hard-thing-about-hard-things', [2]]),
+    title: 'חיים של מצוינות',
+    subtitle: 'נחישות, ריכוז עמוק ומשמעות',
+    description: 'השלב שבו הכל מתחבר: התמדה לאורך שנים, מצב של זרימה בעבודה, ואחריות מלאה על החיים שאתה בונה.',
+    lessonIds: ids(['grit', [3, 4]], ['flow', [2, 4]], ['cant-hurt-me', [3]], ['seven-habits', [6]], ['mans-search-for-meaning', [4]]),
     hue: 176,
     motif: 'grid',
   },

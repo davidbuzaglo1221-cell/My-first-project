@@ -13,7 +13,7 @@ const PHOTO: Record<string, { img: string; pos?: string }> = {
   'path-persuasion': { img: 'communication' },
   'path-leader': { img: 'leadership' },
   'path-wealth': { img: 'city' },
-  'path-builder': { img: 'business' },
+  'path-builder': { img: 'summit' },
 }
 export interface Stage {
   id: string

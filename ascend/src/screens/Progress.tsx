@@ -1,4 +1,4 @@
-import { books, categories } from '../content'
+import { allBooks, books, categories } from '../content'
 import { bookPercent, libraryStats } from '../lib/learn'
 import { Learned } from '../ui/Books'
 import { Cover } from '../ui/Cover'
@@ -159,7 +159,7 @@ export function Progress() {
 function ProgressBooks() {
   const s = useStore((x) => x)
   const st = libraryStats(s)
-  const learned = books.map((b) => ({ b, p: bookPercent(s, b) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p)
+  const learned = allBooks.map((b) => ({ b, p: bookPercent(s, b) })).filter((x) => x.p > 0).sort((a, b) => b.p - a.p)
   const quizzes = Object.entries(s.quiz ?? {}).filter(([k]) => k.startsWith('book:'))
   return (
     <>

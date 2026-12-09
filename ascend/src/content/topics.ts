@@ -26,7 +26,7 @@ export const TOPIC_GROUPS: TopicGroup[] = [
     title: 'שליטה עצמית',
     topics: [
       { id: 'urge', title: 'כוח פנימי', line: 'שליטה בדחפים, פרטי ומוצפן', to: '/mastery/urge', img: 'inner-power', pos: '50% 40%', private: true },
-      { id: 'discipline', title: 'הרגלים ומשמעת', line: 'אתגרים שעולים איתך', to: '/mastery/discipline', img: 'discipline' },
+      { id: 'discipline', title: 'מערכת המשמעת', line: 'הרגלים, המילה שלך ואתגר יומי', to: '/mastery/discipline', img: 'discipline' },
       { id: 'screen', title: 'זמן מסך ומיקוד', line: 'מגבלות ועצירה לפני גלילה', to: '/mastery/screen', img: 'focus' },
       { id: 'hub', title: 'מרכז השליטה', line: 'כל התחומים במבט אחד', to: '/mastery', img: 'mastery' },
     ],

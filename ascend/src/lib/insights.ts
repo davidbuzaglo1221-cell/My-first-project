@@ -39,13 +39,17 @@ export function categoryMastery(s: AppState, id: CategoryId) {
  * Growth index per area (0–100): where you started (self assessment),
  * plus evidence of learning (lessons), applying (exercises) and repeating (habit check-ins).
  */
-export function growthIndex(s: AppState, id: CategoryId) {
-  const base = (s.assessment[id] ?? 3) * 14
+/** Real progress in an area, 0–100, from the user's own data only: chapters heard and chapters put into practice. Nothing done = 0. */
+export function areaStats(s: AppState, id: CategoryId) {
   const lessonIds = booksByCategory(id).flatMap((b) => b.lessons.map((l) => l.id))
-  const learned = lessonIds.filter((l) => s.progress[l]?.done).length
+  const learned = lessonIds.filter((l) => s.progress[l]?.done || s.readDone?.[l]).length
   const applied = lessonIds.filter((l) => s.actions[l]).length
-  const repeated = s.habits.filter((h) => h.lessonId && lessonIds.includes(h.lessonId)).reduce((a, h) => a + h.checks.length, 0)
-  return Math.min(100, Math.round(base + Math.min(learned * 4, 14) + Math.min(applied * 4, 10) + Math.min(repeated, 6)))
+  const total = lessonIds.length || 1
+  return { learned, applied, total, heardPct: Math.round((learned / total) * 100), appliedPct: Math.round((applied / total) * 100) }
+}
+export function growthIndex(s: AppState, id: CategoryId) {
+  const a = areaStats(s, id)
+  return Math.round((a.heardPct + a.appliedPct) / 2)
 }
 
 export interface FocusArea {
@@ -64,7 +68,7 @@ export function focusAreas(s: AppState): FocusArea[] {
       const recent = lessonIds.some((l) => (s.progress[l]?.last ?? 0) > weekAgo)
       const isGoal = s.goals.includes(c.id)
       const priority = (100 - score) + (isGoal ? 30 : 0) + (recent ? -12 : 8)
-      const reason = isGoal && !recent ? 'מטרה שבחרת, ולא נגעת בה השבוע' : isGoal ? 'אחת המטרות שבחרת' : score < 50 ? 'דירגת את התחום הזה נמוך' : 'יכול לחזק את התמונה הכוללת'
+      const reason = isGoal && !recent ? 'מטרה שבחרת, ולא נגעת בה השבוע' : isGoal ? 'אחת המטרות שבחרת' : score < 20 ? 'עוד לא למדת הרבה בתחום הזה' : 'יכול לחזק את התמונה הכוללת'
       return { id: c.id, score, reason, priority }
     })
     .sort((a, b) => b.priority - a.priority)

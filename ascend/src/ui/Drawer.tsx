@@ -65,7 +65,7 @@ const topic = (id: string, title?: string): MenuItem => {
 }
 
 /** Every real destination once, grouped the way a person thinks about their life. Built from the existing topics: nothing invented, nothing doubled. */
-export const MENU: MenuGroup[] = [
+const ALL_MENU: MenuGroup[] = [
   {
     id: 'journey',
     title: 'המסע שלי',
@@ -121,7 +121,7 @@ export const MENU: MenuGroup[] = [
   {
     id: 'money',
     title: 'כסף והצלחה',
-    items: [{ id: 'wealth', title: 'כסף וחיסכון', to: '/wealth', icon: ICON.wealth, hint: 'מטרה, מכירות' }, topic('money'), topic('business'), topic('persuasion')],
+    items: [{ id: 'wealth', title: 'כסף וחיסכון', to: '/wealth', icon: ICON.wealth, hint: 'מטרה, מכירות' }, topic('money'), topic('persuasion')],
   },
   {
     id: 'app',
@@ -131,6 +131,18 @@ export const MENU: MenuGroup[] = [
       { id: 'settings', title: 'הגדרות', to: '/settings', icon: ICON.settings },
     ],
   },
+]
+
+/**
+ * What the drawer shows: only what moves you forward every day. Everything else is one search or
+ * "כל העולמות" away, never gone.
+ */
+const item = (id: string) => ALL_MENU.flatMap((g) => g.items).find((i) => i.id === id)!
+export const MENU: MenuGroup[] = [
+  { id: 'daily', title: 'כל יום', items: [item('home'), item('day'), { ...item('discipline'), title: 'מערכת המשמעת', hint: 'הרגלים, המילה שלך' }, item('journey'), item('library'), item('freedom')] },
+  { id: 'growth', title: 'ההתקדמות', items: [item('progress'), item('growth'), item('notes')] },
+  { id: 'body', title: 'גוף', items: [item('body'), item('sleep')] },
+  { id: 'app', title: 'עוד', items: [item('more'), item('voices'), item('settings')] },
 ]
 
 /** Which menu row is "you are here": the exact page, or the world a book or category belongs to. */
@@ -246,7 +258,7 @@ export function Drawer({ route }: { route: Route }) {
   }, [open])
 
   const query = q.trim()
-  const groups = MENU.map((g) => ({
+  const groups = (query ? ALL_MENU : MENU).map((g) => ({
     ...g,
     items: g.items.filter((i) => !query || i.title.includes(query) || g.title.includes(query) || (i.hint ?? '').includes(query)),
   })).filter((g) => g.items.length)
