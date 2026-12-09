@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { books } from '../content'
+import { allBooks as books } from '../content'
 import { programDays } from '../content/program'
 import { load, usePlayer } from '../engine/player'
 import { challengeOfDay, ideaOfDay, nextProgramDay, todayChecks } from '../lib/daily'

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { bookById, books, lessonIndex } from '../content'
+import { allBooks as books, bookById, lessonIndex } from '../content'
 import { load, paragraphStart } from '../engine/player'
 import { getDictation, getDownloads } from '../lib/claude'
 import { dueCards } from '../lib/learn'
@@ -261,7 +261,7 @@ function Cards() {
       />
     )
   const { b, l } = due[i]
-  const grade = (knew: boolean) => (gradeCard(l.id, knew), setFlip(false), setI(i + 1))
+  const grade = (knew: boolean) => (gradeCard(l.id, knew, true), setFlip(false), setI(i + 1))
   return (
     <section className="block cards">
       <p className="cards__n">

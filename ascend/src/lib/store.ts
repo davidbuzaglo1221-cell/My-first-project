@@ -131,6 +131,8 @@ export interface AppState {
   quiz?: Record<string, { best: number; last: number; at: number }>
   /** Memory cards: Leitner box and next due time per chapter. */
   cards?: Record<string, { box: number; due: number }>
+  /** Spaced reviews done per day (from the notebook), for the daily quota of 5. */
+  reviewed?: Record<string, number>
   /** Minutes of practice in the calm space, per day. */
   calm?: Record<string, number>
   /** Thirty-day program: the day each program day was completed (day key). */
@@ -361,11 +363,16 @@ export function saveQuiz(id: string, score: number) {
   }, { immediate: true })
 }
 const BOX_DAYS = [0, 1, 3, 7, 16, 35]
-export function gradeCard(lessonId: string, knew: boolean) {
+/** Grade a memory card. `review` = a spaced review from the notebook (counts toward the daily quota), not the chapter-end recall. */
+export function gradeCard(lessonId: string, knew: boolean, review = false) {
   store.set((s) => {
     const prev = s.cards?.[lessonId] ?? { box: 0, due: 0 }
     const box = knew ? Math.min(5, prev.box + 1) : 1
-    return { cards: { ...s.cards, [lessonId]: { box, due: Date.now() + BOX_DAYS[box] * 86400000 } } }
+    const k = dayKey()
+    return {
+      cards: { ...s.cards, [lessonId]: { box, due: Date.now() + BOX_DAYS[box] * 86400000 } },
+      ...(review ? { reviewed: { ...s.reviewed, [k]: (s.reviewed?.[k] ?? 0) + 1 } } : {}),
+    }
   }, { immediate: true })
 }
 export function saveReminder(r: Reminder) {

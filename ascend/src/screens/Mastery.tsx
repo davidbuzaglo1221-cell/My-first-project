@@ -8,7 +8,8 @@ import {
 } from '../lib/mastery'
 import { navigate } from '../lib/router'
 import { todayChecks } from '../lib/daily'
-import { useStore } from '../lib/store'
+import { toggleHabitToday, useStore } from '../lib/store'
+import { integrity, mustToday } from '../lib/discipline'
 import { vaultExists } from '../lib/vault'
 import { IconCheck, IconChevron } from '../ui/Icons'
 import { BackButton, Sheet } from '../ui/Kit'
@@ -652,9 +653,47 @@ export function MasteryDiscipline() {
   const elapsed = run ? Math.floor((Date.now() - run.start) / 1000) : 0
   const target = (c?.minutes ?? 0) * 60
   const recent = st.log.slice(-6).reverse()
+  const word = integrity(s)
+  const today = dayKey()
+  const habits = s.habits.filter((h) => !h.archived)
+  const mustIds = new Set(mustToday(s).map((h) => h.id))
   return (
     <div className="screen mdisc">
-      <Hero img="discipline" kicker="הרגלים ומשמעת" title={`שלב ${st.level}`} line="אתגרים שעולים כשאתה מצליח, ויורדים כשקשה. בלי עונש." coach="avoid" />
+      <Hero img="discipline" kicker="מערכת המשמעת" title={word.pct === undefined ? 'המילה שלך' : `המילה שלך: ${word.pct}%`} line={word.total ? `קיימת ${word.kept} מתוך ${word.total} התחייבויות ב־30 הימים האחרונים.` : 'כל הרגל, משימה ואתגר שתסמן כאן נספר. מספר אמיתי בלבד.'} coach="avoid" />
+      <section className="block">
+        <h2 className="glist__title">ההרגלים של היום</h2>
+        {habits.length ? (
+          <ul className="glist">
+            {habits.map((h) => {
+              const on = h.checks.includes(today)
+              const must = mustIds.has(h.id)
+              return (
+                <li key={h.id}>
+                  <button className="glist__row" onClick={() => toggleHabitToday(h.id)} aria-pressed={on}>
+                    <span className={`cbox ${on ? 'is-on' : ''}`}>{on && <IconCheck size={12} />}</span>
+                    <span className="glist__body">
+                      <strong>{h.text}</strong>
+                      <small>{must ? 'פספסת אתמול. היום לא מפספסים פעמיים' : `${h.checks.length} מתוך 66 ימים`}</small>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="mnote">עוד אין לך הרגלים. בסוף כל פרק אפשר להפוך את הרעיון להרגל, או להוסיף אחד במסך הצמיחה.</p>
+        )}
+        <button className="link" onClick={() => navigate('/growth')}>הוספת הרגל</button>
+      </section>
+      <section className="block">
+        <h2 className="glist__title">שלושה כללים</h2>
+        <ul className="glist glist--quiet">
+          <li><span className="glist__row"><span className="glist__body"><strong>קטן ויומי</strong><small>הרגל שלוקח פחות משתי דקות להתחיל. אחרי ש... אני... (גולוויצר ושירן, 2006)</small></span></span></li>
+          <li><span className="glist__row"><span className="glist__body"><strong>לא מפספסים פעמיים</strong><small>יום אחד שנפל כמעט לא פוגע בהרגל. יומיים ברצף מתחילים דפוס חדש (לאלי ועמיתים, 2010)</small></span></span></li>
+          <li><span className="glist__row"><span className="glist__body"><strong>אתגר אחד שמותח</strong><small>קשה מספיק כדי לגדול, לא קשה מדי כדי לוותר. עולה כשאתה מצליח, יורד כשקשה</small></span></span></li>
+        </ul>
+      </section>
+      <h2 className="glist__title mdisc__level">האתגר של היום · שלב {st.level}</h2>
       {run && c ? (
         <section className="block mtimer">
           <h2>{c.title}</h2>
@@ -676,7 +715,7 @@ export function MasteryDiscipline() {
         </section>
       ) : (
         <section className="block">
-          <h2 className="glist__title">האתגרים של השלב</h2>
+          
           <ul className="glist">
             {now.map((x) => (
               <li key={x.id}>

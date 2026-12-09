@@ -25,6 +25,8 @@ export function activeDays(s: AppState): Set<string> {
   for (const w of s.body?.workouts ?? []) d.add(w.day)
   for (const m of s.money?.moves ?? []) d.add(k(m.at))
   for (const h of s.habits ?? []) for (const c of h.checks) d.add(c)
+  for (const [day, n] of Object.entries(s.reviewed ?? {})) if (n > 0) d.add(day)
+  for (const x of s.mastery?.ladder?.log ?? []) if (x.ok) d.add(k(x.at))
   return d
 }
 

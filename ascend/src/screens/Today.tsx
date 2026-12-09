@@ -4,7 +4,8 @@ import { addDays, dayKey } from '../lib/dates'
 import { challengeOfDay, ideaOfDay, todayChecks } from '../lib/daily'
 import { markRead, mastery, meditatedToday, readToday, tasksFor, toggleMeditated, toggleTask, type Task } from '../lib/mastery'
 import { navigate } from '../lib/router'
-import { useStore, type AppState } from '../lib/store'
+import { toggleHabitToday, useStore, type AppState } from '../lib/store'
+import { mustToday, reviewStatus } from '../lib/discipline'
 import { lessonIndex } from '../content'
 import { PushSheet, nextChapterId, openIdea } from '../ui/Daily'
 import { load } from '../engine/player'
@@ -76,6 +77,7 @@ export function dayItems(s: AppState): Item[] {
     ...tasksFor(s)
       .sort(byTime)
       .map<Item>((t) => ({ id: 'task-' + t.id, part: 'day', title: t.text, done: !!t.done, time: t.time, toggle: () => toggleTask(t.id), task: t })),
+    ...mustToday(s).map<Item>((h) => ({ id: 'must-' + h.id, part: 'day', title: h.text, sub: 'פספסת אתמול. היום חובה', done: false, toggle: () => toggleHabitToday(h.id), open: () => navigate('/mastery/discipline') })),
     {
       id: 'chapter',
       part: 'learn',
@@ -84,6 +86,10 @@ export function dayItems(s: AppState): Item[] {
       done: c.chapter,
       open: () => (load(chapterId, { autoplay: true }), openPlayer()),
     },
+    ...(() => {
+      const r = reviewStatus(s)
+      return r.left > 0 || r.done > 0 ? [{ id: 'review', part: 'learn' as Part, title: r.left > 0 ? `לזכור: ${r.left} רעיונות` : 'לזכור', sub: 'חזרה קצרה, כדי שזה יישאר', done: r.left === 0, open: () => navigate('/notes/cards') }] : []
+    })(),
     { id: 'idea', part: 'learn', title: 'הרעיון של היום', sub: idea.h, done: c.idea, open: openIdea },
     {
       id: 'text-e',

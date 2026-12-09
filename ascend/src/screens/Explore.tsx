@@ -1,7 +1,7 @@
 import { JourneyCard } from './Journey'
 import { useMemo, useState } from 'react'
 import { CATEGORY_PHOTO } from '../content/topics'
-import { bookSeconds, books, booksByCategory, categories, categoryById, curatedPaths, formatMinutes, lessonIndex } from '../content'
+import { bookById, bookSeconds, books, extraBooks, booksByCategory, categories, categoryById, curatedPaths, formatMinutes, lessonIndex } from '../content'
 import type { CategoryId } from '../content/types'
 import { categoryMastery, pathProgress } from '../lib/insights'
 import { navigate } from '../lib/router'
@@ -159,6 +159,7 @@ export function Explore() {
           </div>
         </section>
       )}
+      {grouped && <ExtraShelf />}
 
       <section className="block">
         <SectionHead title="מסלולי למידה" sub="רצף פרקים מכמה ספרים סביב נושא אחד" />
@@ -237,7 +238,7 @@ export function Explore() {
 }
 
 export function BookLine({ id }: { id: string }) {
-  const b = books.find((x) => x.id === id)!
+  const b = bookById[id]
   const pct = useStore((s) => bookPercent(s, b))
   return (
     <button className="bookline" onClick={() => navigate(`/book/${b.id}`)}>
@@ -318,5 +319,28 @@ export function NotFound() {
         למסך הבית
       </button>
     </div>
+  )
+}
+
+/** Books kept for reference, outside the daily path: tactics, startup and investing manuals. Progress in them is kept. */
+function ExtraShelf() {
+  const [open, setOpen] = useState(false)
+  return (
+    <section className="block">
+      <button className="lib__extra" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <span>
+          <strong>מדף נוסף</strong>
+          <small>{extraBooks.length} ספרים מחוץ למסלול: טקטיקות, יזמות והשקעות</small>
+        </span>
+        <span aria-hidden="true">{open ? '−' : '+'}</span>
+      </button>
+      {open && (
+        <div className="tiles tiles--row">
+          {extraBooks.map((b) => (
+            <BookTile key={b.id} id={b.id} />
+          ))}
+        </div>
+      )}
+    </section>
   )
 }

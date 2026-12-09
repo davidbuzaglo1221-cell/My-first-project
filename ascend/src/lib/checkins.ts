@@ -8,13 +8,14 @@ import { addDays, dayKey } from './dates'
 import { todayChecks } from './daily'
 import type { Reminder } from './push'
 import type { AppState } from './store'
+import { mustToday, reviewStatus } from './discipline'
 
 export const MIDDAY = [13, 0] as const
 export const AFTERNOON = [17, 30] as const
 
 export interface DayStatus {
   done: string[]
-  left: { kind: 'meditation' | 'chapter' | 'text' | 'task' | 'habit'; label: string }[]
+  left: { kind: 'meditation' | 'chapter' | 'text' | 'task' | 'habit' | 'must' | 'review'; label: string }[]
 }
 
 /** What was done today and what is still open, from the user's own data only. */
@@ -33,10 +34,16 @@ export function dayStatus(s: AppState, now = Date.now()): DayStatus {
     if (t.day !== day || t.kind !== 'task') continue
     t.done ? done.push(t.text) : left.push({ kind: 'task', label: t.text })
   }
+  const must = new Set(mustToday(s, now).map((h) => h.id))
   for (const h of s.habits ?? []) {
     if (h.archived) continue
-    h.checks.includes(day) ? done.push(h.text) : left.push({ kind: 'habit', label: h.text })
+    if (h.checks.includes(day)) done.push(h.text)
+    else if (must.has(h.id)) left.unshift({ kind: 'must', label: h.text })
+    else left.push({ kind: 'habit', label: h.text })
   }
+  const r = reviewStatus(s, now)
+  if (r.done > 0 && r.left === 0) done.push('חזרה על רעיונות')
+  else if (r.left > 0) left.push({ kind: 'review', label: `לזכור ${r.left} רעיונות` })
   return { done, left }
 }
 
@@ -64,11 +71,13 @@ export function afternoonText(st: DayStatus): { title: string; text: string } | 
     text: 'עוד לא קראת את טקסט הבוקר שלך. דקה אחת בקול, גם עכשיו זה נחשב.',
     task: `המשימה "${x.label}" עדיין פתוחה. זה הזמן לסגור אותה.`,
     habit: `עוד לא סימנת היום: ${x.label}.`,
+    must: `${x.label}: פספסת אתמול. היום לא מפספסים פעמיים.`,
+    review: `${x.label.replace('לזכור', 'יש')} שמחכים לחזרה. שתי דקות, והם נשארים איתך.`,
   }
   return { title: 'נשארו כמה שעות ליום', text: lines[x.kind] + more }
 }
 
-const routeOf = (k?: DayStatus['left'][number]['kind']) => (k === 'chapter' ? '#/library' : k === 'meditation' ? '#/morning' : '#/mastery/day')
+const routeOf = (k?: DayStatus['left'][number]['kind']) => (k === 'chapter' ? '#/library' : k === 'meditation' ? '#/morning' : k === 'review' ? '#/notes/cards' : k === 'must' ? '#/mastery/discipline' : '#/mastery/day')
 
 /**
  * Today's two check-ins from the current state, and a midday check-in for the next two days in case the app is
