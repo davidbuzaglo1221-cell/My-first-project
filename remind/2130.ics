@@ -1,0 +1,2496 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//HaMasa//Daily//HE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:המסע שלי
+X-WR-TIMEZONE:Asia/Jerusalem
+BEGIN:VEVENT
+UID:hasifria-20261210-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261210T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: המוח הלימב
+ י
+DESCRIPTION:הרעיון של היום מתוך "להתחיל מלמה": ה
+ מוח הלימבי.\nהאתגר של היום: זהה סטנדרט נמו
+ ך שאתה מקבל\, והעלה אותו.\n\nשלושה צעדים קט
+ נים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbu
+ zaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: המוח הלי
+ מבי
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261211-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261211T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "רעיונות שנדבק
+ ים": הקמפיין נגד השלכת פסולת.\nהאתגר של הי
+ ום: הפוך החלטות חוזרות לאוטומטיות.\n\nשלוש
+ ה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד
+ .\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261212-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261212T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "האדם מחפש משמע
+ ות": שני גזעים של בני אדם.\nהאתגר של היום: ה
+ ודה על מה שיש.\n\nשלושה צעדים קטנים: תרגול\,
+  פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.githu
+ b.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261213-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261213T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · להרגיש את הפחד ולעשות בכל 
+ זאת: רעיון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "להרגיש את הפחד
+  ולעשות בכל זאת": חמש אמיתות על פחד.\nהאתגר
+  של היום: גייס אנשים שמאמינים במה שאתה מא
+ מין.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\, 
+ ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-pro
+ ject/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · להרגיש את הפחד ולעשות בכ
+ ל זאת: רעיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261214-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261214T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "לחשוב מהר\, לחש
+ וב לאט": חופשה בלי מצלמה.\nהאתגר של היום: ד
+ רג כל הזדמנות מאחת עד מאה. מתחת לתשעים\, ו
+ תר.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\, ו
+ רעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-proje
+ ct/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261215-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261215T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: אופטימי לט
+ ווח הרחוק\, חושש לטווח הקצר
+DESCRIPTION:הרעיון של היום מתוך "הפסיכולוגיה ש
+ ל הכסף": אופטימי לטווח הרחוק\, חושש לטווח 
+ הקצר.\nהאתגר של היום: אחרי החלטה\, התחייב א
+ ליה ותקן בדרך.\n\nשלושה צעדים קטנים: תרגול\
+ , פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.gith
+ ub.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: אופטימי 
+ לטווח הרחוק\, חושש לטווח הקצר
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261216-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261216T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "עבודה עמוקה": ש
+ לושה סוגים שמצליחים.\nהאתגר של היום: כתוב 
+ במשפט אחד למה אתה עושה את מה שאתה עושה.\n\n
+ שלושה צעדים קטנים: תרגול\, פרק אחד\, ורעיו
+ ן אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261217-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261217T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "נחישות": תרגול 
+ שמרגיש קשה.\nהאתגר של היום: קבע שעת סיום ק
+ בועה.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\
+ , ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-p
+ roject/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261218-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261218T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · איך לרכוש חברים ולהשפיע על
+  אנשים: רעיון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "איך לרכוש חברי
+ ם ולהשפיע על אנשים": להסתכל על העולם מנקו
+ דת המבט שלהם.\nהאתגר של היום: דמיין את התר
+ חיש הגרוע\, ואת הדרך שלך לעבור אותו.\n\nשלו
+ שה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אח
+ ד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · איך לרכוש חברים ולהשפיע 
+ על אנשים: רעיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261219-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261219T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "אינטליגנציה ר
+ גשית": הכעס בונה את עצמו.\nהאתגר של היום: ת
+ כנן כל שבוע מראש\, ושבץ קודם את החשוב והלא
+  דחוף.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד
+ \, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-
+ project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261220-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261220T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: לשלם את החו
+ בות בתוכנית
+DESCRIPTION:הרעיון של היום מתוך "האיש העשיר ביו
+ תר בבבל": לשלם את החובות בתוכנית.\nהאתגר ש
+ ל היום: צור טקס: מקום קבוע\, קפה\, טלפון במג
+ ירה.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\, 
+ ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-pro
+ ject/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: לשלם את ה
+ חובות בתוכנית
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261221-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261221T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "אי אפשר לפגוע 
+ בי": לבחור את המשימה הבלתי אפשרית שלך.\nהא
+ תגר של היום: מצא קהילה שבה אתה מרגיש שייך 
+ ומועיל.\n\nשלושה צעדים קטנים: תרגול\, פרק א
+ חד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-fi
+ rst-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261222-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261222T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "מיתוס הכריזמה"
+ : שני מועמדים ושתי ארוחות ערב.\nהאתגר של ה
+ יום: כשמישהו מרגיז אותך\, דמיין סיבה טובה 
+ להתנהגות שלו.\n\nשלושה צעדים קטנים: תרגול\,
+  פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.githu
+ b.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261223-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261223T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · תקשורת מקרבת: רעיון אחד לה
+ יום
+DESCRIPTION:הרעיון של היום מתוך "תקשורת מקרבת": 
+ ארבע דרכים לשמוע מסר קשה.\nהאתגר של היום: 
+ המשך גם כשמשעמם. שם נבנית המקצוענות.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · תקשורת מקרבת: רעיון אחד 
+ להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261224-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261224T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "7 ההרגלים של אנ
+ שים אפקטיביים": לומר לא בחיוך.\nהאתגר של ה
+ יום: מדוד את עצמך מול מי שהיית אתמול.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261225-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261225T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: התרנגולות 
+ והפוחלוץ
+DESCRIPTION:הרעיון של היום מתוך "השפעה": התרנגו
+ לות והפוחלוץ.\nהאתגר של היום: עשה פעילות ג
+ ופנית אחת בתשומת לב מלאה.\n\nשלושה צעדים ק
+ טנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://david
+ buzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: התרנגולו
+ ת והפוחלוץ
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261226-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261226T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "מיינדסט": המאמ
+ ץ כאיום.\nהאתגר של היום: הצטרף לקבוצה שבה 
+ ההתנהגות שאתה רוצה היא רגילה.\n\nשלושה צעד
+ ים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps:
+ //davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261227-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261227T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "האומץ לא להיות
+  אהוב": להיות רגיל.\nהאתגר של היום: אמור לא 
+ לבקשה אחת שאתה לא רוצה.\n\nשלושה צעדים קטנ
+ ים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuza
+ glo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261228-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261228T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · נקשרים: רעיון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "נקשרים": תקשור
+ ת יעילה.\nהאתגר של היום: בחר פעילות אחת מא
+ תגרת שמשמחת אותך\, וקבע לה זמן קבוע.\n\nשלו
+ שה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אח
+ ד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · נקשרים: רעיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261229-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261229T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "אחריות קיצוני
+ ת": המשמעת של הבוקר.\nהאתגר של היום: מדוד א
+ ת המערכת\, לא רק את התוצאה.\n\nשלושה צעדים ק
+ טנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://david
+ buzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261230-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261230T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: השעמום הוא 
+ האויב
+DESCRIPTION:הרעיון של היום מתוך "הרגלים אטומיי
+ ם": השעמום הוא האויב.\nהאתגר של היום: שים ל
+ ב מתי אתה מחפש אישור מבחוץ.\n\nשלושה צעדים 
+ קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://dav
+ idbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: השעמום ה
+ וא האויב
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20261231-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20261231T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "הגיגים": להתחי
+ ל שוב.\nהאתגר של היום: דחה פיתוי אחד ביום ל
+ טובת מטרה חשובה.\n\nשלושה צעדים קטנים: תרג
+ ול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell
+ .github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270101-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270101T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "להעז בגדול": שת
+ ים עשרה שנות מחקר.\nהאתגר של היום: אפשר לק
+ הל לבדוק בעצמו.\n\nשלושה צעדים קטנים: תרגו
+ ל\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.g
+ ithub.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270102-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270102T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · חוקי הטבע האנושי: רעיון אח
+ ד להיום
+DESCRIPTION:הרעיון של היום מתוך "חוקי הטבע האנו
+ שי": הטריגרים מהעבר.\nהאתגר של היום: לפני א
+ ירוע מלחיץ\, דמיין דקה רגע של ביטחון מלא.\n
+ \nשלושה צעדים קטנים: תרגול\, פרק אחד\, ורעי
+ ון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · חוקי הטבע האנושי: רעיון 
+ אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270103-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270103T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "אבא עשיר\, אבא 
+ עני": הקומיקס בפח.\nהאתגר של היום: כשאתה מר
+ גיש סערה\, ספור עד עשר לפני שאתה מגיב.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270104-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270104T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: להבהיר את ה
+ מטרה
+DESCRIPTION:הרעיון של היום מתוך "מהותיות": להבה
+ יר את המטרה.\nהאתגר של היום: בחן כל החלטה מ
+ ול המשפט הזה.\n\nשלושה צעדים קטנים: תרגול\, 
+ פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github
+ .io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: להבהיר א
+ ת המטרה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270105-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270105T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "כוחו של הרגע": 
+ הכל קורה עכשיו.\nהאתגר של היום: מהשקט\, בחר
+  את הפעולה הנכונה.\n\nשלושה צעדים קטנים: תר
+ גול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-ce
+ ll.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270106-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270106T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "שיחות מכריעות"
+ : ליצור מטרה משותפת.\nהאתגר של היום: במקום 
+ עקיצות\, אמור בקשה ישירה.\n\nשלושה צעדים קט
+ נים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbu
+ zaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270107-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270107T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · זרימה: רעיון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "זרימה": הצייד ו
+ החקלאי.\nהאתגר של היום: כשאתה מציע משהו\, ה
+ דגש מה ייחודי בו באמת.\n\nשלושה צעדים קטני
+ ם: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzagl
+ o1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · זרימה: רעיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270108-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270108T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "לעולם אל תתפשר
+  על ההפרש": חוק שלוש הפעמים.\nהאתגר של היום
+ : תכנן לעתיד\, אבל חיה בהווה.\n\nשלושה צעדים
+  קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://da
+ vidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270109-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270109T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: רשימת הפרו
+ יקטים
+DESCRIPTION:הרעיון של היום מתוך "לעשות דברים": ר
+ שימת הפרויקטים.\nהאתגר של היום: בשיחה\, הק
+ שב בלי לחשוב על התשובה שלך.\n\nשלושה צעדים 
+ קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://dav
+ idbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: רשימת הפ
+ רויקטים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270110-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270110T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "ששת עמודי התוו
+ ך של ההערכה העצמית": לחיות באופן אותנטי.\n
+ האתגר של היום: בחירום\, פנה לאדם אחד ספציפ
+ י ולא לקבוצה.\n\nשלושה צעדים קטנים: תרגול\, 
+ פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github
+ .io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270111-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270111T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "לדבר כמו בטד": 
+ לחשוף משהו.\nהאתגר של היום: חבר את העבודה 
+ שלך למטרה גדולה מעצמך.\n\nשלושה צעדים קטני
+ ם: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzagl
+ o1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270112-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270112T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · להתחיל מלמה: רעיון אחד להי
+ ום
+DESCRIPTION:הרעיון של היום מתוך "להתחיל מלמה": ע
+ קומת האימוץ.\nהאתגר של היום: כשקשה לך לשחר
+ ר משהו\, שאל: האם הייתי קונה את זה היום?\n\nש
+ לושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון 
+ אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · להתחיל מלמה: רעיון אחד ל
+ היום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270113-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270113T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "רעיונות שנדבק
+ ים": המדען שבלע חיידקים.\nהאתגר של היום: כש
+ אתה מרגיש דחף מהיר לומר כן\, עצור לרגע ושא
+ ל למה.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד
+ \, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-
+ project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270114-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270114T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: הומור במחנ
+ ה
+DESCRIPTION:הרעיון של היום מתוך "האדם מחפש משמע
+ ות": הומור במחנה.\nהאתגר של היום: אל תוותר 
+ ביום קשה. ותר רק ביום טוב\, אם בכלל.\n\nשלוש
+ ה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד
+ .\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: הומור במ
+ חנה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270115-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270115T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "להרגיש את הפחד
+  ולעשות בכל זאת": הפחד של הטריטוריה החדשה.
+ \nהאתגר של היום: החלט על המספר שלך לפני שא
+ תה שומע את הצד השני.\n\nשלושה צעדים קטנים: 
+ תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo122
+ 1-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270116-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270116T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "לחשוב מהר\, לחש
+ וב לאט": ההימור שאף אחד לא רוצה.\nהאתגר של 
+ היום: השתמש בשאלות שמתחילות במה ובאיך\, ו
+ הימנע מלמה.\n\nשלושה צעדים קטנים: תרגול\, פ
+ רק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.i
+ o/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270117-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270117T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הפסיכולוגיה של הכסף: רעיון
+  אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "הפסיכולוגיה ש
+ ל הכסף": אל תלמד מהקיצון.\nהאתגר של היום: ר
+ ומם את המחשבות שלך\, והתוצאות יבואו.\n\nשלו
+ שה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אח
+ ד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הפסיכולוגיה של הכסף: רעי
+ ון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270118-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270118T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "עבודה עמוקה": מ
+ שמעות בעבודה עמוקה.\nהאתגר של היום: בריב\, 
+ התמקד בבעיה הנוכחית בלבד.\n\nשלושה צעדים ק
+ טנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://david
+ buzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270119-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270119T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: המיומנות ו
+ המאמץ
+DESCRIPTION:הרעיון של היום מתוך "נחישות": המיומ
+ נות והמאמץ.\nהאתגר של היום: אל תלחץ על כן מ
+ היר. הוא לרוב לא אמיתי.\n\nשלושה צעדים קטני
+ ם: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzagl
+ o1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: המיומנות
+  והמאמץ
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270120-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270120T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "איך לרכוש חברי
+ ם ולהשפיע על אנשים": השם הוא הצליל הכי מתו
+ ק.\nהאתגר של היום: החלף אותה במחשבה מועילה
+ \, כל פעם שהיא מופיעה.\n\nשלושה צעדים קטנים:
+  תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo12
+ 21-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270121-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270121T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "אינטליגנציה ר
+ גשית": דרכים להרים מצב רוח.\nהאתגר של היום:
+  לפני הודעה מתוך חרדה\, עצור לעשר דקות.\n\nש
+ לושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון 
+ אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270122-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270122T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · האיש העשיר ביותר בבבל: רעי
+ ון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "האיש העשיר ביו
+ תר בבבל": הזהב מגיע למי ששומר עשירית.\nהאת
+ גר של היום: פתח בהבנה של הרגש\, ורק אחר כך 
+ עבור לטיעונים.\n\nשלושה צעדים קטנים: תרגול
+ \, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.git
+ hub.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · האיש העשיר ביותר בבבל: ר
+ עיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270123-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270123T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "אי אפשר לפגוע 
+ בי": צנצנת העוגיות.\nהאתגר של היום: הזכר לע
+ צמך: הדברים בחוץ לא נוגעים בנפש.\n\nשלושה צ
+ עדים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nht
+ tps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270124-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270124T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: שלושה צעדי
+ ם לנטרול
+DESCRIPTION:הרעיון של היום מתוך "מיתוס הכריזמה"
+ : שלושה צעדים לנטרול.\nהאתגר של היום: זכור 
+ שהצורך בקרבה הוא טבעי\, לא חולשה.\n\nשלושה 
+ צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\n
+ https://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: שלושה צע
+ דים לנטרול
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270125-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270125T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "תקשורת מקרבת": 
+ בקשה בשפה חיובית.\nהאתגר של היום: בדוק שיש
+  לך ביטוח בריאות וביטוח חיים מתאים.\n\nשלו
+ שה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אח
+ ד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270126-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270126T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "7 ההרגלים של אנ
+ שים אפקטיביים": ניצחון משותף או לא עסקה.\n
+ האתגר של היום: השקע אנרגיה רק במה שבשליטת
+ ך.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\, ור
+ עיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project
+ /
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270127-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270127T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · השפעה: רעיון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "השפעה": השליח ש
+ ל החדשות הרעות.\nהאתגר של היום: תכנן רגע א
+ חד שאנשים יספרו עליו אחר כך.\n\nשלושה צעדי
+ ם קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://
+ davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · השפעה: רעיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270128-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270128T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "מיינדסט": לתת ל
+ תפיסה הקבועה שם.\nהאתגר של היום: שים לב לד
+ חיינות: היא האויב הגדול של המזל.\n\nשלושה צ
+ עדים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nht
+ tps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270129-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270129T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: הזרקור על ע
+ כשיו
+DESCRIPTION:הרעיון של היום מתוך "האומץ לא להיות
+  אהוב": הזרקור על עכשיו.\nהאתגר של היום: חי
+ ה כאילו אתה חי בפעם השנייה.\n\nשלושה צעדים 
+ קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://dav
+ idbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: הזרקור ע
+ ל עכשיו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270130-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270130T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "נקשרים": לזהות 
+ את הדפוס.\nהאתגר של היום: הכן שלושה סיפורי
+ ם: אישי\, על אדם אחר\, ועל הצלחה או כישלון.\n
+ \nשלושה צעדים קטנים: תרגול\, פרק אחד\, ורעי
+ ון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270131-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270131T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "אחריות קיצוני
+ ת": רמאדי.\nהאתגר של היום: קרא ספר כלכלי אח
+ ד בחודש.\n\nשלושה צעדים קטנים: תרגול\, פרק א
+ חד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-fi
+ rst-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270201-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270201T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרגלים אטומיים: רעיון אחד 
+ להיום
+DESCRIPTION:הרעיון של היום מתוך "הרגלים אטומיי
+ ם": החוק העיקרי של שינוי התנהגות.\nהאתגר ש
+ ל היום: הפוך קושי לחומר לסיפור שתספר אחר 
+ כך.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\, ו
+ רעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-proje
+ ct/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרגלים אטומיים: רעיון אח
+ ד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270202-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270202T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "הגיגים": העלבו
+ ן הוא בחירה.\nהאתגר של היום: בקש דבר מעשי\, 
+ חיובי וברור.\n\nשלושה צעדים קטנים: תרגול\, 
+ פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github
+ .io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270203-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270203T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: מי ראוי לסי
+ פור שלנו
+DESCRIPTION:הרעיון של היום מתוך "להעז בגדול": מי
+  ראוי לסיפור שלנו.\nהאתגר של היום: התייעץ 
+ עם רואה חשבון על דרכים חוקיות לחסוך במס.\n
+ \nשלושה צעדים קטנים: תרגול\, פרק אחד\, ורעי
+ ון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: מי ראוי ל
+ סיפור שלנו
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270204-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270204T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "חוקי הטבע האנו
+ שי": הבועות של ההמון.\nהאתגר של היום: קח את
+ גר אחד שהיית נמנע ממנו.\n\nשלושה צעדים קטנ
+ ים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuza
+ glo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270205-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270205T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "אבא עשיר\, אבא 
+ עני": לשלם לעצמך קודם.\nהאתגר של היום: תאר 
+ מה קרה כמו מצלמה: בלי פרשנות.\n\nשלושה צעדי
+ ם קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://
+ davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270206-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270206T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · מהותיות: רעיון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "מהותיות": עלות 
+ ההיתקעות.\nהאתגר של היום: כשאתה מקבל העלא
+ ה\, אל תעלה את רמת החיים באותו חודש.\n\nשלוש
+ ה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד
+ .\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · מהותיות: רעיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270207-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270207T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "כוחו של הרגע": 
+ שלוש אפשרויות.\nהאתגר של היום: שמח בהצלחה 
+ של אחרים\, ולמד ממנה.\n\nשלושה צעדים קטנים: 
+ תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo122
+ 1-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270208-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270208T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: שלושה סיפו
+ רים מסוכנים
+DESCRIPTION:הרעיון של היום מתוך "שיחות מכריעות"
+ : שלושה סיפורים מסוכנים.\nהאתגר של היום: ה
+ פרד בין מה שקרה לבין הסיפור שאתה מספר.\n\nש
+ לושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון 
+ אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: שלושה סי
+ פורים מסוכנים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270209-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270209T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "זרימה": פנאי פע
+ יל.\nהאתגר של היום: שמור על עקביות בדיוק כ
+ שכולם נבהלים.\n\nשלושה צעדים קטנים: תרגול\,
+  פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.githu
+ b.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270210-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270210T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "לעולם אל תתפשר
+  על ההפרש": התיוג.\nהאתגר של היום: בבחינה\, 
+ עבור על כל הרשימות ונקה.\n\nשלושה צעדים קט
+ נים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbu
+ zaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270211-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270211T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · לעשות דברים: רעיון אחד להי
+ ום
+DESCRIPTION:הרעיון של היום מתוך "לעשות דברים": ה
+ דברים הפתוחים.\nהאתגר של היום: כתוב מה אתה
+  רוצה בשבילך\, בשביל האחר ובשביל הקשר.\n\nש
+ לושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון 
+ אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · לעשות דברים: רעיון אחד ל
+ היום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270212-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270212T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "ששת עמודי התוו
+ ך של ההערכה העצמית": למה זה משנה הכל.\nהאתג
+ ר של היום: כשאתה רוצה עוד\, שאל: מה יקרה אם 
+ אשאר עם מה שיש לי?\n\nשלושה צעדים קטנים: תר
+ גול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-ce
+ ll.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270213-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270213T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: אלפי שעות ש
+ ל תרגול
+DESCRIPTION:הרעיון של היום מתוך "לדבר כמו בטד": 
+ אלפי שעות של תרגול.\nהאתגר של היום: שים לב 
+ לתחושת ההקלה.\n\nשלושה צעדים קטנים: תרגול\,
+  פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.githu
+ b.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: אלפי שעו
+ ת של תרגול
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270214-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270214T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "להתחיל מלמה": א
+ י אפשר לשכנע בעובדות.\nהאתגר של היום: שאל 
+ שאלות שמובילות את האדם לרעיון בעצמו.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270215-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270215T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "רעיונות שנדבק
+ ים": העיתונאי והמורה.\nהאתגר של היום: בנה ש
+ גרה ממושמעת בשינה\, באימון ובעבודה.\n\nשלו
+ שה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אח
+ ד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270216-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270216T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · האדם מחפש משמעות: רעיון אח
+ ד להיום
+DESCRIPTION:הרעיון של היום מתוך "האדם מחפש משמע
+ ות": הכבוד שנשאר.\nהאתגר של היום: השתמש בתח
+ רות כדי לדחוף את עצמך\, לא כדי להשפיל.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · האדם מחפש משמעות: רעיון 
+ אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270217-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270217T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "להרגיש את הפחד
+  ולעשות בכל זאת": אישורים חיוביים.\nהאתגר 
+ של היום: תן שלוש מחמאות כנות וספציפיות כל
+  יום.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\,
+  ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-pr
+ oject/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270218-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270218T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: השפעת האחר
+ ון והבולט
+DESCRIPTION:הרעיון של היום מתוך "לחשוב מהר\, לחש
+ וב לאט": השפעת האחרון והבולט.\nהאתגר של הי
+ ום: כשמשהו לא עובד\, אל תתגונן. שאל מה אפשר
+  לשפר.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד
+ \, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-
+ project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: השפעת הא
+ חרון והבולט
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270219-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270219T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "הפסיכולוגיה ש
+ ל הכסף": הדיבידנד הגבוה ביותר.\nהאתגר של ה
+ יום: הפסק לחכות שמישהו יציל אותך.\n\nשלושה 
+ צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\n
+ https://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270220-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270220T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "עבודה עמוקה": ה
+ טקס של העבודה.\nהאתגר של היום: זהה את השרי
+ ון שלך: פרפקציוניזם\, חשש מראש או קהות.\n\nש
+ לושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון 
+ אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270221-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270221T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · נחישות: רעיון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "נחישות": היררכ
+ יה של מטרות.\nהאתגר של היום: מצא את מי שמאמ
+ ין כמוך\, והפוך אותם לשגרירים.\n\nשלושה צעד
+ ים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps:
+ //davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · נחישות: רעיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270222-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270222T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "איך לרכוש חברי
+ ם ולהשפיע על אנשים": ויכוח שאי אפשר לנצח.\n
+ האתגר של היום: עזוב פרויקט כושל\, גם אם כב
+ ר השקעת בו.\n\nשלושה צעדים קטנים: תרגול\, פר
+ ק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/
+ My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270223-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270223T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: תקווה כמנב
+ את הצלחה
+DESCRIPTION:הרעיון של היום מתוך "אינטליגנציה ר
+ גשית": תקווה כמנבאת הצלחה.\nהאתגר של היום: 
+ זהה מקום שבו אתה נמנע מלהיכנס לזירה.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: תקווה כמ
+ נבאת הצלחה
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270224-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270224T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "האיש העשיר ביו
+ תר בבבל": המזל של העבודה.\nהאתגר של היום: ה
+ סבר למה זה חשוב\, לפני מה זה עושה.\n\nשלושה 
+ צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\n
+ https://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270225-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270225T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "אי אפשר לפגוע 
+ בי": המוח מגן עליך.\nהאתגר של היום: הסר משי
+ מה אחת שלא מקדמת אף אחד מהם.\n\nשלושה צעדים
+  קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://da
+ vidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270226-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270226T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · מיתוס הכריזמה: רעיון אחד ל
+ היום
+DESCRIPTION:הרעיון של היום מתוך "מיתוס הכריזמה"
+ : המוח הקדום קורא אותנו.\nהאתגר של היום: הפ
+ סק להאשים אחרים ואת עצמך.\n\nשלושה צעדים ק
+ טנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://david
+ buzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · מיתוס הכריזמה: רעיון אחד
+  להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270227-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270227T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "תקשורת מקרבת": 
+ מה מניע את השני.\nהאתגר של היום: שקף לאדם א
+ ת מה שהוא אמר והרגיש\, לפני שאתה מגיב.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270228-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270228T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: האלטרנטיבה
+  השלישית
+DESCRIPTION:הרעיון של היום מתוך "7 ההרגלים של אנ
+ שים אפקטיביים": האלטרנטיבה השלישית.\nהאתג
+ ר של היום: בהליכה\, חשוב על בעיה אחת בלבד.\n
+ \nשלושה צעדים קטנים: תרגול\, פרק אחד\, ורעי
+ ון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: האלטרנטי
+ בה השלישית
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270301-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270301T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "השפעה": ויתור ה
+ וא מתנה.\nהאתגר של היום: עשה דבר אחד קטן שמ
+ פחיד אותך כל יום.\n\nשלושה צעדים קטנים: תרג
+ ול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell
+ .github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270302-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270302T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "מיינדסט": ביקו
+ רת והצלחות של אחרים.\nהאתגר של היום: כתוב 
+ דאגה אחת\, וסמן מה בתוכה בשליטתך.\n\nשלושה 
+ צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\n
+ https://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270303-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270303T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · האומץ לא להיות אהוב: רעיון 
+ אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "האומץ לא להיות
+  אהוב": שיחה בין פילוסוף לצעיר.\nהאתגר של ה
+ יום: הקדש לה את השעות הטובות של היום.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · האומץ לא להיות אהוב: רעי
+ ון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270304-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270304T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "נקשרים": החרדת
+ יים.\nהאתגר של היום: עשה דבר אחד שחשוב לך ג
+ ם אם מישהו לא יאהב.\n\nשלושה צעדים קטנים: ת
+ רגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-
+ cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270305-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270305T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: אין צוותים 
+ רעים
+DESCRIPTION:הרעיון של היום מתוך "אחריות קיצוני
+ ת": אין צוותים רעים.\nהאתגר של היום: בקש מש
+ וב על העבודה שלך באופן קבוע.\n\nשלושה צעדי
+ ם קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://
+ davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: אין צוות
+ ים רעים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270306-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270306T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "הרגלים אטומיי
+ ם": להצטרף לשבט הנכון.\nהאתגר של היום: הוסף
+  חיכוך להרגלים רעים: טלפון בחדר אחר.\n\nשלו
+ שה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אח
+ ד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270307-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270307T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "הגיגים": ההשוו
+ אה לכל אלה שהלכו.\nהאתגר של היום: זהה דפוס 
+ שאתה מסביר בעזרת העבר.\n\nשלושה צעדים קטני
+ ם: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzagl
+ o1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270308-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270308T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · להעז בגדול: רעיון אחד להיו
+ ם
+DESCRIPTION:הרעיון של היום מתוך "להעז בגדול": פג
+ יעות היא לא חולשה.\nהאתגר של היום: התחל כל 
+ משימה במטרה ברורה.\n\nשלושה צעדים קטנים: ת
+ רגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-
+ cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · להעז בגדול: רעיון אחד לה
+ יום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270309-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270309T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "חוקי הטבע האנו
+ שי": אסרטיביות בריאה.\nהאתגר של היום: חגוג 
+ כל פעולה קטנה כהצבעה בעד הזהות.\n\nשלושה צ
+ עדים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nht
+ tps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270310-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270310T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: לעבוד בשבי
+ ל מיומנויות
+DESCRIPTION:הרעיון של היום מתוך "אבא עשיר\, אבא 
+ עני": לעבוד בשביל מיומנויות.\nהאתגר של היו
+ ם: קבל תכונה אחת שאתה לא אוהב בעצמך\, בלי ל
+ שפוט.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\
+ , ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-p
+ roject/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: לעבוד בש
+ ביל מיומנויות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270311-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270311T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "מהותיות": להסי
+ ר מכשולים.\nהאתגר של היום: שקף לאדם מה נדמ
+ ה לך שהוא מרגיש\, ובדוק אם צדקת.\n\nשלושה צע
+ דים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttp
+ s://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270312-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270312T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "כוחו של הרגע": 
+ לשאול מה הבעיה עכשיו.\nהאתגר של היום: הראה
+  איך הרעיון משנה חיים של מישהו.\n\nשלושה צע
+ דים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttp
+ s://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270313-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270313T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שיחות מכריעות: רעיון אחד ל
+ היום
+DESCRIPTION:הרעיון של היום מתוך "שיחות מכריעות"
+ : חמשת הכלים לדבר.\nהאתגר של היום: לפני רגע
+  קשה\, חמם את הגוף ונשום עמוק.\n\nשלושה צעדי
+ ם קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://
+ davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שיחות מכריעות: רעיון אחד
+  להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270314-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270314T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "זרימה": שלוש אס
+ טרטגיות מול משבר.\nהאתגר של היום: כתוב ביו
+ מן רגש חזק אחד ביום\, ומה עורר אותו.\n\nשלוש
+ ה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד
+ .\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270315-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270315T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: אל תפתח ראש
+ ון
+DESCRIPTION:הרעיון של היום מתוך "לעולם אל תתפשר
+  על ההפרש": אל תפתח ראשון.\nהאתגר של היום: א
+ ל תחשוף את התשובה מיד.\n\nשלושה צעדים קטני
+ ם: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzagl
+ o1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: אל תפתח ר
+ אשון
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270316-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270316T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "לעשות דברים": ה
+ קשרים.\nהאתגר של היום: לפני שיחה\, הרגש את 
+ כפות הרגליים לשנייה.\n\nשלושה צעדים קטנים:
+  תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo12
+ 21-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270317-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270317T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "ששת עמודי התוו
+ ך של ההערכה העצמית": מטרות שמפורטות לפעול
+ ה.\nהאתגר של היום: בדוק אם היא קיימת גם בך.\
+ n\nשלושה צעדים קטנים: תרגול\, פרק אחד\, ורעי
+ ון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270318-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270318T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · לדבר כמו בטד: רעיון אחד להי
+ ום
+DESCRIPTION:הרעיון של היום מתוך "לדבר כמו בטד": 
+ מה הקהל מרגיש.\nהאתגר של היום: הדגש זהות מ
+ שותפת אמיתית\, לא מזויפת.\n\nשלושה צעדים קט
+ נים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbu
+ zaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · לדבר כמו בטד: רעיון אחד ל
+ היום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270319-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270319T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "להתחיל מלמה": ח
+ וק פיזור החידושים.\nהאתגר של היום: עצור של
+ וש פעמים ביום לשלוש נשימות.\n\nשלושה צעדים
+  קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://da
+ vidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270320-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270320T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: האויב של הפ
+ שטות
+DESCRIPTION:הרעיון של היום מתוך "רעיונות שנדבק
+ ים": האויב של הפשטות.\nהאתגר של היום: שפוט 
+ אנשים לפי דפוסים לאורך זמן\, לא לפי רגע אח
+ ד.\n\nשלושה צעדים קטנים: תרגול\, פרק אחד\, ור
+ עיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project
+ /
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: האויב של 
+ הפשטות
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270321-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270321T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "האדם מחפש משמע
+ ות": חופש ואחריות.\nהאתגר של היום: בעסקה\, ה
+ פרד בין האהדה לאדם לבין ערך ההצעה.\n\nשלוש
+ ה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד
+ .\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270322-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270322T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "להרגיש את הפחד
+  ולעשות בכל זאת": המילים שבחרנו.\nהאתגר של 
+ היום: הקשב לקול בראש חמש דקות\, כמו צופה.\n\
+ nשלושה צעדים קטנים: תרגול\, פרק אחד\, ורעיו
+ ן אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270323-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270323T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · לחשוב מהר\, לחשוב לאט: רעיו
+ ן אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "לחשוב מהר\, לחש
+ וב לאט": למה העוגן עובד.\nהאתגר של היום: שי
+ ם לב שהזיכרון שופט לפי השיא והסוף.\n\nשלוש
+ ה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד
+ .\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · לחשוב מהר\, לחשוב לאט: רע
+ יון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270324-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270324T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "הפסיכולוגיה ש
+ ל הכסף": יש דברים שאסור לסכן.\nהאתגר של היו
+ ם: כשמישהו נותן לך מתנה כדי למכור\, הפרד ב
+ ין המתנה לעסקה.\n\nשלושה צעדים קטנים: תרגו
+ ל\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.g
+ ithub.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270325-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270325T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: הכרזה על הפ
+ סקות מהפוקוס
+DESCRIPTION:הרעיון של היום מתוך "עבודה עמוקה": ה
+ כרזה על הפסקות מהפוקוס.\nהאתגר של היום: כת
+ וב שלושה נושאים שמעוררים בך סקרנות.\n\nשלו
+ שה צעדים קטנים: תרגול\, פרק אחד\, ורעיון אח
+ ד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: הכרזה על 
+ הפסקות מהפוקוס
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270326-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270326T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "נחישות": וויל ס
+ מית והליכון.\nהאתגר של היום: שאל: האם אני ח
+ ושב שזה נפוץ רק כי שמעתי עליו לאחרונה?\n\nש
+ לושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון 
+ אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270327-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270327T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "איך לרכוש חברי
+ ם ולהשפיע על אנשים": מהלך שמוריד התנגדות.\
+ nהאתגר של היום: סיים במספר לא עגול ובתוספ
+ ת קטנה שלא עולה כסף.\n\nשלושה צעדים קטנים: 
+ תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo122
+ 1-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270328-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270328T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · אינטליגנציה רגשית: רעיון א
+ חד להיום
+DESCRIPTION:הרעיון של היום מתוך "אינטליגנציה ר
+ גשית": הסנכרון הרגשי.\nהאתגר של היום: קח של
+ וש נשימות לפני כל תגובה רגשית.\n\nשלושה צע
+ דים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttp
+ s://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · אינטליגנציה רגשית: רעיו
+ ן אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270329-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270329T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "האיש העשיר ביו
+ תר בבבל": לא להלוות מתוך רגש.\nהאתגר של היו
+ ם: שאל: מה הייתי חושב אם הייתי שומע את זה מ
+ מישהו אחר?\n\nשלושה צעדים קטנים: תרגול\, פר
+ ק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github.io/
+ My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270330-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270330T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: אי נוחות יו
+ מיומית
+DESCRIPTION:הרעיון של היום מתוך "אי אפשר לפגוע 
+ בי": אי נוחות יומיומית.\nהאתגר של היום: רק 
+ אחרי זה\, הצג את הצד שלך.\n\nשלושה צעדים קטנ
+ ים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuza
+ glo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: אי נוחות 
+ יומיומית
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270331-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270331T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "מיתוס הכריזמה"
+ : כריזמת המיקוד.\nהאתגר של היום: כתוב מטרה 
+ מרכזית אחת לחודש.\n\nשלושה צעדים קטנים: תר
+ גול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-ce
+ ll.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270401-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270401T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "תקשורת מקרבת": 
+ אמפתיה מול האיום.\nהאתגר של היום: אמור את 
+ זה ברוגע\, בלי האשמה.\n\nשלושה צעדים קטנים: 
+ תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo122
+ 1-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270402-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270402T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · 7 ההרגלים של אנשים אפקטיבי
+ ים: רעיון אחד להיום
+DESCRIPTION:הרעיון של היום מתוך "7 ההרגלים של אנ
+ שים אפקטיביים": ספירלה כלפי מעלה.\nהאתגר ש
+ ל היום: תרגל את זה בשיחות יומיומיות\, עד ש
+ זה יהיה טבעי.\n\nשלושה צעדים קטנים: תרגול\, 
+ פרק אחד\, ורעיון אחד.\nhttps://davidbuzaglo1221-cell.github
+ .io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · 7 ההרגלים של אנשים אפקטי
+ ביים: רעיון אחד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270403-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270403T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "השפעה": הפחד לה
+ פסיד חזק מהרצון לזכות.\nהאתגר של היום: במש
+ ך יום\, שים לב לשלוש מחשבות שחוזרות אצלך.\n
+ \nשלושה צעדים קטנים: תרגול\, פרק אחד\, ורעי
+ ון אחד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270404-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270404T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · הרעיון של היום: ארבעה צעדי
+ ם
+DESCRIPTION:הרעיון של היום מתוך "מיינדסט": ארבע
+ ה צעדים.\nהאתגר של היום: זהה את הסגנון של ב
+ ן הזוג לפי התנהגות\, לא לפי מילים.\n\nשלושה 
+ צעדים קטנים: תרגול\, פרק אחד\, ורעיון אחד.\n
+ https://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · הרעיון של היום: ארבעה צע
+ דים
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270405-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270405T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · שמעת היום פרק? כמה דקות במס
+ ע שלך
+DESCRIPTION:הרעיון של היום מתוך "האומץ לא להיות
+  אהוב": לא שוללים את הכאב.\nהאתגר של היום: ד
+ בר עם הנושים ובקש הסדר במקום להתחמק.\n\nשל
+ ושה צעדים קטנים: תרגול\, פרק אחד\, ורעיון א
+ חד.\nhttps://davidbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · שמעת היום פרק? כמה דקות ב
+ מסע שלך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270406-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270406T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התרגול של היום מחכה לך
+DESCRIPTION:הרעיון של היום מתוך "נקשרים": התינו
+ קות והאמהות.\nהאתגר של היום: עשה משימה אחת
+  היום כאילו היא האחרונה.\n\nשלושה צעדים קט
+ נים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://davidbu
+ zaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התרגול של היום מחכה לך
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270407-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270407T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · אחריות קיצונית: רעיון אחד 
+ להיום
+DESCRIPTION:הרעיון של היום מתוך "אחריות קיצוני
+ ת": האחריות כמכפיל.\nהאתגר של היום: הגבל את
+  עצמך בזמן\, גם כשלא מבקשים.\n\nשלושה צעדים 
+ קטנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://dav
+ idbuzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · אחריות קיצונית: רעיון אח
+ ד להיום
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:hasifria-20270408-2130@hasifria
+DTSTAMP:20261210T233946Z
+DTSTART:20270408T213000
+DURATION:PT10M
+SUMMARY:המסע שלי · התקדמת היום מספיק? צעד קטן 
+ אחד
+DESCRIPTION:הרעיון של היום מתוך "הרגלים אטומיי
+ ם": לשרשר הרגלים.\nהאתגר של היום: ברח מכל מ
+ י שמבטיח רווח מהיר ובטוח.\n\nשלושה צעדים ק
+ טנים: תרגול\, פרק אחד\, ורעיון אחד.\nhttps://david
+ buzaglo1221-cell.github.io/My-first-project/
+URL:https://davidbuzaglo1221-cell.github.io/My-first-project/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:המסע שלי · התקדמת היום מספיק? צעד ק
+ טן אחד
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
