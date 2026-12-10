@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { lessonIndex } from '../content'
 import { load } from '../engine/player'
 import { recallQuestion } from '../lib/learn'
-import { addHabit, gradeCard, markActionDone, saveJournal, useStore } from '../lib/store'
+import { addHabit, gradeCard, markActionDone, saveJournal, setLearnCue, useStore } from '../lib/store'
 import { IconCheck, IconPlay, IconPlus, IconShare } from '../ui/Icons'
 import { drawQuoteCard, shareCard } from '../lib/shareCard'
 import { Sheet } from '../ui/Kit'
@@ -106,6 +106,8 @@ export function LessonComplete() {
           </div>
         )}
 
+        {next && <LearnPlan />}
+
         <div className="done__next">
           {next ? (
             <button className="btn btn--wide btn--primary" onClick={() => (close(), load(next.id, { autoplay: true, from: 0 }), openPlayer())}>
@@ -120,6 +122,26 @@ export function LessonComplete() {
         </div>
       </div>
     </Sheet>
+  )
+}
+
+/**
+ * A plan for the next chapter: one fixed moment of the day. Writing down when you will do something raises the
+ * chance you do it (planning prompts: Milkman et al., 2011). Shown on the day screen and in the afternoon check-in.
+ */
+function LearnPlan() {
+  const cue = useStore((s) => s.daily?.learnCue)
+  return (
+    <div className="done__plan">
+      <h3>מתי הפרק הבא?</h3>
+      <div className="plan__cues" role="radiogroup" aria-label="מתי תשמע את הפרק הבא">
+        {CUES.map((c) => (
+          <button key={c} role="radio" aria-checked={cue === c} className={`chip ${cue === c ? 'is-on' : ''}`} onClick={() => (setLearnCue(cue === c ? undefined : c), cue !== c && toast('נקבע. זה הרגע שלך ללמוד.'))}>
+            {c}
+          </button>
+        ))}
+      </div>
+    </div>
   )
 }
 

@@ -33,4 +33,11 @@ describe('streak', () => {
     expect(st.earned.map((m) => m.days)).toEqual([3])
     expect(st.next?.days).toBe(7)
   })
+  it('after two or more empty days it is a comeback, not a loss', () => {
+    const st = streakOf(withDays([5, 6, 7]), now)
+    expect(st.away).toBe(5)
+    expect(st.comeback).toBe(true)
+    expect(streakOf(withDays([1, 2, 3]), now).comeback).toBe(false)
+    expect(streakOf(withDays([0, 5, 6, 7]), now).comeback).toBe(false)
+  })
 })

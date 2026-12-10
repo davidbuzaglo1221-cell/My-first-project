@@ -13,6 +13,8 @@ import {
   deleteReminder,
   gradeCard,
   saveReminder,
+  store,
+  type Recall,
   uid,
   updateNote,
   useStore,
@@ -246,33 +248,92 @@ function Loved() {
 
 /* ---------- memory cards (spaced repetition) ---------- */
 
+/** One review sitting stays short: about two minutes of ten cards, with "another round" when more are due. */
+const ROUND = 10
+
 function Cards() {
   const s = useStore((x) => x)
-  const due = useMemo(() => dueCards(s), [])
+  const [round, setRound] = useState(0)
+  // The cards of this sitting, fixed when it starts. Forgotten ones are added to the end and come back once more
+  // before the sitting ends: relearning until you recall it is what makes it last (Rawson & Dunlosky, 2011).
+  const [queue, setQueue] = useState(() => dueCards(store.get()).slice(0, ROUND))
   const [i, setI] = useState(0)
   const [flip, setFlip] = useState(false)
+  const [own, setOwn] = useState('')
+  const [tally, setTally] = useState({ easy: 0, hard: 0, forgot: 0 })
+  const graded = useRef(new Set<string>())
   const learned = books.flatMap((b) => b.lessons).filter((l) => s.cards?.[l.id]).length
-  if (!due.length || i >= due.length)
+  const restart = () => (setQueue(dueCards(store.get()).slice(0, ROUND)), setI(0), setFlip(false), setOwn(''), setTally({ easy: 0, hard: 0, forgot: 0 }), (graded.current = new Set()), setRound(round + 1))
+
+  if (!queue.length || i >= queue.length) {
+    const seen = tally.easy + tally.hard + tally.forgot
+    const more = dueCards(s).length
+    if (!seen)
+      return (
+        <Empty
+          icon={<IconCheck size={26} />}
+          title="אין כרטיסים לחזרה כרגע"
+          body={`כל פרק שסיימת הופך לכרטיס זיכרון. הכרטיסים חוזרים בדיוק כשעומדים לשכוח: אחרי יום, שלושה ימים, שבוע וחודש. ${learned ? `כבר ${learned} כרטיסים במערכת.` : ''}`}
+        />
+      )
+    const next = Object.values(s.cards ?? {}).reduce((m, c) => (c.due > Date.now() ? Math.min(m, c.due) : m), Infinity)
+    const days = next === Infinity ? 0 : Math.max(1, Math.round((next - Date.now()) / 86400000))
     return (
-      <Empty
-        icon={<IconCheck size={26} />}
-        title={i > 0 ? 'סיימת את החזרה להיום' : 'אין כרטיסים לחזרה כרגע'}
-        body={`כל פרק שסיימת הופך לכרטיס זיכרון. הכרטיסים חוזרים בדיוק כשעומדים לשכוח: אחרי יום, שלושה ימים, שבוע וחודש. ${learned ? `כבר ${learned} כרטיסים במערכת.` : ''}`}
-      />
+      <section className="block cards cards--sum" aria-live="polite">
+        <span className="cards__seal" aria-hidden="true">
+          <IconCheck size={26} />
+        </span>
+        <h3>החזרה של היום מאחוריך</h3>
+        <ol className="cards__tally">
+          <li>
+            <span>01</span>
+            <strong>{tally.easy}</strong> זכרת בקלות
+          </li>
+          <li>
+            <span>02</span>
+            <strong>{tally.hard}</strong> זכרת בקושי
+          </li>
+          <li>
+            <span>03</span>
+            <strong>{tally.forgot}</strong> חזרו אליך עד שנזכרת
+          </li>
+        </ol>
+        <p className="cards__why">דווקא מה שהיה קשה להיזכר בו נשאר הכי הרבה זמן. {more ? '' : days === 1 ? 'החזרה הבאה מחר.' : days ? `החזרה הבאה בעוד ${days} ימים.` : ''}</p>
+        {more > 0 && (
+          <button className="btn btn--primary btn--wide" onClick={restart}>
+            עוד סבב · {Math.min(more, ROUND)} כרטיסים
+          </button>
+        )}
+      </section>
     )
-  const { b, l } = due[i]
-  const grade = (knew: boolean) => (gradeCard(l.id, knew, true), setFlip(false), setI(i + 1))
+  }
+  const { b, l } = queue[i]
+  const again = graded.current.has(l.id)
+  const grade = (r: Recall) => {
+    // The first grade of a card in a sitting moves its schedule and counts toward the day; a second look does not.
+    const first = !graded.current.has(l.id)
+    if (first) gradeCard(l.id, r, true)
+    graded.current.add(l.id)
+    if (first) setTally((t) => ({ ...t, [r]: t[r] + 1 }))
+    if (r === 'forgot' && queue.filter((x) => x.l.id === l.id).length < 3) setQueue((q) => [...q, { b, l }])
+    setFlip(false)
+    setOwn('')
+    setI(i + 1)
+  }
   return (
-    <section className="block cards">
+    <section className="block cards" key={round}>
       <p className="cards__n">
-        כרטיס {i + 1} מתוך {due.length}
+        {again ? 'עוד פעם, עד שזה נשאר' : `כרטיס ${i + 1} מתוך ${queue.length}`}
       </p>
-      <button className={`flash ${flip ? 'is-flip' : ''}`} onClick={() => setFlip(true)} aria-label="הפוך כרטיס">
+      <div className="cards__bar" aria-hidden="true">
+        <i style={{ width: `${(i / queue.length) * 100}%` }} />
+      </div>
+      <button className={`flash ${flip ? 'is-flip' : ''}`} onClick={() => setFlip(true)} aria-label={flip ? 'התשובה' : 'הפוך כרטיס'}>
         <span className="flash__face flash__front">
           <Cover book={b} size="xs" />
           <small>{b.title}</small>
           <strong>{l.title}</strong>
-          <em>מה הרעיון המרכזי של הפרק? נסה להיזכר, ואז הפוך.</em>
+          <em>מה הרעיון המרכזי של הפרק?</em>
         </span>
         <span className="flash__face flash__back">
           <small>השורה התחתונה</small>
@@ -281,18 +342,35 @@ function Cards() {
         </span>
       </button>
       {flip ? (
-        <div className="cards__grade">
-          <button className="btn btn--quiet btn--wide" onClick={() => grade(false)}>
-            לא זכרתי
-          </button>
-          <button className="btn btn--primary btn--wide" onClick={() => grade(true)}>
-            זכרתי
-          </button>
-        </div>
+        <>
+          {own.trim() && (
+            <p className="cards__mine">
+              <small>מה שכתבת</small>
+              {own.trim()}
+            </p>
+          )}
+          <div className="cards__grade cards__grade--3" role="group" aria-label="כמה זכרת">
+            <button className="btn btn--quiet" onClick={() => grade('forgot')}>
+              לא זכרתי
+            </button>
+            <button className="btn btn--ghost" onClick={() => grade('hard')}>
+              בקושי
+            </button>
+            <button className="btn btn--primary" onClick={() => grade('easy')}>
+              בקלות
+            </button>
+          </div>
+        </>
       ) : (
-        <button className="btn btn--primary btn--wide" onClick={() => setFlip(true)}>
-          הצג תשובה
-        </button>
+        <>
+          <label className="cards__own">
+            <span>נסה להגיד את זה במילים שלך, ואז הפוך</span>
+            <textarea rows={2} value={own} onChange={(e) => setOwn(e.target.value)} placeholder="כמה מילים, לא חובה" />
+          </label>
+          <button className="btn btn--primary btn--wide" onClick={() => setFlip(true)}>
+            הצג תשובה
+          </button>
+        </>
       )}
     </section>
   )

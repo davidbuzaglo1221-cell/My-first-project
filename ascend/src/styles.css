@@ -7011,3 +7011,31 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .opening__kicker, .more__kicker, .guard__mark, .drawer__kicker, .ed-mast { direction: rtl; letter-spacing: 0.06em; text-indent: 0; }
 .more__kicker, .guard__mark, .drawer__kicker { text-align: start; }
 .drawer__kicker { color: var(--champ); }
+
+/* ---------- memory cards: say it in your own words, three grades, a short sitting (v48) ---------- */
+.cards__bar { height: 2px; border-radius: 2px; background: var(--hair-2); overflow: hidden; }
+.cards__bar i { display: block; height: 100%; background: var(--champ); transition: width 0.4s var(--ease); }
+.cards__own { display: grid; gap: 8px; }
+.cards__own span { font-size: 14px; color: var(--text-2); }
+.cards__own textarea { width: 100%; resize: none; font: inherit; font-size: 16px; line-height: 1.5; color: var(--text-1); background: var(--ink-2); border: 1px solid var(--hair-2); border-radius: 16px; padding: 12px 14px; }
+.cards__own textarea:focus-visible { outline: 2px solid var(--champ); outline-offset: 2px; }
+.cards__mine { display: grid; gap: 4px; padding: 12px 14px; border-inline-start: 2px solid var(--champ); font-size: 15px; line-height: 1.55; color: var(--text-1); }
+.cards__mine small { font-size: 13px; color: var(--text-3); }
+.cards__grade--3 > .btn { flex: 1; min-height: 48px; padding-inline: 8px; }
+.cards--sum { justify-items: center; text-align: center; padding-block: 18px; }
+.cards--sum h3 { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.cards__seal { display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; border: 1px solid var(--champ); color: var(--champ); }
+.cards__tally { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; }
+.cards__tally li { display: flex; align-items: baseline; gap: 10px; padding: 12px 2px; border-bottom: 1px solid var(--hair-2); font-size: 15px; color: var(--text-2); text-align: start; }
+.cards__tally li span { font-size: 13px; color: var(--champ); font-variant-numeric: tabular-nums; }
+.cards__tally li strong { font-family: var(--serif); font-size: 20px; font-weight: 500; color: var(--text-1); min-width: 2ch; }
+.cards__why { font-size: 15px; line-height: 1.6; color: var(--text-2); max-width: 32ch; }
+/* the finish line on the next-step card */
+.ed-feature__goal { display: grid; gap: 6px; margin-top: 4px; }
+.ed-feature__goal em { font-style: normal; font-size: 13px; color: var(--text-2); }
+.ed-feature__goal i { display: block; height: 2px; border-radius: 2px; background: rgba(239, 233, 220, 0.16); overflow: hidden; }
+.ed-feature__goal b { display: block; height: 100%; background: var(--champ); }
+/* the plan for the next chapter, at the end of a chapter */
+.done__plan { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--hair); display: grid; gap: 10px; }
+/* a shorter card while reviewing, so the words field stays in view on a phone */
+.cards .flash { aspect-ratio: 4 / 2.7; }

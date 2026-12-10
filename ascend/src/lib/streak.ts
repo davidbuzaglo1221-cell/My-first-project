@@ -56,6 +56,10 @@ export interface Streak {
   week: StreakDay[]
   next?: (typeof MILESTONES)[number]
   earned: (typeof MILESTONES)[number][]
+  /** Days since the last active day before today (1 = yesterday, 0 = never active before today). */
+  away: number
+  /** Back after two or more empty days, with the run reset: the app welcomes you back instead of counting losses. */
+  comeback: boolean
 }
 
 /** Walk forward through the days: active days grow the run, a shield covers one missed day, otherwise the run resets. */
@@ -95,7 +99,11 @@ export function streakOf(s: AppState, now = Date.now()): Streak {
     const day = k(now - (6 - i) * DAY)
     return { day, state: states.get(day) ?? (day === today ? 'today' : 'missed') } as StreakDay
   })
+  const prev = [...act].filter((d) => d < today).sort().pop()
+  const away = prev ? Math.round((new Date(today + 'T12:00').getTime() - new Date(prev + 'T12:00').getTime()) / DAY) : 0
   return {
+    away,
+    comeback: !act.has(today) && away >= 3 && run === 0 && best >= 2,
     count: run,
     best,
     todayDone: act.has(today),
