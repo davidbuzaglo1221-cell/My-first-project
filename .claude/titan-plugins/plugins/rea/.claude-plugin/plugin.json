@@ -1,0 +1,9 @@
+{
+  "name": "rea",
+  "version": "7.1.0",
+  "description": "REA (morluto/rea): reverse engineer apps, web bundles and binaries through one MCP server. Only for software the user owns or is authorized to analyze.",
+  "license": "MIT",
+  "repository": "https://github.com/morluto/rea",
+  "skills": "./skills",
+  "mcpServers": { "rea": { "command": "npx", "args": ["-y", "rea-agents@7.1.0", "mcp"] } }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "openmontage",
+  "version": "1.0.0",
+  "description": "OpenMontage launcher: fetches and runs the OpenMontage agentic video production system on demand.",
+  "license": "AGPL-3.0",
+  "repository": "https://github.com/OpenMontageInc/OpenMontage"
+}

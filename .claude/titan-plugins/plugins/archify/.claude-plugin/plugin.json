@@ -1,0 +1,7 @@
+{
+  "name": "archify",
+  "version": "1.0.0",
+  "description": "Archify: turn any idea, plan or codebase into an interactive diagram or one-page answer.",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/tt-a1i/archify"
+}

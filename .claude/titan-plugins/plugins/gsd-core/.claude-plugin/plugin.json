@@ -1,0 +1,7 @@
+{
+  "name": "gsd-core",
+  "version": "1.0.0",
+  "description": "GSD Core (open-gsd/gsd-core): spec-driven development commands and agents, installed with the official installer.",
+  "license": "MIT",
+  "repository": "https://github.com/open-gsd/gsd-core"
+}

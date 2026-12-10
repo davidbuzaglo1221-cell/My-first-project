@@ -1,0 +1,39 @@
+{
+  "name": "titan-local",
+  "owner": {
+    "name": "TITAN Business OS"
+  },
+  "description": "Tools from David's list that are not published as Claude Code plugins, vendored or wrapped locally.",
+  "plugins": [
+    {
+      "name": "gsd-core",
+      "source": "./plugins/gsd-core",
+      "description": "GSD Core spec-driven workflow"
+    },
+    {
+      "name": "bmad-method",
+      "source": "./plugins/bmad-method",
+      "description": "BMAD Method v7"
+    },
+    {
+      "name": "archify",
+      "source": "./plugins/archify",
+      "description": "Archify diagrams"
+    },
+    {
+      "name": "agent-reach",
+      "source": "./plugins/agent-reach",
+      "description": "Agent Reach social/web reader"
+    },
+    {
+      "name": "openmontage",
+      "source": "./plugins/openmontage",
+      "description": "OpenMontage launcher"
+    },
+    {
+      "name": "rea",
+      "source": "./plugins/rea",
+      "description": "REA reverse-engineering MCP"
+    }
+  ]
+}
