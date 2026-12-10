@@ -104,9 +104,21 @@ export function bookQuiz(b: Book, count = 10): Question[] {
 
 /* ---------- memory cards ---------- */
 
-/** Cards due now: chapters you have learned, on a spaced schedule. */
+/**
+ * Cards due now: chapters you have learned, on a spaced schedule. Interleaved across books, so one review mixes
+ * ideas from different books (interleaving beats blocked practice for long-term memory: Rohrer & Taylor, 2007).
+ * Most overdue first inside each book.
+ */
 export function dueCards(s: AppState, now = Date.now()) {
-  return books
-    .flatMap((b) => b.lessons.map((l) => ({ b, l })))
-    .filter(({ l }) => chapterDone(s, l.id) && (s.cards?.[l.id]?.due ?? 0) <= now)
+  const byBook = books
+    .map((b) =>
+      b.lessons
+        .filter((l) => chapterDone(s, l.id) && (s.cards?.[l.id]?.due ?? 0) <= now)
+        .sort((x, y) => (s.cards?.[x.id]?.due ?? 0) - (s.cards?.[y.id]?.due ?? 0))
+        .map((l) => ({ b, l })),
+    )
+    .filter((x) => x.length)
+  const out: { b: Book; l: Lesson }[] = []
+  for (let i = 0; byBook.some((x) => x[i]); i++) for (const x of byBook) if (x[i]) out.push(x[i])
+  return out
 }

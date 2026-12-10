@@ -149,7 +149,7 @@ export interface AppState {
   /** Speech practice: measured on the device. */
   speech?: { id: string; at: number; drill: string; m: SpeechMetrics }[]
   /** Your day: the day the idea of the day was opened, and the daily reminder time (HH:MM) once set. */
-  daily?: { idea?: string; remindAt?: string }
+  daily?: { idea?: string; remindAt?: string; learnCue?: string }
   /** Training, energy and water you logged. */
   body?: import('./life').Body
   /** Savings, sales and professional steps you logged. */
@@ -363,14 +363,21 @@ export function saveQuiz(id: string, score: number) {
   }, { immediate: true })
 }
 const BOX_DAYS = [0, 1, 3, 7, 16, 35]
-/** Grade a memory card. `review` = a spaced review from the notebook (counts toward the daily quota), not the chapter-end recall. */
-export function gradeCard(lessonId: string, knew: boolean, review = false) {
+/** How well you recalled: forgot, recalled with effort, recalled easily. */
+export type Recall = 'forgot' | 'hard' | 'easy'
+/**
+ * Grade a memory card (Leitner boxes). Easy moves it up a box; hard keeps the box and brings it back sooner;
+ * forgot starts it again tomorrow. `review` = a spaced review from the notebook (counts toward the daily quota).
+ */
+export function gradeCard(lessonId: string, recall: boolean | Recall, review = false) {
+  const r: Recall = recall === true ? 'easy' : recall === false ? 'forgot' : recall
   store.set((s) => {
     const prev = s.cards?.[lessonId] ?? { box: 0, due: 0 }
-    const box = knew ? Math.min(5, prev.box + 1) : 1
+    const box = r === 'easy' ? Math.min(5, prev.box + 1) : r === 'hard' ? Math.max(1, prev.box) : 1
+    const days = r === 'hard' ? Math.max(1, Math.round(BOX_DAYS[box] / 2)) : BOX_DAYS[box]
     const k = dayKey()
     return {
-      cards: { ...s.cards, [lessonId]: { box, due: Date.now() + BOX_DAYS[box] * 86400000 } },
+      cards: { ...s.cards, [lessonId]: { box, due: Date.now() + days * 86400000 } },
       ...(review ? { reviewed: { ...s.reviewed, [k]: (s.reviewed?.[k] ?? 0) + 1 } } : {}),
     }
   }, { immediate: true })
@@ -393,6 +400,11 @@ export function deleteMemo(id: string) {
 /** The idea of the day was opened. */
 export function markDailyIdea() {
   store.set((s) => ({ daily: { ...s.daily, idea: dayKey() } }), { immediate: true })
+}
+
+/** The fixed moment of the day for the next chapter ("after my morning coffee"): a plan for learning itself. */
+export function setLearnCue(cue?: string) {
+  store.set((s) => ({ daily: { ...s.daily, learnCue: cue } }), { immediate: true })
 }
 
 /** A program day was heard to the end. */

@@ -61,13 +61,13 @@ export function middayText(st: DayStatus): { title: string; text: string } {
 }
 
 /** The afternoon nudge: the one thing still open, said plainly, with a way to do it now. */
-export function afternoonText(st: DayStatus): { title: string; text: string } | undefined {
+export function afternoonText(st: DayStatus, learnCue?: string): { title: string; text: string } | undefined {
   const x = st.left[0]
   if (!x) return undefined
   const more = st.left.length > 1 ? ` ויש עוד ${st.left.length - 1} פתוחים.` : ''
   const lines: Record<DayStatus['left'][number]['kind'], string> = {
     meditation: 'עוד לא עשית מדיטציה היום. חמש דקות עכשיו מחזירות את הראש למקום.',
-    chapter: 'עוד לא שמעת פרק היום. פרק אחד בדרך, ואתה סוגר את זה.',
+    chapter: learnCue ? `קבעת לשמוע פרק ${learnCue}. פרק אחד, ואתה סוגר את זה.` : 'עוד לא שמעת פרק היום. פרק אחד בדרך, ואתה סוגר את זה.',
     text: 'עוד לא קראת את טקסט הבוקר שלך. דקה אחת בקול, גם עכשיו זה נחשב.',
     task: `המשימה "${x.label}" עדיין פתוחה. זה הזמן לסגור אותה.`,
     habit: `עוד לא סימנת היום: ${x.label}.`,
@@ -91,7 +91,7 @@ export function checkinReminders(s: AppState, now = Date.now()): Reminder[] {
   const mid = at(today, MIDDAY)
   if (mid > now) out.push({ id: `mid-${today}`, at: mid, url: routeOf(st.left[0]?.kind), ...middayText(st) })
   const aft = at(today, AFTERNOON)
-  const a = afternoonText(st)
+  const a = afternoonText(st, s.daily?.learnCue)
   if (a && aft > now) out.push({ id: `aft-${today}`, at: aft, url: routeOf(st.left[0]?.kind), ...a })
   for (const n of [1, 2]) {
     const day = dayKey(addDays(new Date(now), n))

@@ -195,10 +195,14 @@ export function Home() {
   const next = active[0]
     ? (() => {
         const l = nextOf(active[0]);
+        // How close the finish is (the goal-gradient effect: effort grows as the end comes into view, Kivetz et al., 2006).
+        const left = active[0].lessons.filter((x) => !s.progress[x.id]?.done && !s.readDone?.[x.id]).length;
         return {
-          kicker: "להמשיך מאיפה שעצרת",
+          kicker: st.comeback ? "חוזרים בצעד קטן" : "להמשיך מאיפה שעצרת",
           title: `${active[0].title} · פרק ${active[0].lessons.indexOf(l) + 1}`,
           go: () => startLesson(l.id),
+          left,
+          pct: bookPercent(s, active[0]),
         };
       })()
     : !checks.practice
@@ -221,13 +225,19 @@ export function Home() {
     .filter((t) => !t.done)
     .sort((a, b) => rank(b) - rank(a))[0];
   const openTasks = tasksFor(s).filter((t) => !t.done).length;
-  const heroLine = top
+  // A clean slate is a real motivator (the fresh-start effect: Dai, Milkman & Riis, 2014): the first day of the
+  // week and of the month say so. After a gap, a welcome back, never a count of what was lost.
+  const now = new Date();
+  const fresh = !st.todayDone && (now.getDate() === 1 ? "חודש חדש. דף נקי." : now.getDay() === 0 ? "שבוע חדש. דף נקי. מה שהיה בשבוע שעבר נשאר שם." : "");
+  const heroLine = st.comeback
+    ? "חזרת, וזה מה שחשוב. צעד אחד קטן היום, והרצף מתחיל מחדש."
+    : top
     ? openTasks > 1
       ? `${openTasks} דברים פתוחים היום. מתחילים בחשוב מכולם.`
       : "נשאר דבר אחד היום. סגור אותו."
     : dayDone === 3
       ? "שלושת הדברים של היום מאחוריך. זה מי שאתה."
-      : voiceLine();
+      : fresh || voiceLine();
 
   // The whole library, interleaved across areas and rotated daily
   const dayN = Math.floor(Date.now() / 86400000);
@@ -275,8 +285,8 @@ export function Home() {
         <p className="ed-quote">{heroLine}</p>
         <button className={`ed-streak ${st.todayDone ? "is-lit" : ""} ${st.best >= 30 ? "is-gold" : ""}`} onClick={() => navigate("/streak")}>
           <Flame size={16} gold={st.best >= 30} lit={st.todayDone} />
-          {streak ? `${streak} ימים ברצף` : "היום מתחיל רצף"}
-          {st.next && <small>עוד {st.next.days - streak} לפרס</small>}
+          {streak ? `${streak} ימים ברצף` : st.comeback ? "רצף חדש מתחיל היום" : "היום מתחיל רצף"}
+          {st.comeback ? <small>השיא שלך {st.best}</small> : st.next && <small>עוד {st.next.days - streak} לפרס</small>}
         </button>
       </header>
 
@@ -286,6 +296,12 @@ export function Home() {
           <span className="ed-feature__t">
             <small>{next.kicker}</small>
             <strong>{next.title}</strong>
+            {"left" in next && next.left > 0 && (
+              <span className="ed-feature__goal">
+                <em>{next.left === 1 ? "הפרק האחרון בספר" : `עוד ${next.left} פרקים לסוף הספר`}</em>
+                <i aria-hidden="true"><b style={{ width: `${next.pct}%` }} /></i>
+              </span>
+            )}
           </span>
           <span className="ed-feature__play" aria-hidden="true">
             {p.status === "playing" ? <Eq /> : <IconPlay size={15} />}
