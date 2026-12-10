@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { allLessons, bookById, categories, estimateSeconds, formatClock } from '../content'
+import { allLessons, bookById, books, categories, estimateSeconds, formatClock } from '../content'
 import type { CategoryId } from '../content/types'
 import { load, usePlayer } from '../engine/player'
 import { deleteFile, putFile } from '../lib/idb'
@@ -12,7 +12,8 @@ import { BookLine } from './Explore'
 type Tab = 'progress' | 'lessons' | 'saved' | 'mine'
 
 export function Library() {
-  const [tab, setTab] = useState<Tab>('progress')
+  // Nothing listened to yet: open on all chapters, not on an empty list.
+  const [tab, setTab] = useState<Tab>(() => (Object.keys(store.get().progress).some((id) => !id.startsWith('file:')) ? 'progress' : 'lessons'))
   const [cat, setCat] = useState<CategoryId | 'all'>('all')
   const [short, setShort] = useState(false)
   const s = useStore((x) => x)
@@ -36,7 +37,7 @@ export function Library() {
           <span className="photohero__kicker">ההאזנות שלי</span>
           <h1>כל מה ששמעת</h1>
           <p>
-            {allLessons.length} פרקים מ־{Object.keys(bookById).length} ספרים
+            {allLessons.length} פרקים מ־{books.length} ספרים
           </p>
         </div>
       </header>

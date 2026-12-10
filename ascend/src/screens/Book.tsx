@@ -54,7 +54,7 @@ export function BookScreen({ id }: { id: string }) {
         <h1 className="bhero__title">{b.title}</h1>
         <p className="bhero__author">{b.author}</p>
         <p className="bhero__orig" lang="en" dir="ltr">
-          {b.originalTitle}, {b.year < 0 ? `c. ${-b.year} BC` : b.year < 1000 ? `c. ${b.year}` : b.year}
+          {b.originalTitle}, {b.year < 0 ? `בערך ${-b.year} לפנה״ס` : b.year < 1000 ? `בערך ${b.year}` : b.year}
         </p>
         <div className="bhero__actions">
           <button className="btn btn--primary btn--big" onClick={() => startLesson(nextLesson.id)}>

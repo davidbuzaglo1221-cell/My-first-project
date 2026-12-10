@@ -7005,3 +7005,9 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .photohero__kicker, .jhero__k, .jlevel__k, .jcard__k, .snext__k, .tpeek__k, .opt__k { display: none; }
 /* One focus ring for the whole app. */
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+/* Hebrew kickers (v47): every label on screen is Hebrew. Hebrew has no capitals, so the wide Latin tracking
+   breaks words apart; a touch of tracking keeps the magazine feel. The drawer label drops the old emerald. */
+.opening__kicker, .more__kicker, .guard__mark, .drawer__kicker, .ed-mast { direction: rtl; letter-spacing: 0.06em; text-indent: 0; }
+.more__kicker, .guard__mark, .drawer__kicker { text-align: start; }
+.drawer__kicker { color: var(--champ); }

@@ -13,7 +13,7 @@ const WALL = [
 ]
 
 const INSIDE = [
-  { img: 'library', kicker: 'הספרייה', title: `${books.length} ספרים גדולים, כל ספר במלואו`, line: 'לקרוא או להקשיב, בקריינות חיה. רק העיקר, בלי מילוי.', books: true },
+  { img: 'library', kicker: 'הספרייה', title: `${books.length} ספרים גדולים, כל ספר לעומק`, line: 'לקרוא או להקשיב, בקריינות חיה. רק העיקר, בלי מילוי.', books: true },
   { img: 'assistant', kicker: 'עוזר אישי', title: 'שואל את השאלה הנכונה', line: 'מטרה אחת, התחייבויות שהוא חוזר אליהן, וכל שיחה נגמרת בצעד אחד.' },
   { img: 'calm', kicker: 'מהישרדות לחופש', title: 'ללמד את הגוף להירגע', line: 'שלושים יום, נשימה ומדיטציות. מהמצב שבו שורדים, למצב שבו בוחרים.', pos: '50% 62%' },
   { img: 'situation', kicker: 'כל יום משהו חדש', title: 'האפליקציה פונה אליך', line: 'מצב מהחיים בבוקר, שאלה קטנה בערב. בלי שתצטרך לזכור.', pos: '38% 50%' },
@@ -64,7 +64,7 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
           ))}
         </div>
         <div className="ophero__shade" aria-hidden="true" />
-        <p className="opening__kicker">MY JOURNEY</p>
+        <p className="opening__kicker">ספרים · משמעת · שקט פנימי</p>
         <div className="opening__body">
           <h1 className="opening__brand">המסע שלי</h1>
           <span className="opening__line" aria-hidden="true" />

@@ -113,7 +113,7 @@ export function More() {
   return (
     <div className="screen more">
       <header className="more__head">
-        <span className="more__kicker">MY JOURNEY</span>
+        <span className="more__kicker">המסע שלי</span>
         <h1>כל העולמות</h1>
         <label className="search search--lib more__search">
           <IconSearch size={18} />
