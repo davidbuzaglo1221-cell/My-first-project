@@ -299,7 +299,7 @@ export function Drawer({ route }: { route: Route }) {
       <nav id="drawer" ref={panel} className="drawer__panel" aria-label="כל הנושאים" onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd} onTouchCancel={onEnd}>
         <header className="drawer__head">
           <span className="drawer__brand">
-            <span className="drawer__kicker">MY JOURNEY</span>
+            <span className="drawer__kicker">כל הנושאים</span>
             <strong>המסע שלי</strong>
           </span>
           <button ref={close} className="drawer__close" onClick={() => setMenu(false)} aria-label="סגירת התפריט">

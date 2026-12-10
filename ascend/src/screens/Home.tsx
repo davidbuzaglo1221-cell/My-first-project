@@ -263,8 +263,8 @@ export function Home() {
           document.body,
         )}
         <div className="ed-mast" aria-hidden="true">
-          <span>MY JOURNEY</span>
-          <span>N° {String(streak).padStart(2, "0")}</span>
+          <span>המסע שלי</span>
+          <span>גיליון {String(streak).padStart(2, "0")}</span>
         </div>
         <p className="ed-date">
           {greeting()}

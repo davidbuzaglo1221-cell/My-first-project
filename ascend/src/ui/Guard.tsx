@@ -25,7 +25,7 @@ export class Guard extends Component<{ children: ReactNode; resetKey?: string },
     if (!this.state.err) return this.props.children
     return (
       <div className="guard" role="alert">
-        <span className="guard__mark">MY JOURNEY</span>
+        <span className="guard__mark">המסע שלי</span>
         <h1>משהו נתקע במסך הזה</h1>
         <p>הנתונים שלך שמורים. אפשר לחזור הביתה או לטעון מחדש.</p>
         <div className="guard__row">

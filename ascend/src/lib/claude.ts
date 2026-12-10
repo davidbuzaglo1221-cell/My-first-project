@@ -30,7 +30,7 @@ export function errorText(code?: string) {
     case 'rate_limited':
       return 'יותר מדי שאלות ברגע זה. נסה שוב בעוד דקה.'
     case 'session_expired':
-      return 'צריך להתחבר שוב לחשבון Claude.'
+      return 'צריך להתחבר שוב לחשבון קלוד.'
     case 'cancelled':
       return ''
     default:
