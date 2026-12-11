@@ -1,0 +1,52 @@
+# Pronunciation scan: every narration sentence recorded plain and with full vowel marks in Hila's and Avri's voices,
+# word by word compared, to find the words the narrators read wrongly. Results go to the pron-scan-out branch.
+# Runs here because the voice service and the diacritizer model are reachable from GitHub's runners.
+name: Pronunciation scan
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/pronunciation-scan']
+    paths: ['.github/workflows/pron-scan.yml', 'ascend/scripts/narration/pron_scan.py']
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ascend }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q edge-tts==7.3.1 phonikud-onnx==1.0.6 huggingface_hub librosa numpy
+      - run: cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+      - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts OUT=$RUNNER_TEMP/out LIMIT=12 CONC=6 python pron_scan.py ${{ matrix.shard }} 16
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: scan-${{ matrix.shard }}, path: '${{ runner.temp }}/out', retention-days: 5 }
+  report:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ascend }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: python ascend/scripts/narration/pron_report.py out
+      - name: Publish
+        run: |
+          cd out && git init -q && git checkout -q -b pron-scan-out
+          git config user.name "pron-scan" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Pronunciation scan (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" pron-scan-out
