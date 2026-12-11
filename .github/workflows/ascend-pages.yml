@@ -20,6 +20,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     defaults:
       run:
         working-directory: ascend
@@ -36,19 +38,46 @@ jobs:
       - run: node scripts/keep-previous.mjs
       - run: touch dist/.nojekyll
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
         with:
           path: ascend/dist
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # 11.12.2026: actions/deploy-pages caps its wait at 10 minutes (it ignored timeout: 1800000) and cancels the
+      # deployment, but replacing 400 MB of narration takes Pages longer to sync. This step makes the same API calls
+      # and waits up to 45 minutes. The site keeps serving the previous version until the new one is live.
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
         with:
-          # 11.12.2026: replacing 400 MB of narration took Pages longer than the default 10 minutes to sync.
-          timeout: 1800000
+          script: |
+            const { owner, repo } = context.repo;
+            const oidc_token = await core.getIDToken();
+            const created = await github.request('POST /repos/{owner}/{repo}/pages/deployments', {
+              owner, repo, oidc_token,
+              artifact_id: Number(process.env.ARTIFACT_ID),
+              pages_build_version: context.sha,
+            });
+            const { status_url, page_url } = created.data;
+            core.setOutput('page_url', page_url);
+            const deadline = Date.now() + 45 * 60 * 1000;
+            let last = '';
+            while (Date.now() < deadline) {
+              await new Promise(r => setTimeout(r, 10000));
+              let status = '';
+              try { status = (await github.request('GET ' + status_url)).data.status || ''; }
+              catch (e) { core.info(`status check failed: ${e.message}`); continue; }
+              if (status !== last) { core.info(`${new Date().toISOString()} ${status}`); last = status; }
+              if (status === 'succeed') return;
+              if (/fail|error|cancel|lost/.test(status)) { core.setFailed(`Pages deployment ended: ${status}`); return; }
+            }
+            core.setFailed('Pages deployment still not live after 45 minutes');
