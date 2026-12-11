@@ -9,6 +9,7 @@ import { todayChecks } from './daily'
 import type { Reminder } from './push'
 import type { AppState } from './store'
 import { mustToday, reviewStatus } from './discipline'
+import { sparkFor, sparksTaken, type Moment } from './spark'
 
 export const MIDDAY = [13, 0] as const
 export const AFTERNOON = [17, 30] as const
@@ -77,6 +78,12 @@ export function afternoonText(st: DayStatus, learnCue?: string): { title: string
   return { title: 'נשארו כמה שעות ליום', text: lines[x.kind] + more }
 }
 
+/** One quiet line about the spark of that moment, only while it is still closed. */
+export function sparkLine(s: AppState, m: Moment, d: Date): string {
+  if (sparksTaken(s, d).includes(m)) return ''
+  return ` ${m === 'noon' ? 'הניצוץ של הצהריים' : 'הניצוץ של הערב'} מחכה לך: "${sparkFor(m, d).h}".`
+}
+
 const routeOf = (k?: DayStatus['left'][number]['kind']) => (k === 'chapter' ? '#/library' : k === 'meditation' ? '#/morning' : k === 'review' ? '#/notes/cards' : k === 'must' ? '#/mastery/discipline' : '#/mastery/day')
 
 /**
@@ -89,10 +96,13 @@ export function checkinReminders(s: AppState, now = Date.now()): Reminder[] {
   const st = dayStatus(s, now)
   const out: Reminder[] = []
   const mid = at(today, MIDDAY)
-  if (mid > now) out.push({ id: `mid-${today}`, at: mid, url: routeOf(st.left[0]?.kind), ...middayText(st) })
+  if (mid > now) {
+    const t = middayText(st)
+    out.push({ id: `mid-${today}`, at: mid, url: routeOf(st.left[0]?.kind), title: t.title, text: t.text + sparkLine(s, 'noon', new Date(mid)) })
+  }
   const aft = at(today, AFTERNOON)
   const a = afternoonText(st, s.daily?.learnCue)
-  if (a && aft > now) out.push({ id: `aft-${today}`, at: aft, url: routeOf(st.left[0]?.kind), ...a })
+  if (a && aft > now) out.push({ id: `aft-${today}`, at: aft, url: routeOf(st.left[0]?.kind), title: a.title, text: a.text + sparkLine(s, 'evening', new Date(aft)) })
   for (const n of [1, 2]) {
     const day = dayKey(addDays(new Date(now), n))
     const tasks = (s.mastery?.tasks ?? []).filter((t) => t.day === day && t.kind === 'task' && !t.done).length
@@ -101,7 +111,7 @@ export function checkinReminders(s: AppState, now = Date.now()): Reminder[] {
       at: at(day, MIDDAY),
       url: '#/mastery/day',
       title: 'צהריים. עוד לא פתחת היום',
-      text: `מדיטציה ופרק של היום מחכים לך${tasks ? `, ויש לך ${tasks === 1 ? 'משימה אחת' : `${tasks} משימות`} להיום` : ''}. דקה אחת, וזה מתחיל.`,
+      text: `מדיטציה ופרק של היום מחכים לך${tasks ? `, ויש לך ${tasks === 1 ? 'משימה אחת' : `${tasks} משימות`} להיום` : ''}. ושלושה ניצוצות חדשים, אחד לבוקר, לצהריים ולערב.`,
     })
   }
   return out

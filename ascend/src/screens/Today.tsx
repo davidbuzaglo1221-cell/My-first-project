@@ -7,7 +7,9 @@ import { navigate } from '../lib/router'
 import { toggleHabitToday, useStore, type AppState } from '../lib/store'
 import { mustToday, reviewStatus } from '../lib/discipline'
 import { lessonIndex } from '../content'
-import { PushSheet, nextChapterId, openIdea } from '../ui/Daily'
+import { PushSheet, nextChapterId } from '../ui/Daily'
+import { openSpark } from '../ui/Spark'
+import { momentNow, sparkFor, sparksTaken } from '../lib/spark'
 import { load } from '../engine/player'
 import { openPlayer, toast } from '../ui/uiState'
 import { IconCheck, IconPlay } from '../ui/Icons'
@@ -90,7 +92,11 @@ export function dayItems(s: AppState): Item[] {
       const r = reviewStatus(s)
       return r.left > 0 || r.done > 0 ? [{ id: 'review', part: 'learn' as Part, title: r.left > 0 ? `לזכור: ${r.left} רעיונות` : 'לזכור', sub: 'חזרה קצרה, כדי שזה יישאר', done: r.left === 0, open: () => navigate('/notes/cards') }] : []
     })(),
-    { id: 'idea', part: 'learn', title: 'הרעיון של היום', sub: idea.h, done: c.idea, open: openIdea },
+    (() => {
+      const taken = sparksTaken(s)
+      const now = momentNow()
+      return { id: 'idea', part: 'learn' as Part, title: taken.includes(now) ? `ניצוצות היום · ${taken.length} מתוך 3` : 'הניצוץ של עכשיו', sub: taken.includes(now) ? sparkFor(now).h : `${sparkFor(now).h} · נפתח בנגיעה`, done: c.idea, open: openSpark }
+    })(),
     {
       id: 'text-e',
       part: 'evening',

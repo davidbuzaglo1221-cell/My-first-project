@@ -150,6 +150,8 @@ export interface AppState {
   speech?: { id: string; at: number; drill: string; m: SpeechMetrics }[]
   /** Your day: the day the idea of the day was opened, and the daily reminder time (HH:MM) once set. */
   daily?: { idea?: string; remindAt?: string; learnCue?: string }
+  /** The sparks of the day that were opened: day key to moments (morning, noon, evening). */
+  sparks?: Record<string, ('morning' | 'noon' | 'evening')[]>
   /** Training, energy and water you logged. */
   body?: import('./life').Body
   /** Savings, sales and professional steps you logged. */
@@ -400,6 +402,19 @@ export function deleteMemo(id: string) {
 /** The idea of the day was opened. */
 export function markDailyIdea() {
   store.set((s) => ({ daily: { ...s.daily, idea: dayKey() } }), { immediate: true })
+}
+
+/** A spark of the day was opened. It also counts as the idea of the day. Only the last two weeks are kept. */
+export function takeSpark(m: 'morning' | 'noon' | 'evening', d: Date = new Date()) {
+  const k = dayKey(d)
+  store.set(
+    (s) => {
+      const keep = Object.fromEntries(Object.entries(s.sparks ?? {}).filter(([x]) => x >= dayKey(Date.now() - 14 * 864e5)))
+      const was = keep[k] ?? []
+      return { sparks: { ...keep, [k]: was.includes(m) ? was : [...was, m] }, daily: { ...s.daily, idea: k } }
+    },
+    { immediate: true },
+  )
 }
 
 /** The fixed moment of the day for the next chapter ("after my morning coffee"): a plan for learning itself. */
