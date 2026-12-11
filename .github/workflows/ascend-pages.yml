@@ -15,7 +15,9 @@ permissions:
 
 concurrency:
   group: ascend-pages
-  cancel-in-progress: true
+  # 11.12.2026: a deploy that replaces narration syncs for over 20 minutes, and several threads merge in that time.
+  # Cancelling meant it never finished, so a newer push now waits for the running deploy instead.
+  cancel-in-progress: false
 
 jobs:
   build:
