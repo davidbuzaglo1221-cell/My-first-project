@@ -75,7 +75,10 @@ def word_times(path, trimmed):
     except Exception: return []
     return [round(max(0.0, t - trimmed), 2) for t in ws]
 
-CHAIN = 'highpass=f=70,equalizer=f=3200:t=q:w=1.1:g=2.5,highshelf=f=7000:g=3,acompressor=threshold=-20dB:ratio=2.2:attack=8:release=160:makeup=2,loudnorm=I=-16:TP=-1.5:LRA=9'
+# 11.12.2026, David: 'sounds hoarse'. The treble boosts (+2.5 dB at 3.2 kHz, +3 dB above 7 kHz) lifted the 48 kbps source's
+# coding noise, and 40k AAC added more. A gentle chain at 64k raised the harmonics-to-noise ratio on Hila's atomic-habits
+# from 9.8 to 11.2 dB (96k gave no more). Same voices, same intonation, same word timings.
+CHAIN = 'highpass=f=60,acompressor=threshold=-22dB:ratio=1.6:attack=12:release=200:makeup=1.5,loudnorm=I=-16:TP=-1.5:LRA=11'
 
 def ready(voice, bk):
     r = RATE if voice in NATIVE else '+0%'
@@ -104,7 +107,7 @@ def build(voice, only_ready=False):
             chunks.append(np.zeros(int(TRACK_GAP * SR), np.float32)); cur += TRACK_GAP
         raw = mp3 + '.f32'; np.concatenate(chunks).astype(np.float32).tofile(raw)
         subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', raw,
-                        '-af', CHAIN, '-ar', str(SR), '-ac', '1', '-c:a', 'aac', '-b:a', os.environ.get('KBPS', '40') + 'k', '-movflags', '+faststart', mp3], check=True)
+                        '-af', CHAIN, '-ar', str(SR), '-ac', '1', '-c:a', 'aac', '-b:a', os.environ.get('KBPS', '64') + 'k', '-movflags', '+faststart', mp3], check=True)
         old = f'{out}/{bid}.mp3'
         if os.path.exists(old): os.remove(old)
         os.remove(raw)
