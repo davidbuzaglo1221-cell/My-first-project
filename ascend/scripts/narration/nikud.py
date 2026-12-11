@@ -5,8 +5,15 @@ Every sentence is vocalized once, offline, by Phonikud (an open Hebrew vowel mod
 nikud.json. Only what is sent to the voice changes: the text on screen and the word-by-word captions stay as they are,
 because vowel marks never add or remove a space, so the voice's word timings still line up with the screen words.
 
-Order of authority for each word: OVERRIDES (hand fixes for words the voices still misread) > masc (second person
-read in the masculine, David is a man) > the model's vowels > the plain word.
+Measured 11.12.2026 (nikud_lab.py ab, two chapters, both voices, ivrit-ai Whisper): full niqqud on every word fixed a
+few ambiguous words (ממטרות, עצה כספית, על לוטו) and broke about as many (כיוון, חווה: Phonikud writes double vav its
+own way; it also mis-vocalizes words like הרגלים, ריבית דריבית). Net word error was flat: Hila 4.45% -> 4.59%, Avri
+4.74% -> 4.88% (sentences that recorded in both variants; a few recordings failed on the runner). So the default
+is targeted niqqud: vowels only on the words that need them (FIXES / OVERRIDES, filled from the pronunciation scan),
+and the model's full vowels only with NIKUD=full.
+
+Order of authority for each word: FIXES (this word in this sentence) > OVERRIDES (this word everywhere) > masc
+(second person read in the masculine, David is a man) > the model's vowels (full mode only) > the plain word.
 """
 import json, os, re
 from masc import masc
@@ -19,6 +26,9 @@ KEEP = {chr(c) for c in range(0x05B0, 0x05BD)} | {'ׁ', 'ׂ', 'ׇ'}
 MARK = re.compile('[֑-ׇ]')
 # Hand fixes: plain word -> vocalized word. Applied after everything else (with the usual one-letter prefixes).
 OVERRIDES: dict[str, str] = {}
+# Hand fixes in context: nikud_fixes.json = [{"sent": <sentence as in the script>, "word": <index>, "form": <vocalized>}]
+FIXES_PATH = os.path.join(HERE, 'nikud_fixes.json')
+MODE = os.environ.get('NIKUD', 'words')  # words (default) | full | 0
 
 _table = None
 
@@ -67,8 +77,39 @@ def merge(text: str, vocalized: str) -> str:
 
 def voice_text(text: str) -> str:
     """What the voice should read for one sentence of the script."""
-    v = table().get(text)
-    t = merge(text, v) if v else masc(text)
+    if MODE == '0':
+        return masc(text)
+    v = table().get(text) if MODE == 'full' else None
+    words = (merge(text, v) if v else masc(text)).split(' ')
     if OVERRIDES:
-        t = re.sub(r'[א-תְ-ׇ]+', lambda m: OVERRIDES.get(plain(m.group(0)), m.group(0)), t)
-    return t
+        words = [_override(w) for w in words]
+    src = text.split(' ')
+    for i, form in fixes().get(text, {}).items():
+        if i < len(words) and plain(form) == LETTERS.sub('', src[i]):
+            lead, tail = re.match('^[^א-ת]*', src[i]).group(0), re.search('[^א-ת]*$', src[i]).group(0)
+            words[i] = lead + form + tail
+    return ' '.join(words)
+
+
+_fixes = None
+LETTERS = re.compile('[^א-ת]')
+
+
+def fixes():
+    global _fixes
+    if _fixes is None:
+        _fixes = {}
+        if os.path.exists(FIXES_PATH):
+            for f in json.load(open(FIXES_PATH, encoding='utf-8')):
+                _fixes.setdefault(f['sent'], {})[int(f['word'])] = f['form']
+    return _fixes
+
+
+def _override(w: str) -> str:
+    """A word everywhere, after an optional prefix of ו ש ב ל כ מ ה, which keeps the form it has."""
+    core = plain(LETTERS.sub('', w))
+    for i in range(0, min(3, len(core) - 1)):
+        if core[i:] in OVERRIDES and all(c in 'ושבלכמה' for c in core[:i]):
+            lead, tail = re.match('^[^א-ת]*', w).group(0), re.search('[^א-ת]*$', w).group(0)
+            return lead + core[:i] + OVERRIDES[core[i:]] + tail
+    return w

@@ -9,6 +9,9 @@ if os.path.exists('/root/.ccr/ca-bundle.crt'): certifi.where = lambda: '/root/.c
 import edge_tts
 from prosody import liven  # livelier intonation, measured against Hebrew listener votes
 from masc import masc  # second-person words read in the masculine (David is a man)
+from nikud import voice_text  # vowel marks for the voice only (screen text and captions unchanged)
+# 11.12.2026, David: 'make it with niqqud, Hebrew is a hard language'. See nikud.py: vowels go on the words that need
+# them. A sentence whose voice text is unchanged keeps its old cache key, so only fixed sentences are re-recorded.
 # Chosen by measurement (see voice research): fewer pronunciation errors on joined Hebrew words and more
 # natural intonation than Avri/Hila, scored with a preference model trained on 2,257 Hebrew listener votes.
 VOICES = {'maya': 'en-US-EmmaMultilingualNeural', 'yoav': 'en-US-BrianMultilingualNeural'}
@@ -27,7 +30,9 @@ SENT_GAP, PARA_GAP, TRACK_GAP = 0.11, 0.42, 1.2
 books = json.load(open(os.path.join(TTS, 'books.json')))
 
 def key(voice, text, rate='+0%'):
-    return os.path.join(CACHE, voice, hashlib.sha1(f'{rate}|{PITCH.get(voice)}|{text}'.encode()).hexdigest() + '.mp3')
+    sent = voice_text(text) if voice in NATIVE else masc(text)
+    tag = f'|{sent}' if sent != masc(text) else ''  # a changed reading gets its own cache entry; old ones stay
+    return os.path.join(CACHE, voice, hashlib.sha1(f'{rate}|{PITCH.get(voice)}|{text}{tag}'.encode()).hexdigest() + '.mp3')
 
 async def synth_one(sem, voice, text, rate='+0%'):
     path = key(voice, text, rate)
@@ -35,7 +40,7 @@ async def synth_one(sem, voice, text, rate='+0%'):
     async with sem:
         for attempt in range(5):
             try:
-                c = edge_tts.Communicate(masc(text), VOICES[voice], rate=rate, pitch=PITCH.get(voice, '+0Hz'), boundary='WordBoundary')
+                c = edge_tts.Communicate(voice_text(text) if voice in NATIVE else masc(text), VOICES[voice], rate=rate, pitch=PITCH.get(voice, '+0Hz'), boundary='WordBoundary')
                 data, words = b'', []
                 async for ch in c.stream():
                     if ch['type'] == 'audio': data += ch['data']
