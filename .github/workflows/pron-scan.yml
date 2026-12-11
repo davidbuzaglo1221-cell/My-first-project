@@ -30,7 +30,10 @@ jobs:
       - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts OUT=$RUNNER_TEMP/out LIMIT=12 CONC=6 python pron_scan.py ${{ matrix.shard }} 16
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: scan-${{ matrix.shard }}, path: '${{ runner.temp }}/out', retention-days: 5 }
+        with:
+          name: scan-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+          retention-days: 5
   report:
     needs: scan
     if: always()
