@@ -7093,11 +7093,11 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .ed-cover[data-moment='noon']::after { background: radial-gradient(80% 40% at 50% 0%, rgba(242, 237, 228, 0.14), transparent 70%); }
 .ed-cover[data-moment='evening']::after { background: linear-gradient(180deg, rgba(18, 10, 4, 0.28), transparent 45%), radial-gradient(70% 40% at 20% 64%, rgba(196, 120, 52, 0.22), transparent 70%); }
 
-.spark { position: relative; isolation: isolate; margin: 4px 0 22px; padding: 1px; border-radius: 26px; overflow: hidden; scroll-margin: 90px; box-shadow: 0 30px 60px -30px rgba(201, 161, 92, 0.45), 0 0 0 0.5px rgba(233, 201, 142, 0.12); }
+.spark { position: relative; isolation: isolate; margin: 4px 0 22px; padding: 1.5px; border-radius: 26px; overflow: hidden; scroll-margin: 90px; box-shadow: 0 30px 60px -30px rgba(201, 161, 92, 0.45), 0 0 0 0.5px rgba(233, 201, 142, 0.12); }
 .spark__halo { position: absolute; z-index: -1; top: 50%; left: 50%; width: 160%; aspect-ratio: 1; margin: -80% 0 0 -80%; border-radius: 50%; background: conic-gradient(from 0deg, rgba(233, 201, 142, 0.05), #e9c98e 12%, #fff4dc 16%, #c9a15c 22%, rgba(201, 161, 92, 0.08) 38%, rgba(201, 161, 92, 0.02) 52%, #a8833f 66%, #f3dcae 72%, rgba(201, 161, 92, 0.06) 86%, rgba(233, 201, 142, 0.05)); animation: sparkspin 7s linear infinite; will-change: transform; }
 .spark.is-all .spark__halo { animation-duration: 3.2s; }
 @keyframes sparkspin { to { transform: rotate(1turn); } }
-.spark__glass { position: relative; padding: 18px 18px 16px; border-radius: 25px; background: radial-gradient(120% 70% at 85% 0%, rgba(201, 161, 92, 0.14), transparent 60%), linear-gradient(180deg, #14120f, #0b0a09 70%); }
+.spark__glass { position: relative; padding: 18px 18px 16px; border-radius: 24.5px; background: radial-gradient(120% 70% at 85% 0%, rgba(201, 161, 92, 0.14), transparent 60%), linear-gradient(180deg, #14120f, #0b0a09 70%); }
 .spark--morning .spark__glass { background: radial-gradient(120% 70% at 85% 0%, rgba(246, 222, 170, 0.17), transparent 60%), linear-gradient(180deg, #16130e, #0b0a09 70%); }
 .spark--evening .spark__glass { background: radial-gradient(120% 70% at 15% 0%, rgba(196, 120, 52, 0.18), transparent 60%), linear-gradient(180deg, #140f0b, #0a0908 70%); }
 

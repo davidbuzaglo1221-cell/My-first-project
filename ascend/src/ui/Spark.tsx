@@ -17,8 +17,10 @@ function useHour() {
 
 /** Opens home at the spark (from the day list or a reminder). */
 export function openSpark() {
+  const go = () => document.getElementById('spark')?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  if (location.hash === '' || location.hash === '#/') return go()
   navigate('/')
-  setTimeout(() => document.getElementById('spark')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 380)
+  setTimeout(go, 380)
 }
 
 /** The hero chip: what waits now, or how many sparks you opened today. */
