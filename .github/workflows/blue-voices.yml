@@ -1,0 +1,78 @@
+# Records the whole library in the new free local Hebrew voices (BlueTTS, MIT weights, voices CC BY 4.0) on parallel
+# runners: Yonatan, Eitan and Sara, 'lesson' style (5 takes per breath chunk, wide intonation, masculine address),
+# word times snapped with Hebrew ASR. Each voice lands on the voices-blue branch as public/audio/<voice>/<book>.{m4a,json}.
+# Starts when ascend/voice-lab/blue-render.json changes on a claude/* branch, or by hand.
+name: Blue voices
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['ascend/voice-lab/blue-render.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  GVI_HOME: /home/runner/gvi
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache@v4
+        id: c
+        with: { path: /home/runner/gvi, key: gvi-models-v1 }
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: |
+          pip install -q "huggingface_hub[cli]"
+          mkdir -p $GVI_HOME && cd $GVI_HOME
+          git clone -q --depth 1 https://github.com/maxmelichov/BlueTTS.git bluetts
+          hf download notmax123/BlueV3-onnx --include "onnx/*" --include "voices/*" --include "frontend/*" --local-dir ./bluev3_onnx >/dev/null
+          hf download ivrit-ai/whisper-large-v3-turbo-ct2 --local-dir models/ivrit-turbo >/dev/null
+          du -sh *
+  record:
+    needs: models
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        voice: [yonatan, eitan, sara]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ascend/scripts\nascend/voice-lab\n.claude/skills/global-voice-intelligence" }
+      - uses: actions/cache/restore@v4
+        with: { path: /home/runner/gvi, key: gvi-models-v1, fail-on-cache-miss: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          pip install -q uv
+          uv venv -q -p 3.12 $GVI_HOME/venv
+          VIRTUAL_ENV=$GVI_HOME/venv uv pip install -q -e "$GVI_HOME/bluetts[hebrew]" praat-parselmouth jiwer soundfile librosa num2words faster-whisper edge-tts
+          VIRTUAL_ENV=$GVI_HOME/venv uv pip install -q --no-index --find-links $GVI_HOME/bluev3_onnx/frontend polyg2p==0.1.0 || true
+      - name: Record
+        run: |
+          case "${{ matrix.voice }}" in yonatan) B=jonathan;; eitan) B=david;; sara) B=sara;; esac
+          cd ascend/scripts/narration
+          GVI_SKILL=$GITHUB_WORKSPACE/.claude/skills/global-voice-intelligence GVI_TAKES=5 KBPS=${KBPS:-32} \
+            PART=${{ matrix.shard }} PARTS=16 $GVI_HOME/venv/bin/python render_blue.py ${{ matrix.voice }} $B 2>&1 | grep -v "^\[INFO\]\|ONNX Runtime" | tee $RUNNER_TEMP/log.txt
+          grep -q "^DONE" $RUNNER_TEMP/log.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.voice }}-${{ matrix.shard }}
+          path: ascend/public/audio/${{ matrix.voice }}
+          retention-days: 5
+  collect:
+    needs: record
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - name: Push every finished book to the voices-blue branch
+        run: |
+          mkdir -p repo/audio && cd repo && git init -q && git checkout -q -b voices-blue
+          for v in yonatan eitan sara; do mkdir -p audio/$v; cp ../art/$v-*/* audio/$v/ 2>/dev/null || true; echo "$v: $(ls audio/$v/*.m4a 2>/dev/null | wc -l) books, $(du -sh audio/$v | cut -f1)"; done
+          git config user.name "blue-voices" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Blue voices (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" voices-blue
