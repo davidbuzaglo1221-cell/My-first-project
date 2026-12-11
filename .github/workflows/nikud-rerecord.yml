@@ -1,0 +1,75 @@
+# Re-records only the narration sentences whose voice text changed (niqqud fixes in nikud.py / nikud_fixes.json) and
+# rebuilds the books from the sentence cache (all other recordings kept), with a Whisper before/after check.
+# New sentences are added on top of the edge-cache-v2 branch; the rebuilt books go to the nikud-rerecord-out branch.
+name: Nikud re-record
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/nikud-rerecord']
+    paths: ['.github/workflows/nikud-rerecord.yml', 'ascend/scripts/narration/rerecord_fixed.py']
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ascend/src\nascend/scripts" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q edge-tts==7.3.1 praat-parselmouth numpy certifi faster-whisper jiwer
+      - name: Scripts and sentence cache
+        run: |
+          cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+          git clone -q --depth 1 -b edge-cache-v2 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" $RUNNER_TEMP/tts/edge_cache_v2
+      - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts CONC=6 python rerecord_fixed.py synth
+      - name: Add the new sentences to edge-cache-v2 (append, nothing removed)
+        run: |
+          cd $RUNNER_TEMP/tts/edge_cache_v2
+          git config user.name "nikud-rerecord" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Niqqud-fixed sentences (run ${{ github.run_id }})" && git push -q origin edge-cache-v2 || echo "nothing new"
+      - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts python rerecord_fixed.py asr 80
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: asr, path: '${{ runner.temp }}/tts/asr.json', retention-days: 5 }
+  build:
+    needs: record
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [hila, avri]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ascend/src\nascend/scripts" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q edge-tts==7.3.1 praat-parselmouth numpy certifi
+      - run: |
+          cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+          git clone -q --depth 1 -b edge-cache-v2 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" $RUNNER_TEMP/tts/edge_cache_v2
+      - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts AUDIO_OUT=$RUNNER_TEMP/books FORCE=1 ONLY=${{ matrix.voice }} python render_edge.py build ${{ matrix.voice }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'books-${{ matrix.voice }}', path: '${{ runner.temp }}/books', retention-days: 5 }
+  publish:
+    needs: [record, build]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art, merge-multiple: true }
+      - name: Push the rebuilt books to nikud-rerecord-out
+        run: |
+          mkdir out && cp -r art/. out/ && cd out && ls -R | head -20
+          git init -q && git checkout -q -b nikud-rerecord-out
+          git config user.name "nikud-rerecord" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Books rebuilt with niqqud fixes (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" nikud-rerecord-out
