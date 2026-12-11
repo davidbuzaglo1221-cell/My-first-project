@@ -24,7 +24,7 @@ export function openSpark() {
 /** The hero chip: what waits now, or how many sparks you opened today. */
 export function SparkChip() {
   const h = useHour()
-  const taken = useStore((x) => sparksTaken(x))
+  const taken = sparksTaken({ sparks: useStore((x) => x.sparks) })
   const now = momentNow(h)
   const m = MOMENTS.find((x) => x.id === now)!
   const waiting = !taken.includes(now)
@@ -40,7 +40,7 @@ export function SparkChip() {
 export function Spark() {
   const h = useHour()
   const now = momentNow(h)
-  const taken = useStore((x) => sparksTaken(x))
+  const taken = sparksTaken({ sparks: useStore((x) => x.sparks) })
   const [sel, setSel] = useState<Moment>(now)
   const [burst, setBurst] = useState(0)
   useEffect(() => setSel(now), [now])

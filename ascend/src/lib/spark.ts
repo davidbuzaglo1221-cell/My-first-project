@@ -35,8 +35,9 @@ export function sparkFor(m: Moment, d: Date = new Date()): DailyIdea {
   return IDEAS[(((i * STRIDE + 11) % N) + N) % N]
 }
 
-/** Which moments of a day were opened. */
-export const sparksTaken = (s: Pick<AppState, 'sparks'>, d: Date = new Date()): Moment[] => s.sparks?.[dayKey(d)] ?? []
+const NONE: Moment[] = []
+/** Which moments of a day were opened (the same empty list each time, so a screen that reads it settles). */
+export const sparksTaken = (s: Pick<AppState, 'sparks'>, d: Date = new Date()): Moment[] => s.sparks?.[dayKey(d)] ?? NONE
 
 /** Whether a moment has already arrived today. */
 export const momentOpen = (m: Moment, h = new Date().getHours()) => {
