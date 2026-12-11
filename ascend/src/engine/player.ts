@@ -20,12 +20,14 @@ export const DEFAULT_VOICE = 'hila'
 /** Earlier narrators map to the narrator that replaced them (same gender). */
 const RENAMED: Record<string, string> = { danit: 'hila', maya: 'hila', duo: 'hila', itamar: 'avri', yoav: 'avri' }
 /** While a chapter is still being recorded in the chosen voice, it plays in the other native voice. */
-const STAND_IN: Record<string, string> = { hila: 'avri', avri: 'hila' }
+const STAND_IN: Record<string, string> = { hila: 'avri', avri: 'hila', yonatan: 'avri', eitan: 'avri', sara: 'hila' }
+/** Every narrator the listener can pick (11.12.2026: three free local voices joined Hila and Avri). */
+const ALL_VOICES = ['hila', 'avri', 'yonatan', 'eitan', 'sara']
 /** The narrator the listener chose: Hila or Avri. */
 export const currentVoice = () => {
   const raw = store.get().narrator
   const v = raw ? (RENAMED[raw] ?? raw) : DEFAULT_VOICE
-  return v === 'hila' || v === 'avri' ? v : DEFAULT_VOICE
+  return ALL_VOICES.includes(v) ? v : DEFAULT_VOICE
 }
 /** The chosen voice when this chapter is recorded in it, otherwise its stand-in, otherwise anyone who recorded it. */
 const voiceFor = (id: string) => {
@@ -78,6 +80,8 @@ export interface Snapshot {
   sleepEndOfTrack?: boolean
   notice?: string
   endedId?: string
+  /** A chapter just ended and the next one starts by itself at `at` (ms), unless you stop it or recall first. */
+  upNext?: { id: string; at: number; from: string }
 }
 
 /* ---------- track resolution ---------- */
@@ -357,6 +361,8 @@ function startTicker() {
 export async function load(id: string, opts: { autoplay?: boolean; from?: number } = {}) {
   const track = trackFor(id)
   if (!track) return
+  clearTimeout(upNextT)
+  if (snap.upNext) emit({ upNext: undefined })
   stopInternal()
   const saved = store.get().progress[id]
   const from = opts.from ?? (saved && !saved.done ? saved.pos : 0)
@@ -439,7 +445,7 @@ export function play() {
     if (last) load(last, { autoplay: true })
     return
   }
-  if (snap.status === 'ended') return seek(0, true)
+  if (snap.status === 'ended') return cancelUpNext(), seek(0, true)
   emit({ status: 'playing', endedId: undefined })
   startTicker()
   if (snap.mode === 'file') {
@@ -522,6 +528,26 @@ function stopInternal() {
   clearInterval(ticker)
 }
 
+const UP_NEXT_MS = 9000
+let upNextT: ReturnType<typeof setTimeout> | undefined
+/** Start the waiting next chapter now. */
+export function playUpNext() {
+  const u = snap.upNext
+  clearTimeout(upNextT)
+  if (u) load(u.id, { autoplay: true, from: 0 })
+}
+/** Stay on the finished chapter: no automatic next one. */
+export function cancelUpNext() {
+  clearTimeout(upNextT)
+  if (snap.upNext) emit({ upNext: undefined })
+}
+
+if (typeof document !== 'undefined')
+  document.addEventListener('visibilitychange', () => {
+    // Leaving the screen mid-countdown: timers may sleep in the background, so the next chapter starts now.
+    if (document.visibilityState === 'hidden' && snap.upNext) playUpNext()
+  })
+
 function finish() {
   const t = snap.track
   if (!t || snap.status === 'ended') return
@@ -541,7 +567,16 @@ function finish() {
   if (t.kind === 'lesson' && s.settings.autoContinue && !snap.sleepEndOfTrack) {
     const ref = lessonIndex[t.id]
     const nextLesson = ref?.book.lessons[ref.index + 1]
-    if (nextLesson) setTimeout(() => load(nextLesson.id, { autoplay: true, from: 0 }), 1600)
+    if (nextLesson) {
+      // Screen off (lock screen, car): keep the book flowing. Screen on: a short "up next" moment with the
+      // finished chapter's recall one tap away (the peak of the chapter is its end), then it continues.
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') upNextT = setTimeout(() => load(nextLesson.id, { autoplay: true, from: 0 }), 1600)
+      else {
+        const at = Date.now() + UP_NEXT_MS
+        emit({ upNext: { id: nextLesson.id, at, from: t.id } })
+        upNextT = setTimeout(() => playUpNext(), UP_NEXT_MS)
+      }
+    }
   }
   if (snap.sleepEndOfTrack) emit({ sleepEndOfTrack: false })
 }

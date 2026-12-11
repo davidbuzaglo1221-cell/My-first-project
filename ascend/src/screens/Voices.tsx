@@ -12,11 +12,16 @@ import { toast } from '../ui/uiState'
 export const NARRATORS = [
   { id: 'hila', name: 'הילה', desc: 'קול נשי בעברית טבעית, צלול וחם. מקריאה את כל הספרים.', sample: 'voices/hila.mp3' },
   { id: 'avri', name: 'אברי', desc: 'קול גברי בעברית טבעית, ברור ובטוח. מקריא את כל הספרים.', sample: 'voices/avri.mp3' },
+  { id: 'yonatan', name: 'יונתן', desc: 'קול גברי בוגר וחי, הכי הרבה תנועה בקול. הגייה מדויקת.', sample: 'voices/yonatan.mp3' },
+  { id: 'eitan', name: 'איתן', desc: 'קול גברי עמוק ורגוע, בטוח בעצמו.', sample: 'voices/eitan.mp3' },
+  { id: 'sara', name: 'שרה', desc: 'קול נשי חם וצלול, בקצב חי.', sample: 'voices/sara.mp3' },
 ]
 
 export function Voices() {
   useStore((s) => s.narrator)
   const chosen = currentVoice()
+  // A narrator appears only once their recordings are in the app: no option that does not yet change what you hear.
+  const shown = NARRATORS.filter((v) => v.id === 'hila' || v.id === 'avri' || voiceCoverage(v.id) > 0)
   const [playing, setPlaying] = useState<string>()
   const [progress, setProgress] = useState(0)
   const audio = useRef<HTMLAudioElement>(null)
@@ -51,7 +56,7 @@ export function Voices() {
           <h1>הקול שילווה אותך</h1>
         </div>
       </header>
-      <p className="page-sub">שני קריינים, שניהם מקריאים את כל הספרייה. תקשיב לדוגמה ובחר.</p>
+      <p className="page-sub">{shown.length === 2 ? 'שני קריינים' : `${shown.length} קריינים`}, כולם מקריאים את כל הספרייה. תקשיב לדוגמה ובחר.</p>
 
       <audio
         ref={audio}
@@ -64,7 +69,7 @@ export function Voices() {
       />
 
       <ul className="vcards">
-        {NARRATORS.map((v) => {
+        {shown.map((v) => {
           const on = playing === v.id
           const isChosen = chosen === v.id
           const ready = Math.min(1, voiceCoverage(v.id))

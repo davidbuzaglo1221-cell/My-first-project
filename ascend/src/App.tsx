@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { UpNext } from './ui/UpNext'
 import { bookById } from './content'
 import { load, player, registerArtwork, usePlayer } from './engine/player'
 import { evaluateAchievements } from './lib/insights'
@@ -52,6 +53,22 @@ registerArtwork((t) => {
   // Lock screen and car: the real cover when we have it, else the designed jacket.
   return hasRealCover(b.id) ? Promise.resolve(new URL(coverUrl(b.id), location.href).href) : coverPng(b.id, bookMotif(b), bookHue(b))
 })
+
+/** A glass strip that settles under the status bar once a screen scrolls, so titles and cards never slide under the menu button. One listener; state flips only at the threshold. */
+function TopVeil({ hash }: { hash: string }) {
+  const [on, setOn] = useState(false)
+  useEffect(() => {
+    let raf = 0
+    const f = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => setOn(window.scrollY > 28))
+    }
+    f()
+    window.addEventListener('scroll', f, { passive: true })
+    return () => (window.removeEventListener('scroll', f), cancelAnimationFrame(raf))
+  }, [hash])
+  return <div className={`topveil ${on ? 'is-on' : ''}`} aria-hidden="true" />
+}
 
 export function App() {
   const hash = useHash()
@@ -254,6 +271,7 @@ export function App() {
       <main ref={main} tabIndex={-1} key={hash} className="view" inert={ui.playerOpen || ui.menuOpen || undefined}>
         <Guard resetKey={hash}>{screen}</Guard>
       </main>
+      {opened && onboarded && !['home', 'read', 'breathe', 'explore', 'library'].includes(route.name) && <TopVeil hash={hash} />}
       {opened && onboarded && !ui.playerOpen && route.name !== 'breathe' && <MenuButton hash={hash} />}
       <div className="dock" inert={ui.playerOpen || ui.menuOpen || undefined}>
         <MiniPlayer />
@@ -263,6 +281,7 @@ export function App() {
       {opened && <StreakCelebration />}
       <NowPlaying />
       <LessonComplete />
+      <UpNext />
       {ui.toast && <Toast text={ui.toast} onDone={() => toast(undefined)} />}
       {(!opened || !onboarded) && <Opening onEnter={enter} />}
     </div>

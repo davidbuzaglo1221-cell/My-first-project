@@ -6,7 +6,7 @@ import difflib, json, re, subprocess, sys, numpy as np
 from faster_whisper import WhisperModel
 
 D, BOOKS, ids = sys.argv[1], json.load(open(sys.argv[2])), sys.argv[3:]
-m = WhisperModel('ivrit-ai/whisper-large-v3-turbo-ct2', device='cpu', compute_type='int8')
+m = WhisperModel(__import__('os').environ.get('ASR','ivrit-ai/whisper-large-v3-turbo-ct2'), device='cpu', compute_type='int8')
 clean = lambda t: re.sub(r'[^א-ת]', '', re.sub(r'[֑-ׇ]', '', t))
 for cid in ids:
     bk = next(b for b in BOOKS if any(t['id'] == cid for t in b['tracks']))
@@ -23,7 +23,7 @@ for cid in ids:
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(meta['o']), '-t', str(meta['d']), '-i', f"{D}/{bk['book']}.m4a",
                           '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout
     pcm = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
-    segs, _ = m.transcribe(pcm, language='he', beam_size=5, word_timestamps=True, vad_filter=False)
+    segs, _ = m.transcribe(pcm, language='he', beam_size=int(__import__('os').environ.get('BEAM','5')), word_timestamps=True, vad_filter=False)
     hyp = [(clean(w.word), meta['o'] + w.start) for s in segs for w in s.words if clean(w.word)]
     sm = difflib.SequenceMatcher(None, ref, [h[0] for h in hyp], autojunk=False)
     matched, offs = 0, []
