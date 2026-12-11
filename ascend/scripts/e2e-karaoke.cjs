@@ -9,7 +9,7 @@ const ID = process.env.TRACK || 'thinking-fast-and-slow-1'
   const b = await chromium.launch({ channel: process.env.PW_CHANNEL, args: ['--autoplay-policy=no-user-gesture-required'] })
   const p = await b.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true })
   await p.addInitScript(() => { try { sessionStorage.setItem('hasifria:opened', '1'); sessionStorage.setItem('hamasa:quiet', '1') } catch {} })
-  await p.addInitScript(() => localStorage.getItem('ascend:v1') || localStorage.setItem('ascend:v1', JSON.stringify({ onboarded: true, goals: [], dailyGoalMin: 10, name: '', narrator: 'hila', settings: { rate: 1, autoContinue: true, skip: 15 } })))
+  await p.addInitScript((v) => localStorage.getItem('ascend:v1') || localStorage.setItem('ascend:v1', JSON.stringify({ onboarded: true, goals: [], dailyGoalMin: 10, name: '', narrator: v, settings: { rate: 1, autoContinue: true, skip: 15 } })), process.env.VOICE || 'hila')
   const errs = []; p.on('pageerror', (e) => errs.push(e.message))
   await p.goto('' + (process.env.BASE || 'http://localhost:4173') + '/'); await p.waitForTimeout(1200)
   await p.evaluate((id) => window.__ascend.load(id, { autoplay: true, from: 60 }), ID)
