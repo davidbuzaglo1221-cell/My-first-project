@@ -35,6 +35,19 @@ def standard(vocalized: str) -> str:
     return ''.join(c for c in vocalized.replace('|', '') if not MARK.match(c) or c in KEEP)
 
 
+MALE = re.compile('([א-ת])([ְ-ׇ]*?)([ֹֻ])([ְ-ׇ]*)ו(?![ְ-ׇ])')
+DAGESH = re.compile('([א-ת])([ְ-ׇ]*)')
+
+
+def spoken(v: str) -> str:
+    """The voice reads marks literally (measured by the pronunciation scan, pron_scan.py): a qamats qatan (כׇּל) comes
+    out as "kal" and a doubling dagesh (אַתָּה) is held twice as long. Spoken modern Hebrew has neither, so qamats qatan
+    becomes holam, a dagesh stays only on ב כ פ and the vav of shuruk, and holam/qubuts written before a vav go on it."""
+    v = v.replace('ׇ', 'ֹ')
+    v = MALE.sub(lambda m: m[1] + m[2] + m[4] + 'ו' + ('ֹ' if m[3] == 'ֹ' else 'ּ'), v)
+    return DAGESH.sub(lambda m: m.group(1) + (m.group(2) if m.group(1) in 'בכךפףו' else m.group(2).replace('ּ', '')), v)
+
+
 def plain(t: str) -> str:
     return MARK.sub('', t)
 
@@ -42,7 +55,7 @@ def plain(t: str) -> str:
 def merge(text: str, vocalized: str) -> str:
     """Word by word: the model's vowels, except where masc or an override decides. Falls back to masc(text) when the
     model's output does not line up word for word with the original."""
-    a, b = text.split(' '), standard(vocalized).split(' ')
+    a, b = text.split(' '), spoken(standard(vocalized)).split(' ')
     if len(a) != len(b) or any(plain(x) != y for x, y in zip(b, a)):
         return masc(text)
     out = []

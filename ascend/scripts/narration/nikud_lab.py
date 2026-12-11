@@ -7,7 +7,7 @@
 """
 import asyncio, json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from nikud import standard, merge
+from nikud import standard, voice_text
 from masc import masc
 
 
@@ -61,13 +61,13 @@ def ab(argv):
     from faster_whisper import WhisperModel
     books, out, ids = json.load(open(argv[0])), argv[1], set(argv[2:])
     os.makedirs(out, exist_ok=True)
-    pk = phonikud()
     sents = sentences(books, ids)
-    variants = {'plain': [masc(s) for s in sents], 'nikud': [merge(s, pk.add_diacritics(s)) for s in sents]}
+    variants = {'plain': [masc(s) for s in sents], 'nikud': [voice_text(s) for s in sents]}
     toks = [len([t for t in s.split() if re.search('[א-ת0-9A-Za-z]', t)]) for s in sents]
     words = {}
+    voices = os.environ.get('VOICES', 'hila,avri').split(',')
     async def run():
-        for voice in NAMES:
+        for voice in voices:
             for var, texts in variants.items():
                 os.makedirs(f'{out}/{voice}/{var}', exist_ok=True)
                 words[(voice, var)] = await asyncio.gather(*[speak(t, voice, f'{out}/{voice}/{var}/{i:03d}.mp3') for i, t in enumerate(texts)])
@@ -78,11 +78,11 @@ def ab(argv):
         raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', '16000', '-'], capture_output=True).stdout
         return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
     rows, summary = [], {}
-    for voice in NAMES:
+    for voice in voices:
         for var in variants:
             refs, hyps, sync = [], [], 0
             for i, s in enumerate(sents):
-                segs, _ = m.transcribe(load(f'{out}/{voice}/{var}/{i:03d}.mp3'), language='he', beam_size=3)
+                segs, _ = m.transcribe(load(f'{out}/{voice}/{var}/{i:03d}.mp3'), language='he', beam_size=1)
                 hyp = clean(' '.join(x.text for x in segs)); ref = clean(s)
                 refs.append(ref); hyps.append(hyp); sync += words[(voice, var)][i] == toks[i]
                 rows.append({'voice': voice, 'var': var, 'i': i, 'sent': s, 'sent_to_voice': variants[var][i], 'hyp': hyp,
@@ -90,7 +90,7 @@ def ab(argv):
             summary[f'{voice}/{var}'] = {'wer': round(jiwer.wer(refs, hyps), 4), 'cer': round(jiwer.cer(refs, hyps), 4),
                                          'timings_match': f'{sync}/{len(sents)}'}
             print(voice, var, summary[f'{voice}/{var}'], flush=True)
-    json.dump({'summary': summary, 'sentences': len(sents), 'rows': rows}, open(f'{out}/ab.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    json.dump({'summary': summary, 'sentences': len(sents), 'rows': rows}, open(f'{out}/ab-{"-".join(voices)}.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':
