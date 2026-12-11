@@ -25,7 +25,10 @@ TABLE_PATH = os.path.join(HERE, 'nikud.json')
 KEEP = {chr(c) for c in range(0x05B0, 0x05BD)} | {'ׁ', 'ׂ', 'ׇ'}
 MARK = re.compile('[֑-ׇ]')
 # Hand fixes: plain word -> vocalized word. Applied after everything else (with the usual one-letter prefixes).
-OVERRIDES: dict[str, str] = {}
+OVERRIDES: dict[str, str] = {
+    # Authors' names the voices read wrong (pronunciation scan, 11.12.2026): Voss, Gallo, Newport, Cabane, Covey, Tolle.
+    'ווס': 'ווֹס', 'גאלו': 'גָאלוֹ', 'ניופורט': 'נְיוּפּוֹרְט', 'קבן': 'קַבָּן', 'קובי': 'קוֹבִי', 'טולה': 'טוֹלֶה',
+}
 # Hand fixes in context: nikud_fixes.json = [{"sent": <sentence as in the script>, "word": <index>, "form": <vocalized>}]
 FIXES_PATH = os.path.join(HERE, 'nikud_fixes.json')
 MODE = os.environ.get('NIKUD', 'words')  # words (default) | full | 0
