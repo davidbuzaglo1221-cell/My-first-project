@@ -1,0 +1,69 @@
+# Niqqud for the narration (vowel marks sent to the voice only). Manual start: vocalizes every script sentence with
+# Phonikud (-> nikud.json). Push: A/B test (plain vs niqqud, Hila and Avri, checked with Hebrew Whisper). Results go to the nikud-lab-out
+# branch. Runs on GitHub's runners because the model and voice hosts are reachable there. Records nothing for the app.
+name: Nikud lab
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/nikud-narration']
+    paths: ['.github/workflows/nikud-lab.yml', 'ascend/scripts/narration/nikud_lab.py']
+permissions:
+  contents: write
+jobs:
+  vocalize:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ascend }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q phonikud-onnx huggingface_hub
+      - run: cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+      - run: python ascend/scripts/narration/nikud_lab.py vocalize $RUNNER_TEMP/tts/books.json $RUNNER_TEMP/nikud-${{ matrix.shard }}.json ${{ matrix.shard }} 4
+      - uses: actions/upload-artifact@v4
+        with: { name: 'nikud-${{ matrix.shard }}', path: '${{ runner.temp }}/nikud-${{ matrix.shard }}.json', retention-days: 3 }
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [hila, avri]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ascend }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q edge-tts==7.3.1 faster-whisper jiwer numpy
+      - run: cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+      - run: NIKUD=full VOICES=${{ matrix.voice }} python ascend/scripts/narration/nikud_lab.py ab $RUNNER_TEMP/tts/books.json $RUNNER_TEMP/ab psychology-of-money-1 atomic-habits-1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'ab-${{ matrix.voice }}', path: '${{ runner.temp }}/ab', retention-days: 3 }
+  publish:
+    needs: [vocalize, ab]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art }
+      - name: Push results to nikud-lab-out
+        run: |
+          mkdir out && cd out
+          if ls ../art/nikud-*/*.json >/dev/null 2>&1; then python3 -c "import json,glob; d={}; [d.update(json.load(open(f))) for f in sorted(glob.glob('../art/nikud-*/*.json'))]; json.dump(d, open('nikud.json','w'), ensure_ascii=False); print(len(d), 'sentences')"; fi
+          mkdir -p ab && for d in ../art/ab-*; do [ -d "$d" ] && cp -r "$d"/. ab/; done
+          git init -q && git checkout -q -b nikud-lab-out
+          git config user.name "nikud-lab" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Nikud lab (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" nikud-lab-out
