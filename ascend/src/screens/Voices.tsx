@@ -12,9 +12,6 @@ import { toast } from '../ui/uiState'
 export const NARRATORS = [
   { id: 'hila', name: 'הילה', desc: 'קול נשי בעברית טבעית, צלול וחם. מקריאה את כל הספרים.', sample: 'voices/hila.mp3' },
   { id: 'avri', name: 'אברי', desc: 'קול גברי בעברית טבעית, ברור ובטוח. מקריא את כל הספרים.', sample: 'voices/avri.mp3' },
-  { id: 'yonatan', name: 'יונתן', desc: 'קול גברי בוגר וחי, הכי הרבה תנועה בקול. הגייה מדויקת.', sample: 'voices/yonatan.mp3' },
-  { id: 'eitan', name: 'איתן', desc: 'קול גברי עמוק ורגוע, בטוח בעצמו.', sample: 'voices/eitan.mp3' },
-  { id: 'sara', name: 'שרה', desc: 'קול נשי חם וצלול, בקצב חי.', sample: 'voices/sara.mp3' },
 ]
 
 export function Voices() {

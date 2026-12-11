@@ -18,11 +18,11 @@ const byVoice = audioManifest as Record<string, Narration>
 /** The two narrators the listener can choose: native Hebrew voices (30.11.2026). Hila is the default. */
 export const DEFAULT_VOICE = 'hila'
 /** Earlier narrators map to the narrator that replaced them (same gender). */
-const RENAMED: Record<string, string> = { danit: 'hila', maya: 'hila', duo: 'hila', itamar: 'avri', yoav: 'avri' }
+const RENAMED: Record<string, string> = { danit: 'hila', maya: 'hila', duo: 'hila', itamar: 'avri', yoav: 'avri', yonatan: 'avri', eitan: 'avri', sara: 'hila' }
 /** While a chapter is still being recorded in the chosen voice, it plays in the other native voice. */
-const STAND_IN: Record<string, string> = { hila: 'avri', avri: 'hila', yonatan: 'avri', eitan: 'avri', sara: 'hila' }
-/** Every narrator the listener can pick (11.12.2026: three free local voices joined Hila and Avri). */
-const ALL_VOICES = ['hila', 'avri', 'yonatan', 'eitan', 'sara']
+const STAND_IN: Record<string, string> = { hila: 'avri', avri: 'hila' }
+/** Every narrator the listener can pick. The three free local voices of 11.12.2026 sounded robotic and were taken out the same day. */
+const ALL_VOICES = ['hila', 'avri']
 /** The narrator the listener chose: Hila or Avri. */
 export const currentVoice = () => {
   const raw = store.get().narrator
