@@ -4,9 +4,6 @@
 name: Pronunciation scan
 on:
   workflow_dispatch:
-  push:
-    branches: ['claude/pronunciation-scan']
-    paths: ['.github/workflows/pron-scan.yml', 'ascend/scripts/narration/pron_scan.py']
 permissions:
   contents: write
 jobs:

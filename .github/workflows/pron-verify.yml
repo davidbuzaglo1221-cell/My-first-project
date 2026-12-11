@@ -1,0 +1,50 @@
+# Pronunciation verify: for every homograph candidate from the scan, which reading the voice actually chose.
+# Results go to the pron-verify-out branch.
+# Runs here because the voice service is reachable from GitHub's runners.
+name: Pronunciation verify
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/pronunciation-scan']
+    paths: ['.github/workflows/pron-verify.yml', 'ascend/scripts/narration/pron_verify.py', 'ascend/scripts/narration/pron/cands.json']
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ascend }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q edge-tts==7.3.1 librosa numpy
+      - run: cd ascend/scripts/narration && OUT=$RUNNER_TEMP/out CONC=4 python pron_verify.py ${{ matrix.shard }} 16
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+          retention-days: 5
+  report:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: ascend }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - name: Publish
+        run: |
+          cd out && git init -q && git checkout -q -b pron-verify-out
+          git config user.name "pron-verify" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Pronunciation verify (run ${{ github.run_id }})"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" pron-verify-out
