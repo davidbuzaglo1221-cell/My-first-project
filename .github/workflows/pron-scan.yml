@@ -27,7 +27,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q edge-tts==7.3.1 phonikud-onnx==1.0.6 huggingface_hub librosa numpy
       - run: cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
-      - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts OUT=$RUNNER_TEMP/out LIMIT=12 CONC=6 python pron_scan.py ${{ matrix.shard }} 16
+      - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts OUT=$RUNNER_TEMP/out CONC=6 python pron_scan.py ${{ matrix.shard }} 16
       - uses: actions/upload-artifact@v4
         if: always()
         with:

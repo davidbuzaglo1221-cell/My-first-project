@@ -25,6 +25,7 @@ for bk in books:
 texts = list(where)[SHARD::SHARDS][:int(os.environ.get('LIMIT', '0')) or None]
 pk = Phonikud(hf_hub_download('Phonikud/phonikud-onnx', 'phonikud-1.0.int8.onnx'))
 EXTRA = re.compile('[ֽ֫|]')  # stress, vocal-shva and prefix marks: Phonikud's own, not standard niqqud
+MALE = re.compile('([א-ת])([ְ-ׇ]*?)([ֹֻ])([ְ-ׇ]*)ו(?![ְ-ׇ])')
 DAGESH = re.compile('([א-ת])([ְ-ׇ]*)')
 
 def speak(v):
@@ -32,6 +33,8 @@ def speak(v):
     twice as long. Spoken modern Hebrew has neither, so qamats qatan becomes holam and a dagesh stays only where it
     changes the sound (ב כ פ) or is the vav of shuruk."""
     v = v.replace('ׇ', 'ֹ')
+    # holam and qubuts written before a vav letter (Phonikud's style) go on the vav itself: וֹ / וּ
+    v = MALE.sub(lambda m: m[1] + m[2] + m[4] + 'ו' + ('ֹ' if m[3] == 'ֹ' else 'ּ'), v)
     return DAGESH.sub(lambda m: m.group(1) + (m.group(2) if m.group(1) in 'בכךפףו' else m.group(2).replace('ּ', '')), v)
 
 def vocalize(text):
