@@ -49,3 +49,6 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # 11.12.2026: replacing 400 MB of narration took Pages longer than the default 10 minutes to sync.
+          timeout: 1800000
