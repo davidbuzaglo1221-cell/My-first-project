@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/nikud-narration']
-    paths: ['.github/workflows/nikud-lab.yml', 'ascend/scripts/narration/nikud_lab.py', 'ascend/scripts/narration/nikud.py']
+    paths: ['.github/workflows/nikud-lab.yml', 'ascend/scripts/narration/nikud_lab.py']
 permissions:
   contents: write
 jobs:
@@ -47,7 +47,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - run: pip install -q edge-tts==7.3.1 faster-whisper jiwer numpy
       - run: cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
-      - run: VOICES=${{ matrix.voice }} python ascend/scripts/narration/nikud_lab.py ab $RUNNER_TEMP/tts/books.json $RUNNER_TEMP/ab psychology-of-money-1 atomic-habits-1
+      - run: NIKUD=full VOICES=${{ matrix.voice }} python ascend/scripts/narration/nikud_lab.py ab $RUNNER_TEMP/tts/books.json $RUNNER_TEMP/ab psychology-of-money-1 atomic-habits-1
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: 'ab-${{ matrix.voice }}', path: '${{ runner.temp }}/ab', retention-days: 3 }
