@@ -7067,3 +7067,10 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 .upnext__recall { display: block; width: 100%; margin-top: 12px; padding: 11px; border-radius: 14px; border: 0.5px solid rgba(233, 201, 142, 0.3); background: rgba(201, 161, 92, 0.08); color: var(--em-200, #f3e2bf); font: inherit; font-size: 15px; cursor: pointer; }
 .upnext__recall:active { background: rgba(201, 161, 92, 0.16); }
 @media (prefers-reduced-motion: reduce) { .upnext, .upnext__seal { animation: none; } }
+
+/* v51: locked stages as smoked glass with a hairline of gold light on top and a serif numeral, not grey boxes:
+   the road ahead looks like something worth reaching. The path between them glows faintly gold, not grey. */
+.jnode--locked .jnode__tile { font-family: var(--serif); font-weight: 500; font-size: 20px; color: rgba(239, 233, 220, 0.62); background: radial-gradient(120% 90% at 50% 0%, rgba(233, 201, 142, 0.1), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.012)), #0d0c0a; border: 0.5px solid rgba(233, 201, 142, 0.16); box-shadow: inset 0 0.5px 0 rgba(255, 238, 205, 0.22), 0 10px 24px -14px rgba(0, 0, 0, 0.9); }
+.jnode--current ~ .jnode--locked .jnode__tile { color: rgba(239, 233, 220, 0.62); }
+.jtrail__path { stroke: rgba(233, 201, 142, 0.16); }
+.jnode--locked .jnode__label { color: rgba(239, 233, 220, 0.55); }
