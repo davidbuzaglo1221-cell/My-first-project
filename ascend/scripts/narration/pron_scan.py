@@ -25,10 +25,18 @@ for bk in books:
 texts = list(where)[SHARD::SHARDS][:int(os.environ.get('LIMIT', '0')) or None]
 pk = Phonikud(hf_hub_download('Phonikud/phonikud-onnx', 'phonikud-1.0.int8.onnx'))
 EXTRA = re.compile('[ֽ֫|]')  # stress, vocal-shva and prefix marks: Phonikud's own, not standard niqqud
+DAGESH = re.compile('([א-ת])([ְ-ׇ]*)')
+
+def speak(v):
+    """The voice reads marks literally: a qamats qatan (כׇּל) comes out as "kal" and a doubling dagesh (אַתָּה) is held
+    twice as long. Spoken modern Hebrew has neither, so qamats qatan becomes holam and a dagesh stays only where it
+    changes the sound (ב כ פ) or is the vav of shuruk."""
+    v = v.replace('ׇ', 'ֹ')
+    return DAGESH.sub(lambda m: m.group(1) + (m.group(2) if m.group(1) in 'בכךפףו' else m.group(2).replace('ּ', '')), v)
 
 def vocalize(text):
     """Full vowel marks, but second-person forms keep masc.py's masculine marks, as in the app."""
-    voc = EXTRA.sub('', pk.add_diacritics(text)).split(' ')
+    voc = speak(EXTRA.sub('', pk.add_diacritics(text))).split(' ')
     plain = text.split(' ')
     if len(voc) != len(plain): return None
     return ' '.join(masc(p) if masc(p) != p else v for p, v in zip(plain, voc))
