@@ -16,7 +16,7 @@ export interface DailyIdea {
   t: string
 }
 
-const IDEAS: DailyIdea[] = books.flatMap((b) =>
+export const IDEAS: DailyIdea[] = books.flatMap((b) =>
   b.lessons.flatMap((l, i) => (l.ideas ?? []).map((x) => ({ bookId: b.id, bookTitle: b.title, lessonId: l.id, chapter: i, h: x.h, t: x.t }))),
 )
 const STEPS = books.flatMap((b) => b.lessons.flatMap((l) => (l.steps ?? []).map((s) => ({ bookTitle: b.title, lessonId: l.id, text: s }))))

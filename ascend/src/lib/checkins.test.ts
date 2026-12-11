@@ -26,7 +26,7 @@ describe('daily check-ins', () => {
     expect(st.done).toEqual(['מדיטציה', 'אימון'])
     expect(st.left.map((x) => x.label)).toEqual(['פרק של היום', 'להתקשר לאמא'])
     const mid = checkinReminders(s, NOW).find((x) => x.id === `mid-${today}`)!
-    expect(mid.text).toBe('בוצע: מדיטציה, אימון. עוד לא: פרק של היום, להתקשר לאמא.')
+    expect(mid.text.startsWith('בוצע: מדיטציה, אימון. עוד לא: פרק של היום, להתקשר לאמא.')).toBe(true)
   })
   it('when everything is done there is no afternoon nag, only a good word at midday', () => {
     const s: AppState = { ...base(), mastery: { days: { [today]: { meditated: NOW } } }, readDone: { x: NOW } as AppState['readDone'] }

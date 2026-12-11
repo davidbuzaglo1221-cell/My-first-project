@@ -33,6 +33,8 @@ import { nextProgramDay, todayChecks } from "../lib/daily";
 import { openPlayer, setMenu } from "../ui/uiState";
 import { mastery, rank, readToday, readWhenNow, tasksFor } from "../lib/mastery";
 import { voiceLine } from "../lib/voice";
+import { Spark, SparkChip } from "../ui/Spark";
+import { momentNow } from "../lib/spark";
 
 const fmtListen = (sec: number) => {
   const m = Math.floor(sec / 60);
@@ -254,7 +256,7 @@ export function Home() {
 
   return (
     <div className="screen home4 home5">
-      <section className="ed-cover">
+      <section className="ed-cover" data-moment={momentNow()}>
       <img className="ed-cover__img" src={`photos/${featureImg}.webp`} alt="" decoding="async" fetchPriority="high" />
       <span className="ed-cover__shade" aria-hidden="true" />
       <header className="ed-head" ref={hero}>
@@ -283,11 +285,14 @@ export function Home() {
         <h1 className="ed-title">היום.</h1>
         <span className="ed-rule" aria-hidden="true" />
         <p className="ed-quote">{heroLine}</p>
+        <div className="ed-chips">
         <button className={`ed-streak ${st.todayDone ? "is-lit" : ""} ${st.best >= 30 ? "is-gold" : ""}`} onClick={() => navigate("/streak")}>
           <Flame size={16} gold={st.best >= 30} lit={st.todayDone} />
           {streak ? `${streak} ימים ברצף` : st.comeback ? "רצף חדש מתחיל היום" : "היום מתחיל רצף"}
           {st.comeback ? <small>השיא שלך {st.best}</small> : st.next && <small>עוד {st.next.days - streak} לפרס</small>}
         </button>
+        <SparkChip />
+        </div>
       </header>
 
       <button className="ed-feature" onClick={next.go}>
@@ -309,6 +314,8 @@ export function Home() {
         </span>
       </button>
       </section>
+
+      <Spark />
 
       <TodayPeek />
 
