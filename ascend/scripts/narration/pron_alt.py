@@ -10,10 +10,10 @@ OUT = os.environ.get('OUT', 'alt-out'); os.makedirs(f'{OUT}/mp3', exist_ok=True)
 HERE = os.path.dirname(os.path.abspath(__file__))
 WRONG = {'אמור': 'אָמוּר', 'ושאל': 'וְשָׁאַל', 'הרגש': 'הָרֶגֶשׁ', 'זהה': 'זֵהֶה', 'קבע': 'קֶבַע'}
 ALTS = {'אמור': ['אֱמוֹר', 'אֶמוֹר', 'אֱמֹר', 'אֶמֹר'], 'ושאל': ['וּשְׁאַל', 'וּשְׁאָל', 'וּשְאַל'],
-        'הרגש': ['הַרְגֵשׁ', 'הַרְגֵּשׁ', 'הַרְגֶשׁ'], 'זהה': ['זַהֵה', 'זָהֵה', 'זַהֶה'], 'קבע': ['קְבַע', 'קְבָע']}
+        'הרגש': ['הַרְגֵשׁ', 'הַרְגֵּשׁ', 'הַרְגֶשׁ'], 'זהה': ['זַהֵה', 'זָהֵה', 'זַהֶה'], 'קבע': ['קְבַע', 'קֲבַע', 'קְבַּע', 'קְוַע', 'כְּוַע']}
 TOK = re.compile(r'^([^א-ת]*)(.*?)([^א-ת]*)$')
 plain = lambda w: re.sub(r'[^א-ת]', '', w)
-fixes = [f for f in json.load(open(os.path.join(HERE, 'nikud_fixes.json'))) if plain(f['sent'].split(' ')[f['word']]) in WRONG]
+fixes = [f for f in json.load(open(os.path.join(HERE, 'nikud_fixes.json'))) if plain(f['sent'].split(' ')[f['word']]) in WRONG and (not os.environ.get('ONLY') or plain(f['sent'].split(' ')[f['word']]) == os.environ['ONLY'])]
 
 def with_word(text, i, form):
     toks = masc(text).split(' '); pre, _, post = TOK.match(toks[i]).groups(); toks[i] = pre + form + post
