@@ -91,7 +91,8 @@ def voice_text(text: str) -> str:
         if i < len(words) and plain(form) == LETTERS.sub('', src[i]):
             lead, tail = re.match('^[^א-ת]*', src[i]).group(0), re.search('[^א-ת]*$', src[i]).group(0)
             words[i] = lead + form + tail
-    return ' '.join(words)
+    # hebrew-nikud-voice: the voice ignores the Hebrew geresh (reads ג׳ as a hard G); an ASCII apostrophe is read as j/zh/ch
+    return ' '.join(words).replace('\u05F3', "'")
 
 
 _fixes = None
