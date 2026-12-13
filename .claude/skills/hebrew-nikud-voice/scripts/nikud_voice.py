@@ -55,7 +55,7 @@ def problems(narration: str, say: str | None) -> list[str]:
         errs.append(f'letters differ from the caption text: {plain(say)!r} vs {narration!r}')
     for w in HEB_WORD.findall(say):
         letters = LETTER.findall(w)
-        if len(letters) > 1 and not VOWELS.search(w):
+        if len(letters) > 1 and not VOWELS.search(w) and 'ו\u05BC' not in w:  # shuruk (וּ) is a vowel too
             errs.append(f'no niqqud on "{w}"')
     if GERESH in say:
         errs.append('Hebrew geresh ׳ in say (the voice ignores it): write an ASCII apostrophe after the vowel')
