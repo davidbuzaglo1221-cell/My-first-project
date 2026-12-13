@@ -87,8 +87,8 @@ def voice_text(text: str) -> str:
     if OVERRIDES:
         words = [_override(w) for w in words]
     src = text.split(' ')
-    for i, form in fixes().get(text, {}).items():
-        if i < len(words) and plain(form) == LETTERS.sub('', src[i]):
+    for i, (form, say) in fixes().get(text, {}).items():
+        if i < len(words) and ' ' not in form and (say or plain(form) == LETTERS.sub('', src[i])):
             lead, tail = re.match('^[^א-ת]*', src[i]).group(0), re.search('[^א-ת]*$', src[i]).group(0)
             words[i] = lead + form + tail
     return ' '.join(words)
@@ -104,7 +104,8 @@ def fixes():
         _fixes = {}
         if os.path.exists(FIXES_PATH):
             for f in json.load(open(FIXES_PATH, encoding='utf-8')):
-                _fixes.setdefault(f['sent'], {})[int(f['word'])] = f['form']
+                # 'say' is a voice-only spelling for a word no marking can fix (the caption keeps the original letters)
+                _fixes.setdefault(f['sent'], {})[int(f['word'])] = (f.get('say') or f['form'], 'say' in f)
     return _fixes
 
 
