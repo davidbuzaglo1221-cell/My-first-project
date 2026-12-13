@@ -37,6 +37,7 @@ Run `art-direction`: 5-line brief, one written direction ("Direction: X, because
 | Agent (Instagram replies etc.) | agree tone and limits with David first; never act toward real people without that |
 | Company / studio website, landing page that must not look templated | `art-direction`, then `design-taste-frontend` (its gate checks the page in a real browser), `make-interfaces-feel-better` |
 | Banner, ad visual, website hero, print | `banner-design` + `art-direction` |
+| Anything spoken in Hebrew (video narration, Reels, ads, app lessons, books, voice messages) | `hebrew-nikud-voice` FIRST (full niqqud for the voice, plain captions, checker before render), then `global-voice-intelligence` |
 | Presentation, deck, PPTX | `ppt-master` (editable PPTX; Hebrew: pass `--primary-language he-IL`, never SVG `direction`) |
 | Diagram, flow, timeline, org chart, journey map | `diagram-design` |
 | What's trending now (cuts, creators, apps, a topic) | `last30days` — Reddit and Hacker News are blocked by the network here, so pair it with Firecrawl / web search |

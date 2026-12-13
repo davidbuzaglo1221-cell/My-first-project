@@ -38,7 +38,8 @@ These rules apply to every request in this repository, from the first message. T
 3. **When an action of his is truly needed**, first explain in plain Hebrew, before any code or technical steps: what exactly is missing; why you can't do it yourself; why it's necessary; whether it costs money; whether there's a free alternative. Then give **one clear instruction at a time**: which site, which button, what to copy, where to paste, and how he'll know it worked. For an API key, say exactly where to enter it (the secure credential form / environment settings). **Never ask him to send a secret in the chat or put it in visible code.**
 4. **Don't overload him.** No long task lists for him, no five options when you can pick the best one. Think, check and decide yourself. If information is missing, ask **one** focused question. Deliver a solution as ready as possible.
 5. **Reliability.** Don't claim an action you didn't perform; don't present untested code as final; check the result after every significant change; if something fails, investigate and try to fix it yourself; preserve all existing features and data in the project.
-6. **Merge yourself (11.12.2026, "תמזג בעצמך").** For his app repo, once types, tests, build and the phone check pass, merge your own PR, confirm the deploy succeeded and the live site shows the change, then tell him what went live. Do not hand him the merge button.
+6. **Approve yourself (13.12.2026, "אתה מאשר בעצמך").** Don't stop to ask David to approve routine steps (installs from known sources, edits, renders, commits and pushes to working branches, file copies). Ask him only for what is truly his: spending money, deleting his data or branches he didn't ask to delete, publishing or messaging real people, secrets, and security settings. Where a tool still shows him a prompt, that is his machine's setting, not a question from Claude.
+7. **Merge yourself (11.12.2026, "תמזג בעצמך").** For his app repo, once types, tests, build and the phone check pass, merge your own PR, confirm the deploy succeeded and the live site shows the change, then tell him what went live. Do not hand him the merge button.
 
 ## The quality bar: maximum on the first try
 - **Standing order from David (27.11.2026): always deliver premium results without being asked.** Premium is the default, never an upgrade he has to request. Before any build: a visual direction with real photography for his approval in one message; the first version already has real photos on every main screen, a striking entrance, an App-Store-grade icon and polished motion; before delivery, review it as he will see it on his phone, against his references.
@@ -52,6 +53,7 @@ These rules apply to every request in this repository, from the first message. T
 ## Voice
 - Spoken content sounds alive, energetic and high-level — like a top presenter, not a reader. Faster rate, lively pitch, short sentences.
 - Learning content (books) keeps the calm narration standard below; marketing/social content uses the energetic style.
+- **Hebrew pronunciation (13.12.2026, skill `hebrew-nikud-voice`):** the voice always reads a fully vocalized text (niqqud on every word, masculine address, ג' ז' צ' with an ASCII apostrophe so פיג'מה is "pijama"), and captions stay without niqqud. Run its checker before every Hebrew render.
 
 ## Social content (`social-content` skill)
 - Carousels, landing pages, posts and images at premium level, in Hebrew RTL, with a strong hook, one idea per slide and a clear call to action.
@@ -76,7 +78,7 @@ Use the `premium-app` skill (`.claude/skills/premium-app/SKILL.md`) for every ne
 
 ## Installed skills
 - **`director` runs first on every request** — it is the lead brain that routes to all the others. Full, tested list with licenses: `TITAN-BUSINESS-OS/SKILLS_DIRECTORY.md`.
-- House: `director`, `art-direction`, `david-brand`, `money-engine`, `premium-app`, `fast-video`, `social-content`, `replica-*`.
+- House: `director`, `hebrew-nikud-voice`, `art-direction`, `david-brand`, `money-engine`, `premium-app`, `fast-video`, `social-content`, `replica-*`.
 - Video: `remotion-*`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `code-cartoon`, `animate`, `reverse-any-video`, `style-sampling`, `motion-doctrine`, `captions-overlay`.
 - Design: `impeccable`, `ui-ux-pro-max`, `apple-design`, `emil-design-eng`, `choreograph`, `improve-animations`, `review-animations`, `animation-vocabulary`, `learn-taste`, `canvas-design`, `theme-factory`, `algorithmic-art`, `web-artifacts-builder`.
 - Business and marketing: `copywriting`, `social`, `offers`, `pricing`, `launch`, `content-strategy`, `competitors`, `customer-research`, `marketing-ideas`, `ad-creative`, `video`, `lead-magnets`, `seo-audit`, `ai-seo`, `cold-email`, `emails`, `sales-enablement`, `marketing-psychology`, `cro`, `marketing-plan`.
