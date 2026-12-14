@@ -10,8 +10,8 @@ import { toast } from '../ui/uiState'
  * Avri as they record the library; until a chapter is recorded in the new voice, it plays in the old one of the same gender.
  */
 const ALL_NARRATORS = [
-  { id: 'kore', name: 'קור', desc: 'קול נשי חם וכריזמטי, כמו חברה שמאמינה בך.', sample: 'voices/kore.mp3', before: 'הילה' },
-  { id: 'charon', name: 'קורן', desc: 'קול גברי עמוק וכריזמטי, כמו חבר שמדבר איתך.', sample: 'voices/charon.mp3', before: 'אברי' },
+  { id: 'kore', name: 'Kore', desc: 'קול נשי חם וכריזמטי, כמו חברה שמאמינה בך.', sample: 'voices/kore.mp3', before: 'הילה' },
+  { id: 'charon', name: 'Charon', desc: 'קול גברי עמוק וכריזמטי, כמו חבר שמדבר איתך.', sample: 'voices/charon.mp3', before: 'אברי' },
   { id: 'hila', name: 'הילה', desc: 'קול נשי בעברית טבעית, צלול וחם. מקריאה את כל הספרים.', sample: 'voices/hila.mp3', before: '' },
   { id: 'avri', name: 'אברי', desc: 'קול גברי בעברית טבעית, ברור ובטוח. מקריא את כל הספרים.', sample: 'voices/avri.mp3', before: '' },
 ]
