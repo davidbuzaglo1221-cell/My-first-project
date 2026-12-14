@@ -24,11 +24,17 @@ const TIInfinity = ({ on }: TI) => (
     {on && <path className="inf__run" pathLength={100} d="M14 12c-2.6-3.4-4.6-5.2-7.2-5.2A5.2 5.2 0 0 0 1.6 12a5.2 5.2 0 0 0 5.2 5.2c2.6 0 4.6-1.8 7.2-5.2s4.6-5.2 7.2-5.2a5.2 5.2 0 0 1 5.2 5.2 5.2 5.2 0 0 1-5.2 5.2c-2.6 0-4.6-1.8-7.2-5.2z" stroke="#eaf5ff" strokeWidth={1.2} />}
   </svg>
 )
-/** The library: a closed book, its spine and pages. */
+/** The library: two books standing, the third leaning on them, each spine with its bands. */
 const TIBook = ({ on }: TI) => (
   <svg {...sv}>
-    <path d="M5.5 5.2A2.2 2.2 0 0 1 7.7 3h10.8v14.6H7.7a2.2 2.2 0 0 0-2.2 2.2z" {...tint(on)} />
-    <path d="M5.5 19.8A2.2 2.2 0 0 0 7.7 22h10.8v-4.4M9.5 7.5h5" />
+    <rect x="3.4" y="6.2" width="4.2" height="14" rx="0.9" {...tint(on)} />
+    <path d="M3.4 9.2h4.2M3.4 17.2h4.2" />
+    <rect x="8.5" y="3.6" width="4" height="16.6" rx="0.9" {...tint(on)} />
+    <path d="M8.5 6.6h4M8.5 17.2h4M10.5 9.6v4.6" />
+    <g transform="rotate(-14 16 20.2)">
+      <rect x="16" y="7.6" width="4" height="12.6" rx="0.9" {...tint(on)} />
+      <path d="M16 10.4h4M16 17.4h4" />
+    </g>
   </svg>
 )
 /** Discipline: the flame you keep alive every day. */

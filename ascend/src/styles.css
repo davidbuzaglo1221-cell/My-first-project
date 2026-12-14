@@ -7489,7 +7489,7 @@ body::after { display: none; }
    Three glass levels so the important thing rises: L1 hero glass (blur, blue edge light), L2 cards, L3 rows inside cards.
    Light comes from one place, the top: every pane has a 1px highlight on its upper edge and a soft shadow below. */
 :root {
-  --midnight: #04060c; --navy: #0a1426; --electric: #2f7bff; --electric-2: #4d93ff; --ice: #a9d6ff; --glass-white: rgba(240, 247, 255, 0.94);
+  --midnight: #050b22; --navy: #0a1a3d; --electric: #2f7bff; --electric-2: #4d93ff; --ice: #a9d6ff; --glass-white: rgba(240, 247, 255, 0.94);
   --base: var(--midnight); --surface: rgba(18, 30, 56, 0.62); --surface-2: rgba(28, 44, 78, 0.7);
   --ink-0: var(--midnight); --ink-1: #070b16; --ink-2: #0d1730; --ink-3: #142242; --ink-4: #1d2e54; --paper: var(--midnight); --bg: var(--midnight);
   --label: #f2f7ff; --label-2: rgba(222, 234, 255, 0.7); --label-3: rgba(196, 214, 245, 0.46); --sep: rgba(150, 190, 255, 0.14);
@@ -7510,10 +7510,11 @@ body { background: transparent !important; }
 body::before {
   display: block !important; content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(90% 55% at 88% -8%, rgba(47, 123, 255, 0.32), transparent 62%),
-    radial-gradient(70% 45% at 0% 30%, rgba(30, 80, 190, 0.18), transparent 70%),
-    radial-gradient(120% 70% at 50% 110%, rgba(16, 40, 96, 0.55), transparent 70%),
-    linear-gradient(180deg, #060a16 0%, var(--midnight) 100%);
+    url('./assets/shards.svg') center / cover no-repeat,
+    radial-gradient(85% 50% at 80% 12%, rgba(47, 123, 255, 0.34), transparent 65%),
+    radial-gradient(70% 45% at 0% 45%, rgba(26, 79, 184, 0.28), transparent 70%),
+    radial-gradient(120% 60% at 50% 105%, rgba(20, 52, 130, 0.6), transparent 72%),
+    linear-gradient(180deg, #0a1a3d 0%, #071233 45%, #050b22 100%);
 }
 ::selection { background: rgba(47, 123, 255, 0.45); }
 :focus-visible { outline: 2px solid var(--ice) !important; outline-offset: 3px; }
