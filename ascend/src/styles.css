@@ -7236,3 +7236,9 @@ img[src^="photos/"], [style*="photos/"] { filter: grayscale(1) sepia(0.3) hue-ro
   .press-wave, .deck__party { display: none; }
   .tabbar--glass .tab.is-on svg, .ed-mark.is-roll, .deck__score i.is-pop, .intro.is-ready .intro__enter::before { animation: none; }
 }
+
+/* v54 · the daily streak with fireworks (14.12.2026) */
+.scele__fireworks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scele__card { z-index: 1; }
+.scele__l--big { margin: 6px 0 2px; font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1.15; color: var(--ink, #e7ecef); }
+.scele__keep { margin: 10px 0 0; font-size: 15px; color: var(--muted); }

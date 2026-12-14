@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { books } from '../content'
+import { dayKey } from '../lib/dates'
 import { haptic } from '../lib/haptics'
 import { store } from '../lib/store'
 
@@ -13,6 +14,8 @@ const ROLL = 4400
 
 export function Opening({ onEnter }: { onEnter: () => void }) {
   const [first] = useState(() => !store.get().onboarded)
+  // The first open of each day waits for a tap on the entry button: that touch also unlocks the sound of the streak's fireworks.
+  const [gate] = useState(() => first || store.get().streakEntry !== dayKey())
   const [phase, setPhase] = useState<'mark' | 'name' | 'ready' | 'leaving'>('mark')
   const mark = useRef<HTMLImageElement>(null)
   const name = useRef<HTMLHeadingElement>(null)
@@ -67,7 +70,7 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
       m.style.opacity = '1'
       n.style.clipPath = end.current.clip
       setPhase('ready')
-      const tm = first ? undefined : setTimeout(enter, 900)
+      const tm = gate ? undefined : setTimeout(enter, 900)
       return () => clearTimeout(tm)
     }
     const timers: ReturnType<typeof setTimeout>[] = []
@@ -102,7 +105,7 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
       timers.push(setTimeout(() => haptic(6), ROLL * 0.6))
       timers.push(setTimeout(() => setPhase((p) => (p === 'mark' ? 'name' : p)), ROLL))
       timers.push(setTimeout(() => setPhase((p) => (p === 'name' ? 'ready' : p)), ROLL + 450))
-      if (!first) timers.push(setTimeout(enter, ROLL + 1100))
+      if (!gate) timers.push(setTimeout(enter, ROLL + 1100))
     })
     return () => {
       gone = true
@@ -115,7 +118,7 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
   // A tap before the end jumps to the finished lockup; a tap after it goes in (for returning users).
   const skip = () => {
     if (phase === 'leaving') return
-    if (phase === 'ready') return void (first || enter())
+    if (phase === 'ready') return void (gate || enter())
     skipped.current = true
     if (anims.current.length) anims.current.forEach((x) => x.finish())
     else {
@@ -139,7 +142,7 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
       <p className="intro__line">
         {books.length} ספרים · {chapters} פרקים · יום אחד בכל פעם
       </p>
-      {first && (
+      {gate && (
         <button className="intro__enter" onClick={(e) => (e.stopPropagation(), enter())} tabIndex={phase === 'ready' ? 0 : -1}>
           <span>כניסה</span>
         </button>

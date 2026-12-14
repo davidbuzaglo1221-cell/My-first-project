@@ -163,6 +163,8 @@ export interface AppState {
   money?: import('./life').Money
   /** The day the streak celebration was last shown. */
   streakSeen?: string
+  /** Day of the last daily entry moment (streak count with fireworks on the first open of the day). */
+  streakEntry?: string
 }
 
 const KEY = 'ascend:v1'
