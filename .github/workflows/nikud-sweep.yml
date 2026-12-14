@@ -35,7 +35,7 @@ jobs:
         run: |
           cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
           git clone -q --depth 1 -b edge-cache-v2 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" $RUNNER_TEMP/tts/edge_cache_v2
-      - run: cd ascend/scripts/narration && python sweep.py selftest && TTS_DIR=$RUNNER_TEMP/tts CONC=4 python sweep.py scan ${{ matrix.shard }} $SHARDS $RUNNER_TEMP/sweep
+      - run: cd ascend/scripts/narration && export TTS_DIR=$RUNNER_TEMP/tts && python sweep.py selftest && CONC=4 python sweep.py scan ${{ matrix.shard }} $SHARDS $RUNNER_TEMP/sweep
       - uses: actions/upload-artifact@v4
         with: { name: 'sweep-${{ matrix.shard }}', path: '${{ runner.temp }}/sweep', retention-days: 5 }
   merge:
