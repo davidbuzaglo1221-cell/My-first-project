@@ -141,7 +141,8 @@ export function StreakScreen() {
   )
 }
 
-const SPARKS = ['#cfeef7', '#a8dcec', '#ffffff', '#3f9de8', '#7cc4ff', '#ffe2b0']
+// the app's role colors, saturated: 'lighter' blending already whitens where sparks overlap
+const SPARKS = ['#ff6a3d', '#ffb52e', '#2fd9a0', '#9d7bff', '#3fb4ff', '#ff5c9a']
 
 /**
  * Fireworks behind the streak card: rockets rise with a trail and burst into ice-blue and white sparks that fall and
@@ -193,7 +194,7 @@ function Fireworks({ shots }: { shots: number }) {
         const e = 1 - Math.pow(1 - p, 3)
         r.y = H + 10 - (H + 10 - r.ty) * e
         r.x = r.x0 + Math.sin(p * 3) * 6
-        ctx.fillStyle = '#e8f7ff'
+        ctx.fillStyle = '#fff1d6'
         ctx.beginPath()
         ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2)
         ctx.fill()
