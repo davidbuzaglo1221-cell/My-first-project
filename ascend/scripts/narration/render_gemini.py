@@ -10,6 +10,7 @@ Usage: render_gemini.py synth          -> record chapters until the daily quota 
 import base64, difflib, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 import numpy as np
 from nikud import voice_text  # masculine second person and the vowel fixes, same as the Edge voices
+from masc import masc  # the same text without the vowel marks the sweep added (a fallback when Gemini refuses)
 
 MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.1-flash-tts-preview')
 VOICES = {'charon': 'Charon', 'kore': 'Kore'}
@@ -45,7 +46,15 @@ def key(voice, tr):
     return os.path.join(CACHE, voice, h)
 
 
+class Refused(Exception):
+    """Gemini answered without audio (finishReason SAFETY, OTHER...): the same text is refused again, so it is split."""
+
+
+REQUESTS = 0
+
+
 def tts(text, voice):
+    global REQUESTS
     body = {'contents': [{'parts': [{'text': f'{STYLE}\n\n{text}'}]}],
             'generationConfig': {'responseModalities': ['AUDIO'],
                                  'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES[voice]}}}}}
@@ -54,11 +63,8 @@ def tts(text, voice):
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': os.environ['GEMINI_API_KEY']})
     for attempt in range(4):
         try:
+            REQUESTS += 1
             r = json.load(urllib.request.urlopen(req, timeout=600))
-            part = next(p['inlineData'] for p in r['candidates'][0]['content']['parts'] if 'inlineData' in p)
-            rate = int(re.search(r'rate=(\d+)', part.get('mimeType', '')).group(1)) if 'rate=' in part.get('mimeType', '') else SR
-            pcm = np.frombuffer(base64.b64decode(part['data']), np.int16).astype(np.float32) / 32768
-            return pcm, rate
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors='replace')
             if e.code == 429 and re.search(r'per ?day|PerDay|daily', msg, re.I):
@@ -67,17 +73,58 @@ def tts(text, voice):
                 time.sleep(65)  # per-minute limit or a busy server: wait it out
                 continue
             raise RuntimeError(f'Gemini {e.code}: {msg[:400]}')
-        except (urllib.error.URLError, TimeoutError, KeyError, StopIteration, IndexError) as e:
-            # no audio in the answer: say why (finish reason, block reason, text instead of audio), never the key
-            why = repr(e)[:200]
-            if 'r' in locals() and isinstance(r, dict):
-                c = (r.get('candidates') or [{}])[0]
-                parts = (c.get('content') or {}).get('parts') or []
-                why += f" finish={c.get('finishReason')} feedback={r.get('promptFeedback')} parts={[list(p) for p in parts]} text={[p.get('text', '')[:120] for p in parts if 'text' in p]}"
-            print('NO AUDIO, attempt', attempt + 1, why, flush=True)
-            r = None
+        except (urllib.error.URLError, TimeoutError) as e:
+            print('NETWORK', repr(e)[:200], flush=True)
             time.sleep(20)
-    raise RuntimeError('Gemini: no audio after 4 attempts')
+            continue
+        c = (r.get('candidates') or [{}])[0]
+        parts = (c.get('content') or {}).get('parts') or []
+        audio = next((p['inlineData'] for p in parts if 'inlineData' in p), None)
+        if audio:
+            mime = audio.get('mimeType', '')
+            rate = int(re.search(r'rate=(\d+)', mime).group(1)) if 'rate=' in mime else SR
+            return np.frombuffer(base64.b64decode(audio['data']), np.int16).astype(np.float32) / 32768, rate
+        why = f"finish={c.get('finishReason')} feedback={r.get('promptFeedback')} text={[p.get('text', '')[:120] for p in parts if 'text' in p]}"
+        if c.get('finishReason') in ('SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'RECITATION') or attempt >= 1:
+            raise Refused(why)
+        print('NO AUDIO, trying again', why, flush=True)
+        time.sleep(20)
+    raise RuntimeError('Gemini: no answer after 4 attempts')
+
+
+def silence(sec, rate):
+    return np.zeros(int(sec * rate), np.float32)
+
+
+def speak(tr, voice):
+    """The chapter in one request; when Gemini refuses it, paragraph by paragraph, then without vowel marks, then
+    sentence by sentence. Pieces are joined with the pauses of the Edge narration. None when a sentence stays refused."""
+    try:
+        return tts(track_text(tr), voice)
+    except Refused as e:
+        print('  whole chapter refused:', str(e)[:200], '-> paragraph by paragraph', flush=True)
+    out, rate = [], SR
+    for pi, para in enumerate(tr['paras']):
+        got = None
+        for label, text in (('nikud', ' '.join(voice_text(s) for s in para)), ('plain', ' '.join(masc(s) for s in para))):
+            try:
+                got = [tts(text, voice)]
+                break
+            except Refused as e:
+                print(f'  paragraph {pi + 1} refused ({label}):', str(e)[:160], flush=True)
+        if got is None:
+            got = []
+            for si, sent in enumerate(para):
+                try:
+                    got.append(tts(masc(sent), voice))
+                except Refused as e:
+                    print(f'  SENTENCE REFUSED p{pi + 1}s{si + 1}:', sent[:80], str(e)[:120], flush=True)
+                    return None
+        rate = got[0][1]
+        for k, (w, _) in enumerate(got):
+            out += [w, silence(0.11, rate)] if k < len(got) - 1 else [w]
+        out.append(silence(0.42, rate))
+    return np.concatenate(out[:-1]), rate
 
 
 _wm = None
@@ -154,24 +201,26 @@ def order():
 
 
 def synth():
-    limit, done, pause = int(os.environ.get('MAX_REQ', '1000')), 0, float(os.environ.get('PAUSE', '21'))
+    limit, pause = int(os.environ.get('MAX_REQ', '1000')), float(os.environ.get('PAUSE', '21'))
     for bk, v, tr in order():
         p = key(v, tr)
         if os.path.exists(p + '.json'):
             continue
-        if done >= limit:
+        if REQUESTS >= limit:
             break
         sents = [s for para in tr['paras'] for s in para]
         best = None
         for attempt in range(2):
             try:
-                w, rate = tts(track_text(tr), v)
+                got = speak(tr, v)
             except DailyQuota as e:
-                print('DAILY QUOTA REACHED after', done, 'requests:', str(e)[:160], flush=True)
-                return done
-            done += 1
+                print('DAILY QUOTA REACHED after', REQUESTS, 'requests:', str(e)[:160], flush=True)
+                return REQUESTS
+            if got is None:
+                break
+            w, rate = got
             starts, words, q = align(w, rate, sents)
-            print(v, tr['id'], f'{len(w) / rate:.0f}s', q, flush=True)
+            print(v, tr['id'], f'{len(w) / rate:.0f}s', q, f'requests so far {REQUESTS}', flush=True)
             if best is None or q['matched'] > best[4]['matched']:
                 best = (w, rate, starts, words, q)
             if good(q):
@@ -182,8 +231,8 @@ def synth():
         else:
             print('REJECTED', v, tr['id'], best and best[4], flush=True)
         time.sleep(pause)
-    print('SYNTH DONE', done, 'requests', flush=True)
-    return done
+    print('SYNTH DONE', REQUESTS, 'requests', flush=True)
+    return REQUESTS
 
 
 def decode(path):
