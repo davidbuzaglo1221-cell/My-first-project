@@ -15,26 +15,28 @@ export type TrackKind = 'lesson' | 'quick' | 'file' | 'calm'
 /** f/o: the chapter lives inside one file per book (f), starting at o seconds. */
 type Narration = Record<string, { d: number; s: number[]; f?: string; o?: number }>
 const byVoice = audioManifest as Record<string, Narration>
-/** The two narrators the listener can choose: native Hebrew voices (30.11.2026). Hila is the default. */
+/** The narrators, a woman and a man. Charon and Kore (Gemini 3.1, 14.12.2026) replace Avri and Hila book by book: once
+ *  either has a recorded book they are the two choices, and a chapter not yet recorded in them plays in the old voice of
+ *  the same gender. The default is the woman's voice. */
 export const DEFAULT_VOICE = 'hila'
 /** Earlier narrators map to the narrator that replaced them (same gender). */
 const RENAMED: Record<string, string> = { danit: 'hila', maya: 'hila', duo: 'hila', itamar: 'avri', yoav: 'avri', yonatan: 'avri', eitan: 'avri', sara: 'hila' }
-/** While a chapter is still being recorded in the chosen voice, it plays in the other native voice. */
-const STAND_IN: Record<string, string> = { hila: 'avri', avri: 'hila' }
-/** Every narrator the listener can pick. The three free local voices of 11.12.2026 sounded robotic and were taken out the same day. */
-const ALL_VOICES = ['hila', 'avri']
-/** The narrator the listener chose: Hila or Avri. */
+const FEMALE = ['kore', 'hila']
+const MALE = ['charon', 'avri']
+const newVoices = Object.keys(byVoice.kore ?? {}).length + Object.keys(byVoice.charon ?? {}).length > 0
+/** The two narrators the listener can pick right now: the new pair once it has recordings, until then the old one. */
+export const activeVoices = () => (newVoices ? ['kore', 'charon'] : ['hila', 'avri'])
+/** The narrator the listener chose, as one of the active pair (a choice of Hila means the woman's voice). */
 export const currentVoice = () => {
   const raw = store.get().narrator
   const v = raw ? (RENAMED[raw] ?? raw) : DEFAULT_VOICE
-  return ALL_VOICES.includes(v) ? v : DEFAULT_VOICE
+  return activeVoices()[MALE.includes(v) ? 1 : 0]
 }
-/** The chosen voice when this chapter is recorded in it, otherwise its stand-in, otherwise anyone who recorded it. */
+/** The chosen voice when this chapter is recorded in it, then the older voice of the same gender, then anyone who recorded it. */
 const voiceFor = (id: string) => {
   const v = currentVoice()
-  if (byVoice[v]?.[id]) return v
-  if (byVoice[STAND_IN[v]]?.[id]) return STAND_IN[v]
-  return Object.keys(byVoice).find((k) => k !== 'calm' && byVoice[k][id])
+  const order = MALE.includes(v) ? [...MALE, ...FEMALE] : [...FEMALE, ...MALE]
+  return order.find((k) => byVoice[k]?.[id]) ?? Object.keys(byVoice).find((k) => k !== 'calm' && byVoice[k][id])
 }
 /** How much of the library is recorded in a voice (0..1). */
 export const voiceCoverage = (v: string) => Object.keys(byVoice[v] ?? {}).length / Math.max(1, Object.keys(lessonIndex).length)

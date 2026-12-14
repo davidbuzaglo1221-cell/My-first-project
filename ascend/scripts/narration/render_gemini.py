@@ -1,0 +1,256 @@
+"""Charon and Kore: Gemini 3.1 Flash TTS reads the books (14.12.2026, David chose them by ear).
+They won both brackets of an independent blind Hebrew listening test (Hebrew TTS Bake-off 11/26) and replace Avri and Hila.
+Gemini returns audio without word timings, so Hebrew Whisper (ivrit-ai) hears each chapter and the script's words are
+matched to what it heard: sentence starts and per-word timings for the captions, the same format as render_edge.py.
+The free API key allows few requests a day, so every chapter is cached (gemini-cache branch) and each run continues
+where the last one stopped, until the day's quota runs out.
+Usage: render_gemini.py synth          -> record chapters until the daily quota ends (cache)
+       render_gemini.py build          -> books whose chapters are all recorded -> public/audio/<voice>/<book>.m4a + .json
+       render_gemini.py selftest <mp3> <text> -> align a known recording and print the result"""
+import base64, difflib, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.request
+import numpy as np
+from nikud import voice_text  # masculine second person and the vowel fixes, same as the Edge voices
+
+MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.1-flash-tts-preview')
+VOICES = {'charon': 'Charon', 'kore': 'Kore'}
+REPLACES = {'charon': 'avri', 'kore': 'hila'}  # a finished book in the new voice takes the old voice's file out (Pages size)
+STYLE = ('Read the following Hebrew text aloud as a warm, charismatic Israeli narrator, like a close friend who believes in '
+         'the listener: natural, alive and confident, unhurried, with real pauses between sentences and paragraphs. '
+         'Read only the text itself.')
+TTS = os.environ.get('TTS_DIR', '/home/user/tts')
+CACHE = os.path.join(TTS, 'gemini_cache')
+OUT = os.environ.get('AUDIO_OUT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../public/audio'))
+SAMPLES = os.path.join(OUT, '../voices')
+SR = 24000
+TRACK_GAP = 1.2
+CHAIN = 'highpass=f=60,acompressor=threshold=-22dB:ratio=1.6:attack=12:release=200:makeup=1.5,loudnorm=I=-16:TP=-1.5:LRA=11'
+HEB = re.compile(r'[א-ת]+')
+norm = lambda w: ''.join(HEB.findall(re.sub(r'[֑-ׇ]', '', w)))
+
+
+class DailyQuota(Exception):
+    pass
+
+
+def books():
+    return json.load(open(os.path.join(TTS, 'books.json')))
+
+
+def track_text(tr):
+    return '\n\n'.join(' '.join(voice_text(s) for s in p) for p in tr['paras'])
+
+
+def key(voice, tr):
+    h = hashlib.sha1(f'{MODEL}|{voice}|{STYLE}|{track_text(tr)}'.encode()).hexdigest()
+    return os.path.join(CACHE, voice, h)
+
+
+def tts(text, voice):
+    body = {'contents': [{'parts': [{'text': f'{STYLE}\n\n{text}'}]}],
+            'generationConfig': {'responseModalities': ['AUDIO'],
+                                 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES[voice]}}}}}
+    req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent',
+                                 data=json.dumps(body).encode(), method='POST',
+                                 headers={'Content-Type': 'application/json', 'x-goog-api-key': os.environ['GEMINI_API_KEY']})
+    for attempt in range(4):
+        try:
+            r = json.load(urllib.request.urlopen(req, timeout=600))
+            part = next(p['inlineData'] for p in r['candidates'][0]['content']['parts'] if 'inlineData' in p)
+            rate = int(re.search(r'rate=(\d+)', part.get('mimeType', '')).group(1)) if 'rate=' in part.get('mimeType', '') else SR
+            pcm = np.frombuffer(base64.b64decode(part['data']), np.int16).astype(np.float32) / 32768
+            return pcm, rate
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode(errors='replace')
+            if e.code == 429 and re.search(r'per ?day|PerDay|daily', msg, re.I):
+                raise DailyQuota(msg[:300])
+            if e.code in (429, 500, 502, 503, 504):
+                time.sleep(65)  # per-minute limit or a busy server: wait it out
+                continue
+            raise RuntimeError(f'Gemini {e.code}: {msg[:400]}')
+        except (urllib.error.URLError, TimeoutError, KeyError, StopIteration) as e:
+            time.sleep(20)
+    raise RuntimeError('Gemini: no audio after 4 attempts')
+
+
+_wm = None
+
+
+def whisper():
+    global _wm
+    if _wm is None:
+        from faster_whisper import WhisperModel
+        _wm = WhisperModel('ivrit-ai/whisper-large-v3-turbo-ct2', device='cpu', compute_type='int8')
+    return _wm
+
+
+def resample16k(w, rate):
+    p = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-', '-f', 'f32le', '-ar', '16000', '-'],
+                       input=w.astype(np.float32).tobytes(), capture_output=True)
+    return np.frombuffer(p.stdout, np.float32)
+
+
+def align(w, rate, sents):
+    """Sentence starts and per-word starts (relative to the sentence) for the script's sentences, from what Whisper heard."""
+    segs, _ = whisper().transcribe(resample16k(w, rate), language='he', word_timestamps=True, beam_size=5)
+    heard = [(norm(x.word), x.start) for s in segs for x in (s.words or [])]
+    heard = [h for h in heard if h[0]]
+    script = [(si, norm(word)) for si, s in enumerate(sents) for word in s.split()]
+    t = [None] * len(script)
+    sm = difflib.SequenceMatcher(a=[x[1] for x in script], b=[h[0] for h in heard], autojunk=False)
+    matched = 0
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == 'equal' or (op == 'replace' and i2 - i1 == j2 - j1):
+            for k in range(i2 - i1):
+                t[i1 + k] = heard[j1 + k][1]
+            matched += (i2 - i1) if op == 'equal' else 0
+    known = [i for i, v in enumerate(t) if v is not None]
+    dur = len(w) / rate
+    for i in range(len(t)):  # words Whisper did not hear: between their neighbours
+        if t[i] is None:
+            lo = max([k for k in known if k < i], default=None)
+            hi = min([k for k in known if k > i], default=None)
+            a, b = (t[lo] if lo is not None else 0.0), (t[hi] if hi is not None else dur)
+            ia, ib = (lo if lo is not None else -1), (hi if hi is not None else len(t))
+            t[i] = a + (b - a) * (i - ia) / (ib - ia)
+    for i in range(1, len(t)):
+        t[i] = max(t[i], t[i - 1])
+    starts, words = [], []
+    for si, s in enumerate(sents):
+        idx = [i for i, x in enumerate(script) if x[0] == si]
+        st = max(0.0, t[idx[0]] - 0.08) if idx else (starts[-1] if starts else 0.0)
+        starts.append(round(st, 2))
+        words.append([round(max(0.0, t[i] - st), 2) for i in idx])
+    quality = {'matched': round(matched / max(1, len(script)), 3), 'heard_ratio': round(len(heard) / max(1, len(script)), 3)}
+    return starts, words, quality
+
+
+def good(q):
+    # most words heard as written, and nothing long read that is not in the script (such as the instruction itself)
+    return q['matched'] >= 0.8 and q['heard_ratio'] <= 1.12
+
+
+def save(path, w, rate, starts, words, q):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-',
+                    '-c:a', 'libopus', '-b:a', '64k', path + '.ogg'], input=w.astype(np.float32).tobytes(), check=True)
+    json.dump({'rate': rate, 'd': round(len(w) / rate, 2), 's': starts, 'w': words, 'q': q, 'model': MODEL},
+              open(path + '.json', 'w'))
+
+
+def order():
+    """Book by book (flagship books first, as in books.json); in each book Charon then Kore, chapter by chapter."""
+    for bk in books():
+        for v in VOICES:
+            for tr in bk['tracks']:
+                yield bk, v, tr
+
+
+def synth():
+    limit, done, pause = int(os.environ.get('MAX_REQ', '1000')), 0, float(os.environ.get('PAUSE', '21'))
+    for bk, v, tr in order():
+        p = key(v, tr)
+        if os.path.exists(p + '.json'):
+            continue
+        if done >= limit:
+            break
+        sents = [s for para in tr['paras'] for s in para]
+        best = None
+        for attempt in range(2):
+            try:
+                w, rate = tts(track_text(tr), v)
+            except DailyQuota as e:
+                print('DAILY QUOTA REACHED after', done, 'requests:', str(e)[:160], flush=True)
+                return done
+            done += 1
+            starts, words, q = align(w, rate, sents)
+            print(v, tr['id'], f'{len(w) / rate:.0f}s', q, flush=True)
+            if best is None or q['matched'] > best[4]['matched']:
+                best = (w, rate, starts, words, q)
+            if good(q):
+                break
+            time.sleep(pause)
+        if best and best[4]['matched'] >= 0.7:
+            save(p, *best)
+        else:
+            print('REJECTED', v, tr['id'], best and best[4], flush=True)
+        time.sleep(pause)
+    print('SYNTH DONE', done, 'requests', flush=True)
+    return done
+
+
+def decode(path):
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
+    return np.frombuffer(raw, np.float32)
+
+
+def build():
+    built = []
+    for bk in books():
+        for v in VOICES:
+            bid = bk['book']
+            paths = [key(v, tr) for tr in bk['tracks']]
+            if not all(os.path.exists(p + '.json') for p in paths):
+                continue
+            out = f'{OUT}/{v}'
+            os.makedirs(out, exist_ok=True)
+            m4a, meta = f'{out}/{bid}.m4a', f'{out}/{bid}.json'
+            if os.path.exists(m4a) and os.path.exists(meta) and not os.environ.get('FORCE'):
+                continue
+            chunks, cur, tracks = [], 0.0, {}
+            for tr, p in zip(bk['tracks'], paths):
+                j = json.load(open(p + '.json'))
+                a = decode(p + '.ogg')
+                d = len(a) / SR
+                tracks[tr['id']] = {'o': round(cur, 3), 'd': round(d, 2), 's': j['s'], 'w': j['w']}
+                chunks += [a, np.zeros(int(TRACK_GAP * SR), np.float32)]
+                cur += d + TRACK_GAP
+            raw = m4a + '.f32'
+            np.concatenate(chunks).astype(np.float32).tofile(raw)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', raw, '-af', CHAIN,
+                            '-ar', str(SR), '-ac', '1', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', m4a], check=True)
+            os.remove(raw)
+            json.dump({'voice': v, 'tracks': tracks}, open(meta, 'w'), ensure_ascii=False)
+            for ext in ('m4a', 'json', 'mp3'):  # the old voice's copy of this book leaves the site
+                old = f'{OUT}/{REPLACES[v]}/{bid}.{ext}'
+                if os.path.exists(old):
+                    os.remove(old)
+            sample = os.path.join(SAMPLES, f'{v}.mp3')
+            if not os.path.exists(sample):  # the voice card's sample: the opening sentences of the first finished book
+                first = tracks[bk['tracks'][0]['id']]
+                end = next((s for s in first['s'] if s >= 16), min(24, first['d']))
+                os.makedirs(SAMPLES, exist_ok=True)
+                subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', m4a, '-t', str(end), '-af', 'afade=t=out:st=%.2f:d=0.6' % max(0, end - 0.6),
+                                '-c:a', 'libmp3lame', '-b:a', '96k', sample], check=True)
+            built.append(f'{v}/{bid}')
+            print('BUILT', v, bid, f'{cur:.0f}s', os.path.getsize(m4a) // 1024, 'KB', flush=True)
+    return built
+
+
+def progress():
+    total = sum(len(bk['tracks']) for bk in books())
+    for v in VOICES:
+        n = sum(1 for bk in books() for tr in bk['tracks'] if os.path.exists(key(v, tr) + '.json'))
+        print(f'{v}: {n}/{total} chapters recorded', flush=True)
+
+
+if __name__ == '__main__':
+    cmd = sys.argv[1]
+    if cmd == 'synth':
+        synth()
+        progress()
+    elif cmd == 'build':
+        print('built:', build())
+    elif cmd == 'progress':
+        progress()
+    elif cmd == 'selftest':
+        mp3, text = sys.argv[2], sys.argv[3]
+        a = decode(mp3)
+        sents = re.findall(r'[^.!?]+[.!?]?', text)
+        sents = [s.strip() for s in sents if s.strip()]
+        starts, words, q = align(a, SR, sents)
+        print(json.dumps({'starts': starts, 'q': q, 'words0': words[0], 'counts': [len(x) for x in words]}, ensure_ascii=False))
+        assert len(starts) == len(sents) and all(len(words[i]) == len(sents[i].split()) for i in range(len(sents)))
+        assert starts == sorted(starts) and good(q), q
+        # a reading that adds the instruction is caught
+        assert not good({'matched': 0.9, 'heard_ratio': 1.4})
+        print('SELFTEST OK')
