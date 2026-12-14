@@ -78,8 +78,10 @@ def merge(text: str, vocalized: str) -> str:
     return ' '.join(out)
 
 
-def voice_text(text: str) -> str:
-    """What the voice should read for one sentence of the script."""
+def voice_text(text: str, voice=None) -> str:
+    """What the voice should read for one sentence of the script. A reading the sweep heard better for this voice wins."""
+    if voice and text in best().get(voice, {}):
+        return best()[voice][text]
     if MODE == '0':
         return masc(text)
     v = table().get(text) if MODE == 'full' else None
@@ -96,6 +98,18 @@ def voice_text(text: str) -> str:
 
 
 _fixes = None
+_best = None
+# sweep.py: per voice, the reading of a sentence that Hebrew Whisper heard best ({voice: {sentence: voice text}}).
+BEST_PATH = os.path.join(HERE, 'nikud_best.json')
+
+
+def best():
+    global _best
+    if _best is None:
+        _best = json.load(open(BEST_PATH, encoding='utf-8')) if os.path.exists(BEST_PATH) and MODE != '0' else {}
+    return _best
+
+
 LETTERS = re.compile('[^א-ת]')
 
 

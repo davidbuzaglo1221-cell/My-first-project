@@ -1,0 +1,116 @@
+# Pronunciation sweep (sweep.py): Hebrew Whisper hears every sentence of Hila and Avri; misheard sentences are re-recorded
+# in niqqud variants and the take heard best wins (only when strictly better, word timings unchanged). Winning recordings
+# are added to edge-cache-v2, the books are rebuilt from the cache, committed to main with the table, and the app redeploys.
+name: Nikud sweep
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Commit the rebuilt books to main and redeploy'
+        default: 'yes'
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: nikud-sweep, cancel-in-progress: false }
+env:
+  SHARDS: 24
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ascend/src\nascend/scripts" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q edge-tts==7.3.1 praat-parselmouth numpy certifi faster-whisper phonikud-onnx huggingface_hub
+      - name: Scripts and sentence cache
+        run: |
+          cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+          git clone -q --depth 1 -b edge-cache-v2 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" $RUNNER_TEMP/tts/edge_cache_v2
+      - run: cd ascend/scripts/narration && python sweep.py selftest && TTS_DIR=$RUNNER_TEMP/tts CONC=4 python sweep.py scan ${{ matrix.shard }} $SHARDS $RUNNER_TEMP/sweep
+      - uses: actions/upload-artifact@v4
+        with: { name: 'sweep-${{ matrix.shard }}', path: '${{ runner.temp }}/sweep', retention-days: 5 }
+  merge:
+    needs: scan
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ascend/scripts" }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { path: art, pattern: 'sweep-*' }
+      - name: One table, and the summary
+        run: |
+          cd ascend/scripts/narration
+          TTS_DIR=. python - <<'EOF' | tee -a $GITHUB_STEP_SUMMARY
+          import json, sys, types
+          sys.modules['render_edge'] = types.ModuleType('render_edge')  # merge needs no voices or books
+          import sweep
+          print(json.dumps(sweep.merge('../../../art', 'nikud_best.json'), ensure_ascii=False, indent=1))
+          EOF
+          mkdir -p $RUNNER_TEMP/table && cp nikud_best.json $RUNNER_TEMP/table/
+      - name: Add the winning takes to edge-cache-v2 (append, nothing removed)
+        run: |
+          git clone -q --depth 1 -b edge-cache-v2 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" cache
+          for d in art/*/cache/*; do [ -d "$d" ] && mkdir -p cache/$(basename $d) && cp -n $d/* cache/$(basename $d)/ ; done
+          cd cache && git config user.name "nikud-sweep" && git config user.email "actions@users.noreply.github.com"
+          git add -A && git commit -qm "Sweep: takes heard best (run ${{ github.run_id }})" && git push -q origin edge-cache-v2 || echo "nothing new"
+      - uses: actions/upload-artifact@v4
+        with: { name: table, path: '${{ runner.temp }}/table', retention-days: 5 }
+  build:
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [hila, avri]
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "ascend/src\nascend/scripts" }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: pip install -q edge-tts==7.3.1 praat-parselmouth numpy certifi
+      - uses: actions/download-artifact@v4
+        with: { name: table, path: ascend/scripts/narration }
+      - run: |
+          cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+          git clone -q --depth 1 -b edge-cache-v2 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" $RUNNER_TEMP/tts/edge_cache_v2
+      - run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts AUDIO_OUT=$RUNNER_TEMP/books FORCE=1 ONLY=${{ matrix.voice }} python render_edge.py build ${{ matrix.voice }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'books-${{ matrix.voice }}', path: '${{ runner.temp }}/books', retention-days: 5 }
+  publish:
+    needs: build
+    if: inputs.publish == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: art, pattern: 'books-*', merge-multiple: true }
+      - uses: actions/download-artifact@v4
+        with: { name: table, path: table }
+      - name: Commit the books and the table to main, then redeploy
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for v in hila avri; do test $(ls art/$v/*.m4a | wc -l) -ge 38 || { echo "missing books for $v"; exit 1; }; done
+          git clone -q --depth 1 -b main "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" main
+          cp art/hila/* main/ascend/public/audio/hila/ && cp art/avri/* main/ascend/public/audio/avri/
+          cp table/nikud_best.json main/ascend/scripts/narration/
+          cd main && git config user.name "nikud-sweep" && git config user.email "actions@users.noreply.github.com"
+          git add ascend/public/audio/hila ascend/public/audio/avri ascend/scripts/narration/nikud_best.json
+          git commit -qm "Narration: every misheard sentence re-read with niqqud, the take Hebrew Whisper hears best (run ${{ github.run_id }})"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+          gh workflow run ascend-pages.yml --ref main -R ${{ github.repository }}
