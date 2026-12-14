@@ -75,7 +75,12 @@ export function Voices() {
           const ready = Math.min(1, voiceCoverage(v.id))
           return (
             <li key={v.id} className={`vcard ${on ? 'is-playing' : ''} ${isChosen ? 'is-chosen' : ''}`}>
-              <button className="vcard__play" onClick={() => toggle(v.id, v.sample)} aria-label={`${on ? 'עצור' : 'השמע'} את ${v.name}`}>
+              <button
+                className="vcard__play"
+                // the sample file is made with the voice's first recorded book
+                onClick={() => (ready > 0 ? toggle(v.id, v.sample) : toast(`הדוגמה של ${v.name} תגיע עם הספר הראשון שיוקלט בקול שלו.`))}
+                aria-label={`${on ? 'עצור' : 'השמע'} את ${v.name}`}
+              >
                 <svg viewBox="0 0 100 100" className="vcard__ring" aria-hidden="true">
                   <circle cx="50" cy="50" r="46" pathLength={100} strokeDasharray={`${on ? progress * 100 : 0} 100`} strokeOpacity={on && progress > 0.005 ? 1 : 0} transform="rotate(-90 50 50)" />
                 </svg>
@@ -91,7 +96,7 @@ export function Voices() {
                         מוכן ב-<bdi>{Math.max(1, Math.round(ready * 100))}%</bdi> מהפרקים. {v.before ? `השאר בקול של ${v.before} עד שיוקלטו` : 'השאר בהקלטה'}
                       </>
                     ) : (
-                      'בהקלטה עכשיו'
+                      `ההקלטה בדרך. עד אז הפרקים בקול של ${v.before}`
                     )}
                   </span>
                 )}

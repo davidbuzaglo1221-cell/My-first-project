@@ -23,9 +23,8 @@ export const DEFAULT_VOICE = 'hila'
 const RENAMED: Record<string, string> = { danit: 'hila', maya: 'hila', duo: 'hila', itamar: 'avri', yoav: 'avri', yonatan: 'avri', eitan: 'avri', sara: 'hila' }
 const FEMALE = ['kore', 'hila']
 const MALE = ['charon', 'avri']
-const newVoices = Object.keys(byVoice.kore ?? {}).length + Object.keys(byVoice.charon ?? {}).length > 0
-/** The two narrators the listener can pick right now: the new pair once it has recordings, until then the old one. */
-export const activeVoices = () => (newVoices ? ['kore', 'charon'] : ['hila', 'avri'])
+/** The two narrators the listener picks: Kore and Charon. Until a chapter is recorded in them it plays in Hila or Avri. */
+export const activeVoices = () => ['kore', 'charon']
 /** The narrator the listener chose, as one of the active pair (a choice of Hila means the woman's voice). */
 export const currentVoice = () => {
   const raw = store.get().narrator
