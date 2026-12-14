@@ -49,7 +49,14 @@ export function BookScreen({ id }: { id: string }) {
           <Backdrop book={b} />
         </div>
         <BackButton fallback="/explore" />
-        <Cover book={b} size="xl" className="bhero__cover" />
+        {/* The book itself, turned to the side and a little open, floating over the rocks. */}
+        <div className="book3d" aria-hidden="true">
+          <div className="book3d__body">
+            <span className="book3d__pages" />
+            <Cover book={b} size="xl" className="bhero__cover" />
+          </div>
+          <span className="book3d__shadow" />
+        </div>
         {full && <span className="bhero__full">{b.complete ? 'כל הספר, רק העיקר. לקריאה ולהאזנה' : 'הספר המלא בעברית, לקריאה ולהאזנה'}</span>}
         <h1 className="bhero__title">{b.title}</h1>
         <p className="bhero__author">{b.author}</p>
