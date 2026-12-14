@@ -13,7 +13,6 @@ import { usePlayer } from "../engine/player";
 import { dayKey, greeting } from "../lib/dates";
 import { todaySeconds } from "../lib/insights";
 import { streakOf } from "../lib/streak";
-import { Flame } from "./Streak";
 import { bookPercent, bookStatus, libraryStats } from "../lib/learn";
 import { navigate } from "../lib/router";
 import { useStore } from "../lib/store";
@@ -26,6 +25,8 @@ import {
 import { Eq, Ring, SectionHead, startLesson } from "../ui/Kit";
 import { Learned } from "../ui/Books";
 import { TodayPeek } from "./Today";
+import { TodayDeck } from "../ui/Edge";
+import { edgeReps, stepsText } from "../lib/edge";
 import { CATEGORY_PHOTO } from "../content/topics";
 import { JourneyCard } from "./Journey";
 import { load } from "../engine/player";
@@ -286,10 +287,9 @@ export function Home() {
         <span className="ed-rule" aria-hidden="true" />
         <p className="ed-quote">{heroLine}</p>
         <div className="ed-chips">
-        <button className={`ed-streak ${st.todayDone ? "is-lit" : ""} ${st.best >= 30 ? "is-gold" : ""}`} onClick={() => navigate("/streak")}>
-          <Flame size={16} gold={st.best >= 30} lit={st.todayDone} />
-          {streak ? `${streak} ימים ברצף` : st.comeback ? "רצף חדש מתחיל היום" : "היום מתחיל רצף"}
-          {st.comeback ? <small>השיא שלך {st.best}</small> : st.next && <small>עוד {st.next.days - streak} לפרס</small>}
+        <button className="ed-streak is-lit" onClick={() => navigate("/path/path-edge")}>
+          <span className="ed-zone" aria-hidden="true" />
+          {edgeReps(s) ? `${stepsText(edgeReps(s))} מחוץ לאזור הנוחות` : "הצעד הראשון מחוץ לאזור הנוחות"}
         </button>
         <SparkChip />
         </div>
@@ -315,10 +315,13 @@ export function Home() {
       </button>
       </section>
 
+      <TodayDeck />
+
       <Spark />
 
       <TodayPeek />
 
+      {stats.done > 0 && (
       <button
         className="learnrow"
         onClick={() => navigate("/progress")}
@@ -334,6 +337,7 @@ export function Home() {
         </span>
         <Learned value={stats.percent} />
       </button>
+      )}
 
       {active.length > 0 && (
         <section className="block">

@@ -1,12 +1,12 @@
 // Instant launches: the app shell is served from cache and refreshed in the background.
 // Audio streams straight from the network (range requests for seeking are never cached).
-const CACHE = 'hamasa-v46'
+const CACHE = 'hamasa-v48'
 // Hashed build files never change, so they live in their own cache that survives updates:
 // a page that is still running the previous version can always finish loading its own files.
 const ASSETS = 'hamasa-assets'
 // Chapters saved for listening without a network: kept across every update, removed only from the app.
 const AUDIO = 'hamasa-audio'
-const SHELL = ['./manifest.json', './apple-touch-icon.png', './icon-192.png', './icon-512.png']
+const SHELL = ['./manifest.json', './mark.webp', './apple-touch-icon.png', './icon-192.png', './icon-512.png']
 self.addEventListener('install', (e) => {
   self.skipWaiting()
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}))

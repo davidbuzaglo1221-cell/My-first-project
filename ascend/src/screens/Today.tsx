@@ -84,7 +84,7 @@ export function dayItems(s: AppState): Item[] {
       id: 'chapter',
       part: 'learn',
       title: ref ? `שלב ${journey(s).current?.n ?? ''} · ${ref.lesson.title}`.replace('שלב  · ', '') : 'פרק אחד',
-      sub: c.chapter ? 'שמעת היום פרק' : s.daily?.learnCue ? `${s.daily.learnCue} · ${ref?.book.title ?? ''}`.replace(/ · $/, '') : ref?.book.title,
+      sub: c.chapter ? `סגרת ${c.goal} מתוך ${c.goal} פרקים היום` : `${c.chapters} מתוך ${c.goal} פרקים היום · ${s.daily?.learnCue ?? ref?.book.title ?? ''}`.replace(/ · $/, ''),
       done: c.chapter,
       open: () => (load(chapterId, { autoplay: true }), openPlayer()),
     },

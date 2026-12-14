@@ -7,5 +7,6 @@ import discipline from './discipline'
 import leadership from './leadership'
 import mindset from './mindset'
 import attraction from './attraction'
+import essentials from './essentials'
 
-export const practice: Record<string, string[]> = { ...money, ...persuasion, ...psychology, ...communication, ...discipline, ...leadership, ...mindset, ...attraction }
+export const practice: Record<string, string[]> = { ...money, ...persuasion, ...psychology, ...communication, ...discipline, ...leadership, ...mindset, ...attraction, ...essentials }

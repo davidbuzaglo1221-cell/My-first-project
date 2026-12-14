@@ -70,11 +70,6 @@ export function TabBar({ route }: { route: Route }) {
         const go = () => {
           if (on) window.scrollTo({ top: 0, behavior: 'smooth' })
           else navigate(path)
-          try {
-            navigator.vibrate?.(5)
-          } catch {
-            /* no haptics here */
-          }
         }
         return (
           <button

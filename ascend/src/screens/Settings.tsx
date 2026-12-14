@@ -3,6 +3,7 @@ import { categories } from '../content'
 import type { CategoryId } from '../content/types'
 import { navigate } from '../lib/router'
 import { store, updateSettings, useStore, type AppState } from '../lib/store'
+import { chapterGoal } from '../lib/daily'
 import { IconAscend } from '../ui/Icons'
 import { BackButton, Segmented } from '../ui/Kit'
 import { toast } from '../ui/uiState'
@@ -56,6 +57,16 @@ export function Settings() {
           <span>איך לקרוא לך</span>
           <input value={s.name} onChange={(e) => store.set({ name: e.target.value })} placeholder="שם פרטי" />
         </label>
+        <div className="field">
+          <span>כמה פרקים ביום</span>
+          <Segmented
+            label="פרקים ביום"
+            value={String(chapterGoal(s))}
+            onChange={(v) => store.set({ chapterGoal: Number(v) }, { immediate: true })}
+            options={['1', '2', '3', '4', '5'].map((m) => ({ id: m, label: m }))}
+          />
+          <small className="field__note">היום לא נסגר עד שסיימת אותם. אם חסר, תקבל תזכורת אחר הצהריים ובערב.</small>
+        </div>
         <div className="field">
           <span>יעד האזנה יומי</span>
           <Segmented

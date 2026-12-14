@@ -11,6 +11,7 @@ import { leadershipBooks } from './books/leadership'
 import { mindsetBooks } from './books/mindset'
 import { classicBooks } from './books/classics'
 import { moreBooks } from './books/more'
+import { essentialBooks } from './books/essentials'
 import { completeBooks } from './full'
 import { parseBook } from './fullbook'
 import { practice } from './practice'
@@ -32,6 +33,7 @@ const raw: Book[] = [
   ...mindsetBooks,
   ...classicBooks,
   ...moreBooks,
+  ...essentialBooks,
 ]
 
 /** Only the best: books that repeat another book's core idea were removed so every title earns its place. */
@@ -91,6 +93,15 @@ export const bookSeconds = (b: Book) => b.lessons.reduce((s, l) => s + estimateS
 const ids = (...pairs: [string, number[]][]) => pairs.flatMap(([book, ns]) => ns.map((n) => `${book}-${n}`))
 
 export const curatedPaths: LearningPath[] = [
+  {
+    id: 'path-edge',
+    title: 'מחוץ לאזור הנוחות',
+    subtitle: 'פחד, זהות ותרגול שמותח אותך',
+    description: 'מסלול למי שקשה לו לזוז: מבינים שהפחד לא נעלם, בונים זהות של מי שעושה דברים קשים, ומתרגלים בדיוק בנקודה שבה זה מתחיל להיות לא נוח.',
+    lessonIds: ids(['feel-the-fear', [1, 2]], ['mindset', [1]], ['atomic-habits', [2]], ['peak', [1]], ['daring-greatly', [1]], ['courage-to-be-disliked', [4]], ['cant-hurt-me', [2, 5]], ['grit', [2]], ['mindset', [5]], ['cant-hurt-me', [6]]),
+    hue: 38,
+    motif: 'stairs',
+  },
   {
     id: 'path-wealth',
     title: 'יסודות העושר',

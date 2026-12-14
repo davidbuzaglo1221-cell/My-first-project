@@ -99,6 +99,11 @@ export interface AppState {
   name: string
   goals: CategoryId[]
   dailyGoalMin: number
+  /** Chapters to finish each day (heard or read to the end). The day is not closed until they are. Default 3. */
+  chapterGoal?: number
+  /** Acts outside the comfort zone, by day. Never resets. */
+  edgeLog?: Record<string, string[]>
+  edgeSwap?: { d: string; n: number }
   assessment: Partial<Record<CategoryId, number>>
   initialAssessment: Partial<Record<CategoryId, number>>
   settings: Settings

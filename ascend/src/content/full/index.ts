@@ -9,5 +9,6 @@ import business from './business'
 import leadership from './leadership'
 import mindset from './mindset'
 import attraction from './attraction'
+import essentials from './essentials'
 
-export const completeBooks: Record<string, string> = { ...money, ...persuasion, ...psychology, ...communication, ...confidence, ...discipline, ...business, ...leadership, ...mindset, ...attraction }
+export const completeBooks: Record<string, string> = { ...money, ...persuasion, ...psychology, ...communication, ...confidence, ...discipline, ...business, ...leadership, ...mindset, ...attraction, ...essentials }

@@ -11,6 +11,7 @@ import '@fontsource/assistant/latin-600.css'
 import './styles.css'
 import { App } from './App'
 import { Guard } from './ui/Guard'
+import { installHaptics } from './lib/haptics'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -19,6 +20,7 @@ createRoot(document.getElementById('root')!).render(
     </Guard>
   </StrictMode>,
 )
+installHaptics()
 // Ask the phone to keep this app's data even when storage runs low (the user's text and progress).
 navigator.storage?.persist?.().catch(() => {})
 // The app is up: the boot guard in index.html stands down.

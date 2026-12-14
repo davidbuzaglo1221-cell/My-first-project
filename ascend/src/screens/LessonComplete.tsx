@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react'
 import { lessonIndex } from '../content'
 import { load } from '../engine/player'
 import { recallQuestion } from '../lib/learn'
+import { todayChecks } from '../lib/daily'
+import { GoalBar } from '../ui/Daily'
+import { chapterCount } from '../lib/checkins'
 import { addHabit, gradeCard, markActionDone, saveJournal, setLearnCue, useStore } from '../lib/store'
 import { IconCheck, IconPlay, IconPlus, IconShare } from '../ui/Icons'
 import { drawQuoteCard, shareCard } from '../lib/shareCard'
@@ -20,6 +23,7 @@ export function LessonComplete() {
   const actionDone = useStore((s) => (id ? !!s.actions[id] : false))
   const habitAdded = useStore((s) => !!ref?.lesson.exercise.habit && s.habits.some((h) => h.text === ref.lesson.exercise.habit && !h.archived))
   const existing = useStore((s) => (id && ref?.lesson.exercise.reflect ? s.journal.find((j) => j.lessonId === id)?.text ?? '' : ''))
+  const today = todayChecks(useStore((s) => s))
   const [text, setText] = useState('')
   useEffect(() => setText(existing), [existing, id])
   const habitCue = useStore((s) => (ref?.lesson.exercise.habit ? s.habits.find((h) => h.text === ref.lesson.exercise.habit && !h.archived)?.cue : undefined))
@@ -39,6 +43,12 @@ export function LessonComplete() {
           <IconCheck size={30} />
         </div>
         <p className="done__kicker">{done ? 'הפרק הושלם' : `פרק ${index + 1} ב״${book.title}״`}</p>
+        {done && (
+          <div className="done__goal">
+            <GoalBar n={today.chapters} goal={today.goal} />
+            <span>{today.chapter ? `${today.chapters} מתוך ${today.goal}. סיימת את היום` : `${today.chapters} מתוך ${today.goal} פרקים היום. עוד ${chapterCount(today.goal - today.chapters)}`}</span>
+          </div>
+        )}
         <Recall lessonId={lesson.id} takeaway={lesson.takeaway} picked={picked} onPick={setPicked} />
         {(picked !== undefined || !recallQuestion(lesson.id)) && <QuoteShare key={lesson.id} quote={lesson.takeaway} book={book.title} author={book.author} />}
 
