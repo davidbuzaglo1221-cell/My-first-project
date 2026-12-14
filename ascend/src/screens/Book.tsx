@@ -65,15 +65,17 @@ export function BookScreen({ id }: { id: string }) {
             <IconBook size={18} />
             {reading ? 'המשך קריאה' : full ? 'קרא את הספר' : 'קריאה'}
           </button>
+        </div>
+        <div className="bhero__row">
+          <button className="quick" onClick={() => (load(`${b.id}-quick`, { autoplay: true, from: 0 }), openPlayer())}>
+            <IconSpark size={16} />
+            <span>הספר בדקה</span>
+          </button>
           <OfflineButton bookId={b.id} />
           <button className={`icon-btn icon-btn--ring ${saved ? 'is-on' : ''}`} onClick={() => toggleSaved(b.id)} aria-pressed={saved} aria-label={saved ? 'הסר משמורים' : 'שמור לספרייה'}>
             <IconBookmark filled={saved} size={20} />
           </button>
         </div>
-        <button className="quick" onClick={() => (load(`${b.id}-quick`, { autoplay: true, from: 0 }), openPlayer())}>
-          <IconSpark size={16} />
-          <span>הספר בדקה: הרעיונות המרכזיים בהאזנה קצרה</span>
-        </button>
         <ul className="bhero__facts">
           <li>
             <strong>{b.lessons.length}</strong>

@@ -141,8 +141,8 @@ export function StreakScreen() {
   )
 }
 
-// the app's role colors, saturated: 'lighter' blending already whitens where sparks overlap
-const SPARKS = ['#ff6a3d', '#ffb52e', '#2fd9a0', '#9d7bff', '#3fb4ff', '#ff5c9a']
+// champagne and gold: celebration without leaving the monochrome
+const SPARKS = ['#ffffff', '#f5e6c8', '#ffd60a', '#ff9f0a', '#e8e8ed', '#ffcc66']
 
 /**
  * Fireworks behind the streak card: rockets rise with a trail and burst into ice-blue and white sparks that fall and
