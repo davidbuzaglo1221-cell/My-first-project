@@ -1,67 +1,69 @@
 import { bookById } from '../content'
 import { neighbours, nextChapter, usePlayer, toggle } from '../engine/player'
-import { coachNotes } from '../lib/coach'
 import { navigate, type Route, tabOf } from '../lib/router'
-import { useStore } from '../lib/store'
 import { Cover } from './Cover'
 import { IconHeadphones, IconLotus, IconNextTrack } from './Icons'
 import { PlayGlyph } from './Kit'
 import { openPlayer } from './uiState'
 
-/* ---------- the tab bar: dark liquid glass, five destinations, an emerald light under the one you are on ---------- */
+/* ---------- the tab bar: a floating sheet of glass, five destinations, blue light under the one you are on ---------- */
 type TI = { on: boolean }
 const sv = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
 const tint = (on: boolean) => ({ fill: on ? 'currentColor' : 'none', fillOpacity: on ? 0.18 : 0 })
-/** Home: the house, its door. */
-const TIHome = ({ on }: TI) => (
-  <svg {...sv}>
-    <path d="M4 10.6 12 4.2l8 6.4v8.2a1.7 1.7 0 0 1-1.7 1.7h-3.1v-4.6a1.4 1.4 0 0 0-1.4-1.4h-3.6a1.4 1.4 0 0 0-1.4 1.4v4.6H5.7A1.7 1.7 0 0 1 4 18.8z" {...tint(on)} />
+/** The journey: a hand-drawn infinity, brushed blue metal with a light running inside it. There is no finish line. */
+const TIInfinity = ({ on }: TI) => (
+  <svg {...sv} width={28} height={24} viewBox="0 0 28 24" className="inf">
+    <defs>
+      <linearGradient id="inf-metal" x1="0" y1="0" x2="28" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" stopColor="#d9ecff" />
+        <stop offset=".45" stopColor="#5aa9ff" />
+        <stop offset="1" stopColor="#1f6bff" />
+      </linearGradient>
+    </defs>
+    <path className="inf__base" pathLength={100} d="M14 12c-2.6-3.4-4.6-5.2-7.2-5.2A5.2 5.2 0 0 0 1.6 12a5.2 5.2 0 0 0 5.2 5.2c2.6 0 4.6-1.8 7.2-5.2s4.6-5.2 7.2-5.2a5.2 5.2 0 0 1 5.2 5.2 5.2 5.2 0 0 1-5.2 5.2c-2.6 0-4.6-1.8-7.2-5.2z" stroke={on ? 'url(#inf-metal)' : 'currentColor'} strokeWidth={on ? 2 : 1.6} />
+    {on && <path className="inf__run" pathLength={100} d="M14 12c-2.6-3.4-4.6-5.2-7.2-5.2A5.2 5.2 0 0 0 1.6 12a5.2 5.2 0 0 0 5.2 5.2c2.6 0 4.6-1.8 7.2-5.2s4.6-5.2 7.2-5.2a5.2 5.2 0 0 1 5.2 5.2 5.2 5.2 0 0 1-5.2 5.2c-2.6 0-4.6-1.8-7.2-5.2z" stroke="#eaf5ff" strokeWidth={1.2} />}
   </svg>
 )
-/** Today: the sun rising over the line. */
-const TIToday = ({ on }: TI) => (
+/** The library: a closed book, its spine and pages. */
+const TIBook = ({ on }: TI) => (
   <svg {...sv}>
-    <path d="M7.3 16.6a4.7 4.7 0 0 1 9.4 0" {...tint(on)} />
-    <path d="M3.5 16.6h17M8.6 20h6.8M12 6.2v2.1M6 8.8l1.5 1.5M18 8.8l-1.5 1.5" />
+    <path d="M5.5 5.2A2.2 2.2 0 0 1 7.7 3h10.8v14.6H7.7a2.2 2.2 0 0 0-2.2 2.2z" {...tint(on)} />
+    <path d="M5.5 19.8A2.2 2.2 0 0 0 7.7 22h10.8v-4.4M9.5 7.5h5" />
   </svg>
 )
-/** Library: three spines, the last one leaning. */
-const TILibrary = ({ on }: TI) => (
+/** Discipline: the flame you keep alive every day. */
+const TIFlame = ({ on }: TI) => (
   <svg {...sv}>
-    <rect x="4" y="5" width="3.6" height="15" rx="1.1" {...tint(on)} />
-    <rect x="9.4" y="3.8" width="3.6" height="16.2" rx="1.1" {...tint(on)} />
-    <path d="m15.1 6.6 3-.8a.9.9 0 0 1 1.1.6l3.3 12.4a.9.9 0 0 1-.6 1.1l-3 .8a.9.9 0 0 1-1.1-.6L14.5 7.7a.9.9 0 0 1 .6-1.1z" transform="translate(-1.2 0)" {...tint(on)} />
+    <path d="M12 3c.9 3.4 5.4 5.6 5.4 10.6a5.4 5.4 0 0 1-10.8 0c0-2.5 1.1-4.3 2.5-5.6 0 2.1 1 3.2 2.1 3.5C10.6 8.3 11.2 5.6 12 3z" {...tint(on)} />
+    <path d="M12 20.2a2.2 2.2 0 0 1-2.2-2.2c0-1.4 1.1-2.2 2.2-3.6 1.1 1.4 2.2 2.2 2.2 3.6a2.2 2.2 0 0 1-2.2 2.2z" />
   </svg>
 )
-/** Coach: a conversation with a spark inside. */
-const TICoach = ({ on }: TI) => (
+/** Achievements: the cup. */
+const TITrophy = ({ on }: TI) => (
   <svg {...sv}>
-    <path d="M4.5 6.6A2.6 2.6 0 0 1 7.1 4h9.8a2.6 2.6 0 0 1 2.6 2.6v7.2a2.6 2.6 0 0 1-2.6 2.6h-6.1l-4.2 3.4v-3.4a2.6 2.6 0 0 1-2.1-2.6z" {...tint(on)} />
-    <path d="M12 7.1c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z" fill="currentColor" stroke="none" />
+    <path d="M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0z" {...tint(on)} />
+    <path d="M7.5 6H4.8v1.3A3 3 0 0 0 7.8 10.3M16.5 6h2.7v1.3a3 3 0 0 1-3 3M12 14v3.5M8.5 20.5h7M9.8 20.5l.5-3h3.4l.5 3" />
   </svg>
 )
-/** Progress: three rising bars. */
-const TIProgress = ({ on }: TI) => (
+/** Me: head and shoulders. */
+const TIMe = ({ on }: TI) => (
   <svg {...sv}>
-    <rect x="4.2" y="13" width="3.6" height="7" rx="1.2" {...tint(on)} />
-    <rect x="10.2" y="9" width="3.6" height="11" rx="1.2" {...tint(on)} />
-    <rect x="16.2" y="4.6" width="3.6" height="15.4" rx="1.2" {...tint(on)} />
+    <circle cx="12" cy="8.2" r="3.8" {...tint(on)} />
+    <path d="M4.8 20.2a7.2 7.2 0 0 1 14.4 0" />
   </svg>
 )
 
 const tabs = [
-  { id: 'home', label: 'בית', path: '/', Icon: TIHome },
-  { id: 'today', label: 'היום', path: '/mastery/day', Icon: TIToday },
-  { id: 'library', label: 'ספרייה', path: '/explore', Icon: TILibrary },
-  { id: 'coach', label: 'מאמן', path: '/coach', Icon: TICoach },
-  { id: 'progress', label: 'התקדמות', path: '/progress', Icon: TIProgress },
+  { id: 'journey', label: 'המסע', path: '/', Icon: TIInfinity },
+  { id: 'library', label: 'הספרייה', path: '/explore', Icon: TIBook },
+  { id: 'discipline', label: 'משמעת', path: '/mastery/day', Icon: TIFlame },
+  { id: 'achievements', label: 'הישגים', path: '/progress', Icon: TITrophy },
+  { id: 'me', label: 'אני', path: '/settings', Icon: TIMe },
 ] as const
 
 export function TabBar({ route }: { route: Route }) {
   const active = tabOf(route)
   const idx = tabs.findIndex((t) => t.id === active)
-  // A real signal only: the coach has something from your own data to raise.
-  const notes = useStore((s) => coachNotes(s).length)
   return (
     <nav className="tabbar tabbar--glass" aria-label="ניווט ראשי" style={{ ['--i' as string]: Math.max(0, idx) }}>
       <span className={`tabbar__lens ${idx < 0 ? 'is-off' : ''}`} aria-hidden="true" />
@@ -77,11 +79,10 @@ export function TabBar({ route }: { route: Route }) {
             className={`tab tab--${id} ${on ? 'is-on' : ''}`}
             aria-current={on ? 'page' : undefined}
             onClick={go}
-            aria-label={id === 'coach' && notes ? `מאמן, ${notes} דברים לדבר עליהם` : label}
+            aria-label={label}
           >
             <span className="tab__icon">
               <Icon on={on} />
-              {id === 'coach' && notes > 0 && !on && <i className="tab__dot" aria-hidden="true" />}
             </span>
             <span className="tab__label">{label}</span>
           </button>

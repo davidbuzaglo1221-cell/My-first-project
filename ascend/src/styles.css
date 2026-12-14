@@ -7483,3 +7483,175 @@ body::after { display: none; }
 .bmap__n { background: var(--fill); color: var(--label); border-radius: 50%; }
 .bmap__ideas span { color: var(--label-2); background: var(--fill-2); border: 0; }
 .ed-chips > * { background: rgba(39, 39, 41, 0.72) !important; border: 0.5px solid rgba(255, 255, 255, 0.08) !important; box-shadow: none !important; color: var(--label) !important; -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%); }
+
+/* ============ v59 · glass (14.12.2026) ============
+   David: "MY JOURNEY, one glass language: depth, layers, light, blue at the edges. No purple, no pink."
+   Three glass levels so the important thing rises: L1 hero glass (blur, blue edge light), L2 cards, L3 rows inside cards.
+   Light comes from one place, the top: every pane has a 1px highlight on its upper edge and a soft shadow below. */
+:root {
+  --midnight: #04060c; --navy: #0a1426; --electric: #2f7bff; --electric-2: #4d93ff; --ice: #a9d6ff; --glass-white: rgba(240, 247, 255, 0.94);
+  --base: var(--midnight); --surface: rgba(18, 30, 56, 0.62); --surface-2: rgba(28, 44, 78, 0.7);
+  --ink-0: var(--midnight); --ink-1: #070b16; --ink-2: #0d1730; --ink-3: #142242; --ink-4: #1d2e54; --paper: var(--midnight); --bg: var(--midnight);
+  --label: #f2f7ff; --label-2: rgba(222, 234, 255, 0.7); --label-3: rgba(196, 214, 245, 0.46); --sep: rgba(150, 190, 255, 0.14);
+  --text-1: var(--label); --text-2: var(--label-2); --text-3: var(--label-3);
+  --tint: var(--electric); --tint-press: #1f63f0; --on-tint: #fff; --fill: rgba(140, 180, 255, 0.1); --fill-2: rgba(140, 180, 255, 0.06);
+  --sys-green: #5aa9ff; --sys-orange: var(--ice); --em-300: var(--ice); --em-400: var(--electric-2);
+  --rim: rgba(170, 210, 255, 0.16); --rim-strong: rgba(170, 210, 255, 0.28); --hi: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --float: 0 22px 44px -20px rgba(0, 0, 0, 0.85), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --g1: linear-gradient(158deg, rgba(110, 165, 255, 0.2) 0%, rgba(40, 80, 170, 0.12) 38%, rgba(10, 20, 44, 0.5) 100%);
+  --g2: linear-gradient(162deg, rgba(150, 190, 255, 0.1) 0%, rgba(22, 38, 72, 0.34) 55%, rgba(8, 14, 30, 0.46) 100%);
+  --g3: rgba(170, 205, 255, 0.05);
+  --spring: cubic-bezier(0.32, 0.72, 0, 1);
+  --edge: linear-gradient(140deg, rgba(169, 214, 255, 0.5), rgba(120, 170, 255, 0.1) 30%, rgba(80, 130, 255, 0.05) 60%, rgba(169, 214, 255, 0.24));
+}
+html { background: var(--midnight); color-scheme: dark; }
+body { background: transparent !important; }
+/* The room the glass sits in: midnight, a navy floor, electric light leaking in from the top corner. */
+body::before {
+  display: block !important; content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(90% 55% at 88% -8%, rgba(47, 123, 255, 0.32), transparent 62%),
+    radial-gradient(70% 45% at 0% 30%, rgba(30, 80, 190, 0.18), transparent 70%),
+    radial-gradient(120% 70% at 50% 110%, rgba(16, 40, 96, 0.55), transparent 70%),
+    linear-gradient(180deg, #060a16 0%, var(--midnight) 100%);
+}
+::selection { background: rgba(47, 123, 255, 0.45); }
+:focus-visible { outline: 2px solid var(--ice) !important; outline-offset: 3px; }
+
+/* L2: cards. */
+.block, .myday__list, .glist, .cbox, .cnote, .vcard, .bookline, .pathcard, .stat, .learnbox, .bmap, .idea, .medrow, .mread__card, .wk, .badge, .libprog, .bprog, .showcase__item, .tcard--plain, .edge, .epath, .bhero__facts, .homemenu, .deck, .tpeek, .readcard, .learnrow, .life-goal, .life-water, .tlist, .ttools__toggle, .ttomorrow, .snext, .tquote, .tpush, .jhero__stats, .sfacts, .cfacts, .stories, .fr-lead, .prog__next, .ed-feature__glass, .ed-streak, .jnode__card {
+  background: var(--g2) !important; border: 1px solid var(--rim) !important; border-radius: 22px;
+  box-shadow: var(--hi), var(--float) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+}
+.deck { background-clip: padding-box !important; }
+/* L1: the one thing on a screen that matters most right now. */
+.spark__glass, .nownext, .upnext, .cgoal, .ed-feature, .toptask {
+  background: var(--g1) !important; border: 1px solid var(--rim-strong) !important; border-radius: 26px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 0 0 1px rgba(47, 123, 255, 0.06), 0 0 40px -14px rgba(47, 123, 255, 0.55), var(--float) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
+}
+/* L3: rows inside a card are not glass of their own, just a breath of light. */
+.myday__list > *, .glist li, .medrow + .medrow, .deck__slide { border-color: var(--sep) !important; }
+.chrow, .lrow, .glist__row { border-color: var(--sep) !important; }
+.deck__slide.is-on, .glist li:active, .chrow:active { background: var(--g3) !important; }
+
+/* Buttons: electric for the one action, glass for the rest. */
+.btn--primary, .btn--primary.btn, .glist__add button, .cgoal__go, .edge__do, .intro__enter, .spark__open, .bhero__actions .btn--primary {
+  background: linear-gradient(180deg, #4f95ff 0%, var(--electric) 55%, #1f5fe6 100%) !important; color: #fff !important;
+  border: 1px solid rgba(190, 220, 255, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 26px -10px rgba(47, 123, 255, 0.85) !important;
+}
+.btn--ghost, .btn--read, .btn--quiet, .icon-btn, .icon-btn--ring, .chip, .chip--ghost, .quick {
+  background: var(--g3) !important; border: 1px solid var(--rim) !important; color: var(--label) !important; box-shadow: var(--hi) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.icon-btn--ring.is-on, .chip.is-on, .chip--ghost.is-on { background: rgba(47, 123, 255, 0.26) !important; border-color: rgba(169, 214, 255, 0.5) !important; color: #fff !important; box-shadow: 0 0 18px -4px rgba(47, 123, 255, 0.7), var(--hi) !important; }
+.btn--done { color: var(--ice); }
+.tabs, .spark__moments { background: var(--g3) !important; border: 1px solid var(--rim); }
+.tabs .is-on, .tabs [aria-selected="true"], .tabs__t.is-on, .spark__m.is-sel { background: rgba(120, 170, 255, 0.2) !important; box-shadow: var(--hi), 0 0 14px -4px rgba(47, 123, 255, 0.6) !important; color: #fff !important; }
+
+/* Progress: an electric line that brightens toward the end. */
+.prog__bar i, .tcard__bar i, .bar__fill, .thero__bar i, .tpeek__bar i, .jcard__bar i, .jlevel__bar i, .snext__bar i, .life-bar i, .learned__fill, .mini2__bar i {
+  background: linear-gradient(90deg, var(--electric), var(--ice)) !important; box-shadow: 0 0 10px rgba(77, 147, 255, 0.6) !important;
+}
+.deck__score i.is-on { background: var(--electric); border-color: var(--ice); box-shadow: 0 0 8px rgba(47, 123, 255, 0.7); }
+
+/* ---- The dock: mini player and tab bar, two sheets of glass floating over the content ---- */
+.dock::before { background: linear-gradient(to top, rgba(4, 6, 12, 0.92) 0%, rgba(4, 6, 12, 0.6) 45%, rgba(4, 6, 12, 0) 100%); }
+.tabbar.tabbar--glass, .dock > .mini2 {
+  background: linear-gradient(170deg, rgba(60, 100, 180, 0.26), rgba(10, 18, 38, 0.66)) !important; background-clip: padding-box !important;
+  border: 1px solid var(--rim-strong) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 34px -10px rgba(47, 123, 255, 0.42), 0 24px 44px -14px rgba(0, 0, 0, 0.9) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(180%) !important; backdrop-filter: blur(26px) saturate(180%) !important;
+}
+.tabbar.tabbar--glass { border-radius: 30px; }
+.dock > .mini2 { border-radius: 24px; }
+.tabbar--glass .tab, .tabbar--glass .tab.is-on { color: rgba(205, 222, 250, 0.62); background: none !important; transition: color 0.3s ease, transform 0.35s var(--spring); }
+.tabbar--glass .tab.is-on { color: var(--ice); }
+.tabbar--glass .tab.is-on svg { filter: drop-shadow(0 0 6px rgba(77, 147, 255, 0.75)); }
+.tabbar--glass .tab:active { transform: scale(0.9); }
+.tab__label { font-size: 11px; font-weight: 600; }
+.tabbar--glass .tab.is-on .tab__label { color: var(--glass-white); }
+/* The lens under the active tab: its own small pane of glass with blue light from below. */
+.tabbar__lens, .tabbar:has(.tab.is-on) .tabbar__lens {
+  background: radial-gradient(70% 90% at 50% 100%, rgba(47, 123, 255, 0.42), transparent 72%), rgba(130, 175, 255, 0.12) !important;
+  border: 1px solid rgba(169, 214, 255, 0.26); border-radius: 22px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 20px -4px rgba(47, 123, 255, 0.55) !important;
+}
+.tab .inf { width: 28px; height: 24px; overflow: visible; }
+.inf__run { stroke-dasharray: 16 84; stroke-dashoffset: 0; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .tab.is-on .inf__run { animation: inf-run 1.5s cubic-bezier(0.55, 0, 0.25, 1) 0.05s both; }
+  .tab.is-on .inf { animation: inf-in 0.6s var(--spring) both; }
+}
+@keyframes inf-run { 0% { stroke-dashoffset: 100; opacity: 0; } 12% { opacity: 1; } 80% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes inf-in { from { transform: scale(0.82); } to { transform: none; } }
+.mini2__title { color: var(--glass-white); }
+
+/* ---- The menu button: two lines, the lower one shorter, ice light in a disc of glass ---- */
+.menubtn {
+  background: linear-gradient(160deg, rgba(120, 170, 255, 0.2), rgba(10, 20, 44, 0.55)) !important; border: 1px solid var(--rim-strong) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 24px -10px rgba(0, 0, 0, 0.8), 0 0 18px -6px rgba(47, 123, 255, 0.5) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); color: var(--ice); gap: 5px;
+  transition: transform 0.35s var(--spring), box-shadow 0.3s ease;
+}
+.menubtn i { height: 2px; background: var(--ice); box-shadow: 0 0 6px rgba(169, 214, 255, 0.8); transition: width 0.35s var(--spring); }
+.menubtn i:first-child { width: 18px; justify-self: start; }
+.menubtn i:last-child { width: 11px; justify-self: start; }
+.menubtn:hover i:last-child { width: 18px; }
+.menubtn:active { transform: scale(0.88); background: rgba(47, 123, 255, 0.3) !important; }
+.menubtn__dot { background: var(--electric-2) !important; box-shadow: 0 0 0 2px rgba(6, 12, 26, 0.9), 0 0 10px rgba(77, 147, 255, 0.9) !important; }
+
+/* ---- The control center: a floating pane of glass from the start edge ---- */
+.drawer__scrim { background: rgba(2, 5, 12, 0.5) !important; -webkit-backdrop-filter: blur(12px) saturate(120%); backdrop-filter: blur(12px) saturate(120%); }
+.drawer__panel {
+  top: calc(var(--safe-t) + 8px) !important; bottom: calc(var(--safe-b) + 8px) !important; right: 8px !important; width: min(86vw, 350px) !important; border-radius: 30px;
+  background: linear-gradient(165deg, rgba(70, 120, 220, 0.3) 0%, rgba(16, 30, 64, 0.62) 40%, rgba(5, 10, 22, 0.82) 100%) !important;
+  border: 1px solid var(--rim-strong); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 60px -20px rgba(47, 123, 255, 0.6), 0 40px 80px -30px rgba(0, 0, 0, 0.9) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(180%); backdrop-filter: blur(34px) saturate(180%); overflow: hidden;
+}
+.drawer:not(.is-open) .drawer__panel { transform: translateX(calc(100% + 24px)) scale(0.97); opacity: 0.6; }
+.drawer.is-open .drawer__panel { opacity: 1; }
+.drawer__panel { transition: transform 0.5s var(--spring), opacity 0.4s ease !important; transform-origin: 100% 50%; }
+.drawer__head { padding-top: 18px; }
+.drawer__kicker { font-size: 13px; font-weight: 600; letter-spacing: 0; color: var(--ice); direction: rtl; }
+.drawer__brand strong { font-family: var(--sans); font-weight: 700; color: var(--glass-white); }
+.drawer__close, .drawer__search { background: var(--g3) !important; border: 1px solid var(--rim); box-shadow: var(--hi); }
+.drawer__group + .drawer__group { border-top-color: var(--sep); }
+.drawer__group h2 { color: var(--label-3); letter-spacing: 0; }
+.drawer__ic { color: var(--ice); opacity: 0.85; }
+.drawer__row { transition: background 0.2s ease, transform 0.25s var(--spring); }
+.drawer__row:active { background: var(--g3); transform: scale(0.98); }
+.drawer__row.is-here { background: linear-gradient(90deg, rgba(47, 123, 255, 0.08), rgba(47, 123, 255, 0.24)) !important; color: #fff; box-shadow: inset 0 0 0 1px rgba(169, 214, 255, 0.22); }
+.drawer__row.is-here .drawer__ic { color: #fff; opacity: 1; }
+.drawer__row.is-here::before { background: var(--electric-2) !important; box-shadow: 0 0 10px rgba(77, 147, 255, 0.9) !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .drawer.is-open .drawer__row { animation: row-in 0.45s var(--spring) both; }
+  .drawer.is-open li:nth-child(2) .drawer__row { animation-delay: 0.03s; } .drawer.is-open li:nth-child(3) .drawer__row { animation-delay: 0.06s; }
+  .drawer.is-open li:nth-child(4) .drawer__row { animation-delay: 0.09s; } .drawer.is-open li:nth-child(n+5) .drawer__row { animation-delay: 0.12s; }
+}
+@keyframes row-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+/* ---- Sheets and toasts: the top layer, the most glass ---- */
+.sheet {
+  background: linear-gradient(170deg, rgba(70, 120, 220, 0.24), rgba(8, 16, 36, 0.86)) !important; border: 1px solid var(--rim-strong) !important; border-bottom: 0 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 -20px 60px -20px rgba(47, 123, 255, 0.35) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(180%); backdrop-filter: blur(34px) saturate(180%);
+}
+.sheet-scrim { background: rgba(2, 5, 12, 0.5) !important; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.toast { background: linear-gradient(170deg, rgba(70, 120, 220, 0.3), rgba(8, 16, 36, 0.86)) !important; border: 1px solid var(--rim-strong) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); color: var(--glass-white) !important; }
+
+/* ---- Touch: glass gives a little under the finger and catches the light ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .block, .glist, .cbox, .vcard, .bookline, .pathcard, .stat, .idea, .medrow, .badge, .showcase__item, .tcard--plain, .edge, .spark__glass, .nownext, .upnext, .cgoal, .homemenu {
+    transition: transform 0.4s var(--spring), box-shadow 0.4s ease, border-color 0.3s ease;
+  }
+  :is(.block, .glist, .cbox, .vcard, .bookline, .pathcard, .stat, .idea, .medrow, .badge, .showcase__item, .tcard--plain, .edge, .spark__glass, .nownext, .upnext, .cgoal, .homemenu):active {
+    transform: scale(0.985); border-color: rgba(169, 214, 255, 0.4) !important;
+  }
+  ::view-transition-old(root) { animation: glass-out 0.22s ease-in both; }
+  ::view-transition-new(root) { animation: glass-in 0.42s var(--spring) both; }
+}
+@keyframes glass-out { to { opacity: 0; transform: scale(0.985); filter: blur(4px); } }
+@keyframes glass-in { from { opacity: 0; transform: scale(1.012); filter: blur(6px); } }

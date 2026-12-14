@@ -141,8 +141,8 @@ export function StreakScreen() {
   )
 }
 
-// champagne and gold: celebration without leaving the monochrome
-const SPARKS = ['#ffffff', '#f5e6c8', '#ffd60a', '#ff9f0a', '#e8e8ed', '#ffcc66']
+// ice, electric and white: the same light as the glass
+const SPARKS = ['#ffffff', '#d9ecff', '#a9d6ff', '#4d93ff', '#2f7bff', '#7fb8ff']
 
 /**
  * Fireworks behind the streak card: rockets rise with a trail and burst into ice-blue and white sparks that fall and

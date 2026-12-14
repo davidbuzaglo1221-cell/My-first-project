@@ -139,9 +139,9 @@ const ALL_MENU: MenuGroup[] = [
  */
 const item = (id: string) => ALL_MENU.flatMap((g) => g.items).find((i) => i.id === id)!
 export const MENU: MenuGroup[] = [
-  { id: 'daily', title: 'כל יום', items: [item('home'), item('day'), { ...item('discipline'), title: 'מערכת המשמעת', hint: 'הרגלים, המילה שלך' }, item('journey'), item('library'), item('freedom')] },
-  { id: 'growth', title: 'ההתקדמות', items: [item('progress'), item('growth'), item('notes')] },
-  { id: 'body', title: 'גוף', items: [item('body'), item('sleep')] },
+  { id: 'daily', title: 'כל יום', items: [item('day'), item('texts'), item('evening'), item('tomorrow'), item('coach')] },
+  { id: 'growth', title: 'משמעת והתקדמות', items: [{ ...item('discipline'), title: 'האתגרים והמשמעת', hint: 'הרגלים, המילה שלך' }, item('streak'), item('progress'), item('history'), item('growth')] },
+  { id: 'mind', title: 'גוף, נפש וידע', items: [{ ...item('notes'), title: 'היומן האישי', hint: 'המחברת' }, item('freedom'), item('body'), item('sleep'), item('journey')] },
   { id: 'app', title: 'עוד', items: [item('more'), item('voices'), item('settings')] },
 ]
 
@@ -299,7 +299,7 @@ export function Drawer({ route }: { route: Route }) {
       <nav id="drawer" ref={panel} className="drawer__panel" aria-label="כל הנושאים" onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd} onTouchCancel={onEnd}>
         <header className="drawer__head">
           <span className="drawer__brand">
-            <span className="drawer__kicker">כל הנושאים</span>
+            <span className="drawer__kicker">מרכז השליטה</span>
             <strong>המסע שלי</strong>
           </span>
           <button ref={close} className="drawer__close" onClick={() => setMenu(false)} aria-label="סגירת התפריט">
