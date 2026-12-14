@@ -52,7 +52,8 @@ jobs:
         run: |
           set -o pipefail
           cd ascend/scripts/narration && export TTS_DIR=$RUNNER_TEMP/tts
-          python render_gemini.py probe | tee -a $GITHUB_STEP_SUMMARY
+          # the one-sentence check costs one of the ~10 free requests a day: only on a manual run
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then python render_gemini.py probe | tee -a $GITHUB_STEP_SUMMARY; fi
           python render_gemini.py synth | tee -a $GITHUB_STEP_SUMMARY
       - name: Save the recorded chapters
         if: always() && steps.key.outputs.ok == 'yes'
