@@ -25,6 +25,7 @@ import {
 import { Eq, Ring, SectionHead, startLesson } from "../ui/Kit";
 import { Learned } from "../ui/Books";
 import { TodayPeek } from "./Today";
+import { haptic } from "../lib/haptics";
 import { TodayDeck } from "../ui/Edge";
 import { edgeReps, stepsText } from "../lib/edge";
 import { CATEGORY_PHOTO } from "../content/topics";
@@ -277,7 +278,19 @@ export function Home() {
         )}
         <div className="ed-mast" aria-hidden="true">
           <span>המסע שלי</span>
-          <span>גיליון {String(streak).padStart(2, "0")}</span>
+          <img
+            className="ed-mark"
+            src="mark.webp"
+            alt=""
+            onClick={(e) => {
+              // A small secret: the ribbon rolls when you touch it.
+              const el = e.currentTarget
+              el.classList.remove("is-roll")
+              void el.offsetWidth
+              el.classList.add("is-roll")
+              haptic([8, 40, 8])
+            }}
+          />
         </div>
         <p className="ed-date">
           {greeting()}

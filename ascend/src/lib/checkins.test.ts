@@ -24,12 +24,13 @@ describe('daily check-ins', () => {
     const s: AppState = { ...base(), mastery: { days: { [today]: { meditated: NOW } }, tasks: [task('להתקשר לאמא'), task('אימון', NOW)] } }
     const st = dayStatus(s, NOW)
     expect(st.done).toEqual(['מדיטציה', 'אימון'])
-    expect(st.left.map((x) => x.label)).toEqual(['3 פרקים של היום', 'להתקשר לאמא'])
+    expect(st.left.map((x) => x.label)).toEqual(['3 פרקים של היום', 'להתקשר לאמא', 'צעד מחוץ לאזור הנוחות'])
     const mid = checkinReminders(s, NOW).find((x) => x.id === `mid-${today}`)!
-    expect(mid.text.startsWith('בוצע: מדיטציה, אימון. עוד לא: 3 פרקים של היום, להתקשר לאמא.')).toBe(true)
+    expect(mid.text.startsWith('בוצע: מדיטציה, אימון. עוד לא: 3 פרקים של היום, להתקשר לאמא, צעד מחוץ לאזור הנוחות.')).toBe(true)
   })
   it('when everything is done there is no afternoon nag, only a good word at midday', () => {
-    const s: AppState = { ...base(), mastery: { days: { [today]: { meditated: NOW } } }, readDone: { a: NOW, b: NOW, c: NOW } }
+    const s: AppState = { ...base(), mastery: { days: { [today]: { meditated: NOW } } }, readDone: { a: NOW, b: NOW, c: NOW }, edgeLog: { [today]: ['cold-end'] } }
+    expect(dayStatus(s, NOW).done).toContain('צעד מחוץ לאזור הנוחות')
     const r = checkinReminders(s, NOW)
     expect(r.find((x) => x.id === `aft-${today}`)).toBeUndefined()
     expect(r.find((x) => x.id === `mid-${today}`)!.title).toContain('הכל בוצע')
@@ -67,5 +68,11 @@ describe('daily check-ins', () => {
   it('speaks to the listener in the masculine, without questions', () => {
     const all = checkinReminders({ ...base(), mastery: { tasks: [task('לסיים מצגת')], texts: { morning: 'טקסט' } }, habits: [{ id: 'h', text: 'שתייה', createdAt: NOW, checks: [] }] }, NOW)
     for (const x of all) expect(`${x.title} ${x.text}`).not.toMatch(/\?|את עשית|לך\b.*נקבה/)
+  })
+  it('the step outside the comfort zone is reminded while it is open, with the act itself', () => {
+    const s: AppState = { ...base(), mastery: { days: { [today]: { meditated: NOW } } }, readDone: { a: NOW, b: NOW, c: NOW } }
+    const aft = checkinReminders(s, NOW).find((x) => x.id === `aft-${today}`)!
+    expect(aft.text).toContain('מחוץ לאזור הנוחות עוד מחכה')
+    expect(aft.url).toBe('#/')
   })
 })

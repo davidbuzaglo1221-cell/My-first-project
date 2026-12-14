@@ -155,13 +155,39 @@ export function TodayDeck() {
   })
   const closed = [chapters >= goal, edgeDoneToday(s), pathToday]
   const n = closed.filter(Boolean).length
+  // A pip that lights up while you watch pops; the third one closes the day with a burst and a long double tap.
+  const was = useRef(closed)
+  const [pop, setPop] = useState<boolean[]>([false, false, false])
+  const [party, setParty] = useState(false)
+  const sig = closed.join()
+  useEffect(() => {
+    const fresh = closed.map((c, i) => c && !was.current[i])
+    was.current = closed
+    if (!fresh.some(Boolean)) return
+    setPop(fresh)
+    const t = [setTimeout(() => setPop([false, false, false]), 900)]
+    if (closed.every(Boolean)) {
+      haptic([18, 60, 18, 60, 40])
+      setParty(true)
+      t.push(setTimeout(() => setParty(false), 2000))
+    }
+    return () => t.forEach(clearTimeout)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sig])
   return (
-    <section className={`deck ${n === 3 ? 'is-closed' : ''}`} aria-label="היום שלך" aria-roledescription="שקופיות">
+    <section className={`deck ${n === 3 ? 'is-closed' : ''} ${party ? 'is-party' : ''}`} aria-label="היום שלך" aria-roledescription="שקופיות">
+      {party && (
+        <span className="deck__party" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, i) => (
+            <i key={i} style={{ ['--a' as string]: `${i * 20}deg`, ['--d' as string]: `${(i % 4) * 50}ms`, ['--r' as string]: `${70 + (i % 3) * 30}px` }} />
+          ))}
+        </span>
+      )}
       <header className="deck__head">
         <h2>היום שלך</h2>
         <span className="deck__score" aria-label={`${n} מתוך 3 נסגרו היום`}>
           {closed.map((c, i) => (
-            <i key={i} className={c ? 'is-on' : ''} />
+            <i key={i} className={`${c ? 'is-on' : ''} ${pop[i] ? 'is-pop' : ''}`} />
           ))}
           <b>{n === 3 ? 'היום סגור' : `${n}/3`}</b>
         </span>

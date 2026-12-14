@@ -10,6 +10,7 @@ import type { Reminder } from './push'
 import type { AppState } from './store'
 import { mustToday, reviewStatus } from './discipline'
 import { sparkFor, sparksTaken, type Moment } from './spark'
+import { edgeDoneToday, edgeOfDay } from './edge'
 
 export const MIDDAY = [13, 0] as const
 export const AFTERNOON = [17, 30] as const
@@ -20,7 +21,7 @@ export interface DayStatus {
   /** Chapters finished today, and the daily goal. */
   chapters: { n: number; goal: number }
   done: string[]
-  left: { kind: 'meditation' | 'chapter' | 'text' | 'task' | 'habit' | 'must' | 'review'; label: string }[]
+  left: { kind: 'meditation' | 'chapter' | 'text' | 'task' | 'habit' | 'must' | 'review' | 'edge'; label: string; hint?: string }[]
 }
 
 /** What was done today and what is still open, from the user's own data only. */
@@ -50,6 +51,9 @@ export function dayStatus(s: AppState, now = Date.now()): DayStatus {
   const r = reviewStatus(s, now)
   if (r.done > 0 && r.left === 0) done.push('חזרה על רעיונות')
   else if (r.left > 0) left.push({ kind: 'review', label: `לזכור ${r.left} רעיונות` })
+  // The day's step outside the comfort zone: counted, never reset, and reminded while it is still open.
+  if (edgeDoneToday(s, d)) done.push('צעד מחוץ לאזור הנוחות')
+  else left.push({ kind: 'edge', label: 'צעד מחוץ לאזור הנוחות', hint: edgeOfDay(s, d).text })
   return { chapters: { n, goal }, done, left }
 }
 
@@ -89,6 +93,7 @@ export function afternoonText(st: DayStatus, learnCue?: string): { title: string
     habit: `עוד לא סימנת היום: ${x.label}.`,
     must: `${x.label}: פספסת אתמול. היום לא מפספסים פעמיים.`,
     review: `${x.label.replace('לזכור', 'יש')} שמחכים לחזרה. שתי דקות, והם נשארים איתך.`,
+    edge: `הצעד של היום מחוץ לאזור הנוחות עוד מחכה: ${x.hint ?? ''} אחד קטן, וזה נספר לתמיד.`,
   }
   return { title: st.chapters.n > 0 && x.kind === 'chapter' ? 'עוד לא סיימת את היום' : 'נשארו כמה שעות ליום', text: lines[x.kind] + more }
 }
@@ -106,7 +111,7 @@ export function sparkLine(s: AppState, m: Moment, d: Date): string {
   return ` ${m === 'noon' ? 'הניצוץ של הצהריים' : 'הניצוץ של הערב'} מחכה לך: "${sparkFor(m, d).h}".`
 }
 
-const routeOf = (k?: DayStatus['left'][number]['kind']) => (k === 'chapter' ? '#/library' : k === 'meditation' ? '#/morning' : k === 'review' ? '#/notes/cards' : k === 'must' ? '#/mastery/discipline' : '#/mastery/day')
+const routeOf = (k?: DayStatus['left'][number]['kind']) => (k === 'chapter' ? '#/library' : k === 'meditation' ? '#/morning' : k === 'review' ? '#/notes/cards' : k === 'must' ? '#/mastery/discipline' : k === 'edge' ? '#/' : '#/mastery/day')
 
 /**
  * Today's two check-ins from the current state, and a midday check-in for the next two days in case the app is
@@ -136,7 +141,7 @@ export function checkinReminders(s: AppState, now = Date.now()): Reminder[] {
       at: at(day, MIDDAY),
       url: '#/mastery/day',
       title: 'צהריים. עוד לא פתחת היום',
-      text: `מדיטציה ו־${chapterCount(chapterGoal(s))} של היום מחכים לך${tasks ? `, ויש לך ${tasks === 1 ? 'משימה אחת' : `${tasks} משימות`} להיום` : ''}. ושלושה ניצוצות חדשים, אחד לבוקר, לצהריים ולערב.`,
+      text: `מדיטציה ו־${chapterCount(chapterGoal(s))} של היום מחכים לך${tasks ? `, ויש לך ${tasks === 1 ? 'משימה אחת' : `${tasks} משימות`} להיום` : ''}. צעד אחד חדש מחוץ לאזור הנוחות, ושלושה ניצוצות, לבוקר, לצהריים ולערב.`,
     })
   }
   return out
