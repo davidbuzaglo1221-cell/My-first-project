@@ -49,7 +49,11 @@ jobs:
       - name: Record until the daily quota ends
         if: steps.key.outputs.ok == 'yes'
         env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
-        run: cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts python render_gemini.py synth | tee -a $GITHUB_STEP_SUMMARY
+        run: |
+          set -o pipefail
+          cd ascend/scripts/narration && export TTS_DIR=$RUNNER_TEMP/tts
+          python render_gemini.py probe | tee -a $GITHUB_STEP_SUMMARY
+          python render_gemini.py synth | tee -a $GITHUB_STEP_SUMMARY
       - name: Save the recorded chapters
         if: always() && steps.key.outputs.ok == 'yes'
         run: |

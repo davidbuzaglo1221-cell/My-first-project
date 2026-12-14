@@ -67,7 +67,15 @@ def tts(text, voice):
                 time.sleep(65)  # per-minute limit or a busy server: wait it out
                 continue
             raise RuntimeError(f'Gemini {e.code}: {msg[:400]}')
-        except (urllib.error.URLError, TimeoutError, KeyError, StopIteration) as e:
+        except (urllib.error.URLError, TimeoutError, KeyError, StopIteration, IndexError) as e:
+            # no audio in the answer: say why (finish reason, block reason, text instead of audio), never the key
+            why = repr(e)[:200]
+            if 'r' in locals() and isinstance(r, dict):
+                c = (r.get('candidates') or [{}])[0]
+                parts = (c.get('content') or {}).get('parts') or []
+                why += f" finish={c.get('finishReason')} feedback={r.get('promptFeedback')} parts={[list(p) for p in parts]} text={[p.get('text', '')[:120] for p in parts if 'text' in p]}"
+            print('NO AUDIO, attempt', attempt + 1, why, flush=True)
+            r = None
             time.sleep(20)
     raise RuntimeError('Gemini: no audio after 4 attempts')
 
@@ -235,7 +243,10 @@ def progress():
 
 if __name__ == '__main__':
     cmd = sys.argv[1]
-    if cmd == 'synth':
+    if cmd == 'probe':  # one short sentence: checks the key, the model and the voice for one request of the quota
+        w, rate = tts('שלום, זה מבחן קצר של הקול.', 'charon')
+        print('PROBE OK', rate, round(len(w) / rate, 2), 'seconds of audio', flush=True)
+    elif cmd == 'synth':
         synth()
         progress()
     elif cmd == 'build':
