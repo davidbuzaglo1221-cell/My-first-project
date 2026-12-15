@@ -7884,3 +7884,45 @@ input, textarea { caret-color: var(--ivory); }
 .drawer__kicker { display: none !important; }
 .drawer__row small { display: none !important; }
 .drawer__brand strong { font-size: 24px; }
+
+/* ============ v65 · deep black buttons, more air, the stone on the opening (15.12.2026) ============ */
+/* David: every button deep black. The light stays in the stone; a thin edge keeps black readable on dark rock. */
+:root { --ink: linear-gradient(180deg, #16161a 0%, #0b0b0d 60%, #050506 100%); --ink-flat: rgba(6, 6, 8, 0.86); }
+.btn, .btn--primary, .btn--primary.btn, .bhero__actions .btn--primary, .intro__enter, .spark__open, .glist__add button, .mquick__add,
+.btn--ghost, .btn--read, .btn--quiet, .quick, .filterbtn, .photohero__coach, .cnote__act, .edge__swap, .edge__do, .cgoal__go {
+  background: var(--ink) !important; color: var(--ivory) !important; border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 26px -12px rgba(0, 0, 0, 1) !important;
+}
+.btn:active, .btn--primary:active, .glist__add button:active { background: #000 !important; }
+.icon-btn, .icon-btn--glass, .back-btn, .chrow__quiz, .drawer__close, .menubtn {
+  background: var(--ink-flat) !important; border-color: rgba(255, 255, 255, 0.14) !important;
+}
+.chip, .chip--ghost, .ck__mood { background: var(--ink-flat) !important; border: 1px solid rgba(255, 255, 255, 0.12) !important; color: var(--ivory-2) !important; }
+/* Chosen = still black, lit by an ivory edge, so a choice never turns into a different colour. */
+.chip.is-on, .chip--ghost.is-on, .ck__mood.is-on, .ck__mood[aria-pressed="true"], .icon-btn--ring.is-on {
+  background: #000 !important; color: var(--ivory) !important; border-color: var(--ivory) !important; box-shadow: inset 0 0 0 1px var(--ivory) !important;
+}
+.seg__btn.is-on, .seg__btn[aria-pressed="true"], .tabs__t.is-on, .tabs [aria-selected="true"], .tabs .is-on, .spark__m.is-sel {
+  background: #050506 !important; color: var(--ivory) !important; border-color: rgba(255, 255, 255, 0.16) !important;
+}
+.tabbar__lens, .tabbar:has(.tab.is-on) .tabbar__lens { background: rgba(4, 4, 6, 0.92) !important; border-color: rgba(255, 255, 255, 0.16) !important; }
+.drawer__row.is-here { background: rgba(4, 4, 6, 0.85) !important; }
+
+/* Air: more room between sections and inside every card, so each thing gets its own space. */
+.screen > .block, .screen > section, .screen > .tpeek, .screen > .deck { margin-top: 56px !important; }
+.ed-quote, .ed-streakline { margin-top: 16px !important; }
+.tpeek, .tcard, .cgoal, .cnote, .melinks, .tquote, .stat, .tile { padding: 20px !important; }
+.melinks { padding: 4px 0 !important; }
+.trow, .melinks button, .drawer__row { min-height: 64px; }
+.trow + .trow, .melinks button + button { margin-top: 4px; }
+.shead { margin-bottom: 20px !important; }
+.screen { padding-bottom: 140px; }
+
+/* The opening: the stone itself, not an empty blue room. */
+.intro {
+  background:
+    linear-gradient(180deg, rgba(2, 4, 10, 0.55) 0%, rgba(2, 4, 10, 0.15) 40%, rgba(2, 4, 10, 0.35) 75%, rgba(2, 4, 10, 0.85) 100%),
+    url('./assets/rocks.jpg') center 78% / cover no-repeat,
+    #03060f !important;
+}
+.intro__aura { opacity: 0.45 !important; mix-blend-mode: screen; }
