@@ -18,6 +18,7 @@ import { navigate } from "../lib/router";
 import { useStore } from "../lib/store";
 import { Cover, bookHue } from "../ui/Cover";
 import {
+  IconFlame,
   IconPlay,
   IconSearch,
 } from "../ui/Icons";
@@ -275,6 +276,10 @@ export function Home() {
         <h1 className="ed-title">היום.</h1>
         <span className="ed-rule" aria-hidden="true" />
         <p className="ed-quote">{heroLine}</p>
+        <p className="ed-streakline">
+          <IconFlame size={15} />
+          {st.count > 1 ? `${st.count} ימים ברצף` : st.todayDone ? "היום הראשון ברצף" : "צעד אחד היום, והרצף מתחיל"}
+        </p>
       </header>
 
       <button className="ed-feature" onClick={next.go}>

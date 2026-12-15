@@ -13,7 +13,10 @@ import { openSpark } from '../ui/Spark'
 import { momentNow, sparkFor, sparksTaken } from '../lib/spark'
 import { load } from '../engine/player'
 import { openPlayer, toast } from '../ui/uiState'
-import { IconCheck, IconPlay } from '../ui/Icons'
+import { IconCheck, IconChevron, IconPlay } from '../ui/Icons'
+import { useEffect, useRef } from 'react'
+import { haptic } from '../lib/haptics'
+import { streakOf } from '../lib/streak'
 import { DayTools, QuickAdd, TaskRow } from './Mastery'
 import { journey } from '../lib/journey'
 
@@ -141,7 +144,7 @@ function Row({ it, due, i }: { it: Item; due: boolean; i: number }) {
       {it.time && <time className="trow__time">{it.time}</time>}
       {it.open && !it.task && (
         <span className="trow__go" aria-hidden="true">
-          {it.id === 'chapter' && !it.done ? <IconPlay size={12} /> : '‹'}
+          {it.id === 'chapter' && !it.done ? <IconPlay size={12} /> : <IconChevron size={16} className="chev" />}
         </span>
       )}
     </>
@@ -245,7 +248,7 @@ export function TodayScreen() {
             <strong>תזכורות למשימות</strong>
             <small>האפליקציה תזכיר לך בשעה שקבעת, ובערב מה שנשאר</small>
           </span>
-          <i aria-hidden="true">‹</i>
+          <IconChevron size={16} className="chev" />
         </button>
       )}
       <PushSheet open={push} onClose={() => setPush(false)} />
@@ -263,7 +266,7 @@ export function TodayScreen() {
             <span>האתגר של היום</span>
             <p>{challengeOfDay().text}</p>
             <button className="tquote__link" onClick={() => navigate('/situation')}>
-              מצב מהחיים: {situationOfDay().title} ‹
+              מצב מהחיים: {situationOfDay().title} <IconChevron size={16} className="chev" />
             </button>
           </div>
         </Part_>
@@ -271,7 +274,7 @@ export function TodayScreen() {
           <div className="ttomorrow">
             <div className="ttomorrow__head">
               <strong>מחר</strong>
-              <button onClick={() => navigate('/tomorrow')}>{tomorrow.length ? `${tomorrow.length} משימות ‹` : 'לתכנן ‹'}</button>
+              <button onClick={() => navigate('/tomorrow')}>{tomorrow.length ? `${tomorrow.length} משימות` : 'לתכנן'} <IconChevron size={16} className="chev" /></button>
             </div>
             <QuickAdd day={tomorrowKey} placeholder="משימה למחר" />
           </div>
@@ -307,12 +310,14 @@ export function TodayPeek() {
     <section className="tpeek" aria-label="היום שלך">
       <button className="tpeek__head" onClick={() => navigate('/mastery/day')}>
         <span className="tpeek__k">המשמעת של היום</span>
-        <strong>{done === items.length ? 'הכל סגור להיום' : open.length ? `${items.length - done} דברים מחכים` : ''}</strong>
+        <strong>{done === items.length ? 'היום סגור' : items.length - done === 1 ? 'עוד דבר אחד וסגרת את היום' : `עוד ${items.length - done} וסגרת את היום`}</strong>
         <span className="tpeek__n">
           {done}/{items.length}
         </span>
-        <span className="tpeek__bar" aria-hidden="true">
-          <i style={{ width: `${(done / Math.max(1, items.length)) * 100}%` }} />
+        <span className="tseg" aria-hidden="true">
+          {items.map((x) => (
+            <i key={x.id} className={x.done ? 'is-on' : ''} />
+          ))}
         </span>
       </button>
       {open.length > 0 && (
@@ -323,8 +328,31 @@ export function TodayPeek() {
         </ul>
       )}
       <button className="tpeek__all" onClick={() => navigate('/mastery/day')}>
-        לכל המשימות ‹
+        לכל המשימות <IconChevron size={16} className="chev" />
       </button>
     </section>
   )
+}
+
+/** Mounted once. When a thing of the day is done, anywhere in the app: a tick under the finger and the distance to closing the day. */
+export function DayPulse() {
+  const s = useStore((x) => x)
+  const items = dayItems(s)
+  const done = items.filter((x) => x.done).length
+  const prev = useRef<number | null>(null)
+  useEffect(() => {
+    const was = prev.current
+    prev.current = done
+    if (was === null || done <= was) return
+    const left = items.length - done
+    if (left === 0) {
+      haptic([10, 50, 10, 50, 24])
+      const n = streakOf(s).count
+      toast(n > 1 ? `היום סגור. ${n} ימים ברצף.` : 'היום סגור. ככה בונים רצף.')
+    } else {
+      haptic(10)
+      toast(left === 1 ? 'עוד דבר אחד וסגרת את היום' : `${done} מתוך ${items.length}. עוד ${left} וסגרת את היום`)
+    }
+  }, [done]) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
 }

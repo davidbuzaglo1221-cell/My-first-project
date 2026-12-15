@@ -3,9 +3,10 @@ import { bookPercent, libraryStats } from '../lib/learn'
 import { Learned } from '../ui/Books'
 import { Cover } from '../ui/Cover'
 import { hebrewWeekday } from '../lib/dates'
-import { achievementList, categoryMastery, completedIds, consistency, currentStreak, heatmap, longestStreak, totalSeconds, weekSeries } from '../lib/insights'
+import { achievementList, categoryMastery, completedIds, consistency, heatmap, totalSeconds, weekSeries } from '../lib/insights'
 import { navigate } from '../lib/router'
 import { useStore } from '../lib/store'
+import { streakOf } from '../lib/streak'
 import { weekReview } from '../lib/weekly'
 import { IconAscend, IconLock } from '../ui/Icons'
 import { Bar, SectionHead } from '../ui/Kit'
@@ -43,9 +44,9 @@ export function Progress() {
 
       <section className="stats">
         <div className="stat stat--lead">
-          <strong>{currentStreak(s)}</strong>
+          <strong>{streakOf(s).count}</strong>
           <span>ימים ברצף</span>
-          <small>השיא שלך: {longestStreak(s)}</small>
+          <small>השיא שלך: {streakOf(s).best}</small>
         </div>
         <div className="stat">
           <strong>{total.v}</strong>

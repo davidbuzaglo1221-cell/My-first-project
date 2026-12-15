@@ -4,7 +4,7 @@ import type { CategoryId } from '../content/types'
 import { navigate } from '../lib/router'
 import { store, updateSettings, useStore, type AppState } from '../lib/store'
 import { chapterGoal } from '../lib/daily'
-import { IconAscend } from '../ui/Icons'
+import { IconAscend, IconChevron } from '../ui/Icons'
 import { Segmented } from '../ui/Kit'
 import { toast } from '../ui/uiState'
 import { PushSheet, ReminderSheet } from '../ui/Daily'
@@ -62,7 +62,7 @@ export function Settings() {
             <button key={m.to} onClick={() => navigate(m.to)}>
               <strong>{m.t}</strong>
               <small>{m.d}</small>
-              <i aria-hidden="true">‹</i>
+              <IconChevron size={16} className="chev" />
             </button>
           ))}
         </nav>

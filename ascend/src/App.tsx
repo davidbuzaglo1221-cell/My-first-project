@@ -13,6 +13,7 @@ import { LessonComplete } from './screens/LessonComplete'
 import { Library } from './screens/Library'
 import { NowPlaying } from './screens/NowPlaying'
 import { Opening } from './screens/Opening'
+import { DayPulse } from './screens/Today'
 import { Checkin } from './screens/Checkin'
 import { Coach } from './screens/Coach'
 import { MasteryDiscipline, MasteryHub, MasteryScreen, MasterySleep, ScrollPause } from './screens/Mastery'
@@ -279,6 +280,7 @@ export function App() {
       </div>
       <Drawer route={route} />
       {opened && <StreakCelebration />}
+      {opened && onboarded && <DayPulse />}
       <NowPlaying />
       <LessonComplete />
       <UpNext />
