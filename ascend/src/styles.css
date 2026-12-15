@@ -8035,3 +8035,184 @@ input, textarea { caret-color: var(--ivory); }
 .onb__dots button { display: grid !important; place-items: center; padding: 0 !important; text-align: center; font-family: var(--serif); font-size: 17px; }
 /* Chosen = black lit by an ivory edge, like every other choice in the app. */
 .onb__dots button.is-on { background: #000 !important; color: var(--ivory) !important; border-color: var(--ivory) !important; box-shadow: inset 0 0 0 1px var(--ivory); }
+
+/* ============ v67 · EMBER (15.12.2026) ============
+   David's board: black stone, molten-orange rim light, a gold infinity, an eclipse ring of fire.
+   Orange is light and action only: the one button, the chosen thing, progress. Everything else is black and warm white. */
+:root {
+  --ember: #ff7a1a; --ember-hi: #ffb15c; --ember-lo: #d9520a; --ember-deep: #7a2a04;
+  --ember-glow: rgba(255, 122, 26, 0.45); --ember-soft: rgba(255, 122, 26, 0.14); --ember-line: rgba(255, 140, 60, 0.28);
+  --gold: #f2b552; --ivory: #fbf3ea; --ivory-2: rgba(251, 243, 234, 0.7); --ivory-3: rgba(251, 243, 234, 0.46);
+  --ember-btn: linear-gradient(180deg, #ffa14a 0%, #f2700f 48%, #c84e06 100%);
+  --card: linear-gradient(165deg, rgba(28, 22, 18, 0.82) 0%, rgba(10, 9, 9, 0.9) 60%);
+}
+::selection { background: rgba(255, 122, 26, 0.4); color: #fff; }
+:focus-visible { outline-color: var(--ember) !important; }
+html { background: #050403; }
+
+/* The room: the same stone, re-lit in fire. Its blue highlights turn into molten rims. */
+body::before {
+  background:
+    linear-gradient(180deg, rgba(4, 3, 2, 0.6) 0%, rgba(4, 3, 2, 0.1) 36%, rgba(4, 3, 2, 0.2) 68%, rgba(4, 3, 2, 0.78) 100%),
+    url('./assets/rocks.jpg') center 78% / cover no-repeat, #050403 !important;
+  filter: grayscale(1) sepia(1) saturate(4.2) hue-rotate(-14deg) brightness(0.62) contrast(1.2);
+}
+#root::before {
+  opacity: 0.7 !important;
+  background:
+    radial-gradient(42% 24% at 70% 46%, rgba(255, 110, 20, 0.28), transparent 70%),
+    radial-gradient(36% 18% at 28% 60%, rgba(255, 90, 10, 0.14), transparent 70%) !important;
+}
+
+/* Type: heavy, confident sans like the board. */
+.screen h1, .photohero h1, .thero h1, .thero__text h1, .ed-head h1, .onb__title, .intro__name {
+  font-family: var(--sans) !important; font-weight: 800 !important; letter-spacing: -0.02em !important; color: #fff;
+}
+.screen h2, .shead h2, .group__title, .onb__h2 { font-family: var(--sans) !important; font-weight: 800 !important; letter-spacing: -0.01em; }
+.ed-head h1 { text-shadow: 0 0 40px rgba(255, 122, 26, 0.25); }
+
+/* The one action: molten orange, glowing from below. */
+.btn--primary, .btn--primary.btn, .bhero__actions .btn--primary, .intro__enter, .spark__open, .glist__add button, .mquick__add, .edge__do, .cgoal__go, .onb__foot .btn {
+  background: var(--ember-btn) !important; color: #fff !important; border: 1px solid rgba(255, 190, 120, 0.55) !important;
+  font-weight: 800 !important; text-shadow: 0 1px 2px rgba(90, 30, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 200, 0.55), inset 0 -2px 6px rgba(120, 40, 0, 0.45), 0 10px 30px -8px var(--ember-glow), 0 0 0 1px rgba(0, 0, 0, 0.6) !important;
+}
+.btn--primary:active, .intro__enter:active, .onb__foot .btn:active { background: linear-gradient(180deg, #f08a34, #d9600c 60%, #a83f04) !important; }
+.onb__foot .btn:disabled { background: #120d0a !important; color: var(--ivory-3) !important; text-shadow: none; border-color: rgba(255, 140, 60, 0.18) !important; box-shadow: none !important; }
+/* Second choices: black glass with an ember hairline. */
+.btn--ghost, .btn--read, .btn--quiet, .quick, .filterbtn, .photohero__coach, .cnote__act, .edge__swap {
+  background: rgba(8, 7, 6, 0.78) !important; color: var(--ivory) !important; border: 1px solid var(--ember-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 170, 100, 0.08) !important;
+}
+.icon-btn, .icon-btn--glass, .back-btn, .chrow__quiz, .drawer__close, .menubtn {
+  background: rgba(8, 7, 6, 0.8) !important; border: 1px solid rgba(255, 140, 60, 0.22) !important;
+}
+.menubtn i { background: var(--ivory) !important; }
+.menubtn__dot { background: var(--ember) !important; box-shadow: 0 0 8px var(--ember-glow), 0 0 0 2px #0a0807 !important; }
+
+/* Choices: unchosen = black; chosen = orange glow. */
+.chip, .chip--ghost, .ck__mood { background: rgba(8, 7, 6, 0.78) !important; border: 1px solid rgba(255, 140, 60, 0.2) !important; color: var(--ivory-2) !important; }
+.chip.is-on, .chip--ghost.is-on, .ck__mood.is-on, .ck__mood[aria-pressed="true"], .icon-btn--ring.is-on,
+.seg__btn.is-on, .seg__btn[aria-pressed="true"], .tabs__t.is-on, .tabs [aria-selected="true"], .tabs .is-on, .spark__m.is-sel {
+  background: var(--ember-btn) !important; color: #fff !important; border-color: rgba(255, 190, 120, 0.6) !important; font-weight: 700 !important;
+  box-shadow: 0 6px 18px -6px var(--ember-glow) !important;
+}
+.seg, .tabs, .spark__moments { background: rgba(8, 7, 6, 0.78) !important; border-color: rgba(255, 140, 60, 0.18) !important; }
+
+/* Every card: black glass, a warm edge that catches the fire. */
+.tpeek, .tcard, .card, .cgoal, .cnote, .melinks, .tquote, .stat, .tile, .ed-feature, .deck__card, .showcase__item, .pstat, .onb__area, .onb__pace, .onb__rate, .onb__promise li, .onb__path li, .onb__summary > div {
+  background: var(--card) !important; border-color: rgba(255, 140, 60, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 170, 100, 0.07), 0 18px 40px -20px rgba(0, 0, 0, 0.95) !important;
+}
+.onb__summary { border-color: rgba(255, 140, 60, 0.18) !important; }
+
+/* Progress is fire. */
+.tseg i.is-on, .onb__meter i.is-on, .deck__score i.is-on { background: linear-gradient(90deg, var(--ember-lo), var(--ember-hi)) !important; box-shadow: 0 0 10px var(--ember-glow) !important; }
+.bar > i, .bar__fill, .progress__fill, [class*="__fill"] { background: linear-gradient(90deg, var(--ember-lo), var(--ember), var(--ember-hi)) !important; box-shadow: 0 0 10px var(--ember-glow); }
+.tmark.is-done, .tmark[aria-pressed="true"] { background: var(--ember) !important; border-color: var(--ember) !important; color: #1a0b02 !important; box-shadow: 0 0 12px var(--ember-glow) !important; }
+.ed-streakline svg, .ed-streakline .ic { color: var(--ember) !important; filter: drop-shadow(0 0 6px var(--ember-glow)); }
+
+/* Icons that mean something wear the fire. */
+.drawer__ic, .melinks svg, .tab.is-on svg, .shead a, .tpeek__all, .tquote__link { color: var(--ember) !important; }
+.drawer__ic { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: rgba(255, 122, 26, 0.1); border: 1px solid rgba(255, 140, 60, 0.22); }
+.drawer__row.is-here { background: rgba(255, 122, 26, 0.1) !important; box-shadow: inset 0 0 0 1px var(--ember-line) !important; }
+.drawer__row.is-here::before { background: var(--ember) !important; box-shadow: 0 0 10px var(--ember-glow) !important; }
+.drawer__panel { background: linear-gradient(180deg, rgba(16, 12, 10, 0.96), rgba(6, 5, 4, 0.98)) !important; }
+
+/* The dock: black, the active room lit in an ember frame. */
+.tabbar--glass { background: rgba(8, 7, 6, 0.86) !important; border-color: rgba(255, 140, 60, 0.18) !important; }
+.tabbar__lens, .tabbar:has(.tab.is-on) .tabbar__lens {
+  background: rgba(30, 14, 4, 0.9) !important; border: 1px solid rgba(255, 150, 70, 0.6) !important;
+  box-shadow: inset 0 0 16px rgba(255, 122, 26, 0.25), 0 0 20px -4px var(--ember-glow) !important;
+}
+.tabbar--glass .tab.is-on { color: var(--ember-hi) !important; }
+.tabbar--glass .tab.is-on svg { filter: drop-shadow(0 0 6px var(--ember-glow)) !important; }
+
+/* Toast and the reward: an ember edge. */
+.toast { background: rgba(14, 10, 8, 0.96) !important; border: 1px solid var(--ember-line) !important; box-shadow: 0 0 30px -10px var(--ember-glow), 0 12px 30px -10px #000 !important; }
+
+/* The gold infinity, everywhere it appears. */
+.intro__mark, .onb__mark, img[src$="mark.webp"] { filter: sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(1.05) drop-shadow(0 0 22px rgba(255, 150, 40, 0.55)) !important; }
+
+/* The opening: fire-lit stone and an eclipse ring rising behind the name. */
+.intro {
+  background:
+    linear-gradient(180deg, rgba(4, 3, 2, 0.5) 0%, rgba(4, 3, 2, 0.05) 40%, rgba(4, 3, 2, 0.4) 78%, rgba(4, 3, 2, 0.92) 100%),
+    #050403 !important;
+}
+.intro::before {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: url('./assets/rocks.jpg') center 78% / cover no-repeat;
+  filter: grayscale(1) sepia(1) saturate(4.5) hue-rotate(-14deg) brightness(0.7) contrast(1.25);
+}
+.intro::after {
+  content: ''; position: absolute; z-index: 1; pointer-events: none; left: 50%; top: 40%; width: 128vmin; height: 128vmin; translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 58%, rgba(255, 120, 20, 0.0) 60%, rgba(255, 140, 40, 0.9) 61.2%, rgba(255, 90, 10, 0.35) 63%, transparent 68%);
+  -webkit-mask: linear-gradient(180deg, #000 0%, #000 42%, transparent 64%); mask: linear-gradient(180deg, #000 0%, #000 42%, transparent 64%);
+  filter: blur(0.6px) drop-shadow(0 0 24px rgba(255, 110, 20, 0.7));
+}
+@media (prefers-reduced-motion: no-preference) { .intro::after { animation: ember-rise 3.2s cubic-bezier(0.16, 1, 0.3, 1) both; } }
+@keyframes ember-rise { from { opacity: 0; translate: -50% -38%; } }
+.intro__aura { display: none !important; }
+.intro__lockup, .intro__mark, .intro__line, .intro__enter { z-index: 2; }
+.intro__name { color: #fff !important; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.8); }
+.intro__line { color: var(--ivory-2) !important; letter-spacing: 0.02em; }
+.intro__enter { min-width: 240px; border-radius: 999px !important; }
+
+/* The first walk in: same fire. */
+.onb {
+  background:
+    linear-gradient(180deg, rgba(4, 3, 2, 0.82) 0%, rgba(4, 3, 2, 0.55) 45%, rgba(4, 3, 2, 0.95) 100%), #050403 !important;
+}
+.onb::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: url('./assets/rocks.jpg') center 78% / cover no-repeat;
+  filter: grayscale(1) sepia(1) saturate(4.2) hue-rotate(-14deg) brightness(0.55) contrast(1.2);
+}
+.onb { isolation: isolate; }
+.onb__area.is-on, .onb__pace.is-on, .onb__dots button.is-on {
+  background: linear-gradient(165deg, rgba(60, 26, 6, 0.9), rgba(18, 9, 4, 0.95)) !important; border-color: var(--ember) !important;
+  box-shadow: inset 0 0 0 1px var(--ember), 0 0 28px -6px var(--ember-glow) !important; color: #fff !important;
+}
+.onb__promise li::before, .onb__path li::before { border-color: var(--ember) !important; color: var(--ember-hi) !important; box-shadow: 0 0 12px -2px var(--ember-glow); }
+.onb__foot { background: linear-gradient(0deg, #050403 55%, rgba(5, 4, 3, 0)) !important; }
+.onb__input:focus { border-color: var(--ember) !important; box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.18) !important; }
+.onb__ic { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 14px; color: var(--ember);
+  background: rgba(255, 122, 26, 0.1); border: 1px solid rgba(255, 140, 60, 0.3); box-shadow: inset 0 0 12px rgba(255, 122, 26, 0.12); }
+.onb__area.is-on .onb__ic { background: var(--ember-btn); color: #fff; border-color: rgba(255, 190, 120, 0.6); }
+.onb__area { display: flex !important; align-items: center; gap: 16px; }
+.onb__txt { display: grid; gap: 4px; }
+
+/* Home, like the board: a greeting, one big ring of fire for the day, three numbers that are yours. */
+.home5 .ed-title { font-size: 44px !important; margin-bottom: 8px; }
+.hring { display: grid; place-items: center; margin: 32px 0 24px; }
+.hring__ring { position: relative; display: grid; place-items: center; }
+.hring__ring svg { transform: rotate(-90deg); filter: drop-shadow(0 0 14px rgba(255, 122, 26, 0.55)); }
+.hring__ring .ring__track { stroke: rgba(255, 140, 60, 0.12) !important; }
+.hring__ring .ring__value { stroke: var(--ember) !important; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.hring__ring::before { content: ''; position: absolute; inset: 18px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, rgba(40, 20, 8, 0.9), rgba(6, 5, 4, 0.95) 70%); box-shadow: inset 0 0 30px rgba(255, 122, 26, 0.12); }
+.hring__in { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 2px; }
+.hring__in strong { font-size: 56px; font-weight: 800; line-height: 1; color: #fff; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.hring__in small { font-size: 15px; color: var(--ivory-2); }
+.hstats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 32px; }
+.hstat {
+  display: grid; justify-items: center; gap: 4px; padding: 16px 8px; border-radius: 16px; text-align: center;
+  background: var(--card); border: 1px solid rgba(255, 140, 60, 0.16); box-shadow: inset 0 1px 0 rgba(255, 170, 100, 0.07);
+}
+.hstat svg { color: var(--ember); filter: drop-shadow(0 0 6px var(--ember-glow)); }
+.hstat strong { font-size: 24px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+.hstat small { font-size: 13px; color: var(--ivory-2); }
+.home5 .ed-head { display: flex !important; flex-direction: column !important; }
+.home5 .ed-head .ed-title { order: 1; }
+.home5 .ed-head .ed-date { order: 2; }
+.home5 .ed-head .ed-quote { order: 3; }
+.home5 .ed-head .hring { order: 4; }
+.home5 .ed-head .hstats { order: 5; }
+/* A task not yet done: an empty ring of fire, not a white disc. */
+.tmark { background: rgba(8, 7, 6, 0.8) !important; border: 1.5px solid rgba(255, 140, 60, 0.55) !important; color: var(--ember) !important; }
+.tmark.is-done, .tmark[aria-pressed="true"] { background: var(--ember-btn) !important; color: #fff !important; }
+/* The "play this now" disc on a task row: the fire button, not a white dot. */
+.trow__go { background: transparent !important; border: 0 !important; box-shadow: none !important; color: var(--ivory-3) !important; }
+.trow__go:has(svg:not(.chev)) { background: var(--ember-btn) !important; color: #fff !important; border: 1px solid rgba(255, 190, 120, 0.55) !important; box-shadow: 0 6px 16px -6px var(--ember-glow) !important; }
+.ed-feature__play, .showcase__play { background: var(--ember-btn) !important; color: #fff !important; box-shadow: 0 8px 22px -8px var(--ember-glow) !important; }

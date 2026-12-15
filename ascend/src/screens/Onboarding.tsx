@@ -5,7 +5,7 @@ import { haptic } from '../lib/haptics'
 import { personalPath } from '../lib/insights'
 import { navigate } from '../lib/router'
 import { store, useStore } from '../lib/store'
-import { IconChevron } from '../ui/Icons'
+import { AreaIcon, IconChevron } from '../ui/Icons'
 
 /**
  * The first walk into the app, after the opening. Eight short steps, one question each; every answer is saved the
@@ -129,8 +129,11 @@ export function Onboarding() {
                 const on = s.goals.includes(c.id)
                 return (
                   <button key={c.id} className={`onb__area ${on ? 'is-on' : ''}`} aria-pressed={on} onClick={() => toggleArea(c.id)} disabled={!on && s.goals.length >= 3}>
-                    <strong>{c.short}</strong>
-                    <span>{c.promise}</span>
+                    <span className="onb__ic"><AreaIcon id={c.id} size={22} /></span>
+                    <span className="onb__txt">
+                      <strong>{c.short}</strong>
+                      <span>{c.promise}</span>
+                    </span>
                   </button>
                 )
               })}

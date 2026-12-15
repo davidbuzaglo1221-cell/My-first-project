@@ -11,20 +11,22 @@ import {
 } from "../content";
 import { usePlayer } from "../engine/player";
 import { dayKey, greeting } from "../lib/dates";
-import { todaySeconds } from "../lib/insights";
+import { completedIds, todaySeconds } from "../lib/insights";
 import { streakOf } from "../lib/streak";
 import { bookPercent, bookStatus } from "../lib/learn";
 import { navigate } from "../lib/router";
 import { useStore } from "../lib/store";
 import { Cover, bookHue } from "../ui/Cover";
 import {
+  IconAward,
+  IconBook,
   IconFlame,
   IconPlay,
   IconSearch,
 } from "../ui/Icons";
 import { Eq, Ring, SectionHead, startLesson } from "../ui/Kit";
 import { Learned } from "../ui/Books";
-import { TodayPeek } from "./Today";
+import { TodayPeek, dayItems } from "./Today";
 import { CATEGORY_PHOTO } from "../content/topics";
 import { load } from "../engine/player";
 import { nextProgramDay, todayChecks } from "../lib/daily";
@@ -247,6 +249,9 @@ export function Home() {
   const rot = dayN % mixed.length;
   const featured = [...mixed.slice(rot), ...mixed.slice(0, rot)].slice(0, 12);
 
+  const items = dayItems(s);
+  const dayPct = items.length ? Math.round((items.filter((x) => x.done).length / items.length) * 100) : 0;
+
   const featureImg = active[0] ? (CATEGORY_PHOTO[active[0].category]?.img ?? "library") : !checks.practice ? "calm" : "library";
 
   return (
@@ -270,16 +275,23 @@ export function Home() {
           document.body,
         )}
         <p className="ed-date">
-          {greeting()}
-          {s.name ? `, ${s.name}` : ""} · {new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}
+          {greeting()} · {new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}
         </p>
-        <h1 className="ed-title">היום.</h1>
-        <span className="ed-rule" aria-hidden="true" />
+        <h1 className="ed-title">{s.name ? `שלום ${s.name}` : "היום."}</h1>
         <p className="ed-quote">{heroLine}</p>
-        <p className="ed-streakline">
-          <IconFlame size={15} />
-          {st.count > 1 ? `${st.count} ימים ברצף` : st.todayDone ? "היום הראשון ברצף" : "צעד אחד היום, והרצף מתחיל"}
-        </p>
+        <div className="hring">
+          <Ring value={dayPct / 100} size={208} stroke={12} className="hring__ring">
+            <span className="hring__in">
+              <strong>{dayPct}%</strong>
+              <small>מהיעד היומי</small>
+            </span>
+          </Ring>
+        </div>
+        <div className="hstats" role="list">
+          <span role="listitem" className="hstat"><IconFlame size={20} /><strong>{st.count}</strong><small>ימים ברצף</small></span>
+          <span role="listitem" className="hstat"><IconBook size={20} /><strong>{completedIds(s).length}</strong><small>פרקים</small></span>
+          <span role="listitem" className="hstat"><IconAward size={20} /><strong>{Object.keys(s.achievements).length}</strong><small>הישגים</small></span>
+        </div>
       </header>
 
       <button className="ed-feature" onClick={next.go}>
