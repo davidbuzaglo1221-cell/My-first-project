@@ -7926,3 +7926,112 @@ input, textarea { caret-color: var(--ivory); }
     #03060f !important;
 }
 .intro__aura { opacity: 0.45 !important; mix-blend-mode: screen; }
+
+/* ============ v66 · the first walk in (15.12.2026) ============ */
+/* Eight short steps over the stone: one question per screen, a lit meter on top, the action always under the thumb. */
+.onb {
+  position: fixed; inset: 0; z-index: 150; overflow-y: auto; -webkit-overflow-scrolling: touch; color: var(--ivory);
+  display: flex; flex-direction: column; min-height: 100dvh;
+  background:
+    linear-gradient(180deg, rgba(2, 4, 10, 0.78) 0%, rgba(2, 4, 10, 0.55) 45%, rgba(2, 4, 10, 0.92) 100%),
+    url('./assets/rocks.jpg') center 78% / cover no-repeat fixed, #03060f;
+}
+.onb__top {
+  position: sticky; top: 0; z-index: 2; display: grid; grid-template-columns: 44px 1fr 56px; align-items: center; gap: 16px;
+  padding: calc(env(safe-area-inset-top) + 14px) 20px 14px;
+  background: linear-gradient(180deg, rgba(2, 4, 10, 0.9), rgba(2, 4, 10, 0));
+}
+.onb__back { width: 44px; height: 44px; display: grid; place-items: center; }
+.onb__backi { transform: scaleX(-1); }
+.onb__meter { display: flex; gap: 6px; }
+.onb__meter i { flex: 1; height: 4px; border-radius: 999px; background: rgba(242, 238, 230, 0.14); transition: background-color 0.4s ease, box-shadow 0.4s ease; }
+.onb__meter i.is-on { background: var(--ivory); box-shadow: 0 0 10px rgba(242, 238, 230, 0.35); }
+.onb__skip { justify-self: end; background: none; border: 0; color: var(--ivory-2); font: inherit; font-size: 15px; min-height: 44px; padding: 0 4px; cursor: pointer; }
+.onb__skip:hover { color: var(--ivory); }
+
+.onb__step { flex: 1; padding: 32px 24px 24px; max-width: 560px; width: 100%; margin: 0 auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .onb__step.is-fwd { animation: onb-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .onb__step.is-back { animation: onb-back 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .onb__step > * { animation: onb-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .onb__step > :nth-child(2) { animation-delay: 0.06s; }
+  .onb__step > :nth-child(n + 3) { animation-delay: 0.12s; }
+}
+@keyframes onb-in { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes onb-back { from { opacity: 0; transform: translateX(28px); } }
+@keyframes onb-rise { from { opacity: 0; transform: translateY(12px); } }
+
+.onb__title { font-family: var(--serif); font-weight: 500; font-size: 32px; line-height: 1.15; margin: 0 0 16px; text-wrap: balance; }
+.onb__lead { font-size: 17px; line-height: 1.45; color: var(--ivory-2); margin: 0 0 32px; max-width: 34ch; }
+.onb__h2 { font-family: var(--serif); font-weight: 500; font-size: 20px; margin: 40px 0 16px; }
+
+.onb__promise { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: p; }
+.onb__promise li, .onb__path li {
+  counter-increment: p; position: relative; display: grid; gap: 4px; padding: 20px 64px 20px 20px; border-radius: 16px;
+  background: rgba(6, 6, 8, 0.62); border: 1px solid rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.onb__promise li::before, .onb__path li::before {
+  content: counter(p); position: absolute; inset-inline-start: 20px; top: 20px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--serif); font-size: 15px; color: var(--ivory); border: 1px solid rgba(242, 238, 230, 0.4);
+}
+.onb__promise strong, .onb__path strong { font-size: 17px; font-weight: 600; }
+.onb__promise span, .onb__path span { font-size: 15px; color: var(--ivory-2); line-height: 1.4; }
+.onb__path { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: p; }
+
+.onb__input {
+  width: 100%; min-height: 56px; padding: 14px 18px; border-radius: 16px; font: inherit; font-size: 20px; color: var(--ivory);
+  background: rgba(6, 6, 8, 0.72); border: 1px solid rgba(255, 255, 255, 0.16); outline: none; resize: none; line-height: 1.4;
+}
+.onb__input:focus { border-color: var(--ivory); box-shadow: 0 0 0 3px rgba(242, 238, 230, 0.12); }
+.onb__input::placeholder { color: var(--ivory-3); }
+.onb__area-text { font-size: 17px; min-height: 120px; }
+
+.onb__areas, .onb__paces { display: grid; gap: 12px; }
+.onb__area, .onb__pace {
+  display: grid; gap: 4px; text-align: start; padding: 18px 20px; min-height: 64px; border-radius: 16px; cursor: pointer; font: inherit; color: var(--ivory);
+  background: rgba(6, 6, 8, 0.66); border: 1px solid rgba(255, 255, 255, 0.1); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--press), opacity 0.2s ease;
+}
+.onb__area strong, .onb__pace strong { font-size: 17px; font-weight: 600; }
+.onb__area span, .onb__pace span { font-size: 13px; color: var(--ivory-2); line-height: 1.4; }
+.onb__pace strong { font-family: var(--serif); font-size: 24px; font-weight: 500; }
+.onb__pace span { font-size: 15px; }
+.onb__area.is-on, .onb__pace.is-on { background: #000; border-color: var(--ivory); box-shadow: inset 0 0 0 1px var(--ivory), 0 0 24px -8px rgba(242, 238, 230, 0.35); }
+.onb__area:disabled { opacity: 0.4; cursor: default; }
+.onb__area:active, .onb__pace:active { transform: scale(0.98); }
+
+.onb__rates { display: grid; gap: 12px; }
+.onb__rate { display: grid; gap: 12px; padding: 18px 20px; border-radius: 16px; background: rgba(6, 6, 8, 0.66); border: 1px solid rgba(255, 255, 255, 0.1); }
+.onb__rate > span { font-size: 17px; font-weight: 600; }
+.onb__dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.onb__dots button {
+  min-height: 44px; border-radius: 12px; font: inherit; font-size: 15px; color: var(--ivory-2); cursor: pointer;
+  background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.12); transition: background-color 0.2s ease, color 0.2s ease;
+}
+.onb__dots button.is-on { background: var(--ivory); color: #0b0b0d; border-color: var(--ivory); font-weight: 600; }
+
+.onb__summary { display: grid; gap: 1px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1); }
+.onb__summary > div { display: grid; gap: 2px; padding: 16px 20px; background: rgba(6, 6, 8, 0.72); }
+.onb__summary small { font-size: 13px; color: var(--ivory-3); }
+.onb__summary strong { font-size: 17px; font-weight: 600; }
+
+.onb__finale { min-height: 56dvh; display: grid; align-content: center; justify-items: center; text-align: center; }
+.onb__finale .onb__lead { margin-inline: auto; }
+.onb__mark { width: 120px; height: 120px; margin-bottom: 32px; filter: drop-shadow(0 0 40px rgba(120, 160, 255, 0.35)); }
+@media (prefers-reduced-motion: no-preference) { .onb__mark { animation: onb-mark 2.4s cubic-bezier(0.16, 1, 0.3, 1) both; } }
+@keyframes onb-mark { from { opacity: 0; transform: scale(0.6) rotate(-90deg); filter: blur(10px); } }
+
+.onb__foot { position: sticky; bottom: 0; padding: 16px 24px calc(env(safe-area-inset-bottom) + 20px); max-width: 560px; width: 100%; margin: 0 auto;
+  background: linear-gradient(0deg, rgba(2, 4, 10, 0.95) 40%, rgba(2, 4, 10, 0)); }
+.onb__foot .btn { width: 100%; }
+.onb__foot .btn:disabled { opacity: 0.45; }
+.onb__hint { margin: 10px 0 0; text-align: center; font-size: 13px; color: var(--ivory-2); }
+.onb, .onb__meter { direction: rtl; }
+.onb__step { padding-inline: 20px; }
+.onb__foot { padding-inline: 20px; }
+/* A waiting button stays solid black (nothing shows through it); only its words dim. */
+.onb__foot { background: linear-gradient(0deg, rgba(2, 4, 10, 1) 55%, rgba(2, 4, 10, 0)); padding-top: 32px; }
+.onb__foot .btn:disabled { opacity: 1; color: var(--ivory-3) !important; }
+.onb__dots button { display: grid !important; place-items: center; padding: 0 !important; text-align: center; font-family: var(--serif); font-size: 17px; }
+/* Chosen = black lit by an ivory edge, like every other choice in the app. */
+.onb__dots button.is-on { background: #000 !important; color: var(--ivory) !important; border-color: var(--ivory) !important; box-shadow: inset 0 0 0 1px var(--ivory); }

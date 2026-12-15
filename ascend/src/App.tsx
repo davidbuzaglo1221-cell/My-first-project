@@ -14,6 +14,7 @@ import { Library } from './screens/Library'
 import { NowPlaying } from './screens/NowPlaying'
 import { Opening } from './screens/Opening'
 import { DayPulse } from './screens/Today'
+import { Onboarding } from './screens/Onboarding'
 import { Checkin } from './screens/Checkin'
 import { Coach } from './screens/Coach'
 import { MasteryDiscipline, MasteryHub, MasteryScreen, MasterySleep, ScrollPause } from './screens/Mastery'
@@ -285,7 +286,8 @@ export function App() {
       <LessonComplete />
       <UpNext />
       {ui.toast && <Toast text={ui.toast} onDone={() => toast(undefined)} />}
-      {(!opened || !onboarded) && <Opening onEnter={enter} />}
+      {opened && !onboarded && <Onboarding />}
+      {!opened && <Opening onEnter={enter} />}
     </div>
   )
 }

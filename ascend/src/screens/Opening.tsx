@@ -30,7 +30,6 @@ export function Opening({ onEnter }: { onEnter: () => void }) {
     left.current = true
     haptic([14, 40, 22])
     setPhase('leaving')
-    if (first) store.set({ onboarded: true }, { immediate: true })
     // Dive through the ribbon: it grows past the screen edges while the intro fades.
     const m = mark.current
     if (m && end.current.mark && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
