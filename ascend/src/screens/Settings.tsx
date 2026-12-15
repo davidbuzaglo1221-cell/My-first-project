@@ -4,17 +4,19 @@ import type { CategoryId } from '../content/types'
 import { navigate } from '../lib/router'
 import { store, updateSettings, useStore, type AppState } from '../lib/store'
 import { chapterGoal } from '../lib/daily'
-import { IconAscend, IconChevron } from '../ui/Icons'
+import { IconAscend, IconAward, IconBook, IconChevron, IconFlame, IconHeadphones, IconHeart, IconPen } from '../ui/Icons'
+import { completedIds } from '../lib/insights'
+import { streakOf } from '../lib/streak'
 import { Segmented } from '../ui/Kit'
 import { toast } from '../ui/uiState'
 import { PushSheet, ReminderSheet } from '../ui/Daily'
 
 /** Your own things, one tap each. The self-assessment lives in "מטרות והרגלים". */
 const MINE = [
-  { t: 'היומן האישי', d: 'המחברת, מה שחשוב לזכור', to: '/notes' },
-  { t: 'מטרות והרגלים', d: 'התחומים שלך והערכה עצמית', to: '/growth' },
-  { t: 'מצב רוח', d: 'איך הרגשת לאורך הימים', to: '/checkin' },
-  { t: 'ההאזנות והקבצים שלי', d: 'מה ששמרת והורדת', to: '/library' },
+  { t: 'היומן האישי', d: 'המחברת, מה שחשוב לזכור', to: '/notes', I: IconPen },
+  { t: 'מטרות והרגלים', d: 'התחומים שלך והערכה עצמית', to: '/growth', I: IconAscend },
+  { t: 'מצב רוח', d: 'איך הרגשת לאורך הימים', to: '/checkin', I: IconHeart },
+  { t: 'ההאזנות והקבצים שלי', d: 'מה ששמרת והורדת', to: '/library', I: IconHeadphones },
 ]
 
 export function Settings() {
@@ -23,6 +25,10 @@ export function Settings() {
   const [confirmReset, setConfirmReset] = useState(false)
   const [remind, setRemind] = useState(false)
   const [push, setPush] = useState(false)
+  // A level is five finished chapters: a small, near goal that always shows (the goal-gradient effect).
+  const PER = 5
+  const done = completedIds(s).length
+  const lv = Math.floor(done / PER) + 1
 
   function exportData() {
     const blob = new Blob([JSON.stringify(store.get(), null, 2)], { type: 'application/json' })
@@ -47,11 +53,19 @@ export function Settings() {
 
   return (
     <div className="screen settings">
-      <header className="photohero">
-        <img src="photos/coach.webp" alt="" decoding="async" />
-        <div className="photohero__text">
-          <span className="photohero__kicker">{s.name || 'הפרופיל שלך'}</span>
-          <h1>אני</h1>
+      <header className="profile">
+        <h1 className="profile__h">אני</h1>
+        <span className="profile__avatar" aria-hidden="true">{s.name ? s.name.trim()[0] : <IconAscend size={34} />}</span>
+        <strong className="profile__name">{s.name || 'הפרופיל שלך'}</strong>
+        <span className="profile__level">רמה {lv}</span>
+        <div className="profile__bar" role="progressbar" aria-valuemin={0} aria-valuemax={PER} aria-valuenow={done % PER} aria-label={`עוד ${PER - (done % PER)} פרקים לרמה ${lv + 1}`}>
+          <i style={{ width: `${((done % PER) / PER) * 100}%` }} />
+        </div>
+        <small className="profile__next">עוד {PER - (done % PER)} פרקים לרמה {lv + 1}</small>
+        <div className="hstats" role="list">
+          <span role="listitem" className="hstat"><IconFlame size={20} /><strong>{streakOf(s).count}</strong><small>ימים ברצף</small></span>
+          <span role="listitem" className="hstat"><IconBook size={20} /><strong>{done}</strong><small>פרקים</small></span>
+          <span role="listitem" className="hstat"><IconAward size={20} /><strong>{Object.keys(s.achievements).length}</strong><small>הישגים</small></span>
         </div>
       </header>
 
@@ -60,6 +74,7 @@ export function Settings() {
         <nav className="melinks" aria-label="שלי">
           {MINE.map((m) => (
             <button key={m.to} onClick={() => navigate(m.to)}>
+              <span className="melinks__ic"><m.I size={20} /></span>
               <strong>{m.t}</strong>
               <small>{m.d}</small>
               <IconChevron size={16} className="chev" />

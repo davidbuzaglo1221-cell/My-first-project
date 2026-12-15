@@ -6,22 +6,22 @@ import { IconHeadphones, IconLotus, IconNextTrack } from './Icons'
 import { PlayGlyph } from './Kit'
 import { openPlayer } from './uiState'
 
-/* ---------- the tab bar: a floating sheet of glass, five destinations, blue light under the one you are on ---------- */
+/* ---------- the tab bar: a floating sheet of glass, five destinations, an ember frame around the one you are on ---------- */
 type TI = { on: boolean }
 const sv = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, 'aria-hidden': true }
 const tint = (on: boolean) => ({ fill: on ? 'currentColor' : 'none', fillOpacity: on ? 0.18 : 0 })
-/** The journey: a hand-drawn infinity, brushed blue metal with a light running inside it. There is no finish line. */
+/** The journey: a hand-drawn infinity, molten gold with a light running inside it. There is no finish line. */
 const TIInfinity = ({ on }: TI) => (
   <svg {...sv} width={28} height={24} viewBox="0 0 28 24" className="inf">
     <defs>
       <linearGradient id="inf-metal" x1="0" y1="0" x2="28" y2="24" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stopColor="#d9ecff" />
-        <stop offset=".45" stopColor="#5aa9ff" />
-        <stop offset="1" stopColor="#1f6bff" />
+        <stop offset="0" stopColor="#ffe3b0" />
+        <stop offset=".45" stopColor="#ffa040" />
+        <stop offset="1" stopColor="#e0600a" />
       </linearGradient>
     </defs>
     <path className="inf__base" pathLength={100} d="M14 12c-2.6-3.4-4.6-5.2-7.2-5.2A5.2 5.2 0 0 0 1.6 12a5.2 5.2 0 0 0 5.2 5.2c2.6 0 4.6-1.8 7.2-5.2s4.6-5.2 7.2-5.2a5.2 5.2 0 0 1 5.2 5.2 5.2 5.2 0 0 1-5.2 5.2c-2.6 0-4.6-1.8-7.2-5.2z" stroke={on ? 'url(#inf-metal)' : 'currentColor'} strokeWidth={on ? 2 : 1.6} />
-    {on && <path className="inf__run" pathLength={100} d="M14 12c-2.6-3.4-4.6-5.2-7.2-5.2A5.2 5.2 0 0 0 1.6 12a5.2 5.2 0 0 0 5.2 5.2c2.6 0 4.6-1.8 7.2-5.2s4.6-5.2 7.2-5.2a5.2 5.2 0 0 1 5.2 5.2 5.2 5.2 0 0 1-5.2 5.2c-2.6 0-4.6-1.8-7.2-5.2z" stroke="#eaf5ff" strokeWidth={1.2} />}
+    {on && <path className="inf__run" pathLength={100} d="M14 12c-2.6-3.4-4.6-5.2-7.2-5.2A5.2 5.2 0 0 0 1.6 12a5.2 5.2 0 0 0 5.2 5.2c2.6 0 4.6-1.8 7.2-5.2s4.6-5.2 7.2-5.2a5.2 5.2 0 0 1 5.2 5.2 5.2 5.2 0 0 1-5.2 5.2c-2.6 0-4.6-1.8-7.2-5.2z" stroke="#fff2dc" strokeWidth={1.2} />}
   </svg>
 )
 /** The library: two books standing, the third leaning on them, each spine with its bands. */
