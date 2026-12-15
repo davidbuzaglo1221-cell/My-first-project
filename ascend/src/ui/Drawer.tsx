@@ -139,10 +139,11 @@ const ALL_MENU: MenuGroup[] = [
  */
 const item = (id: string) => ALL_MENU.flatMap((g) => g.items).find((i) => i.id === id)!
 export const MENU: MenuGroup[] = [
-  { id: 'daily', title: 'כל יום', items: [item('day'), item('texts'), item('evening'), item('tomorrow'), item('coach')] },
-  { id: 'growth', title: 'משמעת והתקדמות', items: [{ ...item('discipline'), title: 'האתגרים והמשמעת', hint: 'הרגלים, המילה שלך' }, item('streak'), item('progress'), item('history'), item('growth')] },
-  { id: 'mind', title: 'גוף, נפש וידע', items: [{ ...item('notes'), title: 'היומן האישי', hint: 'המחברת' }, item('freedom'), item('body'), item('sleep'), item('journey')] },
-  { id: 'app', title: 'עוד', items: [item('more'), item('voices'), item('settings')] },
+  { id: 'daily', title: 'כל יום', items: [item('texts'), item('evening'), item('tomorrow'), item('coach')] },
+  { id: 'growth', title: 'משמעת', items: [{ ...item('discipline'), title: 'האתגרים והמשמעת', hint: 'הרגלים, המילה שלך' }, item('streak'), item('growth'), item('history')] },
+  { id: 'body', title: 'גוף ונפש', items: [item('freedom'), item('body'), item('sleep')] },
+  { id: 'learn', title: 'ידע', items: [item('journey'), { ...item('notes'), title: 'היומן האישי', hint: 'המחברת' }, item('situation')] },
+  { id: 'app', title: 'עוד', items: [item('more'), item('voices')] },
 ]
 
 /** Which menu row is "you are here": the exact page, or the world a book or category belongs to. */

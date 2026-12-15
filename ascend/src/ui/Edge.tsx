@@ -175,7 +175,7 @@ export function TodayDeck() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sig])
   return (
-    <section className={`deck ${n === 3 ? 'is-closed' : ''} ${party ? 'is-party' : ''}`} aria-label="היום שלך" aria-roledescription="שקופיות">
+    <section className={`deck ${n === 3 ? 'is-closed' : ''} ${party ? 'is-party' : ''}`} aria-label="האתגרים של היום" aria-roledescription="שקופיות">
       {party && (
         <span className="deck__party" aria-hidden="true">
           {Array.from({ length: 18 }, (_, i) => (
@@ -184,7 +184,7 @@ export function TodayDeck() {
         </span>
       )}
       <header className="deck__head">
-        <h2>היום שלך</h2>
+        <h2>האתגרים של היום</h2>
         <span className="deck__score" aria-label={`${n} מתוך 3 נסגרו היום`}>
           {closed.map((c, i) => (
             <i key={i} className={`${c ? 'is-on' : ''} ${pop[i] ? 'is-pop' : ''}`} />

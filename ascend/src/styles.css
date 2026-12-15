@@ -7732,3 +7732,23 @@ body::before {
   background: linear-gradient(160deg, rgba(64, 66, 72, 0.62) 0%, rgba(30, 31, 35, 0.72) 100%) !important; border-color: rgba(255, 255, 255, 0.13) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 44px -18px rgba(0, 0, 0, 0.9) !important;
 }
+
+/* ============ v63 · order (15.12.2026) ============ */
+/* "אני": your own things as one quiet list, title and one line each, the arrow on the far side. */
+.melinks { display: grid; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, rgba(64, 66, 72, 0.5), rgba(30, 31, 35, 0.62)); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.melinks button { display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center; text-align: start;
+  padding: 14px 16px; color: var(--text-1, #f2f3f5); background: none; border: 0; min-height: 56px; }
+.melinks button + button { border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.melinks strong { font-size: 16px; font-weight: 600; }
+.melinks small { grid-row: 2; font-size: 13px; color: rgba(225, 230, 240, 0.6); }
+.melinks i { grid-row: 1 / 3; grid-column: 2; font-style: normal; font-size: 20px; color: rgba(225, 230, 240, 0.45); }
+.melinks button:active { background: rgba(255, 255, 255, 0.06); }
+.tday .deck { margin-top: 8px; }
+/* With the photos gone, a header is only as tall as its words: the stone shows, the content starts right under the menu button. */
+.ed-cover, .photohero, .thero { min-height: 0 !important; height: auto !important; padding-top: 84px !important; }
+.ed-cover .ed-head { padding-top: 0 !important; }
+.photohero__text, .thero__text { position: static !important; padding-bottom: 8px; }
+/* The back button keeps its place in the top row; the menu button then takes the other corner. */
+.photohero { position: relative; }
+.photohero__top { position: absolute !important; top: calc(env(safe-area-inset-top, 0px) + 14px); inset-inline-start: 16px; z-index: 2; }

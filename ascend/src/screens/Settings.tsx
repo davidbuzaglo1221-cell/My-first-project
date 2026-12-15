@@ -5,10 +5,17 @@ import { navigate } from '../lib/router'
 import { store, updateSettings, useStore, type AppState } from '../lib/store'
 import { chapterGoal } from '../lib/daily'
 import { IconAscend } from '../ui/Icons'
-import { BackButton, Segmented } from '../ui/Kit'
+import { Segmented } from '../ui/Kit'
 import { toast } from '../ui/uiState'
-import { Assessment } from './Growth'
 import { PushSheet, ReminderSheet } from '../ui/Daily'
+
+/** Your own things, one tap each. The self-assessment lives in "מטרות והרגלים". */
+const MINE = [
+  { t: 'היומן האישי', d: 'המחברת, מה שחשוב לזכור', to: '/notes' },
+  { t: 'מטרות והרגלים', d: 'התחומים שלך והערכה עצמית', to: '/growth' },
+  { t: 'מצב רוח', d: 'איך הרגשת לאורך הימים', to: '/checkin' },
+  { t: 'ההאזנות והקבצים שלי', d: 'מה ששמרת והורדת', to: '/library' },
+]
 
 export function Settings() {
   const s = useStore((x) => x)
@@ -42,14 +49,24 @@ export function Settings() {
     <div className="screen settings">
       <header className="photohero">
         <img src="photos/coach.webp" alt="" decoding="async" />
-        <div className="photohero__top">
-          <BackButton fallback="/" />
-        </div>
         <div className="photohero__text">
-          <span className="photohero__kicker">הגדרות</span>
-          <h1>המסע, בדרך שלך</h1>
+          <span className="photohero__kicker">{s.name || 'הפרופיל שלך'}</span>
+          <h1>אני</h1>
         </div>
       </header>
+
+      <section className="group">
+        <h2 className="group__title">שלי</h2>
+        <nav className="melinks" aria-label="שלי">
+          {MINE.map((m) => (
+            <button key={m.to} onClick={() => navigate(m.to)}>
+              <strong>{m.t}</strong>
+              <small>{m.d}</small>
+              <i aria-hidden="true">‹</i>
+            </button>
+          ))}
+        </nav>
+      </section>
 
       <section className="group">
         <h2 className="group__title">אתה</h2>
@@ -127,10 +144,6 @@ export function Settings() {
         </label>
       </section>
 
-      <section className="group">
-        <h2 className="group__title">הערכה עצמית</h2>
-        <Assessment />
-      </section>
 
       <section className="group">
         <h2 className="group__title">קרדיטים</h2>

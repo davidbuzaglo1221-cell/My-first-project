@@ -1,3 +1,4 @@
+import { TodayDeck } from '../ui/Edge'
 import { useState, type ReactNode } from 'react'
 import { situationOfDay, questionOfDay } from '../content/nudges'
 import { addDays, dayKey } from '../lib/dates'
@@ -49,6 +50,8 @@ export const partNow = (h = new Date().getHours()): Part => (h >= 4 && h < 11 ? 
 const byTime = (a: Task, b: Task) => (a.time ?? '99:99').localeCompare(b.time ?? '99:99') || a.at - b.at
 
 /** Every item of today, from the real state. The same list drives this screen and the home summary. */
+export { TodayDeck }
+
 export function dayItems(s: AppState): Item[] {
   const k = dayKey()
   const c = todayChecks(s)
@@ -222,7 +225,7 @@ export function TodayScreen() {
         <img src="photos/summit.webp" alt="" decoding="async" fetchPriority="high" />
         <div className="thero__text">
           <span className="thero__date">{date}</span>
-          <h1>היום שלך</h1>
+          <h1>משמעת</h1>
           <div className="thero__progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label="התקדמות היום">
             <span className="thero__bar">
               <i style={{ width: `${pct * 100}%` }} />
@@ -233,6 +236,8 @@ export function TodayScreen() {
           </div>
         </div>
       </header>
+
+      <TodayDeck />
 
       {!s.push?.on && (
         <button className="tpush" onClick={() => setPush(true)}>
@@ -301,7 +306,7 @@ export function TodayPeek() {
   return (
     <section className="tpeek" aria-label="היום שלך">
       <button className="tpeek__head" onClick={() => navigate('/mastery/day')}>
-        <span className="tpeek__k">היום שלך</span>
+        <span className="tpeek__k">המשמעת של היום</span>
         <strong>{done === items.length ? 'הכל סגור להיום' : open.length ? `${items.length - done} דברים מחכים` : ''}</strong>
         <span className="tpeek__n">
           {done}/{items.length}
@@ -318,7 +323,7 @@ export function TodayPeek() {
         </ul>
       )}
       <button className="tpeek__all" onClick={() => navigate('/mastery/day')}>
-        לכל היום ‹
+        לכל המשימות ‹
       </button>
     </section>
   )
