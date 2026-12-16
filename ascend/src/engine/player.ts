@@ -31,10 +31,11 @@ export const currentVoice = () => {
   const v = raw ? (RENAMED[raw] ?? raw) : DEFAULT_VOICE
   return activeVoices()[MALE.includes(v) ? 1 : 0]
 }
-/** The chosen voice when this chapter is recorded in it, then the older voice of the same gender, then anyone who recorded it. */
+/** The chosen voice when this chapter is recorded in it, then the other new (Gemini) voice, then the older voices,
+ *  then anyone who recorded it: a chapter recorded in a new voice never plays in an old one. */
 const voiceFor = (id: string) => {
   const v = currentVoice()
-  const order = MALE.includes(v) ? [...MALE, ...FEMALE] : [...FEMALE, ...MALE]
+  const order = MALE.includes(v) ? ['charon', 'kore', 'avri', 'hila'] : ['kore', 'charon', 'hila', 'avri']
   return order.find((k) => byVoice[k]?.[id]) ?? Object.keys(byVoice).find((k) => k !== 'calm' && byVoice[k][id])
 }
 /** How much of the library is recorded in a voice (0..1). */

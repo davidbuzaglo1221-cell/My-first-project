@@ -14,7 +14,16 @@ from masc import masc  # the same text without the vowel marks the sweep added (
 
 MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.1-flash-tts-preview')
 # The free quota is counted per model, so each voice reads on its own model: Kore no longer waits for Charon to finish.
-MODELS = {'charon': MODEL, 'kore': os.environ.get('GEMINI_MODEL_KORE', 'gemini-2.5-flash-preview-tts')}
+MODEL_B = os.environ.get('GEMINI_MODEL_KORE', 'gemini-2.5-flash-preview-tts')
+MODELS = {'charon': MODEL, 'kore': MODEL_B}
+# All the free quota of both models goes to one voice until its library is done, books split between the two models
+# (even books on MODEL, odd on MODEL_B, so each book is one model throughout). The other voice gets what is left.
+FOCUS = os.environ.get('FOCUS', 'charon')
+CUR = MODEL  # the model the current requests go to
+
+
+def model_for(voice, i):
+    return (MODEL, MODEL_B)[i % 2] if voice == FOCUS else MODELS[voice]
 VOICES = {'charon': 'Charon', 'kore': 'Kore'}
 REPLACES = {'charon': 'avri', 'kore': 'hila'}  # a finished book in the new voice takes the old voice's file out (Pages size)
 STYLE = ('Read the following Hebrew text aloud as a warm, charismatic Israeli narrator, like a close friend who believes in '
@@ -43,8 +52,8 @@ def track_text(tr):
     return '\n\n'.join(' '.join(voice_text(s) for s in p) for p in tr['paras'])
 
 
-def key(voice, tr):
-    h = hashlib.sha1(f'{MODELS[voice]}|{voice}|{STYLE}|{track_text(tr)}'.encode()).hexdigest()
+def key(voice, tr, model):
+    h = hashlib.sha1(f'{model}|{voice}|{STYLE}|{track_text(tr)}'.encode()).hexdigest()
     return os.path.join(CACHE, voice, h)
 
 
@@ -60,7 +69,7 @@ def tts(text, voice):
     body = {'contents': [{'parts': [{'text': f'{STYLE}\n\n{text}'}]}],
             'generationConfig': {'responseModalities': ['AUDIO'],
                                  'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES[voice]}}}}}
-    req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODELS[voice]}:generateContent',
+    req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{CUR}:generateContent',
                                  data=json.dumps(body).encode(), method='POST',
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': os.environ['GEMINI_API_KEY']})
     for attempt in range(4):
@@ -100,7 +109,7 @@ def silence(sec, rate):
 
 # Whole chapters are always refused (2 of 2 so far) and single paragraphs cost a request each, which ate the free quota
 # in one chapter a day. So paragraphs go in groups; a refused group halves the group size for the rest of the run.
-GROUP = int(os.environ.get('GROUP', '4'))
+GROUP = int(os.environ.get('GROUP', '6'))
 
 
 def speak_para(para, voice):
@@ -223,35 +232,40 @@ def save(path, w, rate, starts, words, q):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-',
                     '-c:a', 'libopus', '-b:a', '64k', path + '.ogg'], input=w.astype(np.float32).tobytes(), check=True)
-    json.dump({'rate': rate, 'd': round(len(w) / rate, 2), 's': starts, 'w': words, 'q': q, 'model': MODELS[os.path.basename(os.path.dirname(path))]},
+    json.dump({'rate': rate, 'd': round(len(w) / rate, 2), 's': starts, 'w': words, 'q': q, 'model': CUR},
               open(path + '.json', 'w'))
 
 
-def order(voice):
-    """Book by book (flagship books first, as in books.json), chapter by chapter, for one voice."""
-    for bk in books():
-        for tr in bk['tracks']:
-            yield bk, voice, tr
+def order(voice, model):
+    """Book by book (flagship books first, as in books.json), chapter by chapter: the books this voice reads on this model."""
+    for i, bk in enumerate(books()):
+        if model_for(voice, i) == model:
+            for tr in bk['tracks']:
+                yield bk, voice, tr
 
 
 def synth():
-    """Each voice until its own model's daily quota ends; a voice that fails does not stop the other."""
+    """The focus voice on both models, then the other voice on its own; each job ends at its model's daily quota,
+    and a job that fails does not stop the next."""
     global GROUP
-    for v in VOICES:
-        GROUP = int(os.environ.get('GROUP', '4'))
-        print(f'== {v} on {MODELS[v]}', flush=True)
+    jobs = [(FOCUS, MODEL), (FOCUS, MODEL_B)] + [(v, MODELS[v]) for v in VOICES if v != FOCUS]
+    for v, m in jobs:
+        GROUP = int(os.environ.get('GROUP', '6'))
+        print(f'== {v} on {m}', flush=True)
         try:
-            synth_voice(v)
+            synth_voice(v, m)
         except Exception as e:  # e.g. a model name Google no longer serves
             print(f'{v} STOPPED:', repr(e)[:300], flush=True)
     print('SYNTH DONE', REQUESTS, 'requests', flush=True)
     return REQUESTS
 
 
-def synth_voice(voice):
+def synth_voice(voice, model):
+    global CUR
+    CUR = model
     limit, pause = int(os.environ.get('MAX_REQ', '1000')), float(os.environ.get('PAUSE', '21'))
-    for bk, v, tr in order(voice):
-        p = key(v, tr)
+    for bk, v, tr in order(voice, model):
+        p = key(v, tr, model)
         if os.path.exists(p + '.json'):
             continue
         if REQUESTS >= limit:
@@ -288,10 +302,10 @@ def decode(path):
 
 def build():
     built = []
-    for bk in books():
+    for i, bk in enumerate(books()):
         for v in VOICES:
             bid = bk['book']
-            paths = [key(v, tr) for tr in bk['tracks']]
+            paths = [key(v, tr, model_for(v, i)) for tr in bk['tracks']]
             if not all(os.path.exists(p + '.json') for p in paths):
                 continue
             out = f'{OUT}/{v}'
@@ -332,7 +346,7 @@ def build():
 def progress():
     total = sum(len(bk['tracks']) for bk in books())
     for v in VOICES:
-        n = sum(1 for bk in books() for tr in bk['tracks'] if os.path.exists(key(v, tr) + '.json'))
+        n = sum(1 for i, bk in enumerate(books()) for tr in bk['tracks'] if os.path.exists(key(v, tr, model_for(v, i)) + '.json'))
         print(f'{v}: {n}/{total} chapters recorded', flush=True)
 
 
