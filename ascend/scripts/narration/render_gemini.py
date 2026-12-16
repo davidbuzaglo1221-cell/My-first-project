@@ -96,31 +96,64 @@ def silence(sec, rate):
     return np.zeros(int(sec * rate), np.float32)
 
 
-def speak(tr, voice):
-    """The chapter in one request; when Gemini refuses it, paragraph by paragraph, then without vowel marks, then
-    sentence by sentence. Pieces are joined with the pauses of the Edge narration. None when a sentence stays refused."""
+# Whole chapters are always refused (2 of 2 so far) and single paragraphs cost a request each, which ate the free quota
+# in one chapter a day. So paragraphs go in groups; a refused group halves the group size for the rest of the run.
+GROUP = int(os.environ.get('GROUP', '4'))
+
+
+def speak_para(para, voice):
+    """One paragraph: with vowel marks, then without, then sentence by sentence. None when a sentence stays refused."""
+    for label, text in (('nikud', ' '.join(voice_text(s) for s in para)), ('plain', ' '.join(masc(s) for s in para))):
+        try:
+            return [tts(text, voice)]
+        except Refused as e:
+            print(f'  paragraph refused ({label}):', str(e)[:160], flush=True)
+    got = []
+    for sent in para:
+        try:
+            got.append(tts(masc(sent), voice))
+        except Refused as e:
+            print('  SENTENCE REFUSED:', sent[:80], str(e)[:120], flush=True)
+            return None
+    return got
+
+
+def speak_group(paras, voice):
+    """A run of paragraphs in one request, as one piece; split in halves when refused, down to single paragraphs."""
+    global GROUP
+    if len(paras) == 1:
+        got = speak_para(paras[0], voice)
+        return None if got is None else [got]
     try:
-        return tts(track_text(tr), voice)
+        return [[tts('\n\n'.join(' '.join(voice_text(s) for s in p) for p in paras), voice)]]
     except Refused as e:
-        print('  whole chapter refused:', str(e)[:200], '-> paragraph by paragraph', flush=True)
-    out, rate = [], SR
-    for pi, para in enumerate(tr['paras']):
-        got = None
-        for label, text in (('nikud', ' '.join(voice_text(s) for s in para)), ('plain', ' '.join(masc(s) for s in para))):
-            try:
-                got = [tts(text, voice)]
-                break
-            except Refused as e:
-                print(f'  paragraph {pi + 1} refused ({label}):', str(e)[:160], flush=True)
+        step = max(1, len(paras) // 2)
+        GROUP = min(GROUP, step)
+        print(f'  group of {len(paras)} refused -> groups of {step}:', str(e)[:120], flush=True)
+    out = []
+    for i in range(0, len(paras), step):  # a local step: GROUP may shrink again inside
+        got = speak_group(paras[i:i + step], voice)
         if got is None:
-            got = []
-            for si, sent in enumerate(para):
-                try:
-                    got.append(tts(masc(sent), voice))
-                except Refused as e:
-                    print(f'  SENTENCE REFUSED p{pi + 1}s{si + 1}:', sent[:80], str(e)[:120], flush=True)
-                    return None
-        rate = got[0][1]
+            return None
+        out += got
+    return out
+
+
+def speak(tr, voice):
+    """The chapter in groups of paragraphs. Pieces are joined with the pauses of the Edge narration (a group already
+    carries its own paragraph pauses). None when a sentence stays refused."""
+    pieces = []
+    paras = tr['paras']
+    i = 0
+    while i < len(paras):
+        n = GROUP
+        got = speak_group(paras[i:i + n], voice)
+        if got is None:
+            return None
+        pieces += got
+        i += n
+    out, rate = [], pieces[0][0][1]
+    for got in pieces:
         for k, (w, _) in enumerate(got):
             out += [w, silence(0.11, rate)] if k < len(got) - 1 else [w]
         out.append(silence(0.42, rate))
@@ -193,9 +226,10 @@ def save(path, w, rate, starts, words, q):
 
 
 def order():
-    """Book by book (flagship books first, as in books.json); in each book Charon then Kore, chapter by chapter."""
-    for bk in books():
-        for v in VOICES:
+    """Charon reads the whole library first (flagship books first, as in books.json), then Kore: on a free quota of about
+    fifteen requests a day, one finished voice is worth more than two half-read ones."""
+    for v in VOICES:
+        for bk in books():
             for tr in bk['tracks']:
                 yield bk, v, tr
 
