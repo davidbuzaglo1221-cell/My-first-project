@@ -49,10 +49,10 @@ export function Progress() {
       })()}
 
       <ul className="badges badges--hex">
-        {achievementList.map((a) => {
+        {achievementList.map((a, n) => {
           const at = s.achievements[a.id]
           return (
-            <li key={a.id} className={`badge ${at ? 'is-on' : ''}`}>
+            <li key={a.id} className={`badge ${at ? 'is-on' : ''}`} style={{ ['--n' as string]: n }}>
               <Hex on={!!at} size={64} />
               <strong>{a.title}</strong>
               <span>{a.detail}</span>

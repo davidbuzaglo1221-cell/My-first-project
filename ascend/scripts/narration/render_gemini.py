@@ -13,6 +13,8 @@ from nikud import voice_text  # masculine second person and the vowel fixes, sam
 from masc import masc  # the same text without the vowel marks the sweep added (a fallback when Gemini refuses)
 
 MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.1-flash-tts-preview')
+# The free quota is counted per model, so each voice reads on its own model: Kore no longer waits for Charon to finish.
+MODELS = {'charon': MODEL, 'kore': os.environ.get('GEMINI_MODEL_KORE', 'gemini-2.5-flash-preview-tts')}
 VOICES = {'charon': 'Charon', 'kore': 'Kore'}
 REPLACES = {'charon': 'avri', 'kore': 'hila'}  # a finished book in the new voice takes the old voice's file out (Pages size)
 STYLE = ('Read the following Hebrew text aloud as a warm, charismatic Israeli narrator, like a close friend who believes in '
@@ -42,7 +44,7 @@ def track_text(tr):
 
 
 def key(voice, tr):
-    h = hashlib.sha1(f'{MODEL}|{voice}|{STYLE}|{track_text(tr)}'.encode()).hexdigest()
+    h = hashlib.sha1(f'{MODELS[voice]}|{voice}|{STYLE}|{track_text(tr)}'.encode()).hexdigest()
     return os.path.join(CACHE, voice, h)
 
 
@@ -58,7 +60,7 @@ def tts(text, voice):
     body = {'contents': [{'parts': [{'text': f'{STYLE}\n\n{text}'}]}],
             'generationConfig': {'responseModalities': ['AUDIO'],
                                  'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES[voice]}}}}}
-    req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent',
+    req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{MODELS[voice]}:generateContent',
                                  data=json.dumps(body).encode(), method='POST',
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': os.environ['GEMINI_API_KEY']})
     for attempt in range(4):
@@ -221,22 +223,34 @@ def save(path, w, rate, starts, words, q):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(rate), '-ac', '1', '-i', '-',
                     '-c:a', 'libopus', '-b:a', '64k', path + '.ogg'], input=w.astype(np.float32).tobytes(), check=True)
-    json.dump({'rate': rate, 'd': round(len(w) / rate, 2), 's': starts, 'w': words, 'q': q, 'model': MODEL},
+    json.dump({'rate': rate, 'd': round(len(w) / rate, 2), 's': starts, 'w': words, 'q': q, 'model': MODELS[os.path.basename(os.path.dirname(path))]},
               open(path + '.json', 'w'))
 
 
-def order():
-    """Charon reads the whole library first (flagship books first, as in books.json), then Kore: on a free quota of about
-    fifteen requests a day, one finished voice is worth more than two half-read ones."""
-    for v in VOICES:
-        for bk in books():
-            for tr in bk['tracks']:
-                yield bk, v, tr
+def order(voice):
+    """Book by book (flagship books first, as in books.json), chapter by chapter, for one voice."""
+    for bk in books():
+        for tr in bk['tracks']:
+            yield bk, voice, tr
 
 
 def synth():
+    """Each voice until its own model's daily quota ends; a voice that fails does not stop the other."""
+    global GROUP
+    for v in VOICES:
+        GROUP = int(os.environ.get('GROUP', '4'))
+        print(f'== {v} on {MODELS[v]}', flush=True)
+        try:
+            synth_voice(v)
+        except Exception as e:  # e.g. a model name Google no longer serves
+            print(f'{v} STOPPED:', repr(e)[:300], flush=True)
+    print('SYNTH DONE', REQUESTS, 'requests', flush=True)
+    return REQUESTS
+
+
+def synth_voice(voice):
     limit, pause = int(os.environ.get('MAX_REQ', '1000')), float(os.environ.get('PAUSE', '21'))
-    for bk, v, tr in order():
+    for bk, v, tr in order(voice):
         p = key(v, tr)
         if os.path.exists(p + '.json'):
             continue
@@ -248,8 +262,8 @@ def synth():
             try:
                 got = speak(tr, v)
             except DailyQuota as e:
-                print('DAILY QUOTA REACHED after', REQUESTS, 'requests:', str(e)[:160], flush=True)
-                return REQUESTS
+                print(f'DAILY QUOTA REACHED for {v} after', REQUESTS, 'requests:', str(e)[:160], flush=True)
+                return
             if got is None:
                 break
             w, rate = got
@@ -265,8 +279,6 @@ def synth():
         else:
             print('REJECTED', v, tr['id'], best and best[4], flush=True)
         time.sleep(pause)
-    print('SYNTH DONE', REQUESTS, 'requests', flush=True)
-    return REQUESTS
 
 
 def decode(path):

@@ -125,7 +125,7 @@ const withTransition = (go: () => void) => {
         setTimeout(r, 120)
       }),
   ) as VT
-  const done = () => (busy = false)
+  const done = () => ((busy = false), delete document.documentElement.dataset.dir)
   vt.ready?.catch(() => {})
   vt.updateCallbackDone?.catch(() => {})
   vt.finished ? vt.finished.then(done, done) : done()

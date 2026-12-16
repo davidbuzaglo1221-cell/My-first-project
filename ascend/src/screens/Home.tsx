@@ -287,10 +287,10 @@ export function Home() {
             </span>
           </Ring>
         </div>
-        <div className="hstats" role="list">
-          <span role="listitem" className="hstat"><IconFlame size={20} /><strong>{st.count}</strong><small>ימים ברצף</small></span>
-          <span role="listitem" className="hstat"><IconBook size={20} /><strong>{completedIds(s).length}</strong><small>פרקים</small></span>
-          <span role="listitem" className="hstat"><IconAward size={20} /><strong>{Object.keys(s.achievements).length}</strong><small>הישגים</small></span>
+        <div className="hstats">
+          <button className="hstat" onClick={() => navigate("/streak")}><IconFlame size={20} /><strong>{st.count}</strong><small>ימים ברצף</small></button>
+          <button className="hstat" onClick={() => navigate("/progress")}><IconBook size={20} /><strong>{completedIds(s).length}</strong><small>פרקים</small></button>
+          <button className="hstat" onClick={() => navigate("/progress")}><IconAward size={20} /><strong>{Object.keys(s.achievements).length}</strong><small>הישגים</small></button>
         </div>
       </header>
 

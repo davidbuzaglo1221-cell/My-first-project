@@ -8188,7 +8188,7 @@ body::before {
 .home5 .ed-title { font-size: 44px !important; margin-bottom: 8px; }
 .hring { display: grid; place-items: center; margin: 32px 0 24px; }
 .hring__ring { position: relative; display: grid; place-items: center; }
-.hring__ring svg { transform: rotate(-90deg); filter: drop-shadow(0 0 14px rgba(255, 122, 26, 0.55)); }
+.hring__ring svg { filter: drop-shadow(0 0 14px rgba(255, 122, 26, 0.55)); }
 .hring__ring .ring__track { stroke: rgba(255, 140, 60, 0.12) !important; }
 .hring__ring .ring__value { stroke: var(--ember) !important; stroke-linecap: round; transition: stroke-dashoffset 1.2s cubic-bezier(0.16, 1, 0.3, 1); }
 .hring__ring::before { content: ''; position: absolute; inset: 18px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, rgba(40, 20, 8, 0.9), rgba(6, 5, 4, 0.95) 70%); box-shadow: inset 0 0 30px rgba(255, 122, 26, 0.12); }
@@ -8303,3 +8303,88 @@ body::before {
 .tile:active { border-color: var(--ember) !important; }
 .tile__cover .cover { box-shadow: 0 10px 24px -10px #000, 0 0 0 1px rgba(255, 140, 60, 0.18) !important; }
 .libprog__big span, .libprog__big small { font-weight: 700 !important; }
+
+/* ============ v69 · EXPRESSIVE (16.12.2026) ============
+   From Google's Material 3 Expressive: one expressive typeface, shapes that morph under the finger, springs that
+   overshoot a little and settle, screens that slide along the axis you travelled. Colour stays the ember board. */
+:root {
+  --sans: 'Rubik', -apple-system, 'SF Hebrew', system-ui, sans-serif;
+  --serif: 'Rubik', -apple-system, 'SF Hebrew', system-ui, sans-serif;
+  /* a damped spring: overshoots ~6% and settles */
+  --pop: linear(0, 0.006, 0.025 2.8%, 0.101 6.1%, 0.539 18.9%, 0.721 25.3%, 0.849 31.5%, 0.937 38.1%, 0.968 41.8%, 0.991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001 85.9%, 1);
+  --pop-t: 0.55s;
+}
+body, button, input, textarea, select { font-family: var(--sans) !important; }
+.screen h1, .ed-title, .profile__h, .ach-head h1, .onb__title, .intro__name { font-weight: 900 !important; letter-spacing: -0.025em !important; }
+.screen h2, .shead h2, .group__title { font-weight: 800 !important; }
+.hring__in strong, .hstat strong, .profile__name { font-weight: 900 !important; }
+
+/* Touch: everything you can press sinks and its corners soften; on release it springs back past its shape and settles. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .chip, .hstat, .tile, .tpeek, .cgoal, .ed-feature, .melinks button, .trow, .drawer__row, .onb__area, .onb__pace,
+  .onb__dots button, .icon-btn, .menubtn, .mini2__btn, .badge, .ach-hero, .seg__btn, .intro__enter {
+    transition: transform var(--pop-t) var(--pop), border-radius var(--pop-t) var(--pop), background-color 0.2s ease, box-shadow 0.3s ease !important;
+  }
+  .btn:active, .intro__enter:active, .chip:active, .seg__btn:active { transform: scale(0.94) !important; border-radius: 14px !important; transition-duration: 0.12s !important; transition-timing-function: ease-out !important; }
+  .hstat:active, .tile:active, .tpeek:active, .ed-feature:active, .melinks button:active, .trow:active, .drawer__row:active,
+  .onb__area:active, .onb__pace:active, .badge:active, .cgoal:active { transform: scale(0.965) !important; transition-duration: 0.12s !important; transition-timing-function: ease-out !important; }
+  .hstat:active { border-radius: 24px !important; }
+  .icon-btn:active, .menubtn:active, .mini2__btn:active, .onb__dots button:active { transform: scale(0.86) !important; border-radius: 30% !important; transition-duration: 0.1s !important; }
+}
+
+/* The dock: one lit frame that slides to the room you chose on a spring, the icon inside lifts. */
+.tabbar--glass .tab.is-on::before { display: none !important; }
+.tabbar--glass .tabbar__lens {
+  display: block !important; top: 5px !important; bottom: 5px !important; border-radius: 18px !important;
+  background: radial-gradient(120% 90% at 50% 100%, rgba(255, 110, 20, 0.34), rgba(30, 14, 4, 0.92) 70%) !important;
+  border: 1.5px solid rgba(255, 150, 60, 0.85) !important;
+  box-shadow: inset 0 0 14px rgba(255, 122, 26, 0.3), 0 0 18px -2px rgba(255, 122, 26, 0.6) !important;
+  transition: inset-inline-start 0.6s var(--pop), opacity 0.25s ease !important;
+}
+.tabbar--glass .tabbar__lens::after { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  .tabbar--glass .tab__icon { transition: transform 0.6s var(--pop) !important; }
+  .tabbar--glass .tab.is-on .tab__icon { transform: translateY(-2px) scale(1.12); }
+  .tabbar--glass .tab:active .tab__icon { transform: scale(0.82); transition-duration: 0.1s !important; }
+}
+
+/* Screens move along the axis you travelled (Material's shared axis): forward comes in from the left in Hebrew. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-dir] ::view-transition-old(root) { animation: ax-out 0.22s cubic-bezier(0.4, 0, 1, 1) both !important; }
+  html[data-dir] ::view-transition-new(root) { animation: ax-in 0.5s var(--pop) both !important; }
+  html[data-dir="back"] ::view-transition-old(root) { animation-name: ax-out-b !important; }
+  html[data-dir="back"] ::view-transition-new(root) { animation-name: ax-in-b !important; }
+}
+@keyframes ax-out { to { opacity: 0; transform: translateX(40px); } }
+@keyframes ax-in { from { opacity: 0; transform: translateX(-56px); } }
+@keyframes ax-out-b { to { opacity: 0; transform: translateX(-40px); } }
+@keyframes ax-in-b { from { opacity: 0; transform: translateX(56px); } }
+
+/* Home: the ring fills on arrival, the numbers rise one after another. */
+.hstat { font: inherit; color: inherit; cursor: pointer; }
+.hstat:focus-visible { outline: 2px solid var(--ember) !important; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hring__ring .ring__value { animation: ring-fill 1.4s var(--pop) 0.15s both; }
+  .hring__in strong { animation: num-rise 0.7s var(--pop) 0.3s both; }
+  .hstats .hstat { animation: num-rise 0.6s var(--pop) both; }
+  .hstats .hstat:nth-child(2) { animation-delay: 0.08s; }
+  .hstats .hstat:nth-child(3) { animation-delay: 0.16s; }
+  .badges--hex .badge { animation: num-rise 0.5s var(--pop) both; animation-delay: calc(var(--n, 0) * 30ms); }
+}
+@keyframes ring-fill { from { stroke-dashoffset: var(--c, 700); } }
+@keyframes num-rise { from { opacity: 0; transform: translateY(14px) scale(0.92); } }
+
+/* The daily streak moment: the fire, not a grey card. */
+.scele { background: radial-gradient(60% 45% at 50% 42%, rgba(255, 100, 10, 0.22), transparent 70%), rgba(4, 3, 2, 0.86) !important; }
+.scele__card {
+  background: radial-gradient(90% 60% at 50% 18%, rgba(255, 110, 20, 0.28), transparent 70%), linear-gradient(170deg, rgba(30, 20, 14, 0.96), rgba(8, 6, 5, 0.98)) !important;
+  border: 1px solid rgba(255, 150, 60, 0.5) !important; border-radius: 32px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 190, 120, 0.25), 0 0 60px -14px rgba(255, 110, 20, 0.7), 0 30px 60px -20px #000 !important;
+}
+.scele__glow { background: radial-gradient(closest-side, rgba(255, 120, 20, 0.55), transparent) !important; }
+.scele__card > svg { filter: sepia(1) saturate(5) hue-rotate(-18deg) brightness(1.1) drop-shadow(0 0 22px rgba(255, 110, 20, 0.8)) !important; }
+.scele__n { color: #fff !important; font-weight: 900 !important; font-size: 88px !important; line-height: 1 !important; text-shadow: 0 0 30px rgba(255, 122, 26, 0.6) !important; background: none !important; -webkit-text-fill-color: #fff !important; }
+.scele__l { color: var(--ember-hi) !important; font-weight: 800 !important; font-size: 20px !important; }
+.scele__keep, .scele__next { color: var(--ivory-2) !important; }
+.scele i { background: var(--ember-hi) !important; box-shadow: 0 0 6px var(--ember-glow); }
+@media (prefers-reduced-motion: no-preference) { .scele__card { animation: num-rise 0.7s var(--pop) both; } }

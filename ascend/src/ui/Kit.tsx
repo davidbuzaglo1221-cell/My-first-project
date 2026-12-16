@@ -25,6 +25,7 @@ export function Ring({ value, size = 56, stroke = 3, children, className = '' }:
           fill="none"
           strokeDasharray={c}
           strokeDashoffset={c * (1 - v)}
+          style={{ ['--c' as string]: c }}
           transform={`rotate(-90 ${size / 2} ${size / 2})`}
           strokeLinecap="round"
         />

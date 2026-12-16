@@ -5,6 +5,7 @@ import { Cover } from './Cover'
 import { IconHeadphones, IconLotus, IconNextTrack } from './Icons'
 import { PlayGlyph } from './Kit'
 import { openPlayer } from './uiState'
+import { haptic } from '../lib/haptics'
 
 /* ---------- the tab bar: a floating sheet of glass, five destinations, an ember frame around the one you are on ---------- */
 type TI = { on: boolean }
@@ -76,8 +77,11 @@ export function TabBar({ route }: { route: Route }) {
       {tabs.map(({ id, label, path, Icon }) => {
         const on = active === id
         const go = () => {
-          if (on) window.scrollTo({ top: 0, behavior: 'smooth' })
-          else navigate(path)
+          haptic(6)
+          if (on) return window.scrollTo({ top: 0, behavior: 'smooth' })
+          // RTL: a tab further along the bar lies to the left, so the new screen comes in from the left.
+          document.documentElement.dataset.dir = tabs.findIndex((t) => t.id === id) > idx ? 'fwd' : 'back'
+          navigate(path)
         }
         return (
           <button
