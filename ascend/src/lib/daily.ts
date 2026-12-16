@@ -27,9 +27,11 @@ export const dayNumber = (d: Date = new Date()) => Math.floor((new Date(d.getFul
 const BY_BOOK = Object.values(IDEAS.reduce<Record<string, DailyIdea[]>>((a, x) => ((a[x.bookId] ??= []).push(x), a), {}))
 const mod = (a: number, n: number) => ((a % n) + n) % n
 // A different book every day (a stride co-prime with the number of books), and a different idea within it each visit.
+// a step that shares no factor with the shelf size visits every book before repeating (7 alone fails at 49 books)
+const STEP = [7, 11, 13, 17].find((k) => BY_BOOK.length % k !== 0) ?? 1
 export const ideaOfDay = (d: Date = new Date()) => {
   const n = dayNumber(d)
-  const book = BY_BOOK[mod(n * 7, BY_BOOK.length)]
+  const book = BY_BOOK[mod(n * STEP, BY_BOOK.length)]
   return book[mod(Math.floor(n / BY_BOOK.length) * 5 + n, book.length)]
 }
 export const challengeOfDay = (d: Date = new Date()) => STEPS[((dayNumber(d) * 211 + 17) % STEPS.length + STEPS.length) % STEPS.length]

@@ -236,9 +236,14 @@ def save(path, w, rate, starts, words, q):
               open(path + '.json', 'w'))
 
 
+# David's picks are recorded first (16.12.2026); the model still follows the book's place in books.json, so the cache keeps.
+PRIORITY = ['laws-of-human-nature', 'what-every-body-is-saying', 'in-sheeps-clothing']
+rank = lambda bid: PRIORITY.index(bid) if bid in PRIORITY else len(PRIORITY)
+
+
 def order(voice, model):
-    """Book by book (flagship books first, as in books.json), chapter by chapter: the books this voice reads on this model."""
-    for i, bk in enumerate(books()):
+    """Book by book (David's picks, then flagship books, as in books.json), chapter by chapter: the books this voice reads on this model."""
+    for i, bk in sorted(enumerate(books()), key=lambda x: rank(x[1]['book'])):
         if model_for(voice, i) == model:
             for tr in bk['tracks']:
                 yield bk, voice, tr

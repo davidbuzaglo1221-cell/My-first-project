@@ -27,6 +27,7 @@ import _good_to_great from './good-to-great'
 import _grit from './grit'
 import _hard_thing_about_hard_things from './hard-thing-about-hard-things'
 import _how_to_win_friends from './how-to-win-friends'
+import _in_sheeps_clothing from './in-sheeps-clothing'
 import _influence from './influence'
 import _intelligent_investor from './intelligent-investor'
 import _laws_of_human_nature from './laws-of-human-nature'
@@ -49,6 +50,7 @@ import _start_with_why from './start-with-why'
 import _talk_like_ted from './talk-like-ted'
 import _think_and_grow_rich from './think-and-grow-rich'
 import _thinking_fast_and_slow from './thinking-fast-and-slow'
+import _what_every_body_is_saying from './what-every-body-is-saying'
 import _zero_to_one from './zero-to-one'
 
-export const chapterIdeas = parseIdeas([_21_laws_of_leadership, _48_laws_of_power, _art_of_seduction, _art_of_war, _atomic_habits, _attached, _awaken_the_giant, _blue_ocean_strategy, _cant_hurt_me, _charisma_myth, _courage_to_be_disliked, _crucial_conversations, _daring_greatly, _deep_work, _e_myth_revisited, _emotional_intelligence, _essentialism, _extreme_ownership, _feel_the_fear, _five_dysfunctions, _flow, _four_hour_workweek, _getting_things_done, _good_to_great, _grit, _hard_thing_about_hard_things, _how_to_win_friends, _influence, _intelligent_investor, _laws_of_human_nature, _lean_startup, _like_switch, _made_to_stick, _mans_search_for_meaning, _meditations, _mindset, _models, _never_split_the_difference, _nonviolent_communication, _power_of_now, _psychology_of_money, _rich_dad_poor_dad, _richest_man_in_babylon, _seven_habits, _six_pillars_self_esteem, _start_with_why, _talk_like_ted, _think_and_grow_rich, _thinking_fast_and_slow, _zero_to_one])
+export const chapterIdeas = parseIdeas([_21_laws_of_leadership, _48_laws_of_power, _art_of_seduction, _art_of_war, _atomic_habits, _attached, _awaken_the_giant, _blue_ocean_strategy, _cant_hurt_me, _charisma_myth, _courage_to_be_disliked, _crucial_conversations, _daring_greatly, _deep_work, _e_myth_revisited, _emotional_intelligence, _essentialism, _extreme_ownership, _feel_the_fear, _five_dysfunctions, _flow, _four_hour_workweek, _getting_things_done, _good_to_great, _grit, _hard_thing_about_hard_things, _how_to_win_friends, _in_sheeps_clothing, _influence, _intelligent_investor, _laws_of_human_nature, _lean_startup, _like_switch, _made_to_stick, _mans_search_for_meaning, _meditations, _mindset, _models, _never_split_the_difference, _nonviolent_communication, _power_of_now, _psychology_of_money, _rich_dad_poor_dad, _richest_man_in_babylon, _seven_habits, _six_pillars_self_esteem, _start_with_why, _talk_like_ted, _think_and_grow_rich, _thinking_fast_and_slow, _what_every_body_is_saying, _zero_to_one])
