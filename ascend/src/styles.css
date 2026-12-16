@@ -8388,3 +8388,33 @@ body, button, input, textarea, select { font-family: var(--sans) !important; }
 .scele__keep, .scele__next { color: var(--ivory-2) !important; }
 .scele i { background: var(--ember-hi) !important; box-shadow: 0 0 6px var(--ember-glow); }
 @media (prefers-reduced-motion: no-preference) { .scele__card { animation: num-rise 0.7s var(--pop) both; } }
+
+/* ============ v70 · no blue left (17.12.2026) ============ */
+.dock > .mini2 {
+  background: linear-gradient(180deg, rgba(26, 18, 13, 0.96), rgba(8, 6, 5, 0.98)) !important;
+  border: 1px solid rgba(255, 140, 60, 0.3) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 190, 120, 0.12), 0 0 26px -12px rgba(255, 122, 26, 0.55), 0 14px 32px -12px #000 !important;
+}
+.dock::before { background: linear-gradient(to top, rgba(6, 4, 3, 0.94) 0%, rgba(6, 4, 3, 0.6) 45%, rgba(6, 4, 3, 0) 100%) !important; }
+.book3d__pages { box-shadow: inset 0 0 0 1px rgba(255, 220, 180, 0.12), 2px 0 10px rgba(0, 0, 0, 0.5) !important; }
+::selection { background: rgba(255, 122, 26, 0.45); }
+/* Growth: the map in ember on warm black; labels fit inside the frame (viewBox widened in Growth.tsx). */
+.radarbox { background: radial-gradient(70% 60% at 50% 48%, rgba(255, 110, 20, 0.16), transparent 70%), linear-gradient(170deg, rgba(26, 18, 13, 0.92), rgba(8, 6, 5, 0.96)) !important; border: 1px solid rgba(255, 140, 60, 0.26) !important; }
+.radar__grid { stroke: rgba(255, 170, 110, 0.14) !important; }
+.radar__axis { stroke: rgba(255, 170, 110, 0.12) !important; }
+.radar__base { stroke: rgba(251, 243, 234, 0.4) !important; }
+.radar__now { fill: rgba(255, 122, 26, 0.22) !important; stroke: var(--ember) !important; filter: drop-shadow(0 0 10px var(--ember-glow)) !important; }
+.radar__dot { fill: var(--ember-hi) !important; }
+.radar__label { fill: var(--ivory-2) !important; font-weight: 700 !important; font-size: 15.5px !important; }
+.roadmap__dot { background: #120c08 !important; }
+input, textarea, select { background-color: rgba(20, 14, 10, 0.9) !important; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--ember) !important; outline-offset: 1px; }
+.drawer__scrim { background-color: rgba(6, 3, 1, 0.6) !important; }
+.melinks small { color: var(--ivory-3) !important; }
+.melinks i { color: var(--ivory-3) !important; }
+.vcard__play { color: #1a0c03 !important; }
+/* One voice for links and highlights: every "see all" link is ember; the step that's due glows warm, not grey. */
+.link, button.link { color: var(--ember-hi) !important; font-weight: 700 !important; }
+.trow.is-due, .home5 .tpeek .tlist--peek .trow.is-due, .trow.is-due::before { background: linear-gradient(90deg, rgba(255, 122, 26, 0.14), rgba(255, 122, 26, 0.04)) !important; border-radius: 14px !important; }
+.quick { border-radius: 16px !important; border: 1px solid rgba(255, 140, 60, 0.3) !important; min-height: 48px; }
+.quick svg { color: var(--ember-hi) !important; }
