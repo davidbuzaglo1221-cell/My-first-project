@@ -142,7 +142,7 @@ export function StreakScreen() {
 }
 
 // ice, electric and white: the same light as the glass
-const SPARKS = ['#ffffff', '#d9ecff', '#a9d6ff', '#4d93ff', '#2f7bff', '#7fb8ff']
+const SPARKS = ['#ffffff', 'rgb(255, 232, 217)', 'rgb(255, 203, 169)', 'rgb(255, 148, 77)', 'rgb(255, 130, 47)', 'rgb(255, 178, 127)']
 
 /**
  * Fireworks behind the streak card: rockets rise with a trail and burst into ice-blue and white sparks that fall and

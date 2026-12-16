@@ -5,12 +5,13 @@ import { store, useStore } from '../lib/store'
 import { BackButton } from '../ui/Kit'
 import { toast } from '../ui/uiState'
 
+// mood from deep ember (hard) to gold (great): the board's one colour family
 const MOODS = [
-  { v: 1, label: 'קשה', hue: 20 },
-  { v: 2, label: 'לא משהו', hue: 60 },
-  { v: 3, label: 'בסדר', hue: 100 },
-  { v: 4, label: 'טוב', hue: 140 },
-  { v: 5, label: 'מעולה', hue: 180 },
+  { v: 1, label: 'קשה', hue: 6 },
+  { v: 2, label: 'לא משהו', hue: 16 },
+  { v: 3, label: 'בסדר', hue: 26 },
+  { v: 4, label: 'טוב', hue: 36 },
+  { v: 5, label: 'מעולה', hue: 46 },
 ]
 const NONE: Record<string, { mood: number; q: string; a: string; at: number }> = {}
 

@@ -1,14 +1,14 @@
 import { memo } from 'react'
 import { categoryById } from '../content'
 import type { Book, Motif } from '../content/types'
-import { coverStyle, coverSvg } from './coverArt'
+import { coverStyle, coverSvg, warmHue } from './coverArt'
 import realCovers from '../content/coversManifest.json'
 
 const real = realCovers as Record<string, boolean>
 export const hasRealCover = (id: string) => !!real[id]
 export const coverUrl = (id: string) => `covers/${id}.jpg`
 
-export const bookHue = (b: Book) => categoryById[b.category].hue + b.shade * 7 - 7
+export const bookHue = (b: Book) => warmHue(categoryById[b.category].hue + b.shade * 7 - 7)
 export const bookMotif = (b: Book): Motif => categoryById[b.category].motif
 
 type Size = 'xs' | 'sm' | 'md' | 'lg' | 'xl'

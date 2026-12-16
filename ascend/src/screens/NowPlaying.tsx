@@ -59,7 +59,7 @@ export function NowPlaying() {
   const playing = p.status === 'playing'
   const pos = scrub ?? p.position
   const ratio = p.duration ? Math.min(1, pos / p.duration) : 0
-  const hue = book ? bookHue(book) : 158
+  const hue = book ? bookHue(book) : 24
   const nb = neighbours(t?.id)
   const isSaved = !!book && saved.includes(book.id)
 
