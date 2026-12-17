@@ -71,3 +71,14 @@
 - **Canva** (כבר מחובר): תמונות ריאליסטיות + create-video גנרטיבי. צורך ממכסת ה-AI, רק באישור.
 - **FluidSynth + FluidR3_GM**: כלים מוקלטים אמיתיים למוזיקה, חינם, הותקן.
 - **Firecrawl** (מחובר): מחקר שוק עם מקורות אמיתיים.
+
+## נוספו 17.12.2026
+| מקור | רישיון | מה | מצב |
+|---|---|---|---|
+| graphifyy 0.9.130 (PyPI, Graphify-Labs) | Apache-2.0 | `graphify`: מפת קוד מקומית בלי בינה מלאכותית ובלי עלות | נטען ✓, נבדק על `ascend/src` (1251 צמתים, 5 שניות) |
+| darce07/graphify-claude-skill | אין קובץ רישיון, גרסה ישנה 0.9.26 | עטיפה של אותו סקיל | לא הותקן; הותקן הסקיל הרשמי מתוך החבילה |
+| vercel-labs/agent-skills | MIT | `web-design-guidelines` (נטען), `react-best-practices`, `react-native-skills`, `react-view-transitions` (בספרייה) | ✓ |
+| expo/skills | MIT | 27 סקילים רשמיים של אקספו | בספרייה ✓ |
+| בית | — | `model-router`: מודל, סוכן וחיסכון בטוקנים | נטען ✓ |
+| cheaper-inference/OmniRoute | MIT | שער לספקי בינה מלאכותית חיצוניים | **לא הותקן**: שולח את הבקשות והקוד לספקים צד שלישי, מחליף את נקודת החיבור, דורש שרת קבוע ומפתחות |
+| DietrichGebert/ponytail | MIT | — | כבר מותקן, זהה לגרסה האחרונה |

@@ -45,6 +45,10 @@ Run `art-direction`: 5-line brief, one written direction ("Direction: X, because
 | Any text that sounds AI-written (English) | `humanizer`; for Hebrew apply the same tells by hand |
 | Code work | `karpathy-guidelines` + `ponytail` (smallest change that fully solves it); review: `requesting-code-review` / `receiving-code-review`; finishing: `finishing-a-development-branch` |
 | Writing or fixing a skill | `writing-skills` |
+| Which model / agent to use, delegation, escalation | `model-router` (always, alongside this skill) |
+| Understand a codebase, architecture, "where is X", "what calls Y" | `graphify` first, then `scout` agent |
+| Review UI for accessibility and best practice | `web-design-guidelines` |
+| React Native / Expo app | library `vercel/react-native-skills`, `expo/*` |
 
 ## 3b. The skill library (463 more skills, not auto-loaded)
 Only the skills above are loaded into every session, so the list stays short and nothing gets cut. A much larger, already installed library lives in `TITAN-BUSINESS-OS/skill-library/` (ECC, the rest of the marketing set, Caveman, Ponytail extras, OpenMontage video skills, Understand-Anything, Anthropic document skills, UI-UX-Pro-Max extras, career-ops).

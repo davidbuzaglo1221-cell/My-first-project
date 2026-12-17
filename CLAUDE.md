@@ -76,12 +76,19 @@ Use the `premium-app` skill (`.claude/skills/premium-app/SKILL.md`) for every ne
 8. **Every day something new**: a daily "היום שלך" card, a narrated multi-day program, and a daily reminder (calendar) that brings the user back.
 9. **Ship-quality engineering**: unit tests + Playwright end-to-end checks of every feature, a real check of the live URL, an instant-launch service worker, lock-screen media controls with real artwork.
 
+## Automatic routing and tokens (17.12.2026)
+- Every request: `director` picks the skills, `model-router` picks the model and agent. David never types a slash command.
+- Models verified on his account: haiku, sonnet, opus. Fable needs paid credits: never used without his approval.
+- Agents with pinned models: `scout` (haiku), `builder`, `researcher`, `qa-security` (sonnet), `architect`, `reviewer`, `designer` (opus).
+- Code questions: `graphify` map first (`graphify update <src>`, free, local). Grep and scripts before reading files; read only what is needed.
+- OmniRoute is not installed: it sends prompts and code to third-party providers. Revisit only with David's explicit approval.
+
 ## Installed skills
 - **`director` runs first on every request** — it is the lead brain that routes to all the others. Full, tested list with licenses: `TITAN-BUSINESS-OS/SKILLS_DIRECTORY.md`.
-- House: `director`, `hebrew-nikud-voice`, `art-direction`, `david-brand`, `money-engine`, `premium-app`, `fast-video`, `social-content`, `replica-*`.
+- House: `director`, `model-router`, `hebrew-nikud-voice`, `art-direction`, `david-brand`, `money-engine`, `premium-app`, `fast-video`, `social-content`, `replica-*`.
 - Video: `remotion-*`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `code-cartoon`, `animate`, `reverse-any-video`, `style-sampling`, `motion-doctrine`, `captions-overlay`.
 - Design: `impeccable`, `ui-ux-pro-max`, `apple-design`, `emil-design-eng`, `choreograph`, `improve-animations`, `review-animations`, `animation-vocabulary`, `learn-taste`, `canvas-design`, `theme-factory`, `algorithmic-art`, `web-artifacts-builder`.
 - Business and marketing: `copywriting`, `social`, `offers`, `pricing`, `launch`, `content-strategy`, `competitors`, `customer-research`, `marketing-ideas`, `ad-creative`, `video`, `lead-magnets`, `seo-audit`, `ai-seo`, `cold-email`, `emails`, `sales-enablement`, `marketing-psychology`, `cro`, `marketing-plan`.
-- Engineering: `brainstorming`, `writing-plans`, `executing-plans`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `subagent-driven-development`, `dispatching-parallel-agents`, `requesting-code-review`, `receiving-code-review`, `finishing-a-development-branch`, `using-git-worktrees`, `writing-skills`, `karpathy-guidelines`, `ponytail`, `find-skills`, `webapp-testing`, `agent-browser` (CLI installed globally per container: `npm i -g agent-browser`).
+- Engineering: `brainstorming`, `writing-plans`, `executing-plans`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `subagent-driven-development`, `dispatching-parallel-agents`, `requesting-code-review`, `receiving-code-review`, `finishing-a-development-branch`, `using-git-worktrees`, `writing-skills`, `karpathy-guidelines`, `ponytail`, `find-skills`, `webapp-testing`, `graphify` (code map; engine `pip install graphifyy==0.9.130`), `web-design-guidelines` (Vercel UI audit), `agent-browser` (CLI installed globally per container: `npm i -g agent-browser`).
 - Added 13.12.2026: `design-taste-frontend`, `banner-design`, `make-interfaces-feel-better`, `diagram-design`, `ppt-master`, `last30days`, `humanizer`, `video-editing`, `short-video-distribution`.
 - **Skill library (not auto-loaded, 463 skills):** `TITAN-BUSINESS-OS/skill-library/CATALOG.md`. When no loaded skill fits, grep the catalog, read that `SKILL.md` and use it — David never types a slash command. Details: `director` §3b.

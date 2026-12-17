@@ -12,6 +12,34 @@
       "Bash(rm -rf .git:*)",
       "Bash(rm -rf TITAN-BUSINESS-OS:*)",
       "Bash(rm -rf .claude:*)"
+    ],
+    "allow": [
+      "Bash(ffprobe:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(git status:*)",
+      "Bash(graphify:*)",
+      "Bash(jq:*)",
+      "Bash(npm run build:*)",
+      "Bash(npm run test:*)",
+      "Bash(npm run typecheck:*)",
+      "Bash(npm test:*)",
+      "Bash(npx tsc:*)",
+      "Bash(rg:*)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/route-hint.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }
