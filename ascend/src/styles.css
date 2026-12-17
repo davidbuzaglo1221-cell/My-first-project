@@ -8528,15 +8528,19 @@ svg.flame { filter: sepia(1) saturate(5) hue-rotate(-18deg) brightness(1.1) drop
 .np2 .scrub__fill { right: auto; left: 0; }
 .np2 .scrub__knob { right: auto; left: calc(var(--v) * 100%); margin: -8px 0 0 -8px; }
 
-/* ============ v72 · Paris at dusk (17.12.2026) ============
-   David: a dark, quiet place, like a monastery; leaves flying in the wind; France, the Eiffel Tower in the evening.
-   The stone gives way to Paris at dusk: a warm black sky, an ember horizon, the tower lit gold, a few leaves in the wind.
-   The image is already in the palette, so no recolouring filter; the top and bottom stay dark for the words and the dock. */
-body::before {
-  background:
-    linear-gradient(180deg, rgba(5, 3, 2, 0.55) 0%, rgba(5, 3, 2, 0.12) 30%, rgba(5, 3, 2, 0.18) 62%, rgba(5, 3, 2, 0.8) 100%),
-    url('./assets/paris.webp') center 70% / cover no-repeat, #050302 !important;
-  filter: none !important;
-}
-#root::before { opacity: 0.45 !important; }
+/* ============ v73 · real photographs (17.12.2026) ============
+   David: the drawn tower looked drawn. He wants real photos, dark and low, as if walking inside a monastery,
+   and real leaves, not fake ones. Each part of the app has its own place: Paris at night on the home screen,
+   a cloister for the library and books, red vine on night stone for practice, fallen leaves for progress,
+   a church in autumn fog for the daily rituals. The photos are graded in advance (low exposure, ember warmth, no blue).
+   Credits for every photo are in Settings, as their licences ask. */
+body::before { filter: none !important; transition: background-image 0.5s ease; }
+body[data-scene='eiffel']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/eiffel.webp') center 40% / cover no-repeat, #050302 !important; }
+body[data-scene='cloister']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/cloister.webp') center / cover no-repeat, #050302 !important; }
+body[data-scene='ivy']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/ivy.webp') center / cover no-repeat, #050302 !important; }
+body[data-scene='leaves']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/leaves.webp') center / cover no-repeat, #050302 !important; }
+body[data-scene='church']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/church.webp') 35% center / cover no-repeat, #050302 !important; }
+#root::before { opacity: 0.4 !important; }
+.credits--list { padding-inline-start: 18px; margin-top: 6px; display: grid; gap: 4px; }
+.credits--list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .leaves { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }

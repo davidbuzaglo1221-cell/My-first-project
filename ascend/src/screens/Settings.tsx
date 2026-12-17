@@ -19,6 +19,19 @@ const MINE = [
   { t: 'ההאזנות והקבצים שלי', d: 'מה ששמרת והורדת', to: '/library', I: IconHeadphones },
 ]
 
+// Every photo behind the app and every leaf in the wind, as their CC licences ask (v73).
+const PHOTO_CREDITS = [
+  { what: 'מגדל אייפל בלילה', author: 'Suicasmo', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Eiffel_Tower_at_night_20071222-2.jpg' },
+  { what: 'קלויסטר מנזר צוֶוטל', author: 'Uoaei1', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Stift_Zwettl_Kreuzgang_Nordfl%C3%BCgel_02.JPG' },
+  { what: 'גפן אדומה על אבן, סן-ליזייה', author: 'Olybrius', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Saint-Lizier_-_Rue_du_Pont_du_Baup_-_20241107_(1).jpg' },
+  { what: 'עלים שנשרו', author: 'পাপৰি বৰা', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Fallen_Leaves_4.jpg' },
+  { what: 'כנסיית סנט ויקטור בערפל', author: 'Dietmar Rabich', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche_--_2015_--_9906.jpg' },
+  { what: 'עלה שקמה', author: 'Ninjatacoshell', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Autumn_American_Sycamore_Leaf.jpg' },
+  { what: 'עלה ערמון הסוסים', author: 'Ninjatacoshell', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Autumn_Horse_Chestnut_Leaf.jpg' },
+  { what: 'עלה דולב', author: 'Lmbuga', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2025_Platanus_x_hispanica_._Alameda_de_Santiago_de_Compostela_2.jpg' },
+  { what: 'עלה אדר', author: 'Bärbel Miemietz', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2021-10-09_Ahornblatt.JPG' },
+]
+
 export function Settings() {
   const s = useStore((x) => x)
   const file = useRef<HTMLInputElement>(null)
@@ -165,6 +178,14 @@ export function Settings() {
         <p className="credits">
           צילומים: Unsplash, ברישיון Unsplash. מוזיקה במדיטציות ובתוכנית: "Dreams Become Real" מאת Kevin MacLeod (incompetech.com), ברישיון Creative Commons Attribution 4.0. המדיטציה "מהישרדות לחופש" בקולה של דנית (ElevenLabs).
         </p>
+        <p className="credits">צילומי הרקע והעלים, מ-Wikimedia Commons, מעובדים (חיתוך, הכהיה וגוון חם; העלים נגזרו מהרקע):</p>
+        <ul className="credits credits--list">
+          {PHOTO_CREDITS.map((c) => (
+            <li key={c.url}>
+              {c.what}: <a href={c.url} target="_blank" rel="noreferrer">{c.author}</a>, {c.license}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="group">

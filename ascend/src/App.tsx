@@ -58,6 +58,15 @@ registerArtwork((t) => {
 })
 
 /** A glass strip that settles under the status bar once a screen scrolls, so titles and cards never slide under the menu button. One listener; state flips only at the threshold. */
+// Which photograph stands behind each part of the app (styles.css, v73).
+const SCENES: Record<string, string> = {
+  explore: 'cloister', category: 'cloister', library: 'cloister', book: 'cloister', path: 'cloister', read: 'cloister',
+  notes: 'cloister', quiz: 'cloister', ask: 'cloister', texts: 'cloister', voices: 'cloister',
+  growth: 'ivy', mastery: 'ivy', freedom: 'ivy', checkin: 'ivy', coach: 'ivy', pause: 'ivy', breathe: 'ivy', body: 'ivy', situation: 'ivy',
+  progress: 'leaves', journey: 'leaves', streak: 'leaves', history: 'leaves', settings: 'leaves', more: 'leaves',
+  morning: 'church', evening: 'church', tomorrow: 'church', hub: 'church', wealth: 'church',
+}
+
 function TopVeil({ hash }: { hash: string }) {
   const [on, setOn] = useState(false)
   useEffect(() => {
@@ -76,6 +85,7 @@ function TopVeil({ hash }: { hash: string }) {
 export function App() {
   const hash = useHash()
   const route = useMemo(() => parse(hash), [hash])
+  useEffect(() => { document.body.dataset.scene = SCENES[route.name] ?? 'eiffel' }, [route.name])
   const onboarded = useStore((s) => s.onboarded)
   // The opening plays once per launch (and always before the very first visit).
   const [opened, setOpened] = useState(() => {
