@@ -15,6 +15,7 @@ import { IconChat, IconPen, IconQuiz } from '../ui/Icons'
 import { Learned } from '../ui/Books'
 import { NoteEditor } from './Notebook'
 import { useState } from 'react'
+import { gains } from '../content/gains'
 
 /** Asking the book needs Claude around the page; a standalone install hides it. */
 const canAsk = !!(globalThis as unknown as { claude?: unknown }).claude
@@ -106,6 +107,15 @@ export function BookScreen({ id }: { id: string }) {
           </li>
         </ul>
       </div>
+
+      {gains[b.id] && (
+        <section className="block gains" aria-labelledby="gains-h">
+          <h2 id="gains-h" className="gains__h">מה תצא עם הספר הזה</h2>
+          <ul className="gains__list">
+            {gains[b.id].map((g) => <li key={g}>{g}</li>)}
+          </ul>
+        </section>
+      )}
 
       <section className="block learnbox">
         <div className="learnbox__head">

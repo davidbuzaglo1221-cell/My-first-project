@@ -107,3 +107,13 @@ describe('library covers', () => {
     expect(small).toEqual([])
   })
 })
+
+import { gains } from './gains'
+import { allBooks as everyBook } from './index'
+it('every book says in five or six lines what you will come away with', () => {
+  for (const b of everyBook) expect(gains[b.id]?.length, b.id).toBeGreaterThanOrEqual(5)
+  for (const [id, lines] of Object.entries(gains)) {
+    expect(everyBook.some((b) => b.id === id), id).toBe(true)
+    expect(lines.length, id).toBeLessThanOrEqual(6)
+  }
+})

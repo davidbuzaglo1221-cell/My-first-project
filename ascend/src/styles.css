@@ -8535,12 +8535,46 @@ svg.flame { filter: sepia(1) saturate(5) hue-rotate(-18deg) brightness(1.1) drop
    a church in autumn fog for the daily rituals. The photos are graded in advance (low exposure, ember warmth, no blue).
    Credits for every photo are in Settings, as their licences ask. */
 body::before { filter: none !important; transition: background-image 0.5s ease; }
-body[data-scene='eiffel']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/eiffel.webp') center 40% / cover no-repeat, #050302 !important; }
-body[data-scene='cloister']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/cloister.webp') center / cover no-repeat, #050302 !important; }
-body[data-scene='ivy']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/ivy.webp') center / cover no-repeat, #050302 !important; }
-body[data-scene='leaves']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/leaves.webp') center / cover no-repeat, #050302 !important; }
-body[data-scene='church']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.5) 0%, rgba(5, 3, 2, 0.08) 30%, rgba(5, 3, 2, 0.16) 62%, rgba(5, 3, 2, 0.82) 100%), url('./assets/scenes/church.webp') 35% center / cover no-repeat, #050302 !important; }
+body[data-scene='eiffel']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.58) 0%, rgba(5, 3, 2, 0.24) 30%, rgba(5, 3, 2, 0.32) 62%, rgba(5, 3, 2, 0.86) 100%), url('./assets/scenes/eiffel.webp') center 40% / cover no-repeat, #050302 !important; }
+body[data-scene='cloister']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.58) 0%, rgba(5, 3, 2, 0.24) 30%, rgba(5, 3, 2, 0.32) 62%, rgba(5, 3, 2, 0.86) 100%), url('./assets/scenes/cloister.webp') center / cover no-repeat, #050302 !important; }
+body[data-scene='ivy']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.58) 0%, rgba(5, 3, 2, 0.24) 30%, rgba(5, 3, 2, 0.32) 62%, rgba(5, 3, 2, 0.86) 100%), url('./assets/scenes/ivy.webp') center / cover no-repeat, #050302 !important; }
+body[data-scene='leaves']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.58) 0%, rgba(5, 3, 2, 0.24) 30%, rgba(5, 3, 2, 0.32) 62%, rgba(5, 3, 2, 0.86) 100%), url('./assets/scenes/leaves.webp') center / cover no-repeat, #050302 !important; }
+body[data-scene='church']::before { background: linear-gradient(180deg, rgba(5, 3, 2, 0.58) 0%, rgba(5, 3, 2, 0.24) 30%, rgba(5, 3, 2, 0.32) 62%, rgba(5, 3, 2, 0.86) 100%), url('./assets/scenes/church.webp') 35% center / cover no-repeat, #050302 !important; }
 #root::before { opacity: 0.4 !important; }
 .credits--list { padding-inline-start: 18px; margin-top: 6px; display: grid; gap: 4px; }
 .credits--list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .leaves { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* ============ v74 · every word readable (17.12.2026) ============
+   David: go over all the words, none too small, all clear, and the leaves must not get in the way.
+   Measured on every screen at 390px: secondary text sat at 12–13px and 46% opacity, which disappears over a photo,
+   and a few labels still drew in the old graphite (dark grey on black). Fixed once at the source:
+   the faint tiers are lifted, nothing readable is under 14px (the tab bar stays at 13px), the photos are a touch
+   darker behind the text, and every word gets a soft shadow so it holds over the brightest part of a photo. */
+:root, body, #root, .app {
+  --ivory-2: rgba(251, 243, 234, 0.82) !important; --label-2: rgba(251, 243, 234, 0.82) !important; --text-2: rgba(251, 243, 234, 0.82) !important;
+  --ivory-3: rgba(251, 243, 234, 0.64) !important; --label-3: rgba(251, 243, 234, 0.64) !important; --text-3: rgba(251, 243, 234, 0.64) !important;
+  --faint: rgba(251, 243, 234, 0.64) !important; --muted: rgba(251, 243, 234, 0.82) !important;
+}
+body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
+[class*='btn'], .chip.is-on, .tab.is-on, input, textarea, svg text { text-shadow: none; }
+.more__kicker, .tcard__status { color: var(--ember-hi) !important; }
+.tab__label, .tabbar--glass .tab .tab__label { font-size: 13px !important; }
+.tile__author, .bmap__brief, .bmap__ideas span, .glist__body small, .jnode__label, .jlevel__s, .jend, .credits, .credits--list li,
+.field__note, .roadmap__body span, .focus__body span, .showcase__len, .showcase__area, .trow__t small, .hstat small,
+.bhero__orig, .bhero__full, .legal, .chip, .photohero__stat, .group__note, .group p, .settings small, .muted-line,
+.snext__left, .smedal strong, .badge strong, .lg, .radarbox__avg, .learned__n, .lrow__num, .profile__next, .medrow__go,
+.roadmap__cta, .jnode__card span, .libprog__row span, .wk__count, .wk__tag, .glist small { font-size: 14px !important; line-height: 1.35; }
+.jnode__label { color: rgba(251, 243, 234, 0.78) !important; }
+.vcard__ready, .cgoal small, .prog__day small, .prog__day strong { color: var(--ember-hi) !important; }
+.jlevel__s { color: rgba(251, 243, 234, 0.82) !important; }
+.fr-lead__body span, .prog__body span, .prog__head p, .med__body span, .breathcard span, .state p, .ck__q span, .ck__mood span,
+.life-sub, .vcard__ready, .cnote__act, .prog__kicker, .tool strong { font-size: 14px !important; }
+.life-ring small { font-size: 13px !important; }
+
+/* What you'll come away with: the first thing under the cover, five plain lines, a thin ember rule on the start side. */
+.section.gains, .block.gains { padding: 18px 20px !important; margin-inline: 0; border-radius: 18px; background: rgba(12, 8, 6, 0.74) !important; border: 0.5px solid rgba(255, 177, 92, 0.2) !important; }
+.gains__h { margin: 0 0 10px; font-size: 17px; font-weight: 700; color: var(--ember-hi); }
+.gains__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+.gains__list li { position: relative; padding-inline-start: 16px; font-size: 16px; line-height: 1.4; color: rgba(251, 243, 234, 0.92); }
+.gains__list li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); }

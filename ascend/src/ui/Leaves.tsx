@@ -24,7 +24,7 @@ export function Leaves() {
       y: anywhere ? Math.random() * h : Math.random() * h * 0.8,
       s: 11 + Math.random() * 13, vx: 16 + Math.random() * 20, vy: 9 + Math.random() * 13,
       rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 1.4, flip: Math.random() * 6.28, fs: 0.8 + Math.random() * 1.8,
-      k: (Math.random() * KINDS) | 0, a: 0.5 + Math.random() * 0.35,
+      k: (Math.random() * KINDS) | 0, a: 0.42 + Math.random() * 0.3, // dim enough that no word is ever lost behind a leaf
     })
     const leaves = Array.from({ length: w < 500 ? 8 : 13 }, () => spawn(true))
     const draw = (l: Leaf) => {
