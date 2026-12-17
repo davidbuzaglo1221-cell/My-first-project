@@ -5,7 +5,9 @@ description: Picks the right model, agent and skills for every task and keeps to
 
 # Model router
 
-Verified on this account (17.12.2026, real `claude -p --model X` calls): `haiku` = claude-haiku-5-5, `sonnet` = claude-sonnet-5-5, `opus` = claude-opus-5-5 all answer. `fable` (Fable 5.2) is refused: "requires usage credits" = paid. **Never route to fable** unless David approves paying for credits; then re-test it.
+Verified on this account (17.12.2026, real `claude -p --model X` calls): `haiku` = claude-haiku-5-5, `sonnet` = claude-sonnet-5-5, `opus` = claude-opus-5-5 all answer. `fable` (Fable 5.2) is refused until usage credits exist: "requires usage credits" = paid (re-checked 17.12.2026).
+
+**David's rule (17.12.2026): Fable thinks, Opus works.** On every substantial task, first call the `thinker` agent (Fable) for the goal, the strongest approach and the plan; then the main session (Opus 5.5) and its agents execute it. Fable never edits files or runs the work. If the `thinker` call is refused for credits, use `architect` (Opus) for the same thinking step and tell David in one Hebrew line that Fable was not available. Trivial tasks skip the thinker.
 
 ## 1. Tiers
 | Tier | Model | Agent(s) | Use for |
@@ -13,7 +15,7 @@ Verified on this account (17.12.2026, real `claude -p --model X` calls): `haiku`
 | FAST | haiku | `scout` | find files/symbols/values, extract facts, list, format, mechanical repeats |
 | BALANCED | sonnet | `builder`, `researcher`, `qa-security` | implement a clear task, multi-file edits, tests, docs research, QA runs |
 | DEEP | opus | `architect`, `reviewer`, `designer`; main session | plans, architecture, hard/repeated bugs, security, art direction, independent review |
-| FRONTIER | fable | none | disabled (paid). Do not use. |
+| THINK | fable | `thinker` | thinks first on substantial tasks, never executes; falls back to `architect` (opus) if refused |
 
 The main session runs on whatever model David's session runs (check `get_session` when asked; never claim a switch you did not see). It orchestrates and decides; it does not do mechanical sweeps itself when they are large.
 
@@ -21,7 +23,7 @@ The main session runs on whatever model David's session runs (check `get_session
 1. **Do it inline** when it takes fewer than ~3 tool calls or the files are already in context. Spawning has a cold-start cost; never spawn for trivia.
 2. **Big search / extraction** (many files, unknown location) -> `scout` (haiku). Codebase question with a graph -> `graphify` first.
 3. **Clear implementation task** -> `builder` (sonnet), one task per agent, with paths, the goal and how to verify.
-4. **Design decision, plan, root cause, security** -> `architect` (opus) or do it in the main session if already on opus.
+4. **Substantial task** -> `thinker` (fable) plans first; Opus executes. **Design decision, root cause, security mid-task** -> `architect` (opus).
 5. **Before merge/ship** -> `reviewer` (opus) on the diff; `qa-security` (sonnet) for tests and browser checks.
 6. Parallel agents only for truly independent work (`dispatching-parallel-agents`). Never two agents on the same files.
 7. Override per call with the Agent tool's `model` only to escalate, never to downgrade critical work.

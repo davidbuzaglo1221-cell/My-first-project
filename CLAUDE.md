@@ -78,7 +78,7 @@ Use the `premium-app` skill (`.claude/skills/premium-app/SKILL.md`) for every ne
 
 ## Automatic routing and tokens (17.12.2026)
 - Every request: `director` picks the skills, `model-router` picks the model and agent. David never types a slash command.
-- Models verified on his account: haiku, sonnet, opus. Fable needs paid credits: never used without his approval.
+- Models verified on his account: haiku, sonnet, opus. **Fable thinks, Opus works** (David, 17.12.2026): the `thinker` agent (Fable) plans every substantial task, Opus executes. Fable currently needs paid usage credits; until they exist, `architect` (Opus) thinks instead.
 - Agents with pinned models: `scout` (haiku), `builder`, `researcher`, `qa-security` (sonnet), `architect`, `reviewer`, `designer` (opus).
 - Code questions: `graphify` map first (`graphify update <src>`, free, local). Grep and scripts before reading files; read only what is needed.
 - OmniRoute is not installed: it sends prompts and code to third-party providers. Revisit only with David's explicit approval.
