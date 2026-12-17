@@ -12,6 +12,32 @@
       "Bash(rm -rf .git:*)",
       "Bash(rm -rf TITAN-BUSINESS-OS:*)",
       "Bash(rm -rf .claude:*)"
+    ],
+    "allow": [
+      "Bash(npm run typecheck)",
+      "Bash(npm test)",
+      "Bash(npm run test)",
+      "Bash(npm run lint)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(npx vitest run)",
+      "Bash(npm ls *)",
+      "Bash(npm view *)",
+      "Bash(npm outdated)",
+      "Bash(pip list)",
+      "Bash(pip show *)",
+      "Bash(git fetch origin *)",
+      "Bash(ffprobe *)",
+      "mcp__claude-artifacts__get_artifact",
+      "mcp__claude-artifacts__read_artifact",
+      "mcp__claude-artifacts__list_artifacts",
+      "mcp__claude-artifacts__list_files",
+      "mcp__claude-code-remote__get_session",
+      "mcp__claude-code-remote__get_environment",
+      "mcp__claude-code-remote__list_sessions",
+      "mcp__claude-code-remote__list_events",
+      "mcp__claude-code-remote__list_triggers",
+      "mcp__claude-code-remote__list_repos",
+      "mcp__claude-code-remote__read_documentation"
     ]
   }
 }
