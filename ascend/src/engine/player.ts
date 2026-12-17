@@ -191,20 +191,27 @@ function fileWordAt(t: number) {
 /** Where the current chapter starts inside its book file, and whether its length comes from the manifest. */
 let base = 0
 let fixedDur = false
-const filePos = () => (audio ? Math.max(0, (pendingSeek ?? audio.currentTime - base)) : 0)
+// While the voice is sounding the screen always shows where the voice really is; the asked-for spot only while silent.
+const filePos = () => (audio ? Math.max(0, pendingSeek != null && (audio.paused || audio.readyState < 3) ? pendingSeek : audio.currentTime - base) : 0)
 /** Where the voice has to be, until the audio has really moved there while sounding. iPhone Safari can drop a jump made
  *  before the sound starts, or report the new time while the voice carries on from the file start, so the jump is made
- *  again the moment playback starts and only counts as done once a seek finishes while playing (17.12.2026). */
+ *  again when playback starts; it counts as done once the voice is sounding there (17.12.2026). */
 let pendingSeek: number | null = null
+let seekTries = 0
 function applySeek(force = false) {
   const a = audio
   if (!a || pendingSeek == null || a.readyState < 1) return
   const want = base + pendingSeek
-  if (force || Math.abs(a.currentTime - want) > 0.3) a.currentTime = want
+  if (!a.paused && a.readyState >= 3 && Math.abs(a.currentTime - want) <= 0.5) return void (pendingSeek = null)
+  if (!force && Math.abs(a.currentTime - want) <= 0.3) return
+  // shortcut: gives up after 4 retries so a file that cannot seek still plays, with the screen following the voice
+  if (!force && ++seekTries > 4) return void (pendingSeek = null)
+  a.currentTime = want
 }
 function moveAudio(t: number) {
   ensureAudio()
   pendingSeek = t
+  seekTries = 0
   applySeek(true)
 }
 const SILENCE = 'data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
@@ -217,13 +224,9 @@ function ensureAudio() {
       applySeek(true)
       if (!fixedDur) emit({ duration: audio!.duration || snap.duration })
     })
-    audio.addEventListener('playing', () => applySeek(true))
-    for (const ev of ['loadeddata', 'canplay', 'timeupdate']) audio.addEventListener(ev, () => applySeek())
-    audio.addEventListener('seeked', () => {
-      if (pendingSeek == null) return
-      if (Math.abs(audio!.currentTime - (base + pendingSeek)) > 0.3) applySeek()
-      else if (!audio!.paused) pendingSeek = null
-    })
+    // once, as the sound starts: iPhone can drop a jump made while silent
+    audio.addEventListener('playing', () => pendingSeek != null && Math.abs(audio!.currentTime - base - pendingSeek) > 0.5 && applySeek(true))
+    for (const ev of ['loadeddata', 'canplay', 'timeupdate', 'seeked']) audio.addEventListener(ev, () => applySeek())
     audio.addEventListener('ended', () => finish())
     audio.addEventListener('error', () => snap.mode === 'file' && emit({ status: 'paused', notice: 'לא הצלחנו לנגן את קובץ האודיו.' }))
   }
