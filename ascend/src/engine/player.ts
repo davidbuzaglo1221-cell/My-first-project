@@ -191,7 +191,15 @@ function fileWordAt(t: number) {
 /** Where the current chapter starts inside its book file, and whether its length comes from the manifest. */
 let base = 0
 let fixedDur = false
-const filePos = () => (audio ? Math.max(0, audio.currentTime - base) : 0)
+const filePos = () => (audio ? Math.max(0, (pendingSeek ?? audio.currentTime - base)) : 0)
+/** A jump asked for before the file could move there (still loading). Applied the moment it can, so the voice lands
+ *  where the captions already are. Before this, the chapter's opening seek ran later and undid the jump (17.12.2026). */
+let pendingSeek: number | null = null
+function moveAudio(t: number) {
+  const a = ensureAudio()
+  if (a.readyState >= 1) (pendingSeek = null), (a.currentTime = base + t)
+  else pendingSeek = t
+}
 
 const SILENCE = 'data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
 
@@ -199,7 +207,14 @@ function ensureAudio() {
   if (!audio) {
     audio = new Audio()
     audio.preload = 'auto'
-    audio.addEventListener('loadedmetadata', () => !fixedDur && emit({ duration: audio!.duration || snap.duration }))
+    audio.addEventListener('loadedmetadata', () => {
+      if (pendingSeek != null) {
+        const t = pendingSeek
+        pendingSeek = null
+        audio!.currentTime = base + t
+      }
+      if (!fixedDur) emit({ duration: audio!.duration || snap.duration })
+    })
     audio.addEventListener('ended', () => finish())
     audio.addEventListener('error', () => snap.mode === 'file' && emit({ status: 'paused', notice: 'לא הצלחנו לנגן את קובץ האודיו.' }))
   }
@@ -398,9 +413,8 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
       track,
       mode: 'file',
       segments: fileTimes.length ? segments : [],
-      segment: 0,
-      word: -1,
-      wordCount: 0,
+      // a chapter resumed halfway shows the sentence it resumes on, not the first one
+      ...(fileTimes.length ? fileWordAt(from) : { segment: 0, word: -1, wordCount: 0 }),
       status: 'paused',
       position: from,
       duration: n?.d ?? saved?.dur ?? 0,
@@ -408,11 +422,9 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
       notice: undefined,
       endedId: undefined,
     })
-    const seekWhenReady = () => {
-      if (from < (n?.d ?? a.duration ?? Infinity) - 1) a.currentTime = base + from
-    }
-    if (a.readyState >= 1) seekWhenReady()
-    else a.addEventListener('loadedmetadata', seekWhenReady, { once: true })
+    pendingSeek = null
+    if (from < (n?.d ?? Infinity) - 1 || (!n && from > 0)) moveAudio(from)
+    else if (a.readyState >= 1) a.currentTime = base
   } else {
     const segments = toSegments(track.script ?? '')
     const o = offsets(segments)
@@ -480,7 +492,7 @@ export const toggle = () => (snap.status === 'playing' ? pause() : play())
 export function seek(t: number, andPlay = snap.status === 'playing') {
   const target = Math.max(0, Math.min(t, snap.duration || 0))
   if (snap.mode === 'file') {
-    if (audio) audio.currentTime = base + target
+    moveAudio(target)
     emit({ position: target, ...fileWordAt(target), status: andPlay ? 'playing' : snap.status === 'ended' ? 'paused' : snap.status })
     if (andPlay && audio?.paused) play()
     persistPosition()
