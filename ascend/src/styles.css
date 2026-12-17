@@ -6839,9 +6839,12 @@ body::after { mix-blend-mode: normal; opacity: 0.035; }
 /* 04.12.2026 — karaoke captions: the current sentence lights up word by word, exactly with the voice
    (word times come from the voice service's word boundaries, saved beside each book's audio). */
 .np2__lyrics button.is-now .wd, .np2__line .wd { color: rgba(239, 239, 241, 0.42); transition: color 0.18s linear, text-shadow 0.25s; }
-.np2__lyrics button.is-now .wd.is-said, .np2__line .wd.is-said { color: #efeff1; }
+/* only the word being said is lit; a word goes back down the moment the voice moves on (17.12.2026) */
+.np2__lyrics button.is-now .wd.is-said, .np2__line .wd.is-said { color: rgba(239, 239, 241, 0.5); }
 .np2__lyrics button.is-now .wd.is-word, .np2__line .wd.is-word { color: #ffffff; text-shadow: 0 0 18px rgba(239, 239, 241, 0.55), 0 0 2px rgba(239, 239, 241, 0.6); }
 @media (prefers-reduced-motion: reduce) { .np2__lyrics button.is-now .wd, .np2__line .wd { transition: none; } }
+/* the clamped two-line box clips a wide glow into a visible square on iPhone: a tight glow there */
+.np2__line .wd.is-word { text-shadow: 0 0 6px rgba(239, 239, 241, 0.45), 0 1px 2px rgba(0, 0, 0, 0.55); }
 
 /* 04.12.2026 — the reader follows the narration: the paragraph being read is marked, its sentence glows, and the
    page scrolls with the voice (also after seeking forward or back). */

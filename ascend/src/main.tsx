@@ -12,6 +12,8 @@ import './styles.css'
 import { App } from './App'
 import { Guard } from './ui/Guard'
 import { installHaptics } from './lib/haptics'
+import { player } from './engine/player'
+import { store } from './lib/store'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -28,6 +30,23 @@ requestAnimationFrame(() => ((window as unknown as { __hamasaBooted?: boolean })
 
 if ('serviceWorker' in navigator && import.meta.env.PROD && location.protocol === 'https:' && import.meta.env.MODE !== 'single') {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}))
+  // A home-screen app on iPhone is resumed, not reopened, so it kept running an old version for days after a fix went
+  // live (17.12.2026). Coming back to it checks for a newer version and switches to it, unless something is playing.
+  let lastCheck = Date.now()
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible' || Date.now() - lastCheck < 60_000) return
+    lastCheck = Date.now()
+    const mine = document.querySelector<HTMLScriptElement>('script[type="module"][src*="assets/index-"]')?.src
+    fetch('./', { cache: 'no-store' })
+      .then((r) => (r.ok ? r.text() : ''))
+      .then((html) => {
+        const live = html.match(/assets\/index-[\w-]+\.js/)?.[0]
+        if (!mine || !live || mine.endsWith(live) || player.get().status === 'playing') return
+        store.flush()
+        location.reload()
+      })
+      .catch(() => {})
+  })
 }
 
 // Records the address this page is served from (once per load), so the home-screen shortcut can open it directly.
