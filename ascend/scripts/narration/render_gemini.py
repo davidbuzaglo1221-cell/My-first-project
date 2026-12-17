@@ -22,8 +22,19 @@ FOCUS = os.environ.get('FOCUS', 'charon')
 CUR = MODEL  # the model the current requests go to
 
 
+# Each book keeps the model it started on (part of the cache key), so new books can join anywhere on the shelf.
+FIRST_40 = ['atomic-habits', 'deep-work', 'essentialism', 'cant-hurt-me', 'getting-things-done', 'peak', 'four-thousand-weeks', 'mindset', 'mans-search-for-meaning', 'meditations', 'as-a-man-thinketh', 'grit', 'power-of-now', 'outlive', 'charisma-myth', 'six-pillars-self-esteem', 'courage-to-be-disliked', 'feel-the-fear', 'daring-greatly', 'how-to-win-friends', 'crucial-conversations', 'nonviolent-communication', 'talk-like-ted', 'attached', 'thinking-fast-and-slow', 'laws-of-human-nature', 'what-every-body-is-saying', 'in-sheeps-clothing', 'emotional-intelligence', 'flow', 'seven-habits', 'start-with-why', 'extreme-ownership', 'psychology-of-money', 'rich-dad-poor-dad', 'richest-man-in-babylon', 'almanack-of-naval', 'never-split-the-difference', 'influence', 'made-to-stick']
+_SHELF = None
+
+
 def model_for(voice, i):
-    return (MODEL, MODEL_B)[i % 2] if voice == FOCUS else MODELS[voice]
+    global _SHELF
+    if voice != FOCUS:
+        return MODELS[voice]
+    _SHELF = _SHELF or [b['book'] for b in books()]
+    bid = _SHELF[i]
+    side = FIRST_40.index(bid) % 2 if bid in FIRST_40 else sum(map(ord, bid)) % 2
+    return (MODEL, MODEL_B)[side]
 VOICES = {'charon': 'Charon', 'kore': 'Kore'}
 REPLACES = {'charon': 'avri', 'kore': 'hila'}  # a finished book in the new voice takes the old voice's file out (Pages size)
 STYLE = ('Read the following Hebrew text aloud as a warm, charismatic Israeli narrator, like a close friend who believes in '

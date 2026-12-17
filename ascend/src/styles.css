@@ -8132,7 +8132,8 @@ body::before {
 .toast { background: rgba(14, 10, 8, 0.96) !important; border: 1px solid var(--ember-line) !important; box-shadow: 0 0 30px -10px var(--ember-glow), 0 12px 30px -10px #000 !important; }
 
 /* The gold infinity, everywhere it appears. */
-.intro__mark, .onb__mark, img[src$="mark.webp"] { filter: sepia(1) saturate(3.2) hue-rotate(-12deg) brightness(1.05) drop-shadow(0 0 22px rgba(255, 150, 40, 0.55)) !important; }
+/* v72: the mark is drawn in ember itself now (the orange infinity), so no recolouring filter. */
+.intro__mark, .onb__mark, img[src$="mark.webp"] { filter: none !important; }
 
 /* The opening: fire-lit stone and an eclipse ring rising behind the name. */
 .intro {
@@ -8480,3 +8481,62 @@ svg.flame { filter: sepia(1) saturate(5) hue-rotate(-18deg) brightness(1.1) drop
 .medrow__ring > span { border-color: rgba(255, 150, 70, 0.75) !important; background: #140d09 !important; box-shadow: 0 0 12px -3px rgba(255, 122, 26, 0.6) !important; }
 .medrow__go { background: transparent !important; border: 1px solid rgba(255, 150, 70, 0.45) !important; color: var(--ember-hi) !important; }
 .ck__mood i { background: hsl(var(--h) 85% 52%) !important; opacity: 0.85 !important; }
+
+/* ============ v72 · the book turns, the player goes quiet (16.12.2026) ============
+   David: opening a book, the closed book spins a full turn and then opens. The player should feel like Apple's:
+   white glyphs with no buttons drawn around them, one large play, controls never mirrored, a thin line for time. */
+.book3d__back, .book3d__spine { position: absolute; pointer-events: none; }
+/* The back board of the closed book: seen only while it turns. */
+.book3d__back { inset: 0; border-radius: 12px 3px 3px 12px; transform: translateZ(-12px) rotateY(180deg); backface-visibility: hidden;
+  background: linear-gradient(100deg, #1c120b, #2a1a0f 40%, #140d08); box-shadow: inset 0 0 0 1px rgba(255, 170, 100, 0.14), inset -6px 0 10px rgba(0, 0, 0, 0.5); }
+.book3d__spine { top: 0; bottom: 0; left: 0; width: 14px; transform-origin: 0 50%; transform: rotateY(90deg) translateX(-14px);
+  background: linear-gradient(90deg, #120b07, #2b1b10 50%, #120b07); }
+@media (prefers-reduced-motion: no-preference) {
+  .book3d__body { animation: book-spin 1.25s cubic-bezier(0.25, 0.85, 0.3, 1) both, book-float 7s ease-in-out 1.9s infinite alternate; }
+  .book3d .bhero__cover { animation: book-open 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both; }
+  .book3d__shadow { animation: shadow-spin 1.25s cubic-bezier(0.25, 0.85, 0.3, 1) both, shadow-float 7s ease-in-out 1.9s infinite alternate; }
+}
+@keyframes book-spin {
+  from { transform: rotateY(-386deg) rotateX(4deg) translateY(18px) scale(0.86); }
+  to { transform: rotateY(-26deg) rotateX(4deg) translateY(0) scale(1); }
+}
+@keyframes shadow-spin { from { opacity: 0.3; transform: scaleX(0.6); } to { opacity: 1; transform: scaleX(1); } }
+
+/* Now playing, Apple-quiet. */
+.np2__transport { direction: ltr; justify-content: center; gap: clamp(6px, 3.4vw, 22px); padding: 6px 0 2px; }
+.np2__t { width: 60px; height: 60px; color: #fbf3ea !important; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s; }
+.np2__t--ch { width: 46px; height: 46px; opacity: 0.62; }
+.np2__t:active { transform: scale(0.84); background: rgba(255, 255, 255, 0.1); transition-duration: 0.08s; }
+.np2__t svg text { font-family: Rubik, Assistant, sans-serif !important; font-weight: 700; font-size: 6.6px; }
+.np2__t--skip svg path { stroke-width: 1.9; }
+.np2__play { width: 92px !important; height: 92px !important; background: none !important; box-shadow: none !important; color: #fbf3ea !important;
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1), background-color 0.2s; }
+.np2__play svg { color: #fbf3ea !important; filter: drop-shadow(0 4px 18px rgba(255, 122, 26, 0.35)); }
+.np2__play:active { transform: scale(0.84); background: rgba(255, 255, 255, 0.1) !important; transition-duration: 0.08s; }
+.np2__t:focus-visible, .np2__play:focus-visible { outline: 2px solid var(--ember-hi); outline-offset: 2px; }
+/* Time is a hairline that thickens under the finger; the knob shows only while scrubbing. */
+.np2 .scrub__track { height: 4px; margin-top: -2px; background: rgba(255, 240, 225, 0.18) !important; }
+.np2 .scrub__fill { background: #fbf3ea !important; box-shadow: none; }
+.np2 .scrub__knob { transform: scale(0); background: #ffffff !important; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5) !important; }
+.np2__scrub.is-active .scrub__track { height: 10px; margin-top: -5px; }
+.np2__scrub.is-active .scrub__knob { transform: scale(1.1); }
+.np2__scrub .scrub:focus-visible .scrub__knob { transform: scale(1); }
+.np2__times { font-variant-numeric: tabular-nums; color: rgba(251, 243, 234, 0.55) !important; font-size: 12.5px; font-weight: 600; }
+@media (max-width: 360px) { .np2__play { width: 78px !important; height: 78px !important; } .np2__t { width: 52px; height: 52px; } }
+/* The timeline runs the same way as the buttons under it: elapsed on the left, remaining on the right. */
+.np2__scrub { direction: ltr; }
+.np2 .scrub__fill { right: auto; left: 0; }
+.np2 .scrub__knob { right: auto; left: calc(var(--v) * 100%); margin: -8px 0 0 -8px; }
+
+/* ============ v72 · Paris at dusk (17.12.2026) ============
+   David: a dark, quiet place, like a monastery; leaves flying in the wind; France, the Eiffel Tower in the evening.
+   The stone gives way to Paris at dusk: a warm black sky, an ember horizon, the tower lit gold, a few leaves in the wind.
+   The image is already in the palette, so no recolouring filter; the top and bottom stay dark for the words and the dock. */
+body::before {
+  background:
+    linear-gradient(180deg, rgba(5, 3, 2, 0.55) 0%, rgba(5, 3, 2, 0.12) 30%, rgba(5, 3, 2, 0.18) 62%, rgba(5, 3, 2, 0.8) 100%),
+    url('./assets/paris.webp') center 70% / cover no-repeat, #050302 !important;
+  filter: none !important;
+}
+#root::before { opacity: 0.45 !important; }
+.leaves { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }

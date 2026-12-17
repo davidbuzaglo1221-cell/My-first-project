@@ -52,6 +52,8 @@ export function BookScreen({ id }: { id: string }) {
         {/* The book itself, turned to the side and a little open, floating over the rocks. */}
         <div className="book3d" aria-hidden="true">
           <div className="book3d__body">
+            <span className="book3d__back" />
+            <span className="book3d__spine" />
             <span className="book3d__pages" />
             <Cover book={b} size="xl" className="bhero__cover" />
           </div>

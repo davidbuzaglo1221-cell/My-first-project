@@ -6,6 +6,7 @@ export const categories: Category[] = [
   { id: 'confidence', name: 'ביטחון עצמי וכריזמה', short: 'ביטחון וכריזמה', promise: 'נוכחות שקטה שאנשים מרגישים כשאתה נכנס לחדר.', motif: 'sun', hue: 146 },
   { id: 'communication', name: 'תקשורת ומערכות יחסים', short: 'תקשורת', promise: 'שיחות שבונות אמון במקום להרוס אותו.', motif: 'wave', hue: 158 },
   { id: 'attraction', name: 'משיכה, דייטים וזוגיות', short: 'משיכה וזוגיות', promise: 'למשוך את האנשים הנכונים בביטחון ובכנות, ולבנות קשר שמחזיק.', motif: 'wave', hue: 154 },
+  { id: 'intimacy', name: 'מיניות ואינטימיות', short: 'מיניות', promise: 'להבין את הגוף, את התשוקה ואת הקשר, ולהיות מאהב טוב יותר.', motif: 'wave', hue: 156 },
   { id: 'psychology', name: 'פסיכולוגיה והתנהגות אנושית', short: 'פסיכולוגיה', promise: 'לראות את המנגנונים שמניעים אנשים, כולל אותך.', motif: 'prism', hue: 170 },
   { id: 'leadership', name: 'מנהיגות והשפעה', short: 'מנהיגות', promise: 'לקחת אחריות ולהוביל אנשים אל מעבר למה שחשבו שאפשר.', motif: 'pillar', hue: 150 },
   { id: 'money', name: 'כסף, עושר והשקעות', short: 'כסף ועושר', promise: 'להבין איך כסף באמת עובד, ולגרום לו לעבוד בשבילך.', motif: 'rings', hue: 152 },

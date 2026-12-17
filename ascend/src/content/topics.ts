@@ -50,6 +50,7 @@ export const TOPIC_GROUPS: TopicGroup[] = [
       { id: 'confidence', title: 'ביטחון וכריזמה', line: 'הספרים על ביטחון ונוכחות', to: '/explore/confidence', img: 'confidence', category: 'confidence' },
       { id: 'communication', title: 'תקשורת ומערכות יחסים', line: 'להקשיב, לדבר, להתחבר', to: '/explore/communication', img: 'communication', category: 'communication' },
       { id: 'attraction', title: 'משיכה וזוגיות', line: 'מערכות יחסים בריאות', to: '/explore/attraction', img: 'attraction', category: 'attraction' },
+      { id: 'intimacy', title: 'מיניות ואינטימיות', line: 'תשוקה, גוף וקשר', to: '/explore/intimacy', img: 'evening2', category: 'intimacy' },
       { id: 'situation', title: 'מה היית עושה?', line: 'מצבים אמיתיים מהחיים', to: '/situation', img: 'situation', pos: '38% 50%' },
     ],
   },

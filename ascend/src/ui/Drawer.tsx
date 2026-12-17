@@ -116,7 +116,7 @@ const ALL_MENU: MenuGroup[] = [
   {
     id: 'presence',
     title: 'נוכחות ותקשורת',
-    items: [topic('speech'), topic('confidence'), topic('communication'), topic('attraction')],
+    items: [topic('speech'), topic('confidence'), topic('communication'), topic('attraction'), topic('intimacy')],
   },
   {
     id: 'money',

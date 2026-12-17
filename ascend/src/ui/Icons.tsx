@@ -162,6 +162,12 @@ export function AreaIcon({ id, size = 22 }: { id: string; size?: number }) {
           <path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17" />
         </svg>
       )
+    case 'intimacy':
+      return (
+        <svg {...p}>
+          <path d="M12 3.5c1.6 3 5.5 5.2 5.5 9.6A5.5 5.5 0 0 1 12 18.6a5.5 5.5 0 0 1-5.5-5.5c0-2.4 1.3-3.9 2.6-5.2.2 1.6 1 2.7 2.2 3.2-.4-2.7.2-5.2.7-7.6z" />
+        </svg>
+      )
     case 'attraction':
       return (
         <svg {...p}>

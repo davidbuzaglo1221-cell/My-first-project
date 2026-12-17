@@ -12,6 +12,7 @@ import { mindsetBooks } from './books/mindset'
 import { classicBooks } from './books/classics'
 import { moreBooks } from './books/more'
 import { essentialBooks } from './books/essentials'
+import { library2Books } from './books/library2'
 import { completeBooks } from './full'
 import { parseBook } from './fullbook'
 import { practice } from './practice'
@@ -34,6 +35,7 @@ const raw: Book[] = [
   ...classicBooks,
   ...moreBooks,
   ...essentialBooks,
+  ...library2Books,
 ]
 
 /** Only the best: books that repeat another book's core idea were removed so every title earns its place. */
@@ -54,7 +56,7 @@ export const allBooks: Book[] = raw
  * The rest stay readable on a separate shelf ("מדף נוסף"), with their progress, but out of the daily path:
  * manipulation tactics, startup and investing manuals, team management.
  */
-export const EXTRA_SHELF = new Set(['art-of-seduction', '48-laws-of-power', 'like-switch', 'models', 'art-of-war', 'intelligent-investor', 'think-and-grow-rich', 'lean-startup', 'zero-to-one', 'e-myth-revisited', 'good-to-great', 'hard-thing-about-hard-things', 'four-hour-workweek', 'blue-ocean-strategy', 'five-dysfunctions', '21-laws-of-leadership', 'awaken-the-giant'])
+export const EXTRA_SHELF = new Set(['art-of-war', 'intelligent-investor', 'think-and-grow-rich', 'lean-startup', 'zero-to-one', 'e-myth-revisited', 'good-to-great', 'hard-thing-about-hard-things', 'four-hour-workweek', 'blue-ocean-strategy', 'five-dysfunctions', '21-laws-of-leadership', 'awaken-the-giant'])
 export const books: Book[] = allBooks.filter((b) => !EXTRA_SHELF.has(b.id))
 export const extraBooks: Book[] = allBooks.filter((b) => EXTRA_SHELF.has(b.id))
 /** Only areas that still have books on the main shelf. */

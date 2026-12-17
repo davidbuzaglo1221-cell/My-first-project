@@ -212,25 +212,26 @@ export function NowPlaying() {
               />
               <div className="np2__times">
                 <span>{formatClock(pos)}</span>
-                <span>{formatClock(Math.max(0, p.duration - pos))}-</span>
+                <span>-{formatClock(Math.max(0, p.duration - pos))}</span>
               </div>
             </div>
 
             <div className="np2__transport">
-              <button className="np2__t" onClick={previousChapter} aria-label="פרק קודם" disabled={!ref && !t}>
-                <IconPrevTrack size={34} />
+              {/* Media controls are never mirrored, as on iOS: back on the left, forward on the right. */}
+              <button className="np2__t np2__t--ch" onClick={previousChapter} aria-label="פרק קודם" disabled={!ref && !t}>
+                <IconNextTrack size={26} />
               </button>
               <button className="np2__t np2__t--skip" onClick={() => skip(-skipBy)} aria-label={`אחורה ${skipBy} שניות`}>
-                <IconBack size={30} seconds={skipBy} />
+                <IconBack size={38} seconds={skipBy} />
               </button>
               <button className="np2__play" onClick={toggle} aria-label={playing ? 'השהה' : 'נגן'}>
-                <PlayGlyph playing={playing} size={44} />
+                <PlayGlyph playing={playing} size={56} />
               </button>
               <button className="np2__t np2__t--skip" onClick={() => skip(skipBy)} aria-label={`קדימה ${skipBy} שניות`}>
-                <IconForward size={30} seconds={skipBy} />
+                <IconForward size={38} seconds={skipBy} />
               </button>
-              <button className="np2__t" onClick={nextChapter} aria-label="פרק הבא" disabled={!nb.next}>
-                <IconNextTrack size={34} />
+              <button className="np2__t np2__t--ch" onClick={nextChapter} aria-label="פרק הבא" disabled={!nb.next}>
+                <IconPrevTrack size={26} />
               </button>
             </div>
 
@@ -338,13 +339,13 @@ const CAPTION_SIZES = [
 ]
 
 /** The scrubber, like Spotify's: a round handle you can grab anywhere on the bar, that grows under the finger,
- * follows it smoothly, and jumps there when you let go. Right to left, like the language. */
+ * follows it smoothly, and jumps there when you let go. Left to right, like the transport under it (as on iOS). */
 function Scrubber({ ratio, duration, label, onScrub, onCommit }: { ratio: number; duration: number; label: string; onScrub: (t: number) => void; onCommit: (t: number) => void }) {
   const bar = useRef<HTMLDivElement>(null)
   const last = useRef(0)
   const at = (x: number) => {
     const r = bar.current!.getBoundingClientRect()
-    const f = Math.min(1, Math.max(0, (r.right - x) / r.width))
+    const f = Math.min(1, Math.max(0, (x - r.left) / r.width))
     return (last.current = f * (duration || 0))
   }
   return (
@@ -371,7 +372,7 @@ function Scrubber({ ratio, duration, label, onScrub, onCommit }: { ratio: number
       }}
       onPointerCancel={() => onCommit(last.current)}
       onKeyDown={(e) => {
-        const d = e.key === 'ArrowLeft' ? 5 : e.key === 'ArrowRight' ? -5 : 0
+        const d = e.key === 'ArrowRight' ? 5 : e.key === 'ArrowLeft' ? -5 : 0
         if (d) (e.preventDefault(), onCommit(Math.max(0, Math.min(duration, ratio * duration + d))))
       }}
     >

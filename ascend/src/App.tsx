@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { UpNext } from './ui/UpNext'
+import { Leaves } from './ui/Leaves'
 import { bookById } from './content'
 import { load, player, registerArtwork, usePlayer } from './engine/player'
 import { evaluateAchievements } from './lib/insights'
@@ -270,6 +271,7 @@ export function App() {
 
   return (
     <div className={`app ${p.track ? 'has-mini' : ''} ${ui.playerOpen ? 'player-open' : ''} ${route.name === 'read' ? 'is-reading' : ''} ${route.name === 'breathe' ? 'is-breathing' : ''}`}>
+      <Leaves />
       <main ref={main} tabIndex={-1} key={hash} className="view" inert={ui.playerOpen || ui.menuOpen || undefined}>
         <Guard resetKey={hash}>{screen}</Guard>
       </main>
