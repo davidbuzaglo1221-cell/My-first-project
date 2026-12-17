@@ -192,15 +192,21 @@ function fileWordAt(t: number) {
 let base = 0
 let fixedDur = false
 const filePos = () => (audio ? Math.max(0, (pendingSeek ?? audio.currentTime - base)) : 0)
-/** A jump asked for before the file could move there (still loading). Applied the moment it can, so the voice lands
- *  where the captions already are. Before this, the chapter's opening seek ran later and undid the jump (17.12.2026). */
+/** Where the voice has to be, until the audio has really moved there while sounding. iPhone Safari can drop a jump made
+ *  before the sound starts, or report the new time while the voice carries on from the file start, so the jump is made
+ *  again the moment playback starts and only counts as done once a seek finishes while playing (17.12.2026). */
 let pendingSeek: number | null = null
-function moveAudio(t: number) {
-  const a = ensureAudio()
-  if (a.readyState >= 1) (pendingSeek = null), (a.currentTime = base + t)
-  else pendingSeek = t
+function applySeek(force = false) {
+  const a = audio
+  if (!a || pendingSeek == null || a.readyState < 1) return
+  const want = base + pendingSeek
+  if (force || Math.abs(a.currentTime - want) > 0.3) a.currentTime = want
 }
-
+function moveAudio(t: number) {
+  ensureAudio()
+  pendingSeek = t
+  applySeek(true)
+}
 const SILENCE = 'data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
 
 function ensureAudio() {
@@ -208,12 +214,15 @@ function ensureAudio() {
     audio = new Audio()
     audio.preload = 'auto'
     audio.addEventListener('loadedmetadata', () => {
-      if (pendingSeek != null) {
-        const t = pendingSeek
-        pendingSeek = null
-        audio!.currentTime = base + t
-      }
+      applySeek(true)
       if (!fixedDur) emit({ duration: audio!.duration || snap.duration })
+    })
+    audio.addEventListener('playing', () => applySeek(true))
+    for (const ev of ['loadeddata', 'canplay', 'timeupdate']) audio.addEventListener(ev, () => applySeek())
+    audio.addEventListener('seeked', () => {
+      if (pendingSeek == null) return
+      if (Math.abs(audio!.currentTime - (base + pendingSeek)) > 0.3) applySeek()
+      else if (!audio!.paused) pendingSeek = null
     })
     audio.addEventListener('ended', () => finish())
     audio.addEventListener('error', () => snap.mode === 'file' && emit({ status: 'paused', notice: 'לא הצלחנו לנגן את קובץ האודיו.' }))
@@ -400,7 +409,8 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
     fixedDur = !!n0
     // Chapters of the same book share one file: switching chapters only moves the playhead.
     // A chapter saved on the device plays from there (only then is there anything to wait for).
-    if (track.kind !== 'file' && isSavedSrc(src!)) src = await playableSrc(src!)
+    // The saved copy only without a network: iPhone Safari cannot reliably jump inside a saved (blob) file.
+    if (track.kind !== 'file' && !navigator.onLine && isSavedSrc(src!)) src = await playableSrc(src!)
     if (new URL(src!, location.href).href !== a.src) a.src = src!
     a.playbackRate = rate
     ;(a as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true
@@ -422,9 +432,8 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
       notice: undefined,
       endedId: undefined,
     })
-    pendingSeek = null
-    if (from < (n?.d ?? Infinity) - 1 || (!n && from > 0)) moveAudio(from)
-    else if (a.readyState >= 1) a.currentTime = base
+    // a chapter that was listened to the end starts over
+    moveAudio(n && from >= n.d - 1 ? 0 : from)
   } else {
     const segments = toSegments(track.script ?? '')
     const o = offsets(segments)
