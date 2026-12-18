@@ -75,11 +75,13 @@ class Refused(Exception):
 REQUESTS = 0
 
 
-def tts(text, voice):
+def tts(text, voice, style=None, lang=None):
     global REQUESTS
-    body = {'contents': [{'parts': [{'text': f'{STYLE}\n\n{text}'}]}],
-            'generationConfig': {'responseModalities': ['AUDIO'],
-                                 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES[voice]}}}}}
+    speech = {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICES[voice]}}}
+    if lang:
+        speech['languageCode'] = lang
+    body = {'contents': [{'parts': [{'text': f'{style or STYLE}\n\n{text}'}]}],
+            'generationConfig': {'responseModalities': ['AUDIO'], 'speechConfig': speech}}
     req = urllib.request.Request(f'https://generativelanguage.googleapis.com/v1beta/models/{CUR}:generateContent',
                                  data=json.dumps(body).encode(), method='POST',
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': os.environ['GEMINI_API_KEY']})
