@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בחירת קריינים</title>
+<meta name="claude:search" content="דף האזנה ובחירה של קולות קריינות בעברית. כל קול קורא את אותה פסקה, ולוחצים לב על הקולות שאוהבים. עיצוב כהה עם טקסט שנהב וזהב, כמו מגזין יוקרה. דומה למסך בחירת קריין באפליקציית ספרי שמע.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a09;--card:#15130f;--ink:#efe9dc;--mute:#a49d8f;--gold:#c9a15c;--line:#2a261f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+header{padding:56px 20px 28px;max-width:760px;margin:auto;background:radial-gradient(120% 90% at 80% 0%,#2b2214 0%,transparent 60%)}
+h1{font:700 44px/1.05 "Frank Ruhl Libre",serif;margin:0 0 14px}
+header p{margin:0 0 8px;color:var(--mute);max-width:60ch}
+main{max-width:760px;margin:auto;padding:0 16px 140px}
+h2{font:500 22px/1.2 "Frank Ruhl Libre",serif;color:var(--gold);margin:34px 4px 8px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+li.on{background:linear-gradient(90deg,transparent,#c9a15c14)}
+.num{font:700 15px "Frank Ruhl Libre",serif;color:var(--gold);width:26px;text-align:center}
+.name{font-weight:700;font-size:18px}
+.sub{color:var(--mute);font-size:14px}
+.btns{display:flex;gap:8px}
+button{font:inherit;color:var(--ink);background:#1f1c17;border:1px solid var(--line);border-radius:999px;height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.play.playing{background:var(--ink);color:#111}
+.love.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.bar{height:2px;background:var(--line);grid-column:1/-1;border-radius:2px;overflow:hidden;display:none}
+li.playingrow .bar{display:block}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+footer{position:fixed;inset:auto 0 0 0;background:#0b0a09ee;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+footer div{max-width:760px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#picked{color:var(--mute);font-size:15px}
+#copy{background:var(--ink);color:#111;border:0;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>מי יקריא לך את הספרייה</h1>
+<p>כל קול קורא את אותה פתיחה של "הרגלים אטומיים". הקשב, ולחץ על הלב בכל קול שאתה אוהב. צריך לפחות ארבעה.</p>
+<p>הקולות הוקלטו היום בארבעה מנועים של ג'מיני. הקולות שתבחר יוקלטו מחדש במנוע החדש ביותר, ושם הם יישמעו טוב יותר.</p>
+</header>
+<main id="m"></main>
+<footer><div><span id="picked">עוד לא נבחר קול</span><button id="copy">העתק את הבחירה</button></div></footer>
+<script>
+{
+const V=[
+['orus','אורוס','גבר','יציב ובוטח',1],['fenrir','פנריר','גבר','נלהב',1],['puck','פאק','גבר','קליל ושמח',1],['enceladus','אנקלדוס','גבר','נושם וקרוב',1],
+['iapetus','יאפטוס','גבר','צלול',1],['algieba','אלג׳יבה','גבר','חלק',1],['alnilam','אלנילם','גבר','יציב',1],['sadaltager','סדלטגר','גבר','בקיא',1],
+['schedar','שדר','גבר','מאוזן',1],['achird','אכירד','גבר','חברי',1],['zubenelgenubi','זובנלג׳נובי','גבר','יומיומי',2],['rasalgethi','רסלג׳תי','גבר','מסביר',2],
+['umbriel','אומבריאל','גבר','רגוע',2],['algenib','אלג׳ניב','גבר','צרוד',2],
+['aoede','אאודה','אישה','אוורירית',2],['leda','לדה','אישה','צעירה',2],['zephyr','זפיר','אישה','בהירה',2],['callirrhoe','קלירואה','אישה','נינוחה',2],
+['autonoe','אוטונואה','אישה','בהירה',2],['despina','דספינה','אישה','חלקה',3],['erinome','ארינומה','אישה','צלולה',3],['laomedeia','לאומדיאה','אישה','שמחה',3],
+['achernar','אכרנר','אישה','רכה',3],['gacrux','גקרוקס','אישה','בוגרת',3],['pulcherrima','פולכרימה','אישה','ישירה',3],['vindemiatrix','וינדמיאטריקס','אישה','עדינה',4],
+['sadachbia','סדכביה','אישה','תוססת',4],['sulafat','סולפת','אישה','חמה',4]];
+const ENG={1:'המנוע החדש ביותר',2:'המנוע החדש, גרסה קלה',3:'המנוע של הספרייה היום',4:'המנוע הקודם'};
+let love=new Set();try{love=new Set(JSON.parse(localStorage.getItem('love')||'[]'))}catch(e){}
+const row=(v,i)=>`<li id="r-${v[0]}"><span class="num">${i+1}</span><div><div class="name">${v[1]}</div><div class="sub">${v[2]} · ${v[3]} · ${ENG[v[4]]}</div></div><div class="btns"><button class="play" data-k="${v[0]}" aria-label="השמע את ${v[1]}">▶</button><button class="love" data-k="${v[0]}" aria-label="אהבתי את ${v[1]}">♡</button></div><div class="bar"><i></i></div></li>`;
+const men=V.filter(v=>v[2]=='גבר'),women=V.filter(v=>v[2]=='אישה');
+document.getElementById('m').innerHTML=`<h2>להשוואה: כרון, הקול שכבר מקריא בספרייה</h2><ul><li id="r-charon-library"><span class="num">★</span><div><div class="name">כרון</div><div class="sub">גבר · מסביר · כבר באפליקציה</div></div><div class="btns"><button class="play" data-k="charon-library" aria-label="השמע את כרון">▶</button></div><div class="bar"><i></i></div></li></ul><h2>קולות של גבר</h2><ul>${men.map(row).join('')}</ul><h2>קולות של אישה</h2><ul>${women.map((v,i)=>row(v,i+men.length)).join('')}</ul>`;
+const a=new Audio();let cur=null;
+const paint=()=>{document.querySelectorAll('.love').forEach(b=>{const on=love.has(b.dataset.k);b.classList.toggle('on',on);b.textContent=on?'♥':'♡';b.closest('li').classList.toggle('on',on)});
+const names=V.map((v,i)=>love.has(v[0])?`${i+1} ${v[1]}`:null).filter(Boolean);
+document.getElementById('picked').textContent=names.length?`בחרת ${names.length}: ${names.join(', ')}`:'עוד לא נבחר קול';try{localStorage.setItem('love',JSON.stringify([...love]))}catch(e){}};
+const stop=()=>{document.querySelectorAll('.play').forEach(b=>{b.classList.remove('playing');b.textContent='▶'});document.querySelectorAll('li').forEach(l=>l.classList.remove('playingrow'))};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+if(b.classList.contains('love')){love.has(k)?love.delete(k):love.add(k);paint()}
+if(b.classList.contains('play')){if(cur==k&&!a.paused){a.pause();stop();return}stop();cur=k;a.src=k+'.mp3';a.play().catch(()=>{});b.classList.add('playing');b.textContent='❚❚';b.closest('li').classList.add('playingrow')}
+if(b.id=='copy'){const t=document.getElementById('picked').textContent;navigator.clipboard?.writeText(t).then(()=>{b.textContent='הועתק'},()=>{b.textContent='לא הצליח'});setTimeout(()=>b.textContent='העתק את הבחירה',1600)}});
+a.addEventListener('timeupdate',()=>{const i=document.querySelector(`#r-${cur} .bar i`);if(i&&a.duration)i.style.width=(a.currentTime/a.duration*100)+'%'});
+a.addEventListener('ended',stop);
+paint();
+}
+</script>
+</body>
+</html>
