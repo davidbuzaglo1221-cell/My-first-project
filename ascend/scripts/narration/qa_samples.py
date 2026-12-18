@@ -1,0 +1,17 @@
+"""Hebrew Whisper (ivrit-ai) hears every Gemini sample: did the voice read the whole passage, and nothing else?
+Writes ascend/voice-lab/gemini-samples/heard.json (voice -> text heard, share of the passage's words heard)."""
+import json, os, re
+from faster_whisper import WhisperModel
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../voice-lab/gemini-samples')
+REF = ('ג׳יימס קליר פותח בחשבון פשוט: אם תשתפר באחוז אחד בכל יום, בסוף שנה תהיה טוב פי שלושים ושבעה. אם תיגרע באחוז אחד '
+       'בכל יום, תגיע כמעט לאפס. הרגלים הם הריבית דריבית של השיפור העצמי. הבעיה היא שהתוצאות מגיעות באיחור.')
+w = lambda t: re.findall(r'[א-ת]+', re.sub(r'[֑-ׇ]', '', t))
+m = WhisperModel('ivrit-ai/whisper-large-v3-turbo-ct2', device='cpu', compute_type='int8')
+out = {}
+for k in sorted(json.load(open(f'{D}/index.json'))):
+    segs, _ = m.transcribe(f'{D}/{k}.mp3', language='he', beam_size=3)
+    t = ' '.join(s.text for s in segs).strip()
+    ref, heard = w(REF), set(w(t))
+    out[k] = {'heard': t, 'ref_words_heard': round(sum(x in heard for x in ref) / len(ref), 2), 'words': len(w(t))}
+    print(k, out[k]['ref_words_heard'], out[k]['words'], t[-60:], flush=True)
+json.dump(out, open(f'{D}/heard.json', 'w'), ensure_ascii=False, indent=1)
