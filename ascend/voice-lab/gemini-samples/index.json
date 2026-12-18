@@ -1,0 +1,142 @@
+{
+ "orus": {
+  "voice": "Orus",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 40.5
+ },
+ "fenrir": {
+  "voice": "Fenrir",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 40.6
+ },
+ "puck": {
+  "voice": "Puck",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 40.3
+ },
+ "enceladus": {
+  "voice": "Enceladus",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 39.4
+ },
+ "iapetus": {
+  "voice": "Iapetus",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 40.1
+ },
+ "algieba": {
+  "voice": "Algieba",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 43.7
+ },
+ "alnilam": {
+  "voice": "Alnilam",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 42.6
+ },
+ "sadaltager": {
+  "voice": "Sadaltager",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 43.9
+ },
+ "schedar": {
+  "voice": "Schedar",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 39.9
+ },
+ "achird": {
+  "voice": "Achird",
+  "model": "gemini-3.8-flash-tts",
+  "sec": 42.8
+ },
+ "zubenelgenubi": {
+  "voice": "Zubenelgenubi",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 40.8
+ },
+ "rasalgethi": {
+  "voice": "Rasalgethi",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 24.9
+ },
+ "umbriel": {
+  "voice": "Umbriel",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 41.5
+ },
+ "algenib": {
+  "voice": "Algenib",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 37.0
+ },
+ "aoede": {
+  "voice": "Aoede",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 25.8
+ },
+ "leda": {
+  "voice": "Leda",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 42.5
+ },
+ "zephyr": {
+  "voice": "Zephyr",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 40.4
+ },
+ "callirrhoe": {
+  "voice": "Callirrhoe",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 41.8
+ },
+ "autonoe": {
+  "voice": "Autonoe",
+  "model": "gemini-3.8-flash-lite-tts",
+  "sec": 48.5
+ },
+ "despina": {
+  "voice": "Despina",
+  "model": "gemini-3.1-flash-tts-preview",
+  "sec": 31.3
+ },
+ "erinome": {
+  "voice": "Erinome",
+  "model": "gemini-3.1-flash-tts-preview",
+  "sec": 34.5
+ },
+ "laomedeia": {
+  "voice": "Laomedeia",
+  "model": "gemini-3.1-flash-tts-preview",
+  "sec": 28.0
+ },
+ "achernar": {
+  "voice": "Achernar",
+  "model": "gemini-3.1-flash-tts-preview",
+  "sec": 31.0
+ },
+ "gacrux": {
+  "voice": "Gacrux",
+  "model": "gemini-3.1-flash-tts-preview",
+  "sec": 30.6
+ },
+ "pulcherrima": {
+  "voice": "Pulcherrima",
+  "model": "gemini-3.1-flash-tts-preview",
+  "sec": 30.8
+ },
+ "vindemiatrix": {
+  "voice": "Vindemiatrix",
+  "model": "gemini-2.5-flash-preview-tts",
+  "sec": 28.2
+ },
+ "sadachbia": {
+  "voice": "Sadachbia",
+  "model": "gemini-2.5-flash-preview-tts",
+  "sec": 27.0
+ },
+ "sulafat": {
+  "voice": "Sulafat",
+  "model": "gemini-2.5-flash-preview-tts",
+  "sec": 26.9
+ }
+}
