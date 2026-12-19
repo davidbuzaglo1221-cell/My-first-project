@@ -1,0 +1,32 @@
+name = "david-ig-agent"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Free plan: D1 (5M reads / 100k writes a day), cron triggers.
+[[d1_databases]]
+binding = "DB"
+database_name = "ig-agent"
+database_id = "00000000-0000-0000-0000-000000000000" # replaced by deploy.sh
+migrations_dir = "migrations"
+
+# Uploaded reels/stories wait here until Instagram fetches them (free: 1 GB, files are deleted after publishing)
+[[kv_namespaces]]
+binding = "MEDIA"
+id = "00000000000000000000000000000000" # replaced by deploy.sh
+
+[triggers]
+# every 2 minutes: poll comments + DMs (works before Meta grants webhooks); daily: token refresh
+crons = ["*/2 * * * *", "17 3 * * *"]
+
+[vars]
+GRAPH_VERSION = "v27.0"
+GRAPH_BASE = "https://graph.instagram.com"
+IG_OAUTH_BASE = "https://www.instagram.com"
+IG_API_BASE = "https://api.instagram.com"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.html", "**/bridge.mjs", "**/*.sh"]
+fallthrough = true
+# Secrets (wrangler secret put): ADMIN_KEY, ENCRYPTION_KEY

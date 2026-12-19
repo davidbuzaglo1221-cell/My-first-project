@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0c0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="הסוכן">
+<title>הסוכן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0c0b; --bg2:#141211; --line:rgba(237,230,216,.09); --line2:rgba(237,230,216,.16);
+  --ink:#ede6d8; --mute:#9a9286; --dim:#6b645b; --brass:#b8925a; --brass2:#d4b483;
+  --ok:#a9b98e; --warn:#d59c5f; --bad:#c9705f;
+  --serif:"Frank Ruhl Libre",Georgia,serif; --sans:"Heebo",system-ui,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+body{min-height:100vh;padding-bottom:calc(84px + var(--safe-b))}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 60% at 85% -10%,rgba(184,146,90,.13),transparent 60%),radial-gradient(80% 50% at 0% 110%,rgba(184,146,90,.05),transparent 60%)}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 24px}
+h1{font-family:var(--serif);font-weight:500;font-size:44px;line-height:1.05;letter-spacing:0}
+h2{font-family:var(--serif);font-weight:500;font-size:24px;margin:34px 0 10px}
+.eyebrow{font-size:13px;color:var(--brass2);margin-bottom:6px}
+.lead{color:var(--mute);margin-top:10px;font-size:15px}
+.hidden{display:none!important}
+/* grouped list with hairlines */
+.list{border-top:1px solid var(--line);}
+.row{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);min-height:56px}
+.row .grow{flex:1;min-width:0}
+.row .t{font-size:16px}
+.row .s{font-size:13px;color:var(--mute)}
+.num{font-family:var(--serif);color:var(--brass2);font-size:13px;width:22px;flex:none}
+.val{font-family:var(--serif);font-size:22px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--dim)}
+.dot.ok{background:var(--ok);box-shadow:0 0 10px rgba(169,185,142,.6)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
+/* mode switch */
+.seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line2);border-radius:14px;padding:4px;margin-top:22px;background:rgba(20,18,17,.7)}
+.seg button{all:unset;text-align:center;padding:12px 6px;border-radius:10px;font-size:15px;color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
+.seg button.on{background:var(--ink);color:#141211;font-weight:500}
+.modeNote{font-size:14px;color:var(--mute);margin-top:10px;min-height:22px}
+/* buttons, inputs */
+.btn{all:unset;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;min-height:46px;padding:0 20px;border-radius:12px;background:var(--ink);color:#141211;font-weight:500;font-size:15px;cursor:pointer;transition:transform .12s,opacity .2s}
+.btn:active{transform:scale(.97)} .btn[disabled]{opacity:.4;pointer-events:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.small{min-height:36px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn.wide{width:100%}
+.btn.ig{background:linear-gradient(90deg,#d4b483,#b8925a);color:#141211}
+input,textarea,select{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:12px;color:var(--ink);font:inherit;font-size:16px;padding:12px 14px;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:var(--brass)}
+textarea{min-height:90px;resize:vertical;line-height:1.6}
+label.f{display:block;font-size:13px;color:var(--mute);margin:16px 0 6px}
+.copy{display:flex;gap:8px;align-items:center;margin-top:6px}
+.copy code{flex:1;min-width:0;direction:ltr;text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:13px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* items */
+.item{padding:20px 0;border-bottom:1px solid var(--line)}
+.meta{display:flex;gap:10px;align-items:center;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.tag{font-size:12px;color:var(--brass2);border:1px solid rgba(184,146,90,.35);padding:1px 9px;border-radius:999px}
+.tag.flag{color:var(--warn);border-color:rgba(213,156,95,.35)}
+.tag.test{color:var(--mute);border-color:var(--line2)}
+.quote{font-family:var(--serif);font-size:20px;line-height:1.45;margin:10px 0 4px}
+.ctx{font-size:13px;color:var(--dim)}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.thinking{color:var(--mute);font-size:14px;margin-top:10px;display:flex;align-items:center;gap:8px}
+.pulse{width:7px;height:7px;border-radius:50%;background:var(--brass);animation:p 1.4s ease-in-out infinite}
+@keyframes p{50%{opacity:.25;transform:scale(.7)}}
+.empty{color:var(--mute);padding:28px 0;border-top:1px solid var(--line);font-size:15px}
+.price{display:grid;grid-template-columns:1.6fr 1fr 1fr 36px;gap:8px;margin-bottom:8px}
+.price button{all:unset;cursor:pointer;color:var(--dim);text-align:center;font-size:20px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.sw{position:relative;width:50px;height:30px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;border-radius:99px;background:#2a2622;transition:.25s;cursor:pointer}
+.sw span::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:var(--mute);transition:.25s}
+.sw input:checked+span{background:var(--brass)} .sw input:checked+span::after{right:23px;background:#141211}
+.step{display:flex;gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
+.step .n{font-family:var(--serif);font-size:15px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;flex:none;color:var(--mute)}
+.step.done .n{background:var(--ok);border-color:var(--ok);color:#141211}
+.step .b{flex:1;min-width:0}
+.step h3{font-weight:500;font-size:17px}
+.step p{font-size:14px;color:var(--mute);margin-top:4px}
+.step ol{font-size:14px;color:var(--mute);margin:8px 18px 0 0}
+.step ol li{margin:3px 0}
+.note{border-right:2px solid var(--brass);padding:10px 14px;background:rgba(184,146,90,.06);border-radius:4px;font-size:14px;color:var(--mute);margin-top:12px}
+.err{color:var(--bad);font-size:14px;margin-top:8px}
+/* tab bar */
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;justify-content:center;padding:8px 10px calc(8px + var(--safe-b));background:rgba(13,12,11,.82);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-top:1px solid var(--line)}
+nav.tabs .in{display:flex;width:100%;max-width:560px}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:11px;color:var(--dim);text-decoration:none;position:relative}
+nav.tabs a svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.5}
+nav.tabs a.on{color:var(--ink)}
+nav.tabs .badge{position:absolute;top:2px;left:calc(50% - 22px);min-width:17px;height:17px;border-radius:9px;background:var(--brass);color:#141211;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.toast{position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#141211;padding:11px 18px;border-radius:12px;font-size:14px;z-index:9;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.view{animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.profile{display:flex;align-items:center;gap:12px;margin-top:18px}
+.profile img,.profile .ph{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:var(--bg2)}
+#login{max-width:420px;margin:0 auto;padding-top:16vh}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <!-- login -->
+  <section id="login" class="hidden">
+    <div class="eyebrow">אינסטגרם · עוזר אישי</div>
+    <h1>הסוכן.</h1>
+    <p class="lead">עונה בשמך על תגובות, הודעות ותגובות לסטורי. בסגנון שלך, בלי להמציא.</p>
+    <label class="f" for="key">קוד כניסה</label>
+    <input id="key" type="password" autocomplete="current-password" inputmode="text">
+    <div class="err" id="loginErr"></div>
+    <div style="margin-top:16px"><button class="btn wide" id="loginBtn">כניסה</button></div>
+  </section>
+
+  <!-- overview -->
+  <section id="v-home" class="view hidden">
+    <div class="eyebrow" id="hello">לוח בקרה</div>
+    <h1>הסוכן.</h1>
+    <div class="profile" id="profile"></div>
+    <div class="seg" id="mode">
+      <button data-m="paused">מושהה</button>
+      <button data-m="manual">אישור ידני</button>
+      <button data-m="auto">אוטומטי</button>
+    </div>
+    <div class="modeNote" id="modeNote"></div>
+    <h2>מצב</h2>
+    <div class="list" id="status"></div>
+    <h2>מספרים</h2>
+    <div class="list" id="nums"></div>
+    <div id="lastErr"></div>
+  </section>
+
+  <!-- queue -->
+  <section id="v-queue" class="view hidden">
+    <div class="eyebrow">מחכה לך</div>
+    <h1>לאישור.</h1>
+    <p class="lead">כל מה שהסוכן לא בטוח בו מגיע לכאן. מה שתאשר או תתקן — הוא לומד ממנו.</p>
+    <div id="queue" style="margin-top:22px"></div>
+  </section>
+
+  <!-- history -->
+  <section id="v-history" class="view hidden">
+    <div class="eyebrow">מה כבר קרה</div>
+    <h1>היסטוריה.</h1>
+    <div id="history" style="margin-top:22px"></div>
+  </section>
+
+  <!-- style -->
+  <section id="v-style" class="view hidden">
+    <div class="eyebrow">איך הסוכן מדבר</div>
+    <h1>סגנון ומחירון.</h1>
+    <p class="lead">הסוכן לא יציין מחיר שלא כתוב כאן, ולא יבטיח שעה פנויה.</p>
+    <h2>מחירון</h2>
+    <div id="prices"></div>
+    <button class="btn ghost small" id="addPrice">הוספת שורה</button>
+    <label class="f" for="booking">איך קובעים תור</label>
+    <textarea id="booking" placeholder="למשל: קישור לקביעת תור, או: שלח לי בפרטי באיזה יום נוח לך"></textarea>
+    <label class="f" for="location">מיקום</label>
+    <input id="location" placeholder="ריק עד שיש מספרה — הסוכן לא ימציא כתובת">
+    <label class="f" for="hours">שעות עבודה כלליות</label>
+    <input id="hours" placeholder="למשל: א׳–ה׳ 10:00–20:00">
+    <h2>הקול שלך</h2>
+    <label class="f" for="persona">איך אתה מדבר</label>
+    <textarea id="persona" style="min-height:130px"></textarea>
+    <label class="f" for="avoid">מה אסור להגיד</label>
+    <textarea id="avoid"></textarea>
+    <label class="f" for="services">סוגי תספורות שהסוכן מסביר</label>
+    <textarea id="services" style="min-height:170px"></textarea>
+    <h2>על מה עונים</h2>
+    <div class="list">
+      <div class="toggle"><div><div class="t">תגובות על פוסטים ורילסים</div></div><label class="sw"><input type="checkbox" id="ch-comments"><span></span></label></div>
+      <div class="toggle"><div><div class="t">הודעות בדיירקט</div></div><label class="sw"><input type="checkbox" id="ch-dms"><span></span></label></div>
+      <div class="toggle"><div><div class="t">תגובות ותיוגים בסטורי</div></div><label class="sw"><input type="checkbox" id="ch-stories"><span></span></label></div>
+      <div class="toggle"><div><div class="t">שאלת מחיר בתגובה ← גם הודעה פרטית</div><div class="s">תשובה קצרה בפומבי, הפרטים בפרטי. אינסטגרם מרשה הודעה אחת כזו.</div></div><label class="sw"><input type="checkbox" id="privateReply"><span></span></label></div>
+      <div class="toggle"><div><div class="t">לציין שזה העוזר שלך</div><div class="s">בהודעה הפרטית הראשונה. מטא ממליצה על זה.</div></div><label class="sw"><input type="checkbox" id="disclose"><span></span></label></div>
+    </div>
+    <label class="f" for="model">המודל במחשב</label>
+    <input id="model" list="models" dir="ltr" style="text-align:left">
+    <datalist id="models"></datalist>
+    <div style="margin:24px 0"><button class="btn wide" id="saveStyle">שמירה</button></div>
+  </section>
+
+  <!-- connect -->
+  <section id="v-connect" class="view hidden">
+    <div class="eyebrow">מה חסר כדי שזה יעבוד</div>
+    <h1>חיבור.</h1>
+    <p class="lead" id="connectLead"></p>
+    <div id="steps" style="margin-top:14px"></div>
+    <h2>בדיקה</h2>
+    <p class="lead" style="margin-top:0">שלח הודעה מדומה ותראה מה הסוכן עונה. בדיקות אף פעם לא נשלחות לאינסטגרם.</p>
+    <label class="f" for="tKind">סוג</label>
+    <select id="tKind">
+      <option value="dm">הודעה בדיירקט</option>
+      <option value="comment">תגובה על רילס</option>
+      <option value="story_reply">תגובה לסטורי</option>
+      <option value="story_mention">תיוג בסטורי</option>
+    </select>
+    <label class="f" for="tText">הטקסט</label>
+    <textarea id="tText">אחי כמה עולה תספורת + זקן? יש לך מקום השבוע?</textarea>
+    <div style="margin:14px 0 30px"><button class="btn ghost wide" id="sendTest">שליחת בדיקה</button></div>
+  </section>
+</main>
+
+<nav class="tabs hidden" id="tabs"><div class="in">
+  <a href="#home" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11.5 12 5l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>סקירה</a>
+  <a href="#queue" data-v="queue"><span class="badge hidden" id="qBadge"></span><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 17 2 2 4-4"/></svg>לאישור</a>
+  <a href="#history" data-v="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>היסטוריה</a>
+  <a href="#style" data-v="style"><svg viewBox="0 0 24 24"><path d="M5 19c3-1 5-3 8-8l3-3-2-2-3 3c-5 3-7 5-8 8z"/><path d="M14 6l4 4"/></svg>סגנון</a>
+  <a href="#connect" data-v="connect"><svg viewBox="0 0 24 24"><path d="M9 15l6-6"/><path d="M10.5 6.5 12 5a4 4 0 0 1 6 6l-1.5 1.5M13.5 17.5 12 19a4 4 0 0 1-6-6l1.5-1.5"/></svg>חיבור</a>
+</div></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let S = null; // last state
+const KIND = { comment: "תגובה", dm: "הודעה", story_reply: "תגובה לסטורי", story_mention: "תיוג בסטורי" };
+const STATUS = { sent: "נשלח", rejected: "נדחה", skipped: "דולג", failed: "נכשל", expired: "החלון נסגר", pending: "לאישור", thinking: "בחשיבה" };
+const MODE_NOTE = {
+  paused: "הסוכן לא שולח כלום. הודעות ממשיכות להיאסף.",
+  manual: "כל תשובה מחכה לאישור שלך לפני שהיא יוצאת.",
+  auto: "תשובות בטוחות יוצאות לבד. מחיר לא מוכר, שעה, תלונה או ספק — מגיעים אליך.",
+};
+
+async function api(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json" }, body: body ? JSON.stringify(body) : undefined, credentials: "same-origin" });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && path !== "/api/login") { showLogin(); throw new Error("auth"); }
+  if (!r.ok) throw new Error(j.error || "שגיאה");
+  return j;
+}
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("on"), 2400); }
+function ago(ms) {
+  if (!ms) return "אף פעם";
+  const s = Math.round((Date.now() - ms) / 1000);
+  if (s < 60) return "עכשיו"; if (s < 3600) return `לפני ${Math.round(s / 60)} דק׳`;
+  if (s < 86400) return `לפני ${Math.round(s / 3600)} שע׳`; return `לפני ${Math.round(s / 86400)} ימים`;
+}
+function date(ms) { return new Date(ms).toLocaleDateString("he-IL", { day: "numeric", month: "long" }); }
+
+function showLogin() { $("#login").classList.remove("hidden"); $("#tabs").classList.add("hidden"); document.querySelectorAll(".view").forEach((v) => v.classList.add("hidden")); }
+$("#loginBtn").onclick = async () => {
+  try { await api("/api/login", { key: $("#key").value.trim() }); $("#login").classList.add("hidden"); if (await refresh()) route(); }
+  catch (e) { $("#loginErr").textContent = e.message; }
+};
+$("#key").addEventListener("keydown", (e) => e.key === "Enter" && $("#loginBtn").click());
+
+function route() {
+  const v = (location.hash || "#home").slice(1);
+  const name = ["home", "queue", "history", "style", "connect"].includes(v) ? v : "home";
+  document.querySelectorAll(".view").forEach((el) => el.classList.toggle("hidden", el.id !== "v-" + name));
+  document.querySelectorAll("nav.tabs a").forEach((a) => a.classList.toggle("on", a.dataset.v === name));
+  if (name === "queue") loadQueue(); if (name === "history") loadHistory();
+  window.scrollTo(0, 0);
+}
+addEventListener("hashchange", route);
+
+function count(kind, statuses) {
+  return S.counts.filter((c) => !c.is_test && (!kind || c.kind === kind || (Array.isArray(kind) && kind.includes(c.kind))) && (!statuses || statuses.includes(c.status))).reduce((a, c) => a + c.n, 0);
+}
+
+function renderHome() {
+  const ig = S.instagram, s = S.settings;
+  $("#profile").innerHTML = ig.connected
+    ? `${ig.picture ? `<img src="${esc(ig.picture)}" alt="">` : `<div class="ph"></div>`}<div><div>@${esc(ig.username)}</div><div class="s" style="color:var(--mute);font-size:13px">מחובר מ־${date(ig.connectedAt)}</div></div>`
+    : `<div class="ph"></div><div><div>אינסטגרם עוד לא מחובר</div><a href="#connect" style="color:var(--brass2);font-size:14px">לחיבור ←</a></div>`;
+  document.querySelectorAll("#mode button").forEach((b) => b.classList.toggle("on", b.dataset.m === s.mode));
+  $("#modeNote").textContent = MODE_NOTE[s.mode];
+  const wh = S.webhooks, sub = wh.subscribe;
+  const whLive = wh.lastEventAt && Date.now() - wh.lastEventAt < 7 * 864e5;
+  const rows = [
+    [ig.connected ? "ok" : "bad", "אינסטגרם", ig.connected ? `מחובר · ההרשאה בתוקף עד ${date(ig.tokenExpiresAt)} (מתחדשת לבד)` : "לא מחובר"],
+    [whLive ? "ok" : sub?.ok ? "warn" : "warn", "קבלה בזמן אמת", whLive ? `פעיל · אירוע אחרון ${ago(wh.lastEventAt)}` : "ממתין לאישור של מטא · בינתיים סריקה רשמית כל 2 דקות"],
+    [ig.connected ? (S.polling.lastOkAt && Date.now() - S.polling.lastOkAt < 6e5 ? "ok" : "warn") : "", "סריקה", ig.connected ? `אחרונה ${ago(S.polling.lastOkAt)}` : "תתחיל אחרי החיבור"],
+    [S.brain.online ? "ok" : "bad", "המוח במחשב", S.brain.online ? `מחובר · ${esc(S.brain.model || s.model)}` : S.brain.lastSeen ? `כבוי · נראה ${ago(S.brain.lastSeen)}. הודעות מחכות לו` : "עוד לא הותקן"],
+  ];
+  $("#status").innerHTML = rows.map(([d, t, sub]) => `<div class="row"><span class="dot ${d}"></span><div class="grow"><div class="t">${t}</div><div class="s">${sub}</div></div></div>`).join("");
+  const nums = [
+    ["היום", S.today], ["תגובות", count("comment")], ["הודעות", count("dm")], ["סטורי", count(["story_reply", "story_mention"])],
+    ["נשלחו", count(null, ["sent"])], ["מחכות לך", count(null, ["pending"])], ["דוגמאות שלמד ממך", S.examples],
+  ];
+  $("#nums").innerHTML = nums.map(([t, v], i) => `<div class="row"><span class="num">${String(i + 1).padStart(2, "0")}</span><div class="grow t">${t}</div><div class="val">${v}</div></div>`).join("");
+  const e = S.lastError;
+  $("#lastErr").innerHTML = e && Date.now() - e.at < 864e5 ? `<div class="note">תקלה אחרונה (${ago(e.at)}): <span dir="auto">${esc(e.msg)}</span></div>` : "";
+  const q = count(null, ["pending"]) + S.counts.filter((c) => c.is_test && c.status === "pending").reduce((a, c) => a + c.n, 0);
+  $("#qBadge").textContent = q; $("#qBadge").classList.toggle("hidden", !q);
+}
+document.querySelectorAll("#mode button").forEach((b) => b.onclick = async () => {
+  await api("/api/settings", { mode: b.dataset.m }); toast(b.textContent); refresh();
+});
+
+function itemHtml(ev, editable) {
+  const flags = ev.flags ? JSON.parse(ev.flags) : [];
+  const head = `<div class="meta"><span class="tag">${KIND[ev.kind] || ev.kind}</span>${ev.is_test ? `<span class="tag test">בדיקה</span>` : ""}<span>${ev.from_username ? "@" + esc(ev.from_username) : ""}</span><span>${ago(ev.received_at)}</span>${!editable ? `<span>· ${STATUS[ev.status] || ev.status}</span>` : ""}</div>
+    <div class="quote" dir="auto">${ev.text ? "״" + esc(ev.text) + "״" : "<span style='color:var(--mute)'>(בלי טקסט)</span>"}</div>
+    ${ev.media_caption ? `<div class="ctx">על: ${esc(ev.media_caption.slice(0, 90))}</div>` : ""}
+    ${ev.story_url ? `<div class="ctx">על הסטורי שלך</div>` : ""}`;
+  if (!editable) return `<div class="item">${head}${ev.final_text ? `<div style="margin-top:8px;color:var(--ink)" dir="auto">← ${esc(ev.final_text)}</div>` : ""}${ev.error ? `<div class="ctx" style="margin-top:4px">${esc(ev.error)}</div>` : ""}</div>`;
+  if (ev.status === "thinking")
+    return `<div class="item">${head}<div class="thinking"><span class="pulse"></span>${S?.brain.online ? "המוח מנסח תשובה…" : "מחכה שהמחשב עם המוח יידלק"}</div></div>`;
+  return `<div class="item" data-id="${ev.id}">${head}
+    ${flags.length ? `<div class="meta" style="margin-top:10px">${flags.map((f) => `<span class="tag flag">${esc(f)}</span>`).join("")}</div>` : ""}
+    <label class="f">${ev.kind === "comment" ? "תשובה פומבית" : "התשובה"}</label>
+    <textarea class="draft" dir="auto">${esc(ev.draft || "")}</textarea>
+    ${ev.kind === "comment" ? `<label class="f">הודעה פרטית (לא חובה)</label><textarea class="pdraft" dir="auto" style="min-height:70px">${esc(ev.private_draft || "")}</textarea>` : ""}
+    <div class="actions"><button class="btn small a-send">${ev.is_test ? "אישור (בדיקה)" : "שליחה"}</button><button class="btn ghost small a-regen">ניסוח מחדש</button><button class="btn ghost small a-reject">דחייה</button></div></div>`;
+}
+async function loadQueue() {
+  const { events } = await api("/api/events?status=pending");
+  $("#queue").innerHTML = events.length ? events.map((e) => itemHtml(e, true)).join("") : `<div class="empty">אין כלום שמחכה. הכל טופל.</div>`;
+  $("#queue").querySelectorAll(".item[data-id]").forEach((el) => {
+    const id = el.dataset.id;
+    el.querySelector(".a-send").onclick = async (e) => {
+      e.target.disabled = true;
+      try { const r = await api(`/api/events/${id}/approve`, { text: el.querySelector(".draft").value, private_text: el.querySelector(".pdraft")?.value || null });
+        if (!r.ok) throw new Error(r.error); toast(r.test ? "אושר. בבדיקה לא נשלח לאינסטגרם" : "נשלח"); }
+      catch (err) { toast(err.message); }
+      loadQueue(); refresh();
+    };
+    el.querySelector(".a-regen").onclick = async () => { await api(`/api/events/${id}/regenerate`, {}); toast("מנסח מחדש"); loadQueue(); };
+    el.querySelector(".a-reject").onclick = async () => { await api(`/api/events/${id}/reject`, {}); toast("נדחה"); loadQueue(); refresh(); };
+  });
+}
+async function loadHistory() {
+  const { events } = await api("/api/events?status=history&limit=100");
+  $("#history").innerHTML = events.length ? events.map((e) => itemHtml(e, false)).join("") : `<div class="empty">עוד אין היסטוריה.</div>`;
+}
+
+let styleLoaded = false;
+function priceRow(p = {}) {
+  const d = document.createElement("div"); d.className = "price";
+  d.innerHTML = `<input placeholder="שירות" value="${esc(p.name || "")}"><input placeholder="מחיר" value="${esc(p.price || "")}"><input placeholder="זמן" value="${esc(p.duration || "")}"><button title="מחיקה" aria-label="מחיקה">×</button>`;
+  d.querySelector("button").onclick = () => d.remove();
+  $("#prices").appendChild(d);
+}
+function renderStyle() {
+  if (styleLoaded) return; styleLoaded = true;
+  const s = S.settings;
+  $("#prices").innerHTML = ""; (s.prices.length ? s.prices : [{}]).forEach(priceRow);
+  for (const k of ["booking", "location", "hours", "persona", "avoid", "services", "model"]) $("#" + k).value = s[k] || "";
+  $("#ch-comments").checked = s.channels.comments; $("#ch-dms").checked = s.channels.dms; $("#ch-stories").checked = s.channels.stories;
+  $("#privateReply").checked = s.privateReplyOnLead; $("#disclose").checked = s.disclose;
+  $("#models").innerHTML = (S.brain.models || []).map((m) => `<option value="${esc(m)}">`).join("");
+}
+$("#addPrice").onclick = () => priceRow();
+$("#saveStyle").onclick = async () => {
+  const prices = [...document.querySelectorAll("#prices .price")].map((r) => { const [a, b, c] = r.querySelectorAll("input"); return { name: a.value.trim(), price: b.value.trim(), duration: c.value.trim() }; }).filter((p) => p.name && p.price);
+  const body = { prices, channels: { comments: $("#ch-comments").checked, dms: $("#ch-dms").checked, stories: $("#ch-stories").checked }, privateReplyOnLead: $("#privateReply").checked, disclose: $("#disclose").checked };
+  for (const k of ["booking", "location", "hours", "persona", "avoid", "services", "model"]) body[k] = $("#" + k).value.trim();
+  await api("/api/settings", body); toast("נשמר"); refresh();
+};
+
+function copyBox(v) { return `<div class="copy"><code>${esc(v)}</code><button class="btn ghost small" data-copy="${esc(v)}">העתקה</button></div>`; }
+function renderConnect() {
+  const st = S.setup, ig = S.instagram, sub = S.webhooks.subscribe;
+  const whLive = S.webhooks.lastEventAt && Date.now() - S.webhooks.lastEventAt < 7 * 864e5;
+  const steps = [
+    { done: st.appIdSet, title: "אפליקציה אצל מטא", body: st.appIdSet ? `<p>מחוברת · מזהה ${esc(st.appId)}</p>` : `
+      <p>חד-פעמי, בחינם, כ-10 דקות. רק אתה יכול, כי זה בחשבון הפייסבוק שלך.</p>
+      <ol><li>באתר המפתחים של מטא: יצירת אפליקציה ← סוג עסקי ← הוספת המוצר אינסטגרם ← "הגדרה עם התחברות של אינסטגרם".</li>
+      <li>מעתיקים מהמסך "הגדרות התחברות עסקית" את המזהה והסוד, ומדביקים כאן.</li></ol>
+      <label class="f">מזהה האפליקציה של אינסטגרם</label><input id="appId" inputmode="numeric" dir="ltr">
+      <label class="f">הסוד של האפליקציה</label><input id="appSecret" type="password" dir="ltr">
+      <div class="err" id="appErr"></div><div style="margin-top:12px"><button class="btn" id="saveApp">שמירה מוצפנת</button></div>` },
+    { done: st.appIdSet && ig.connected, title: "שלוש כתובות להדבקה אצל מטא", body: `
+      <p>כתובת החזרה (בהגדרות ההתחברות העסקית):</p>${copyBox(st.redirectUri)}
+      <p style="margin-top:12px">כתובת הווּבּהוּק וקוד האימות (בהגדרת ווּבּהוּקים, ואז לסמן comments ו-messages):</p>${copyBox(st.callbackUrl)}${copyBox(st.verifyToken)}
+      <p style="margin-top:12px">ובתפקידים ← בודקי אינסטגרם: להוסיף את החשבון שלך ולאשר את ההזמנה באפליקציה של אינסטגרם.</p>` },
+    { done: ig.connected, title: "חיבור אינסטגרם", body: ig.connected
+      ? `<p>מחובר כ-@${esc(ig.username)}. הסוכן לא מקבל את הסיסמה שלך — רק אישור רשמי ממטא.</p><div class="actions"><button class="btn ghost small" id="pollNow">סריקה עכשיו</button><button class="btn ghost small" id="disconnect">ניתוק</button></div>`
+      : `<p>כניסה רשמית דרך אינסטגרם. בלי סיסמה אצלנו. מבקשים רק שלוש הרשאות: פרטים בסיסיים, תגובות והודעות.</p><div style="margin-top:12px"><a class="btn ig ${st.appIdSet ? "" : "hidden"}" href="/oauth/start">חיבור אינסטגרם</a></div>` },
+    { done: S.brain.online, title: "המוח במחשב שלך", body: S.brain.online
+      ? `<p>מחובר · ${esc(S.brain.model || S.settings.model)}. עולה לבד כשהמק נדלק.</p>`
+      : `<p>מודל חינמי שרץ אצלך במק. אין תשלום לשום שירות. כשהמק כבוי — ההודעות מחכות לו.</p><p>שורה אחת בטרמינל של המק:</p>${copyBox(`curl -fsSL "${st.origin}/install-mac.sh?t=${st.bridgeToken}" | bash`)}` },
+    { done: whLive, title: "אישור מטא לזמן אמת", body: whLive ? `<p>מגיעים אירועים בזמן אמת.</p>` : `
+      <p>מטא שולחת התראות מיידיות רק לאפליקציה שעברה אצלה בדיקה (נקראת "גישה מתקדמת"), ובדרך כלל גם אימות עסק. זה לוקח ימים עד שבועות, ואין בזה תשלום.</p>
+      <div class="note">עד אז הסוכן כבר עובד: הוא בודק תגובות והודעות כל 2 דקות דרך אותו ממשק רשמי. זה מותר ונתמך עבור חשבון שלך.</div>
+      ${sub && !sub.ok ? `<p class="ctx" style="margin-top:8px">ניסיון ההפעלה האחרון: מטא עוד לא אישרה.</p>` : ""}
+      ${ig.connected ? `<div style="margin-top:10px"><button class="btn ghost small" id="resub">לנסות שוב</button></div>` : ""}
+      <p style="margin-top:10px">מדיניות פרטיות (מטא מבקשת קישור): </p>${copyBox(st.origin + "/privacy")}` },
+  ];
+  const left = steps.filter((s) => !s.done).length;
+  $("#connectLead").textContent = left ? `נשארו ${left} צעדים. כל השאר כבר מוכן.` : "הכל מחובר ועובד.";
+  $("#steps").innerHTML = steps.map((s, i) => `<div class="step ${s.done ? "done" : ""}"><div class="n">${s.done ? "✓" : i + 1}</div><div class="b"><h3>${s.title}</h3>${s.body}</div></div>`).join("");
+  $("#steps").querySelectorAll("[data-copy]").forEach((b) => b.onclick = async () => { await navigator.clipboard.writeText(b.dataset.copy).catch(() => {}); toast("הועתק"); });
+  const sa = $("#saveApp"); if (sa) sa.onclick = async () => {
+    try { await api("/api/app", { app_id: $("#appId").value, app_secret: $("#appSecret").value }); toast("נשמר מוצפן"); refresh(); }
+    catch (e) { $("#appErr").textContent = e.message; }
+  };
+  const pn = $("#pollNow"); if (pn) pn.onclick = async () => { const r = await api("/api/poll", {}); toast(`נמצאו ${r.inserted ?? 0} חדשים`); refresh(); };
+  const dc = $("#disconnect"); if (dc) dc.onclick = async () => { if (confirm("לנתק את אינסטגרם?")) { await api("/api/disconnect", {}); refresh(); } };
+  const rs = $("#resub"); if (rs) rs.onclick = async () => { const r = await api("/api/resubscribe", {}); toast(r.ok ? "הופעל" : "מטא עוד לא אישרה"); refresh(); };
+}
+$("#sendTest").onclick = async () => {
+  await api("/api/test", { kind: $("#tKind").value, text: $("#tText").value }); toast("נשלח לסוכן. התשובה תופיע בלאישור"); location.hash = "#queue";
+};
+
+async function refresh() {
+  try { S = await api("/api/state"); } catch { return false; }
+  $("#tabs").classList.remove("hidden");
+  renderHome(); renderStyle();
+  const ae = document.activeElement;
+  if (!ae || !ae.closest("#v-connect") || !/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) renderConnect();
+  if (location.hash === "#queue" && !(ae && ae.closest("#queue") && /TEXTAREA/.test(ae.tagName))) loadQueue();
+  return true;
+}
+function boot() {
+  const p = new URLSearchParams(location.search).get("oauth");
+  if (p) { toast({ ok: "אינסטגרם חובר", denied: "החיבור בוטל", fail: "החיבור נכשל — פרטים בסקירה", state: "פג תוקף, נסה שוב", noapp: "קודם צריך את פרטי האפליקציה" }[p] || p); history.replaceState(null, "", "/" + location.hash); }
+  refresh().then((ok) => ok && route());
+  setInterval(refresh, 8000);
+}
+boot();
+</script>
+</body>
+</html>
