@@ -1,0 +1,6 @@
+tests/out/*
+!tests/out/01-reel.mp4
+!tests/out/07-cover.png
+!tests/out/08-sheet.jpg
+!tests/out/08-qa.json
+!tests/out/05-captions.srt

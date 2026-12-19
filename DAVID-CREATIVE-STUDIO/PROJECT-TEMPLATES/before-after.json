@@ -1,0 +1,63 @@
+{
+ "_goal": "לקוחות: מהפך שמסתיים בקריאה לפעולה",
+ "_how": "החליפו את התמונות בצילומים האמיתיים ואת הטקסטים; ‏seconds לכל סצנה; ‏transition: fade/slide/wipe/flash/cut",
+ "title": "before-after",
+ "grade": "sepia",
+ "fps": 30,
+ "music": {
+  "src": "music/TRACK.m4a",
+  "volume": 0.5,
+  "credit": "קרדיט המוזיקה כאן"
+ },
+ "ambience": {
+  "src": "sfx/dark-room-20s.wav",
+  "volume": 0.3
+ },
+ "scenes": [
+  {
+   "photo": "photos/before.jpg",
+   "seconds": 1.2,
+   "move": "in",
+   "headline": "לפני",
+   "transition": "flash"
+  },
+  {
+   "photo": "photos/process-1.jpg",
+   "seconds": 0.6,
+   "move": "left",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/process-2.jpg",
+   "seconds": 0.6,
+   "move": "right",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/process-3.jpg",
+   "seconds": 0.6,
+   "move": "in",
+   "transition": "flash"
+  },
+  {
+   "photo": "photos/after.jpg",
+   "seconds": 2.0,
+   "move": "out",
+   "headline": "אחרי",
+   "transition": "fade"
+  },
+  {
+   "photo": "photos/david.jpg",
+   "seconds": 1.6,
+   "move": "in",
+   "headline": "דוד",
+   "caption": "תור בקישור בביו",
+   "transition": "cut"
+  }
+ ],
+ "cover": {
+  "photo": "photos/after.jpg",
+  "kicker": "לפני · אחרי",
+  "title": "מהפך"
+ }
+}

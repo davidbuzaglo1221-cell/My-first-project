@@ -1,0 +1,44 @@
+{
+ "_goal": "צחוק והזדהות: סיטואציה יומיומית במספרה",
+ "_how": "החליפו את התמונות בצילומים האמיתיים ואת הטקסטים; ‏seconds לכל סצנה; ‏transition: fade/slide/wipe/flash/cut",
+ "title": "barber-moment",
+ "grade": "warm",
+ "fps": 30,
+ "music": {
+  "src": "music/TRACK.m4a",
+  "volume": 0.5,
+  "credit": "קרדיט המוזיקה כאן"
+ },
+ "ambience": {
+  "src": "sfx/dark-room-20s.wav",
+  "volume": 0.3
+ },
+ "scenes": [
+  {
+   "photo": "photos/situation.jpg",
+   "seconds": 1.6,
+   "move": "in",
+   "caption": "כשהלקוח אומר רק קצת מלמעלה",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/reaction.jpg",
+   "seconds": 1.2,
+   "move": "in",
+   "caption": "…",
+   "transition": "flash"
+  },
+  {
+   "photo": "photos/twist.jpg",
+   "seconds": 2.0,
+   "move": "out",
+   "caption": "הטוויסט כאן",
+   "transition": "cut"
+  }
+ ],
+ "cover": {
+  "photo": "photos/reaction.jpg",
+  "kicker": "במספרה",
+  "title": "רק קצת"
+ }
+}

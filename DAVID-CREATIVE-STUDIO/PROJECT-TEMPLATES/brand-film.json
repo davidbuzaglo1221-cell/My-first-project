@@ -1,0 +1,55 @@
+{
+ "_goal": "אמון: סרט מותג אישי, כמעט בלי טקסט",
+ "_how": "החליפו את התמונות בצילומים האמיתיים ואת הטקסטים; ‏seconds לכל סצנה; ‏transition: fade/slide/wipe/flash/cut",
+ "title": "brand-film",
+ "grade": "sepia",
+ "fps": 30,
+ "music": {
+  "src": "music/TRACK.m4a",
+  "volume": 0.5,
+  "credit": "קרדיט המוזיקה כאן"
+ },
+ "ambience": {
+  "src": "sfx/dark-room-20s.wav",
+  "volume": 0.3
+ },
+ "scenes": [
+  {
+   "photo": "photos/dawn.jpg",
+   "seconds": 1.4,
+   "move": "in",
+   "headline": "שש בבוקר",
+   "transition": "fade"
+  },
+  {
+   "photo": "photos/tools.jpg",
+   "seconds": 1.0,
+   "move": "left",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/hands.jpg",
+   "seconds": 1.0,
+   "move": "up",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/focus.jpg",
+   "seconds": 1.2,
+   "move": "in",
+   "transition": "fade"
+  },
+  {
+   "photo": "photos/mirror.jpg",
+   "seconds": 2.2,
+   "move": "out",
+   "headline": "דוד",
+   "transition": "cut"
+  }
+ ],
+ "cover": {
+  "photo": "photos/focus.jpg",
+  "kicker": "ספר",
+  "title": "דוד"
+ }
+}

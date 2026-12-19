@@ -1,0 +1,60 @@
+{
+ "_goal": "סמכות: שלושה צעדים לסטייל אחד",
+ "_how": "החליפו את התמונות בצילומים האמיתיים ואת הטקסטים; ‏seconds לכל סצנה; ‏transition: fade/slide/wipe/flash/cut",
+ "title": "texture-explainer",
+ "grade": "sepia",
+ "fps": 30,
+ "music": {
+  "src": "music/TRACK.m4a",
+  "volume": 0.5,
+  "credit": "קרדיט המוזיקה כאן"
+ },
+ "ambience": {
+  "src": "sfx/dark-room-20s.wav",
+  "volume": 0.3
+ },
+ "scenes": [
+  {
+   "photo": "photos/result.jpg",
+   "seconds": 1.4,
+   "move": "in",
+   "headline": "טקסטורה",
+   "caption": "שלושה צעדים",
+   "transition": "flash"
+  },
+  {
+   "photo": "photos/step-1.jpg",
+   "seconds": 1.6,
+   "move": "left",
+   "caption": "אחת · אורך למעלה",
+   "transition": "slide"
+  },
+  {
+   "photo": "photos/step-2.jpg",
+   "seconds": 1.6,
+   "move": "right",
+   "caption": "שתיים · מספריים בזווית",
+   "transition": "slide"
+  },
+  {
+   "photo": "photos/step-3.jpg",
+   "seconds": 1.6,
+   "move": "up",
+   "caption": "שלוש · מעט חומר",
+   "transition": "wipe"
+  },
+  {
+   "photo": "photos/result-2.jpg",
+   "seconds": 1.8,
+   "move": "out",
+   "headline": "דוד",
+   "caption": "תור בקישור בביו",
+   "transition": "cut"
+  }
+ ],
+ "cover": {
+  "photo": "photos/result.jpg",
+  "kicker": "שלושה צעדים",
+  "title": "טקסטורה"
+ }
+}

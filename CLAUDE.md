@@ -1,5 +1,7 @@
 # Working with David — the standing rules
 
+> **DAVID CREATIVE STUDIO** (`DAVID-CREATIVE-STUDIO/CLAUDE.md`) is the production studio for video, motion, sound, design and barber content: its routing table, templates, sound library and QA gate are used for every creative production.
+
 > **TITAN BUSINESS OS** is the control center: read `TITAN-BUSINESS-OS/CLAUDE.md` first on every request, and the memory files it points to. Agents: `.claude/agents/` (see `TITAN-BUSINESS-OS/AGENT_DIRECTORY.md`). Tools: `TITAN-BUSINESS-OS/SKILLS_DIRECTORY.md`. Money: the `money-engine` skill.
 
 ## Core memory (loaded automatically every session)
@@ -83,5 +85,6 @@ Use the `premium-app` skill (`.claude/skills/premium-app/SKILL.md`) for every ne
 - Design: `impeccable`, `ui-ux-pro-max`, `apple-design`, `emil-design-eng`, `choreograph`, `improve-animations`, `review-animations`, `animation-vocabulary`, `learn-taste`, `canvas-design`, `theme-factory`, `algorithmic-art`, `web-artifacts-builder`.
 - Business and marketing: `copywriting`, `social`, `offers`, `pricing`, `launch`, `content-strategy`, `competitors`, `customer-research`, `marketing-ideas`, `ad-creative`, `video`, `lead-magnets`, `seo-audit`, `ai-seo`, `cold-email`, `emails`, `sales-enablement`, `marketing-psychology`, `cro`, `marketing-plan`.
 - Engineering: `brainstorming`, `writing-plans`, `executing-plans`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `subagent-driven-development`, `dispatching-parallel-agents`, `requesting-code-review`, `receiving-code-review`, `finishing-a-development-branch`, `using-git-worktrees`, `writing-skills`, `karpathy-guidelines`, `ponytail`, `find-skills`, `webapp-testing`, `agent-browser` (CLI installed globally per container: `npm i -g agent-browser`).
+- Added 19.12.2026 (studio): `sound-design`, `color-grading`, `typography`, `barber-content`, `cinematic-storytelling`, `ai-visual-workflows`, `token-economy`, `studio-qa`; agents `creative-director`, `video-editor`, `motion-designer`, `sound-designer`, `social-media-manager`, `brand-designer`.
 - Added 13.12.2026: `design-taste-frontend`, `banner-design`, `make-interfaces-feel-better`, `diagram-design`, `ppt-master`, `last30days`, `humanizer`, `video-editing`, `short-video-distribution`.
 - **Skill library (not auto-loaded, 463 skills):** `TITAN-BUSINESS-OS/skill-library/CATALOG.md`. When no loaded skill fits, grep the catalog, read that `SKILL.md` and use it — David never types a slash command. Details: `director` §3b.

@@ -1,0 +1,18 @@
+{
+ "file": "tests/out/04b-loud.mp4",
+ "duration": 6.4,
+ "lufs": -14.4,
+ "peak": -0.9,
+ "black": [],
+ "checks": {
+  "vertical_1080x1920": true,
+  "fps_ok": true,
+  "h264": true,
+  "has_audio": true,
+  "loudness_-16_to_-12": true,
+  "true_peak_below_-0.5": true,
+  "no_black_gaps": true,
+  "length_under_90s": true
+ },
+ "passed": true
+}

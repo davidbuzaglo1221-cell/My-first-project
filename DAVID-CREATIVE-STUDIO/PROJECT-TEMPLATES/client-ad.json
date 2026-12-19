@@ -1,0 +1,58 @@
+{
+ "_goal": "הזמנות: סיטואציה של לקוח לפני אירוע, תספורת, תוצאה, קריאה אחת",
+ "_how": "החליפו את התמונות בצילומים האמיתיים ואת הטקסטים; ‏seconds לכל סצנה; ‏transition: fade/slide/wipe/flash/cut",
+ "title": "client-ad",
+ "grade": "cinematic",
+ "fps": 30,
+ "music": {
+  "src": "music/TRACK.m4a",
+  "volume": 0.5,
+  "credit": "קרדיט המוזיקה כאן"
+ },
+ "ambience": {
+  "src": "sfx/dark-room-20s.wav",
+  "volume": 0.3
+ },
+ "scenes": [
+  {
+   "photo": "photos/event.jpg",
+   "seconds": 1.6,
+   "move": "in",
+   "caption": "מחר החתונה של אח שלך",
+   "transition": "flash"
+  },
+  {
+   "photo": "photos/chair.jpg",
+   "seconds": 1.2,
+   "move": "left",
+   "caption": "שעה אחת אצלי",
+   "transition": "slide"
+  },
+  {
+   "photo": "photos/cut.jpg",
+   "seconds": 1.0,
+   "move": "in",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/result.jpg",
+   "seconds": 1.8,
+   "move": "out",
+   "headline": "מוכן",
+   "transition": "fade"
+  },
+  {
+   "photo": "photos/david.jpg",
+   "seconds": 1.6,
+   "move": "in",
+   "headline": "דוד",
+   "caption": "תור בקישור בביו",
+   "transition": "cut"
+  }
+ ],
+ "cover": {
+  "photo": "photos/result.jpg",
+  "kicker": "לפני אירוע",
+  "title": "מוכן"
+ }
+}

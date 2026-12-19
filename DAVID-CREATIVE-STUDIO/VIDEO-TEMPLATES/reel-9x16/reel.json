@@ -1,0 +1,15 @@
+{
+  "title": "בדיקת סטודיו",
+  "grade": "sepia",
+  "fps": 30,
+  "music": { "src": "music/killa-krusher-hary.m4a", "volume": 0.5, "credit": "Music: \"KILLA KRUSHER!\" by hary_ (CC BY 4.0)" },
+  "ambience": { "src": "sfx/dark-room-20s.wav", "volume": 0.35 },
+  "scenes": [
+    { "photo": "photos/p01.png", "seconds": 1.4, "move": "in",    "headline": "שש בבוקר", "caption": "כולם עוד ישנים", "transition": "flash" },
+    { "photo": "photos/p03.png", "seconds": 1.3, "move": "left",  "caption": "אני כבר ליד הכיסא", "transition": "slide" },
+    { "photo": "photos/p04.png", "seconds": 1.3, "move": "up",    "caption": "קו אחד נקי", "transition": "wipe" },
+    { "photo": "photos/p05.png", "seconds": 1.4, "move": "out",   "headline": "בלי קיצורים", "caption": "כל פייד מאפס", "transition": "fade" },
+    { "photo": "photos/p06.png", "seconds": 2.0, "move": "in",    "headline": "דוד", "caption": "תור בקישור בביו", "transition": "cut" }
+  ],
+  "cover": { "photo": "photos/p06.png", "kicker": "ספר · מותג אישי", "title": "שש בבוקר" }
+}

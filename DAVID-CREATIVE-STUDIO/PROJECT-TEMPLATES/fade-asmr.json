@@ -1,0 +1,66 @@
+{
+ "_goal": "צפיות: קלוז־אפ של פייד עם סאונד מכונה אמיתי",
+ "_how": "החליפו את התמונות בצילומים האמיתיים ואת הטקסטים; ‏seconds לכל סצנה; ‏transition: fade/slide/wipe/flash/cut",
+ "title": "fade-asmr",
+ "grade": "mono",
+ "fps": 30,
+ "music": {
+  "src": "music/TRACK.m4a",
+  "volume": 0.5,
+  "credit": "קרדיט המוזיקה כאן"
+ },
+ "ambience": {
+  "src": "sfx/dark-room-20s.wav",
+  "volume": 0.3
+ },
+ "scenes": [
+  {
+   "photo": "photos/macro-1.jpg",
+   "seconds": 0.7,
+   "move": "in",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/macro-2.jpg",
+   "seconds": 0.7,
+   "move": "left",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/macro-3.jpg",
+   "seconds": 0.7,
+   "move": "up",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/macro-4.jpg",
+   "seconds": 0.7,
+   "move": "right",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/macro-5.jpg",
+   "seconds": 0.7,
+   "move": "in",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/macro-6.jpg",
+   "seconds": 0.7,
+   "move": "out",
+   "transition": "cut"
+  },
+  {
+   "photo": "photos/mirror.jpg",
+   "seconds": 1.8,
+   "move": "out",
+   "headline": "פייד",
+   "transition": "cut"
+  }
+ ],
+ "cover": {
+  "photo": "photos/mirror.jpg",
+  "kicker": "פייד",
+  "title": "שקט"
+ }
+}

@@ -1,0 +1,92 @@
+[
+ {
+  "file": "whooshes/whoosh-fast-01.wav",
+  "seconds": 0.45,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "whooshes/whoosh-fast-02.wav",
+  "seconds": 0.55,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "whooshes/whoosh-med-01.wav",
+  "seconds": 0.9,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "whooshes/whoosh-deep-01.wav",
+  "seconds": 1.2,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "impacts/impact-heavy-01.wav",
+  "seconds": 2.4,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "impacts/impact-punch-01.wav",
+  "seconds": 1.2,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "impacts/impact-cinematic-01.wav",
+  "seconds": 3.0,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "risers/riser-3s-01.wav",
+  "seconds": 3.0,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "risers/riser-1s-01.wav",
+  "seconds": 1.2,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "risers/riser-5s-01.wav",
+  "seconds": 5.0,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "bass/sub-drop-01.wav",
+  "seconds": 2.5,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "bass/sub-drop-short-01.wav",
+  "seconds": 1.2,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "transitions/reverse-swell-01.wav",
+  "seconds": 1.6,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "transitions/tape-stop-01.wav",
+  "seconds": 0.8,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "transitions/glitch-hit-01.wav",
+  "seconds": 0.35,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "ambience/dark-room-20s.wav",
+  "seconds": 20.0,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "ambience/night-street-20s.wav",
+  "seconds": 20.0,
+  "license": "original — studio-owned, free for commercial use"
+ },
+ {
+  "file": "ambience/studio-air-20s.wav",
+  "seconds": 20.0,
+  "license": "original — studio-owned, free for commercial use"
+ }
+]
