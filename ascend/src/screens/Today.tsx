@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react'
 import { situationOfDay, questionOfDay } from '../content/nudges'
 import { addDays, dayKey } from '../lib/dates'
 import { challengeOfDay, ideaOfDay, todayChecks } from '../lib/daily'
-import { markRead, mastery, meditatedToday, readToday, tasksFor, toggleMeditated, toggleTask, type Task } from '../lib/mastery'
+import { markRead, mastery, resetInfo, meditatedToday, readToday, tasksFor, toggleMeditated, toggleTask, type Task } from '../lib/mastery'
 import { navigate } from '../lib/router'
 import { toggleHabitToday, useStore, type AppState } from '../lib/store'
 import { mustToday, reviewStatus } from '../lib/discipline'
@@ -112,6 +112,10 @@ export function dayItems(s: AppState): Item[] {
       toggle: () => (markRead('evening'), !readToday(s, 'evening') && toast('קראת בערב')),
       open: () => navigate('/texts'),
     },
+    ...(() => {
+      const r = resetInfo(s, k)
+      return r?.active ? [{ id: 'reset', part: 'evening' as Part, title: `30 יום חופשי · יום ${r.day}`, sub: 'סימון של דקה, והצעד של היום', done: r.checked, open: () => navigate('/mastery/urge') }] : []
+    })(),
     { id: 'checkin', part: 'evening', title: 'איך אתה מרגיש', sub: questionOfDay(), done: !!s.checkins?.[k], open: () => navigate('/checkin') },
     { id: 'close', part: 'evening', title: 'סיכום היום', sub: 'דקה אחת: מה עשית, ומה מחר', done: !!plan?.closed, open: () => navigate('/evening') },
   ]

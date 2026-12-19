@@ -8581,3 +8581,50 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
 .gains__list { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
 .gains__list li { position: relative; padding-inline-start: 16px; font-size: 16px; line-height: 1.4; color: rgba(251, 243, 234, 0.92); }
 .gains__list li::before { content: ''; position: absolute; inset-inline-start: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--ember); }
+
+/* ===== 30 יום חופשי (inside the private vault) and phone protection, 19.12.2026 ===== */
+.reset { margin: 8px 0 26px; padding: 22px 18px 12px; border-radius: 24px; background: linear-gradient(170deg, rgba(242, 181, 82, 0.1), rgba(255, 255, 255, 0.03) 55%); border: 0.5px solid rgba(242, 181, 82, 0.28); }
+.reset h2 { margin: 4px 0 10px; font-family: var(--serif); font-size: 30px; font-weight: 500; line-height: 1.2; color: var(--ivory); }
+.reset h2 small { font-family: inherit; font-size: 17px; color: var(--ivory-3, var(--text-2)); }
+.reset h3 { margin: 0 0 10px; font-size: 15px; font-weight: 700; color: var(--ivory); }
+.reset p { margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: var(--ivory-2, var(--text-2)); }
+.reset .btn--wide { margin-top: 8px; }
+.reset__kicker { font-size: 13px; font-weight: 700; color: var(--gold); }
+.reset__grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 6px 0 18px; padding: 0; list-style: none; }
+.reset__grid li { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--ivory-3, var(--text-2)); background: rgba(255, 255, 255, 0.05); border: 0.5px solid rgba(255, 255, 255, 0.08); }
+.reset__grid li.is-clean { color: #1a1206; font-weight: 700; background: var(--gold); border-color: transparent; box-shadow: 0 0 10px rgba(242, 181, 82, 0.35); }
+.reset__grid li.is-slip { background: rgba(255, 255, 255, 0.12); color: var(--ivory-2, var(--text-2)); }
+.reset__grid li.is-future { opacity: 0.45; }
+.reset__grid li.is-today { outline: 1.5px solid var(--gold); outline-offset: 2px; }
+.reset__facts { grid-template-columns: repeat(3, 1fr); margin-bottom: 16px; }
+.reset__note { padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, 0.05); }
+.reset__check { margin: 0 0 18px; }
+.reset__mark { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 0.5px solid rgba(255, 255, 255, 0.08); font-size: 16px; color: var(--ivory); }
+.reset__mark .mpair { display: inline-flex; gap: 6px; flex: none; }
+.reset__mark .chip { min-height: 36px; }
+.reset__mark .chip.is-on.reset__slip { background: rgba(255, 255, 255, 0.22); color: var(--ivory); }
+.reset__y { margin-top: 16px !important; color: var(--ivory-2, var(--text-2)) !important; }
+.reset__step { margin: 0 0 18px; padding: 18px 16px; border-radius: 18px; background: rgba(0, 0, 0, 0.28); border: 0.5px solid rgba(255, 255, 255, 0.1); }
+.reset__step h3 { margin: 6px 0 8px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+.reset__stepwhy { font-size: 14px !important; margin-bottom: 10px !important; }
+.reset__do { color: var(--ivory) !important; font-weight: 600; }
+.reset__whys, .reset__plan { margin: 0 0 14px; padding-inline-start: 20px; font-size: 15px; line-height: 1.6; color: var(--ivory); }
+.reset__plan { padding: 10px 12px; border-inline-start: 2px solid var(--gold); }
+.reset__stepacts { display: flex; gap: 8px; justify-content: flex-end; }
+.reset__stepacts .btn { display: inline-flex; align-items: center; gap: 6px; }
+.reset__reason { display: grid; gap: 4px; margin: 0 0 8px; padding: 14px 2px; border-top: 0.5px solid rgba(242, 181, 82, 0.25); }
+.reset__reason span { font-size: 13px; font-weight: 700; color: var(--gold); }
+.reset__reason strong { font-family: var(--serif); font-size: 20px; font-weight: 500; line-height: 1.35; color: var(--ivory); }
+.reset__reason small { font-size: 13px; line-height: 1.5; color: var(--ivory-3, var(--text-2)); }
+.reset__own { display: flex; gap: 8px; margin: 12px 0 6px; }
+.reset__own .btn { flex: none; }
+.reset__why { display: grid; gap: 6px; margin: 0 0 12px; font-size: 14px; font-weight: 600; color: var(--ivory); }
+.reset__why input:disabled { opacity: 0.4; }
+.reset--setup textarea { width: 100%; margin: 10px 0 4px; }
+.reset--setup .cdots { margin-bottom: 14px; }
+.mprotect .glist__row { gap: 12px; }
+.mprotect .cbox { flex: none; }
+.mprotect__head { all: unset; display: grid; gap: 3px; flex: 1; cursor: pointer; }
+.mprotect__body { padding: 4px 2px 14px; }
+.mprotect__body .install { margin: 0 0 12px; }
+.mprotect__body a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }

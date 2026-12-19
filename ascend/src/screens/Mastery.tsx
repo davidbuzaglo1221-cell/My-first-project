@@ -4,7 +4,7 @@ import { todaySeconds } from '../lib/insights'
 import {
   addTasks, dayPlan, meditatedToday, toggleMeditated, markRead, quickTask, readStreak, readToday, readWhenNow, setMyText, myText, type ReadWhen, fmtMin, LADDER, ladderState, logChallenge, logPause, logSleep, MAX_TASKS_PER_DAY, mastery, moveTask, nextWakeTarget, parseSpoken,
   pauseStats, planFollowThrough, rank, removeTask, routines, setDay, setLimits, setRoutineItems, setSleep, setUsage, sleepStats, tasksFor, toggleRoutine,
-  toggleTask, weekUsage, type Task,
+  toggleTask, weekUsage, type Task, toggleProtect,
 } from '../lib/mastery'
 import { navigate } from '../lib/router'
 import { todayChecks } from '../lib/daily'
@@ -484,6 +484,8 @@ export function MasteryScreen() {
         </p>
       </div>
 
+      <Protect done={mastery(s).protect ?? []} />
+
       <section className="block">
         <h2 className="glist__title">המגבלות שלך</h2>
         <ul className="glist">
@@ -587,6 +589,72 @@ export function MasteryScreen() {
         )}
       </Sheet>
     </div>
+  )
+}
+
+const PROTECT = [
+  {
+    id: 'filter',
+    t: 'מסנן תוכן לכל הטלפון',
+    d: 'חוסם אתרים למבוגרים בספארי ובכל האפליקציות, בווייפיי ובסלולר. חינם, של קלאודפלייר.',
+    steps: ['לוחצים על הכפתור למטה. ספארי ישאל אם לאפשר הורדה: "אפשר".', 'הגדרות ← בראש המסך "פרופיל הורד" ← "התקן", ומקלידים את קוד הטלפון.', 'ייכתב "לא מאומת". זה רגיל לקובץ פרטי, ואפשר להסיר אותו בכל רגע מ"ניהול התקן".'],
+  },
+  {
+    id: 'screentime',
+    t: 'חסימת אתרים בזמן מסך',
+    d: 'השכבה של אפל עצמה, ליתר ביטחון.',
+    steps: ['הגדרות ← זמן מסך ← הגבלות תוכן ופרטיות ← להפעיל.', 'הגבלות תוכן ← תוכן רשת ← "הגבלת אתרים למבוגרים".', 'זמן מסך ← "נעל הגדרות זמן מסך", ותן למישהו שאתה סומך עליו לבחור את הקוד.'],
+  },
+  {
+    id: 'tiktok',
+    t: 'טיקטוק בלי מלכודות',
+    d: 'משאירים את האפליקציה לעסק ולרצף, ומורידים את מה שמושך.',
+    steps: ['טיקטוק ← פרופיל ← שלושת הקווים ← הגדרות ופרטיות ← העדפות תוכן ← "מצב מוגבל".', 'באותו מקום ← זמן מסך ← מגבלה יומית, למשל 30 דקות.', 'על כל סרטון שמושך: לחיצה ארוכה ← "לא מעוניין". הפיד לומד מהר.'],
+  },
+]
+
+function Protect({ done }: { done: string[] }) {
+  const [open, setOpen] = useState<string | null>(done.length < PROTECT.length ? (PROTECT.find((x) => !done.includes(x.id))?.id ?? null) : null)
+  return (
+    <section className="block" id="protect">
+      <h2 className="glist__title">הגנה לכל הטלפון · {done.filter((x) => PROTECT.some((p) => p.id === x)).length} מתוך 3</h2>
+      <ul className="glist mprotect">
+        {PROTECT.map((p) => {
+          const on = done.includes(p.id)
+          return (
+            <li key={p.id}>
+              <div className="glist__row">
+                <button className={`cbox ${on ? 'is-on' : ''}`} aria-pressed={on} aria-label={on ? 'בוצע' : 'סימון כבוצע'} onClick={() => (toggleProtect(p.id), !on && toast('מוגן יותר'))}>
+                  {on && <IconCheck size={12} />}
+                </button>
+                <button className="glist__body mprotect__head" onClick={() => setOpen(open === p.id ? null : p.id)} aria-expanded={open === p.id}>
+                  <strong>{p.t}</strong>
+                  <small>{p.d}</small>
+                </button>
+              </div>
+              {open === p.id && (
+                <div className="mprotect__body">
+                  <ol className="install">
+                    {p.steps.map((x) => (
+                      <li key={x}>{x}</li>
+                    ))}
+                  </ol>
+                  {p.id === 'filter' && (
+                    <a className="btn btn--primary btn--wide" href={`${APP_URL}filter.mobileconfig`} target="_blank" rel="noopener">
+                      להתקין את המסנן
+                    </a>
+                  )}
+                  <button className="btn btn--text btn--wide" onClick={() => (toggleProtect(p.id), setOpen(null))}>
+                    {on ? 'לבטל סימון' : 'עשיתי את זה'}
+                  </button>
+                </div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      <p className="mnote">אם "ממסר פרטי" של אייקלאוד פעיל, ספארי עלול לעקוף את המסנן. לכן כדאי גם את השלב של זמן מסך.</p>
+    </section>
   )
 }
 
