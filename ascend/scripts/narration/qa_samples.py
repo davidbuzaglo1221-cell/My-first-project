@@ -3,7 +3,7 @@ Writes ascend/voice-lab/gemini-samples/heard.json (voice -> text heard, share of
 import json, os, re, subprocess
 import numpy as np
 from faster_whisper import WhisperModel
-D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../voice-lab/gemini-samples')
+D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../voice-lab', os.environ.get('SAMPLES', 'gemini-samples'))
 REF = ('ג׳יימס קליר פותח בחשבון פשוט: אם תשתפר באחוז אחד בכל יום, בסוף שנה תהיה טוב פי שלושים ושבעה. אם תיגרע באחוז אחד '
        'בכל יום, תגיע כמעט לאפס. הרגלים הם הריבית דריבית של השיפור העצמי. הבעיה היא שהתוצאות מגיעות באיחור.')
 w = lambda t: re.findall(r'[א-ת]+', re.sub(r'[֑-ׇ]', '', t))
