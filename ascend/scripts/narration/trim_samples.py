@@ -23,7 +23,7 @@ for k in sorted(json.load(open(f'{D}/index.json'))):
     if mi is None or mi + 3 >= len(ws):
         print(k, 'NO END'); continue
     a, b = max(0, ws[si][1] - 0.25), ws[mi + 3][2] + 0.45
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', src, '-ss', f'{a:.2f}', '-to', f'{b:.2f}',
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{a:.2f}', '-i', src, '-t', f'{b - a:.2f}',  # seek before -i: fades count from the cut
                     '-af', f'afade=t=in:d=0.08,afade=t=out:st={b - a - 0.3:.2f}:d=0.3', '-c:a', 'libmp3lame', '-b:a', '96k',
                     f'{D}/cut/{k}.mp3'], check=True)
     res[k] = {'from': round(a, 2), 'to': round(b, 2), 'sec': round(b - a, 1), 'first': ws[si][0], 'last': ws[mi + 3][0]}

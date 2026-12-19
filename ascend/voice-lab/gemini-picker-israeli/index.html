@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>בחירת קריינים</title>
+<meta name="claude:search" content="דף האזנה ובחירה של קולות קריינות בעברית במבטא ישראלי. כל קול קורא את אותה פסקה בשתי גרסאות, ולוחצים לב על מה שאוהבים. עיצוב כהה עם טקסט שנהב וזהב, כמו מגזין יוקרה. דומה למסך בחירת קריין באפליקציית ספרי שמע.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a09;--card:#15130f;--ink:#efe9dc;--mute:#a49d8f;--gold:#c9a15c;--line:#2a261f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+header{padding:56px 20px 28px;max-width:760px;margin:auto;background:radial-gradient(120% 90% at 80% 0%,#2b2214 0%,transparent 60%)}
+h1{font:700 44px/1.05 "Frank Ruhl Libre",serif;margin:0 0 14px}
+header p{margin:0 0 8px;color:var(--mute);max-width:60ch}
+main{max-width:760px;margin:auto;padding:0 16px 140px}
+h2{font:500 22px/1.2 "Frank Ruhl Libre",serif;color:var(--gold);margin:34px 4px 8px}
+ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1px solid var(--line)}
+li.on{background:linear-gradient(90deg,transparent,#c9a15c14)}
+.num{font:700 15px "Frank Ruhl Libre",serif;color:var(--gold);width:26px;text-align:center}
+.name{font-weight:700;font-size:18px}
+.sub{color:var(--mute);font-size:14px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+button{font:inherit;color:var(--ink);background:#1f1c17;border:1px solid var(--line);border-radius:999px;height:44px;min-width:44px;padding:0 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.play.playing{background:var(--ink);color:#111}
+.love.on{background:var(--gold);color:#111;border-color:var(--gold)}
+.bar{height:2px;background:var(--line);grid-column:1/-1;border-radius:2px;overflow:hidden;display:none}
+li.playingrow .bar{display:block}.bar i{display:block;height:100%;width:0;background:var(--gold)}
+footer{position:fixed;inset:auto 0 0 0;background:#0b0a09ee;backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+footer div{max-width:760px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between}
+#picked{color:var(--mute);font-size:15px}
+#copy{background:var(--ink);color:#111;border:0;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>הסבב הישראלי</h1>
+<p>תשעה קולות, כל אחד בשתי גרסאות. ביקשתי מכל קול לדבר כמו ישראלי שגדל בתל אביב, כמו חבר שבא לעזור לך, עם צחוק קצר אחרי "תגיע כמעט לאפס".</p>
+<p>בכל קול יש גרסה א וגרסה ב. ההבדל הוא רק באיך שנתתי לקול את ההוראות. תלחץ על הלב בכל מה שאתה אוהב.</p>
+</header>
+<main id="m"></main>
+<footer><div><span id="picked">עוד לא נבחר קול</span><button id="copy">העתק את הבחירה</button></div></footer>
+<script>
+{
+const V=[['achird','אכירד','גבר','חברי'],['puck','פאק','גבר','קליל ושמח'],['fenrir','פנריר','גבר','נלהב'],['zubenelgenubi','זובנלג׳נובי','גבר','יומיומי'],
+['laomedeia','לאומדיאה','אישה','שמחה'],['sulafat','סולפת','אישה','חמה'],['kore','קורה','אישה','כבר בספרייה'],['sadachbia','סדכביה','אישה','תוססת'],['leda','לדה','אישה','צעירה']];
+const VER=[['he','א'],['en','ב']];
+let love=new Set();try{love=new Set(JSON.parse(localStorage.getItem('love2')||'[]'))}catch(e){}
+const row=(v,i)=>`<li id="r-${v[0]}"><span class="num">${i+1}</span><div><div class="name">${v[1]}</div><div class="sub">${v[2]} · ${v[3]}</div></div><div class="btns">${VER.map(([x,l])=>`<button class="play" data-k="${v[0]}-${x}" data-l="${l}" aria-label="השמע את ${v[1]} גרסה ${l}">▶ ${l}</button><button class="love" data-k="${v[0]}-${x}" aria-label="אהבתי את ${v[1]} גרסה ${l}">♡</button>`).join('')}</div><div class="bar"><i></i></div></li>`;
+const men=V.filter(v=>v[2]=='גבר'),women=V.filter(v=>v[2]=='אישה');
+document.getElementById('m').innerHTML=`<h2>קולות של גבר</h2><ul>${men.map(row).join('')}</ul><h2>קולות של אישה</h2><ul>${women.map((v,i)=>row(v,i+men.length)).join('')}</ul>`;
+const a=new Audio();let cur=null;
+const label=k=>{const [id,x]=k.split('-');const i=V.findIndex(v=>v[0]==id);return `${i+1} ${V[i][1]} ${x=='he'?'א':'ב'}`};
+const paint=()=>{document.querySelectorAll('.love').forEach(b=>{const on=love.has(b.dataset.k);b.classList.toggle('on',on);b.textContent=on?'♥':'♡'});
+document.querySelectorAll('li').forEach(l=>l.classList.toggle('on',[...l.querySelectorAll('.love')].some(b=>love.has(b.dataset.k))));
+const names=[...love].filter(k=>V.some(v=>k.startsWith(v[0]+'-'))).map(label);
+document.getElementById('picked').textContent=names.length?`בחרת ${names.length}: ${names.join(', ')}`:'עוד לא נבחר קול';try{localStorage.setItem('love2',JSON.stringify([...love]))}catch(e){}};
+const stop=()=>{document.querySelectorAll('.play').forEach(b=>{b.classList.remove('playing');b.textContent='▶ '+b.dataset.l});document.querySelectorAll('li').forEach(l=>l.classList.remove('playingrow'))};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+if(b.classList.contains('love')){love.has(k)?love.delete(k):love.add(k);paint()}
+if(b.classList.contains('play')){if(cur==k&&!a.paused){a.pause();stop();return}stop();cur=k;a.src=k+'.mp3';a.play().catch(()=>{});b.classList.add('playing');b.textContent='❚❚ '+b.dataset.l;b.closest('li').classList.add('playingrow')}
+if(b.id=='copy'){const t=document.getElementById('picked').textContent;navigator.clipboard?.writeText(t).then(()=>{b.textContent='הועתק'},()=>{b.textContent='לא הצליח'});setTimeout(()=>b.textContent='העתק את הבחירה',1600)}});
+a.addEventListener('timeupdate',()=>{const i=document.querySelector(`#r-${cur?.split('-')[0]} .bar i`);if(i&&a.duration)i.style.width=(a.currentTime/a.duration*100)+'%'});
+a.addEventListener('ended',stop);
+paint();
+}
+</script>
+</body>
+</html>
