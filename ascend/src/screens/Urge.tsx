@@ -51,7 +51,7 @@ function Gate({ onOpen }: { onOpen: (code: string, v: UrgeVault) => void }) {
         <img src="photos/inner-power.webp" alt="" decoding="async" />
         <InnerLight />
         <div className="photohero__top">
-          <BackButton fallback="/more" />
+          <BackButton fallback="/mastery/day" />
         </div>
         <div className="photohero__text">
           <span className="photohero__kicker">כוח פנימי</span>
@@ -118,7 +118,7 @@ function Unlocked({ v, save, lock }: { v: UrgeVault; save: (v: UrgeVault) => Pro
         <img src="photos/inner-power.webp" alt="" decoding="async" />
         <InnerLight />
         <div className="photohero__top">
-          <BackButton fallback="/more" />
+          <BackButton fallback="/mastery/day" />
         </div>
         <div className="photohero__text">
           <span className="photohero__kicker">כוח פנימי</span>

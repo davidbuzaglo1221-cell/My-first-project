@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { scrollTo as viewTo } from '../lib/scroller'
 import { categories, lessonIndex } from '../content'
 import type { CategoryId } from '../content/types'
 import { haptic } from '../lib/haptics'
@@ -30,7 +31,7 @@ export function Onboarding() {
     haptic(8)
     setDir(n > step ? 'fwd' : 'back')
     setStep(n)
-    window.scrollTo(0, 0)
+    viewTo(0)
   }
   const next = () => go(step + 1)
   const toggleArea = (id: CategoryId) =>

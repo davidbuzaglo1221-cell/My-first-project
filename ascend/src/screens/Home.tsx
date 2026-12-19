@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { onScroll as onViewScroll, scrollY as viewY } from '../lib/scroller'
 import { useEffect, useRef, useState } from "react";
 import {
   bookById,
@@ -148,16 +149,16 @@ function useHeroScroll() {
       raf = requestAnimationFrame(() => {
         const el = hero.current;
         if (!el) return;
-        const y = window.scrollY;
+        const y = viewY();
         const h = el.offsetHeight;
         if (!still) el.style.setProperty("--sy", String(Math.min(y, h)));
         setStuck(y > Math.min(160, h - 120));
       });
     };
     on();
-    window.addEventListener("scroll", on, { passive: true });
+    const off = onViewScroll(on);
     return () => (
-      window.removeEventListener("scroll", on),
+      off(),
       cancelAnimationFrame(raf)
     );
   }, []);

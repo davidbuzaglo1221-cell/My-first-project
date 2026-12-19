@@ -8628,3 +8628,28 @@ body { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
 .mprotect__body { padding: 4px 2px 14px; }
 .mprotect__body .install { margin: 0 0 12px; }
 .mprotect__body a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+
+/* ===== Locked frame, 19.12.2026: the page never moves; only the view scrolls. The tab bar, the menu button and the
+   top veil stay exactly where they are, even when pulling past the top or the end (iPhone rubber band). ===== */
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body { position: fixed; inset: 0; width: 100%; min-height: 0; }
+#root { height: 100%; }
+.app { height: 100%; min-height: 0; }
+.view {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-top: calc(var(--safe-t) + 64px);
+  scroll-padding-bottom: calc(var(--bar-h) + var(--bar-gap) + 24px);
+  scrollbar-width: none;
+  animation: view-fade 0.24s ease-out both;
+}
+.view::-webkit-scrollbar { display: none; }
+@keyframes view-fade { from { opacity: 0; } to { opacity: 1; } }
+.tprivate { display: flex; align-items: center; gap: 14px; width: 100%; margin: 26px 0 8px; padding: 16px; border-radius: 20px; text-align: start; color: var(--ivory); background: rgba(255, 255, 255, 0.035); border: 0.5px solid rgba(255, 255, 255, 0.09); }
+.tprivate__lock { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; color: var(--gold); background: rgba(242, 181, 82, 0.1); border: 0.5px solid rgba(242, 181, 82, 0.28); }
+.tprivate__body { display: grid; gap: 2px; flex: 1; }
+.tprivate__body strong { font-size: 16px; font-weight: 700; }
+.tprivate__body small { font-size: 13px; color: var(--ivory-3, var(--text-2)); }
