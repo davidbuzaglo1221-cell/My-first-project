@@ -124,5 +124,19 @@
   "model": "gemini-3.8-flash-lite-tts",
   "lang": "he-IL",
   "sec": 55.1
+ },
+ "charon-he": {
+  "voice": "Charon",
+  "variant": "he",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 51.6
+ },
+ "charon-en": {
+  "voice": "Charon",
+  "variant": "en",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 45.9
  }
 }
