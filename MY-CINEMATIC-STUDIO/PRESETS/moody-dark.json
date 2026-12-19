@@ -1,0 +1,99 @@
+{
+ "id": "moody-dark",
+ "name_he": "חשוך ומסתורי",
+ "description_he": "חדר כמעט חשוך, אור מינימלי, הרבה צל. שקט ועוצמה.",
+ "background": "dark-minimal",
+ "bg": {
+  "blur": 8,
+  "exposure": 0.35,
+  "saturation": 0.7
+ },
+ "ambient": 0.42,
+ "subject_exposure": 1.0,
+ "key": {
+  "color": "#E8E0D4",
+  "intensity": 0.45,
+  "angle": 40,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.6,
+  "blur": 0,
+  "opacity": 1.0,
+  "split": 0.4
+ },
+ "fill": {
+  "color": "#0E1218",
+  "intensity": 0.08,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "rim": {
+  "color": "#C8D4E0",
+  "intensity": 0.4,
+  "angle": 150,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0,
+  "width": 0.35
+ },
+ "spot": {
+  "color": "#E8E0D4",
+  "intensity": 0.2,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.35,
+  "softness": 0.9,
+  "blur": 0,
+  "opacity": 1.0,
+  "radius": 0.45
+ },
+ "window": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "haze": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "shadow": {
+  "type": "soft",
+  "intensity": 0.6,
+  "softness": 0.6,
+  "distance": 0.05,
+  "blur": 0
+ },
+ "grade": {
+  "contrast": 1.15,
+  "saturation": 0.75,
+  "temperature": 0.0,
+  "tint": 0.0,
+  "exposure": 0.92,
+  "shadows": "#10161E",
+  "highlights": "#F2E6D6",
+  "split": 0.3,
+  "vignette": 0.5,
+  "grain": 0.025,
+  "bloom": 0.15,
+  "bloom_color": "#FFD2A8",
+  "black_lift": 0.03
+ },
+ "face_protect": 0.6
+}

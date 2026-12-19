@@ -1,0 +1,99 @@
+{
+ "id": "rim-lighting",
+ "name_he": "תאורה מאחור",
+ "description_he": "קו אור על השיער והכתפיים שמפריד אותך מהרקע. נראה יקר.",
+ "background": "studio-modern",
+ "bg": {
+  "blur": 8,
+  "exposure": 0.5,
+  "saturation": 0.85
+ },
+ "ambient": 0.55,
+ "subject_exposure": 1.0,
+ "key": {
+  "color": "#FFF4E6",
+  "intensity": 0.35,
+  "angle": 60,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.7,
+  "blur": 0,
+  "opacity": 1.0,
+  "split": 0.15
+ },
+ "fill": {
+  "color": "#2A3240",
+  "intensity": 0.2,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "rim": {
+  "color": "#FFE6C8",
+  "intensity": 1.0,
+  "angle": 135,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 2,
+  "opacity": 1.0,
+  "width": 0.5,
+  "both_sides": 0.85
+ },
+ "spot": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "window": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "haze": {
+  "color": "#FFFFFF",
+  "intensity": 0.12,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.1,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "shadow": {
+  "type": "contact",
+  "intensity": 0.5,
+  "softness": 0.6,
+  "distance": 0.05,
+  "blur": 0
+ },
+ "grade": {
+  "contrast": 1.14,
+  "saturation": 0.88,
+  "temperature": 0.0,
+  "tint": 0.0,
+  "exposure": 1.0,
+  "shadows": "#1E2A36",
+  "highlights": "#FFE2B8",
+  "split": 0.2,
+  "vignette": 0.32,
+  "grain": 0.025,
+  "bloom": 0.25,
+  "bloom_color": "#FFD2A8",
+  "black_lift": 0.02
+ },
+ "face_protect": 0.6
+}

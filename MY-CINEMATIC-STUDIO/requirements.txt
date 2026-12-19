@@ -1,0 +1,4 @@
+# all free and open source
+numpy>=1.26
+opencv-contrib-python-headless>=4.9   # Apache-2.0 (includes ximgproc guided filter, Haar face detector)
+onnxruntime>=1.17                     # MIT (runs the matting model; uses Apple CoreML on a Mac)

@@ -1,0 +1,103 @@
+{
+ "id": "window-shadows",
+ "name_he": "צללי חלון",
+ "description_he": "אור שנכנס דרך חלון עם סורגים, צללים של המשקופים על הקיר ועליך.",
+ "background": "window-room",
+ "bg": {
+  "blur": 7,
+  "exposure": 0.5,
+  "saturation": 0.85
+ },
+ "ambient": 0.55,
+ "subject_exposure": 1.0,
+ "key": {
+  "color": "#FFE7C2",
+  "intensity": 0.5,
+  "angle": 25,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.45,
+  "blur": 0,
+  "opacity": 1.0,
+  "split": 0.3
+ },
+ "fill": {
+  "color": "#2D3A4A",
+  "intensity": 0.2,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "rim": {
+  "color": "#FFE2B8",
+  "intensity": 0.4,
+  "angle": 150,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0,
+  "width": 0.35
+ },
+ "spot": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "window": {
+  "color": "#FFE2B8",
+  "intensity": 0.75,
+  "angle": 18,
+  "x": 0.62,
+  "y": 0.36,
+  "softness": 0.3,
+  "blur": 0,
+  "opacity": 1.0,
+  "bars": 3,
+  "bar_width": 0.05,
+  "scale": 1.0,
+  "on_subject": 0.35,
+  "rows": 2
+ },
+ "haze": {
+  "color": "#FFE2B8",
+  "intensity": 0.25,
+  "angle": 30,
+  "x": 0.2,
+  "y": 0.1,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "shadow": {
+  "type": "window",
+  "intensity": 0.4,
+  "softness": 0.6,
+  "distance": 0.05,
+  "blur": 0
+ },
+ "grade": {
+  "contrast": 1.16,
+  "saturation": 0.9,
+  "temperature": 0.25,
+  "tint": 0.0,
+  "exposure": 1.0,
+  "shadows": "#1A2430",
+  "highlights": "#FFE0B0",
+  "split": 0.25,
+  "vignette": 0.32,
+  "grain": 0.025,
+  "bloom": 0.22,
+  "bloom_color": "#FFD2A8",
+  "black_lift": 0.02
+ },
+ "face_protect": 0.6
+}

@@ -1,0 +1,12 @@
+INPUT/*
+!INPUT/.gitkeep
+MASKS/*
+!MASKS/.gitkeep
+PROJECTS/*
+!PROJECTS/.gitkeep
+OUTPUT/*
+!OUTPUT/.gitkeep
+ASSETS/models/*
+!ASSETS/models/.gitkeep
+.venv/
+__pycache__/

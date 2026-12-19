@@ -1,0 +1,12 @@
+{
+  "note": "ספריית הרקעים. כל תמונה שמכניסים לתיקייה הזאת זמינה מיד לפי שם הקובץ. רקע מוגדר כאן מקבל שם בעברית, קרדיט ואווירה מומלצת.",
+  "backgrounds": [
+    {"id": "podcast-books", "name_he": "חדר פודקאסט עם ספרים", "file": "podcast-books.webp", "kind": "photo", "best_presets": ["warm-podcast", "golden-hour", "luxury-studio"], "focus_x": 0.5, "credit": "Intricate Explorer / Unsplash", "source": "https://unsplash.com/photos/7AEFNoZDy6Q", "license": "Unsplash License"},
+    {"id": "dark-office", "name_he": "משרד יוקרתי חשוך", "file": "dark-office.webp", "kind": "photo", "best_presets": ["blue-cinematic", "moody-dark", "luxury-studio"], "focus_x": 0.62, "credit": "Bunny Lau / Unsplash", "source": "https://unsplash.com/photos/zXp1m--6ry0", "license": "Unsplash License"},
+    {"id": "wood-warm", "name_he": "חדר עם עץ ותאורה חמה", "file": "wood-warm.webp", "kind": "photo", "best_presets": ["warm-podcast", "golden-hour", "rim-lighting"], "focus_x": 0.5, "credit": "Akshat Jhingran / Unsplash", "source": "https://unsplash.com/photos/YPF-1AaXNWY", "license": "Unsplash License"},
+    {"id": "studio-modern", "name_he": "סטודיו מודרני", "file": "studio-modern.png", "kind": "generated", "best_presets": ["luxury-studio", "spotlight", "split-lighting", "rim-lighting"], "focus_x": 0.5, "floor": true, "credit": "נוצר בקוד בסטודיו", "license": "שלנו"},
+    {"id": "dark-minimal", "name_he": "רקע כהה מינימליסטי", "file": "dark-minimal.png", "kind": "generated", "best_presets": ["moody-dark", "split-lighting", "red-drama", "spotlight"], "focus_x": 0.5, "credit": "נוצר בקוד בסטודיו", "license": "שלנו"},
+    {"id": "night-penthouse", "name_he": "פנטהאוז בלילה, אורות העיר", "file": "night-penthouse.webp", "kind": "photo", "best_presets": ["blue-cinematic", "luxury-studio"], "focus_x": 0.55, "credit": "Vincent Yap / Unsplash", "source": "https://unsplash.com/photos/gl5a7zrkE-I", "license": "Unsplash License"},
+    {"id": "window-room", "name_he": "חדר עם חלון", "file": "window-room.webp", "kind": "photo", "best_presets": ["window-shadows", "moody-dark", "golden-hour"], "focus_x": 0.5, "credit": "Aleksandr Zaitsev / Unsplash", "source": "https://unsplash.com/photos/ecq46sG0o80", "license": "Unsplash License"}
+  ]
+}

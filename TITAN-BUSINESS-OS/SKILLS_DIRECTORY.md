@@ -6,6 +6,7 @@
 ## הותקן ונבדק בפועל
 | כלי | מקור | רישיון | מה הותקן | בדיקה |
 |---|---|---|---|---|
+| הסטודיו הקולנועי (MY-CINEMATIC-STUDIO) | נבנה בבית (19.12.2026) | שלנו; מודל ההפרדה Robust Video Matting ‏GPL-3.0 (שימוש אישי), OpenCV ‏Apache-2.0, ONNX Runtime ‏MIT, FFmpeg | my-cinematic-studio + `MY-CINEMATIC-STUDIO/`: הפרדת אדם בכל פריים, 10 סגנונות תאורה, 7 רקעים, גוון, צללים, בקרת איכות, לוח בקרה בעברית | **9 בדיקות ✓, ייצוא מלא עם קול ✓, כל 8 בדיקות האיכות עברו (חוץ מאזהרת חדות על מקור 512 פיקסלים) ✓** |
 | ניקוד לקריינות עברית | נבנה בבית (13.12.2026) | שלנו | hebrew-nikud-voice: הקריין קורא טקסט מנוקד במלואו, הכתוביות בלי ניקוד; בודק שעוצר הקלטה בלי ניקוד | **בודק רץ על 6 משפטי ניסיון ועל הסרטון האחרון ✓** |
 | Superpowers | obra/superpowers | MIT | brainstorming, writing-plans, executing-plans, systematic-debugging, test-driven-development, verification-before-completion, subagent-driven-development, dispatching-parallel-agents | נטען ✓ |
 | find-skills + CLI | vercel-labs/skills | MIT | find-skills; ה-CLI רץ ב-`npx skills` | נטען ✓ |

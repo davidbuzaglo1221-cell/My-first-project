@@ -1,0 +1,101 @@
+{
+ "id": "golden-hour",
+ "name_he": "שעת זהב",
+ "description_he": "שמש נמוכה וזהובה מאחור ומהצד, חום רך על העור.",
+ "background": "wood-warm",
+ "bg": {
+  "blur": 10,
+  "exposure": 0.7,
+  "tint": "#FFE0B0",
+  "saturation": 1.0
+ },
+ "ambient": 0.55,
+ "subject_exposure": 1.0,
+ "key": {
+  "color": "#FFC870",
+  "intensity": 0.55,
+  "angle": 35,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.75,
+  "blur": 0,
+  "opacity": 1.0,
+  "split": 0.2
+ },
+ "fill": {
+  "color": "#4A3A5A",
+  "intensity": 0.2,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "rim": {
+  "color": "#FFB347",
+  "intensity": 0.9,
+  "angle": 140,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 2.5,
+  "opacity": 1.0,
+  "width": 0.55,
+  "both_sides": 0.3
+ },
+ "spot": {
+  "color": "#FFB347",
+  "intensity": 0.3,
+  "angle": 30,
+  "x": 0.7,
+  "y": 0.25,
+  "softness": 1.0,
+  "blur": 0,
+  "opacity": 1.0,
+  "radius": 0.6
+ },
+ "window": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "haze": {
+  "color": "#FFB347",
+  "intensity": 0.3,
+  "angle": 30,
+  "x": 0.75,
+  "y": 0.2,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "shadow": {
+  "type": "soft",
+  "intensity": 0.35,
+  "softness": 0.8,
+  "distance": 0.05,
+  "blur": 0
+ },
+ "grade": {
+  "contrast": 1.06,
+  "saturation": 0.9,
+  "temperature": 0.55,
+  "tint": 0.0,
+  "exposure": 1.0,
+  "shadows": "#2E2236",
+  "highlights": "#FFCB80",
+  "split": 0.3,
+  "vignette": 0.32,
+  "grain": 0.025,
+  "bloom": 0.35,
+  "bloom_color": "#FFC080",
+  "black_lift": 0.02
+ },
+ "face_protect": 0.6
+}

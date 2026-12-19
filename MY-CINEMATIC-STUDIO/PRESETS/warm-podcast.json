@@ -1,0 +1,100 @@
+{
+ "id": "warm-podcast",
+ "name_he": "פודקאסט חם",
+ "description_he": "צהוב-כתום חם מהצד, כמו מנורה בחדר הקלטות. מתאים לדיבור למצלמה.",
+ "background": "podcast-books",
+ "bg": {
+  "blur": 9,
+  "exposure": 0.62,
+  "tint": "#FFE6CC",
+  "saturation": 0.95
+ },
+ "ambient": 0.55,
+ "subject_exposure": 1.0,
+ "key": {
+  "color": "#FFB46B",
+  "intensity": 0.55,
+  "angle": 20,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.65,
+  "blur": 0,
+  "opacity": 1.0,
+  "split": 0.25
+ },
+ "fill": {
+  "color": "#3B4A63",
+  "intensity": 0.22,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "rim": {
+  "color": "#FFC285",
+  "intensity": 0.5,
+  "angle": 160,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 1.5,
+  "opacity": 1.0,
+  "width": 0.35
+ },
+ "spot": {
+  "color": "#FFB070",
+  "intensity": 0.35,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.32,
+  "softness": 0.8,
+  "blur": 0,
+  "opacity": 1.0,
+  "radius": 0.5
+ },
+ "window": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "haze": {
+  "color": "#FFB070",
+  "intensity": 0.12,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.15,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "shadow": {
+  "type": "soft",
+  "intensity": 0.45,
+  "softness": 0.6,
+  "distance": 0.05,
+  "blur": 0
+ },
+ "grade": {
+  "contrast": 1.12,
+  "saturation": 0.9,
+  "temperature": 0.35,
+  "tint": 0.0,
+  "exposure": 1.0,
+  "shadows": "#2A2320",
+  "highlights": "#FFD49A",
+  "split": 0.25,
+  "vignette": 0.32,
+  "grain": 0.025,
+  "bloom": 0.2,
+  "bloom_color": "#FFD2A8",
+  "black_lift": 0.02
+ },
+ "face_protect": 0.6
+}

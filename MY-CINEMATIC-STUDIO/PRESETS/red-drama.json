@@ -1,0 +1,100 @@
+{
+ "id": "red-drama",
+ "name_he": "דרמה אדומה",
+ "description_he": "אור אדום חזק מצד אחד, שחור עמוק בצד השני. רגעים חזקים.",
+ "background": "dark-minimal",
+ "bg": {
+  "blur": 6,
+  "exposure": 0.45,
+  "tint": "#FFB0A8",
+  "saturation": 1.0
+ },
+ "ambient": 0.55,
+ "subject_exposure": 1.0,
+ "key": {
+  "color": "#FF4A3A",
+  "intensity": 0.6,
+  "angle": 10,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.4,
+  "blur": 0,
+  "opacity": 1.0,
+  "split": 0.45
+ },
+ "fill": {
+  "color": "#20080A",
+  "intensity": 0.2,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "rim": {
+  "color": "#FF3B2F",
+  "intensity": 0.85,
+  "angle": 170,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0,
+  "width": 0.45
+ },
+ "spot": {
+  "color": "#C0201A",
+  "intensity": 0.4,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.7,
+  "blur": 0,
+  "opacity": 1.0,
+  "radius": 0.45
+ },
+ "window": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "haze": {
+  "color": "#FF2A1A",
+  "intensity": 0.1,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "shadow": {
+  "type": "soft",
+  "intensity": 0.6,
+  "softness": 0.6,
+  "distance": 0.05,
+  "blur": 0
+ },
+ "grade": {
+  "contrast": 1.22,
+  "saturation": 0.95,
+  "temperature": 0.1,
+  "tint": 0.0,
+  "exposure": 1.0,
+  "shadows": "#1A0506",
+  "highlights": "#FFD0C0",
+  "split": 0.3,
+  "vignette": 0.32,
+  "grain": 0.025,
+  "bloom": 0.2,
+  "bloom_color": "#FF9A80",
+  "black_lift": 0.02
+ },
+ "face_protect": 0.75
+}

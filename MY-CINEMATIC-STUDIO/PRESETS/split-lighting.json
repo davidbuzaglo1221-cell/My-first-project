@@ -1,0 +1,98 @@
+{
+ "id": "split-lighting",
+ "name_he": "תאורת צד",
+ "description_he": "חצי פנים באור, חצי בצל. קלאסיקה של דיוקן דרמטי.",
+ "background": "dark-minimal",
+ "bg": {
+  "blur": 6,
+  "exposure": 0.5,
+  "saturation": 0.8
+ },
+ "ambient": 0.35,
+ "subject_exposure": 1.0,
+ "key": {
+  "color": "#FFF1E0",
+  "intensity": 0.75,
+  "angle": 0,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.3,
+  "blur": 0,
+  "opacity": 1.0,
+  "split": 0.6
+ },
+ "fill": {
+  "color": "#101418",
+  "intensity": 0.05,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "rim": {
+  "color": "#FFFFFF",
+  "intensity": 0.25,
+  "angle": 0,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0,
+  "width": 0.3
+ },
+ "spot": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "window": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "haze": {
+  "color": "#FFFFFF",
+  "intensity": 0.0,
+  "angle": 30,
+  "x": 0.5,
+  "y": 0.4,
+  "softness": 0.5,
+  "blur": 0,
+  "opacity": 1.0
+ },
+ "shadow": {
+  "type": "soft",
+  "intensity": 0.55,
+  "softness": 0.6,
+  "distance": 0.07,
+  "blur": 0
+ },
+ "grade": {
+  "contrast": 1.2,
+  "saturation": 0.85,
+  "temperature": 0.0,
+  "tint": 0.0,
+  "exposure": 1.0,
+  "shadows": "#1E2A36",
+  "highlights": "#FFE2B8",
+  "split": 0.15,
+  "vignette": 0.4,
+  "grain": 0.025,
+  "bloom": 0.15,
+  "bloom_color": "#FFD2A8",
+  "black_lift": 0.02
+ },
+ "face_protect": 0.35
+}

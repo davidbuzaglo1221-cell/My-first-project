@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הסטודיו הקולנועי</title>
+<style>
+  :root{--bg:#0B0B0C;--panel:#141416;--line:#26262A;--text:#EDE8DF;--mute:#8E8A84;--gold:#C9A15C}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 -apple-system,"SF Pro Text","Segoe UI",Arial,sans-serif}
+  header{padding:28px 32px 8px}
+  h1{font:600 34px/1.1 "New York","Times New Roman",serif;margin:0}
+  header p{color:var(--mute);margin:6px 0 0}
+  main{display:grid;grid-template-columns:400px 1fr;gap:24px;padding:20px 32px 40px}
+  .side{display:flex;flex-direction:column;gap:18px}
+  section{border-top:1px solid var(--line);padding-top:14px}
+  h2{font-size:13px;color:var(--gold);font-weight:600;margin:0 0 10px}
+  select,input[type=color]{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+  .drop{border:1px dashed #3A3A40;border-radius:12px;padding:16px;text-align:center;color:var(--mute);cursor:pointer;margin-top:8px}
+  .drop.on{border-color:var(--gold);color:var(--text)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{padding:7px 11px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:13px;background:var(--panel)}
+  .chip.on{border-color:var(--gold);color:var(--gold)}
+  .bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .bg{cursor:pointer;border-radius:10px;overflow:hidden;border:1px solid var(--line);font-size:11px;background:var(--panel)}
+  .bg img{display:block;width:100%;height:62px;object-fit:cover}
+  .bg span{display:block;padding:5px 6px;color:var(--mute)}
+  .bg.on{border-color:var(--gold)}.bg.on span{color:var(--text)}
+  .row{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;margin:8px 0}
+  .row label{color:var(--mute);font-size:13px}
+  .row output{font-size:12px;color:var(--mute);text-align:left}
+  input[type=range]{width:100%;accent-color:var(--gold);direction:ltr}
+  input[type=color]{height:36px;padding:3px;cursor:pointer}
+  .stage{position:sticky;top:16px;align-self:start}
+  .btns{display:flex;gap:10px}
+  button{flex:1;padding:13px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--text);font-size:15px;cursor:pointer}
+  button.primary{background:var(--text);color:#111;border-color:var(--text);font-weight:600}
+  button:disabled{opacity:.4;cursor:default}
+  .stage{display:flex;flex-direction:column;gap:14px}
+  .view{background:#050505;border:1px solid var(--line);border-radius:18px;min-height:560px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .view img,.view video{max-height:80vh;max-width:100%}
+  .status{color:var(--mute);font-size:13px;min-height:20px}
+  .qc{font-size:13px;color:var(--mute)}
+  .outs a{display:block;color:var(--text);text-decoration:none;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .why{font-size:13px;color:var(--mute)}
+  @media (max-width:900px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>הסטודיו הקולנועי</h1>
+  <p>מכניסים סרטון, בוחרים רקע ואור, רואים תמונה, ומייצאים.</p>
+</header>
+<main>
+  <div class="side">
+    <section>
+      <h2>הסרטון</h2>
+      <select id="video"></select>
+      <div class="drop" id="drop">לגרור לכאן סרטון, או ללחוץ לבחירה<input type="file" id="file" accept="video/*" hidden></div>
+      <p class="why" id="why"></p>
+    </section>
+    <section>
+      <h2>רקע</h2>
+      <div class="bgs" id="bgs"></div>
+    </section>
+    <section>
+      <h2>סוג תאורה</h2>
+      <div class="chips" id="presets"></div>
+      <p class="why" id="pdesc"></p>
+    </section>
+    <section>
+      <h2>כיוונון</h2>
+      <div class="row"><label>עוצמת אור</label><input type="range" id="intensity" min="0" max="2" step="0.05" value="1"><output></output></div>
+      <div class="row"><label>צבע האור</label><input type="color" id="color" value="#FFD6A8"><output></output></div>
+      <div class="row"><label>זווית האור</label><input type="range" id="angle" min="0" max="180" step="5" value="25"><output></output></div>
+      <div class="row"><label>סוג צל</label>
+        <select id="shadow"><option value="soft">צל רך מאחור</option><option value="contact">צל מגע ברצפה</option><option value="cast">צל מוטל על הרצפה</option><option value="window">צללי חלון</option><option value="none">בלי צל</option></select><output></output></div>
+      <div class="row"><label>עוצמת צל</label><input type="range" id="shadow_intensity" min="0" max="1" step="0.05" value="0.5"><output></output></div>
+      <div class="row"><label>עוצמת אפקטים</label><input type="range" id="effects" min="0" max="2" step="0.05" value="1"><output></output></div>
+      <div class="row"><label>טשטוש רקע</label><input type="range" id="bg_blur" min="0" max="25" step="1" value="9"><output></output></div>
+      <div class="row"><label>גודל הדמות</label><input type="range" id="scale" min="0.5" max="1" step="0.05" value="1"><output></output></div>
+    </section>
+    <section>
+      <h2>יחס תמונה</h2>
+      <div class="chips" id="aspects"></div>
+    </section>
+    <div class="btns">
+      <button id="btnPreview">תצוגה מקדימה</button>
+      <button id="btnRender" class="primary">ייצוא סרטון</button>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="view" id="view"><span class="status">בחר סרטון ולחץ "תצוגה מקדימה"</span></div>
+    <div class="status" id="status"></div>
+    <div class="qc" id="qc"></div>
+    <section class="outs"><h2>סרטונים מוכנים</h2><div id="outs"></div></section>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const S={preset:null,bg:null,aspect:"9:16",touched:{}};
+let STATE;
+async function load(){
+  STATE=await (await fetch('/api/state')).json();
+  $('video').innerHTML=STATE.videos.map(v=>`<option>${v}</option>`).join('')||'<option value="">אין עדיין סרטונים בתיקיית INPUT</option>';
+  $('bgs').innerHTML=STATE.backgrounds.map(b=>`<div class="bg" data-id="${b.id}"><img src="/bg/${encodeURIComponent(b.file)}" alt=""><span>${b.name_he}</span></div>`).join('');
+  $('presets').innerHTML='<div class="chip" data-id="">אוטומטי</div>'+STATE.presets.map(p=>`<div class="chip" data-id="${p.id}">${p.name_he}</div>`).join('');
+  $('aspects').innerHTML=[["9:16","אנכי 9:16"],["16:9","רוחב 16:9"],["1:1","ריבוע"],["4:5","4:5"]].map(([a,t])=>`<div class="chip" data-a="${a}">${t}</div>`).join('');
+  S.aspect=STATE.brand.default_aspect||"9:16";
+  $('outs').innerHTML=STATE.outputs.map(o=>`<a href="#" data-o="${o}">${o}</a>`).join('')||'<span class="why">עוד אין</span>';
+  bind();paint();
+}
+function paint(){
+  document.querySelectorAll('.bg').forEach(e=>e.classList.toggle('on',e.dataset.id===S.bg));
+  document.querySelectorAll('#presets .chip').forEach(e=>e.classList.toggle('on',(e.dataset.id||null)===S.preset));
+  document.querySelectorAll('#aspects .chip').forEach(e=>e.classList.toggle('on',e.dataset.a===S.aspect));
+  const p=STATE.presets.find(x=>x.id===S.preset);$('pdesc').textContent=p?p.description_he:'הסטודיו בוחר לבד לפי סוג הסרטון';
+  document.querySelectorAll('.row').forEach(r=>{const i=r.querySelector('input,select');const o=r.querySelector('output');if(i&&o&&i.type==='range')o.textContent=i.value});
+}
+function bind(){
+  document.querySelectorAll('.bg').forEach(e=>e.onclick=()=>{S.bg=S.bg===e.dataset.id?null:e.dataset.id;paint()});
+  document.querySelectorAll('#presets .chip').forEach(e=>e.onclick=()=>{S.preset=e.dataset.id||null;S.touched={};
+    const p=STATE.presets.find(x=>x.id===S.preset);if(p){$('color').value=p.key_color;$('angle').value=p.angle;$('shadow').value=p.shadow}paint()});
+  document.querySelectorAll('#aspects .chip').forEach(e=>e.onclick=()=>{S.aspect=e.dataset.a;paint()});
+  ['intensity','color','angle','shadow','shadow_intensity','effects','bg_blur','scale'].forEach(id=>$(id).oninput=()=>{S.touched[id]=1;paint()});
+  document.querySelectorAll('.outs a').forEach(a=>a.onclick=ev=>{ev.preventDefault();$('view').innerHTML=`<video src="/out/${encodeURIComponent(a.dataset.o)}" controls autoplay playsinline></video>`});
+}
+function req(){
+  const ov={};const t=S.touched;
+  if(t.intensity)ov.light_intensity=+$('intensity').value;
+  if(t.color)ov.light_color=$('color').value;
+  if(t.angle)ov.light_angle=+$('angle').value;
+  if(t.shadow)ov.shadow_type=$('shadow').value;
+  if(t.shadow_intensity)ov.shadow_intensity=+$('shadow_intensity').value;
+  if(t.effects)ov.effects=+$('effects').value;
+  if(t.bg_blur)ov.bg_blur=+$('bg_blur').value;
+  return {file:$('video').value,preset:S.preset,bg:S.bg,aspect:S.aspect,overrides:ov,scale:+$('scale').value};
+}
+async function run(kind){
+  const r=req();if(!r.file){$('status').textContent='קודם להכניס סרטון';return}
+  $('btnPreview').disabled=$('btnRender').disabled=true;
+  $('status').textContent=kind==='preview'?'מכין תצוגה מקדימה. בפעם הראשונה לכל סרטון ההפרדה לוקחת כמה דקות...':'מייצא...';
+  const {job}=await (await fetch('/api/'+kind,{method:'POST',body:JSON.stringify(r)})).json();
+  while(true){
+    await new Promise(z=>setTimeout(z,1500));
+    const j=await (await fetch('/api/job/'+job)).json();
+    $('status').textContent=(j.log.slice(-1)[0]||j.status).trim();
+    if(j.status==='הסתיים'){done(kind,j.result);break}
+    if(j.status==='תקלה'){$('status').textContent='תקלה: '+j.log.slice(-1)[0];break}
+  }
+  $('btnPreview').disabled=$('btnRender').disabled=false;
+}
+function done(kind,res){
+  if(kind==='preview'){
+    $('view').innerHTML=`<img src="${res.image}" alt="">`;
+    $('status').textContent='';
+    const sg=res.suggestion||{};$('why').textContent=sg.type_he?`זוהה: ${sg.type_he}. ${sg.why||''}`:'';
+  }else{
+    $('view').innerHTML=`<video src="/out/${encodeURIComponent(res.output)}" controls autoplay playsinline></video>`;
+    $('status').textContent=`מוכן: ${res.output} (${res.seconds} שניות)`;
+    $('qc').innerHTML=(res.qc.lines_he||[]).join('<br>');
+    load();
+  }
+}
+$('btnPreview').onclick=()=>run('preview');$('btnRender').onclick=()=>run('render');
+const drop=$('drop');drop.onclick=()=>$('file').click();
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('on')};drop.ondragleave=()=>drop.classList.remove('on');
+async function upload(f){$('status').textContent='מעלה את הסרטון לתיקיית INPUT...';
+  const r=await (await fetch('/api/upload',{method:'POST',headers:{'X-Name':encodeURIComponent(f.name)},body:f})).json();
+  await load();$('video').value=r.file;$('status').textContent='הסרטון בפנים. המקור נשמר כמו שהוא.'}
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('on');if(e.dataTransfer.files[0])upload(e.dataTransfer.files[0])};
+$('file').onchange=e=>{if(e.target.files[0])upload(e.target.files[0])};
+load();
+</script>
+</body>
+</html>
