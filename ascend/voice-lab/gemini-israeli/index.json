@@ -1,0 +1,128 @@
+{
+ "achird-he": {
+  "voice": "Achird",
+  "variant": "he",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 54.9
+ },
+ "achird-en": {
+  "voice": "Achird",
+  "variant": "en",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 45.0
+ },
+ "laomedeia-he": {
+  "voice": "Laomedeia",
+  "variant": "he",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 48.5
+ },
+ "laomedeia-en": {
+  "voice": "Laomedeia",
+  "variant": "en",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 46.6
+ },
+ "puck-he": {
+  "voice": "Puck",
+  "variant": "he",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 51.1
+ },
+ "puck-en": {
+  "voice": "Puck",
+  "variant": "en",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 24.0
+ },
+ "sulafat-he": {
+  "voice": "Sulafat",
+  "variant": "he",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 52.0
+ },
+ "sulafat-en": {
+  "voice": "Sulafat",
+  "variant": "en",
+  "model": "gemini-3.8-flash-tts",
+  "lang": "he-IL",
+  "sec": 53.6
+ },
+ "kore-he": {
+  "voice": "Kore",
+  "variant": "he",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 57.1
+ },
+ "kore-en": {
+  "voice": "Kore",
+  "variant": "en",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 46.2
+ },
+ "sadachbia-he": {
+  "voice": "Sadachbia",
+  "variant": "he",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 53.0
+ },
+ "sadachbia-en": {
+  "voice": "Sadachbia",
+  "variant": "en",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 47.9
+ },
+ "fenrir-he": {
+  "voice": "Fenrir",
+  "variant": "he",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 52.0
+ },
+ "fenrir-en": {
+  "voice": "Fenrir",
+  "variant": "en",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 51.9
+ },
+ "leda-he": {
+  "voice": "Leda",
+  "variant": "he",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 55.7
+ },
+ "leda-en": {
+  "voice": "Leda",
+  "variant": "en",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 55.4
+ },
+ "zubenelgenubi-he": {
+  "voice": "Zubenelgenubi",
+  "variant": "he",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 52.0
+ },
+ "zubenelgenubi-en": {
+  "voice": "Zubenelgenubi",
+  "variant": "en",
+  "model": "gemini-3.8-flash-lite-tts",
+  "lang": "he-IL",
+  "sec": 55.1
+ }
+}
