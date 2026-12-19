@@ -1,0 +1,128 @@
+{
+ "achird-en": {
+  "from": 0,
+  "to": 22.91,
+  "sec": 22.9,
+  "first": "יימס",
+  "last": "להינמס"
+ },
+ "achird-he": {
+  "from": 31.61,
+  "to": 55.03,
+  "sec": 23.4,
+  "first": "יימס",
+  "last": "לנמס"
+ },
+ "fenrir-en": {
+  "from": 0,
+  "to": 25.51,
+  "sec": 25.5,
+  "first": "יימס",
+  "last": "למאס"
+ },
+ "fenrir-he": {
+  "from": 28.43,
+  "to": 52.21,
+  "sec": 23.8,
+  "first": "יימס",
+  "last": "להימסע"
+ },
+ "kore-en": {
+  "from": 0.01,
+  "to": 23.73,
+  "sec": 23.7,
+  "first": "יימס",
+  "last": "לימס"
+ },
+ "kore-he": {
+  "from": 32.87,
+  "to": 57.11,
+  "sec": 24.2,
+  "first": "יימס",
+  "last": "לאי"
+ },
+ "laomedeia-en": {
+  "from": 0,
+  "to": 23.79,
+  "sec": 23.8,
+  "first": "יימס",
+  "last": "להימס"
+ },
+ "laomedeia-he": {
+  "from": 26.65,
+  "to": 48.67,
+  "sec": 22.0,
+  "first": "יימס",
+  "last": "להינמס"
+ },
+ "leda-en": {
+  "from": 0,
+  "to": 27.73,
+  "sec": 27.7,
+  "first": "יימס",
+  "last": "לימוס"
+ },
+ "leda-he": {
+  "from": 30.19,
+  "to": 55.47,
+  "sec": 25.3,
+  "first": "יימס",
+  "last": "להימסס"
+ },
+ "puck-en": {
+  "from": 0,
+  "to": 24.05,
+  "sec": 24.0,
+  "first": "יימס",
+  "last": "להימאס"
+ },
+ "puck-he": {
+  "from": 28.61,
+  "to": 51.29,
+  "sec": 22.7,
+  "first": "יימס",
+  "last": "לנמס"
+ },
+ "sadachbia-en": {
+  "from": 0,
+  "to": 24.13,
+  "sec": 24.1,
+  "first": "יימס",
+  "last": "להימסר"
+ },
+ "sadachbia-he": {
+  "from": 28.67,
+  "to": 53.13,
+  "sec": 24.5,
+  "first": "יימס",
+  "last": "להימאס"
+ },
+ "sulafat-en": {
+  "from": 0.07,
+  "to": 27.29,
+  "sec": 27.2,
+  "first": "יימס",
+  "last": "לינס"
+ },
+ "sulafat-he": {
+  "from": 27.37,
+  "to": 52.19,
+  "sec": 24.8,
+  "first": "יימס",
+  "last": "להינמס"
+ },
+ "zubenelgenubi-en": {
+  "from": 0,
+  "to": 26.47,
+  "sec": 26.5,
+  "first": "יימס",
+  "last": "למאס"
+ },
+ "zubenelgenubi-he": {
+  "from": 29.07,
+  "to": 52.19,
+  "sec": 23.1,
+  "first": "יימס",
+  "last": "לאמס"
+ }
+}
