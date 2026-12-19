@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { onScroll as onViewScroll, scrollTo as viewTo, scrollY as viewY } from './lib/scroller'
 import { UpNext } from './ui/UpNext'
 import { Leaves } from './ui/Leaves'
 import { bookById } from './content'
@@ -73,11 +74,11 @@ function TopVeil({ hash }: { hash: string }) {
     let raf = 0
     const f = () => {
       cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => setOn(window.scrollY > 28))
+      raf = requestAnimationFrame(() => setOn(viewY() > 28))
     }
     f()
-    window.addEventListener('scroll', f, { passive: true })
-    return () => (window.removeEventListener('scroll', f), cancelAnimationFrame(raf))
+    const off = onViewScroll(f)
+    return () => (off(), cancelAnimationFrame(raf))
   }, [hash])
   return <div className={`topveil ${on ? 'is-on' : ''}`} aria-hidden="true" />
 }
@@ -135,7 +136,7 @@ export function App() {
 
   // New route: start at the top, and move focus for screen readers.
   useEffect(() => {
-    window.scrollTo({ top: 0 })
+    viewTo(0)
     main.current?.focus({ preventScroll: true })
   }, [hash])
 

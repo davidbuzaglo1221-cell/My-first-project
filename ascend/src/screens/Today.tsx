@@ -13,7 +13,7 @@ import { openSpark } from '../ui/Spark'
 import { momentNow, sparkFor, sparksTaken } from '../lib/spark'
 import { load } from '../engine/player'
 import { openPlayer, toast } from '../ui/uiState'
-import { IconCheck, IconChevron, IconPlay } from '../ui/Icons'
+import { IconCheck, IconChevron, IconLock, IconPlay } from '../ui/Icons'
 import { useEffect, useRef } from 'react'
 import { haptic } from '../lib/haptics'
 import { streakOf } from '../lib/streak'
@@ -295,7 +295,27 @@ export function TodayScreen() {
         </button>
         {tools && <DayTools />}
       </section>
+
+      <PrivateDoor />
     </div>
+  )
+}
+
+/** The private place: always at the end of the discipline tab, in the same spot. Its name says nothing; it opens only with the code. */
+function PrivateDoor() {
+  const day = useStore((x) => resetInfo(x)?.day ?? 0) // a number, so the store sees no change unless the day does
+  const r = day >= 1 && day <= 30 ? { active: true, day } : null
+  return (
+    <button className="tprivate" onClick={() => navigate('/mastery/urge')}>
+      <span className="tprivate__lock" aria-hidden="true">
+        <IconLock size={18} />
+      </span>
+      <span className="tprivate__body">
+        <strong>המקום הפרטי שלי</strong>
+        <small>{r?.active ? `30 יום · יום ${r.day} · נעול בקוד` : 'נעול בקוד שרק אתה יודע'}</small>
+      </span>
+      <IconChevron size={16} className="chev" />
+    </button>
   )
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { onScroll as onViewScroll, scroller, scrollTo as viewTo, scrollY as viewY } from '../lib/scroller'
 import { bookById } from '../content'
 import { fullTexts } from '../content/fulltext'
 import type { Book } from '../content/types'
@@ -92,7 +93,7 @@ export function Reader({ id }: { id: string }) {
     if (next >= 0 && next !== ch) {
       setCh(next)
       store.set((s) => ({ reading: { ...s.reading, [id]: { ch: next, y: 0, last: Date.now() } } }), { immediate: true })
-      scrollTo({ top: 0 })
+      viewTo(0)
     }
   }, [player.track?.id])
   // One narrated chapter can span two pages (an intro page, then the chapter): turn to the page that holds the sentence.
@@ -112,7 +113,7 @@ export function Reader({ id }: { id: string }) {
       const end = pages.reduce((best, k) => (lastOf(k) > lastOf(best) ? k : best), pages[0])
       if (end !== ch && lastOf(end) < player.segment) other = end
     }
-    if (other >= 0) (setCh(other), scrollTo({ top: 0 }))
+    if (other >= 0) (setCh(other), viewTo(0))
   }, [player.segment, player.track?.id, ch])
   const shownCh = useRef(ch)
   const jumped = useRef(player.position)
@@ -135,21 +136,22 @@ export function Reader({ id }: { id: string }) {
     if (!data) return
     if (!restored.current && saved && saved.ch === ch) {
       restored.current = true
-      requestAnimationFrame(() => window.scrollTo({ top: saved.y }))
-    } else window.scrollTo({ top: 0 })
+      requestAnimationFrame(() => viewTo(saved.y))
+    } else viewTo(0)
   }, [ch, data])
 
   useEffect(() => {
     let last = performance.now()
     let saveT: ReturnType<typeof setTimeout> | undefined
     const onScroll = () => {
-      const h = document.documentElement.scrollHeight - innerHeight
-      const r = h > 0 ? Math.min(1, scrollY / h) : 1
+      const sc = scroller()
+      const h = sc.scrollHeight - sc.clientHeight
+      const r = h > 0 ? Math.min(1, viewY() / h) : 1
       setRatio(r)
       const lid = data?.chapters[ch]?.lessonId
       if (r > 0.92 && lid) markRead(lid)
       clearTimeout(saveT)
-      saveT = setTimeout(() => store.set((s) => ({ reading: { ...s.reading, [id]: { ch, y: scrollY, last: Date.now() } } })), 400)
+      saveT = setTimeout(() => store.set((s) => ({ reading: { ...s.reading, [id]: { ch, y: viewY(), last: Date.now() } } })), 400)
     }
     // Reading time counts toward the daily learning goal (only while the page is visible).
     const tick = setInterval(() => {
@@ -158,9 +160,9 @@ export function Reader({ id }: { id: string }) {
       last = now
     }, 1000)
     onScroll()
-    addEventListener('scroll', onScroll, { passive: true })
+    const offScroll = onViewScroll(onScroll)
     return () => {
-      removeEventListener('scroll', onScroll)
+      offScroll()
       clearInterval(tick)
       clearTimeout(saveT)
     }

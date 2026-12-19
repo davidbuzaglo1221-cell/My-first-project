@@ -1,4 +1,5 @@
 import { bookById } from '../content'
+import { scrollTo as viewTo } from '../lib/scroller'
 import { neighbours, nextChapter, usePlayer, toggle } from '../engine/player'
 import { navigate, type Route, tabOf } from '../lib/router'
 import { Cover } from './Cover'
@@ -78,7 +79,7 @@ export function TabBar({ route }: { route: Route }) {
         const on = active === id
         const go = () => {
           haptic(6)
-          if (on) return window.scrollTo({ top: 0, behavior: 'smooth' })
+          if (on) return viewTo(0, 'smooth')
           // RTL: a tab further along the bar lies to the left, so the new screen comes in from the left.
           document.documentElement.dataset.dir = tabs.findIndex((t) => t.id === id) > idx ? 'fwd' : 'back'
           navigate(path)
