@@ -25,6 +25,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url)
   if (req.method !== 'GET' || url.origin !== location.origin) return
   if (url.pathname.includes('/audio/') || req.headers.has('range')) return
+  // Files the phone hands to the system (an iPhone profile, a calendar): straight from the network, never stored as the page.
+  if (/\.(mobileconfig|ics)$/.test(url.pathname)) return
   // The page itself: always the newest version when online (so it never points at files that are gone),
   // the saved copy only when offline or the network is very slow.
   if (req.mode === 'navigate') {

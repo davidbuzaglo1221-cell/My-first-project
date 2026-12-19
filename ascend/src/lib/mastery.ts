@@ -47,6 +47,10 @@ export interface Mastery {
   ladder?: { level: number; log: { at: number; id: string; ok: boolean; minutes?: number }[] }
   /** The user's own morning and evening text, read aloud, and the days it was read. */
   texts?: { morning?: string; evening?: string; read?: Record<string, { m?: number; e?: number }> }
+  /** "30 יום חופשי": only the start day and the days a check was made. What and how stays in the encrypted vault. */
+  reset?: { start: string; checked?: string[] }
+  /** Phone protection steps the user marked as done (filter profile, Screen Time, TikTok). */
+  protect?: string[]
 }
 
 export const MAX_TASKS_PER_DAY = 3 // the most important things; the rest waits
@@ -74,7 +78,7 @@ export function remindersOf(s: AppState, now = Date.now()): Reminder[] {
   const sAt = new Date(now)
   sAt.setHours(20, 30, 0, 0)
   const keep = st.count > 0 && !st.todayDone && sAt.getTime() > now ? [{ id: `streak-${today}`, at: sAt.getTime(), title: 'הרצף שלך מחכה', url: '#/mastery/day', text: `${st.count} ימים ברצף. דקה אחת היום וזה נשמר.` }] : []
-  return [...checkinReminders(s, now), ...summary, ...keep, ...taskReminders(s, now)].sort((a, b) => a.at - b.at)
+  return [...checkinReminders(s, now), ...summary, ...keep, ...resetReminders(s, now), ...taskReminders(s, now)].sort((a, b) => a.at - b.at)
 }
 function taskReminders(s: AppState, now: number): Reminder[] {
   return (mastery(s).tasks ?? [])
@@ -362,3 +366,31 @@ export function quickTask(text: string, day: string, time?: string) {
   const at = time || m?.[1]
   addTasks([{ text: m ? t.replace(m[0], '').replace(/\s{2,}/g, ' ').trim() || t : t, day, time: at ? at.padStart(5, '0') : undefined, remind: !!at, important: false, urgent: false, kind: 'task' }])
 }
+
+/* ---------- 30 יום חופשי (the public part: no content, only dates) ---------- */
+export const resetInfo = (s: AppState, today = dayKey()) => {
+  const r = mastery(s).reset
+  if (!r) return null
+  const [a, b] = [r.start, today].map((k) => {
+    const [y, m, d] = k.split('-').map(Number)
+    return Date.UTC(y, m - 1, d)
+  })
+  const day = Math.floor((b - a) / 86400000) + 1
+  return { day, active: day >= 1 && day <= 30, checked: (r.checked ?? []).includes(today) }
+}
+export const startReset = (start = dayKey()) => set((m) => ({ ...m, reset: { start, checked: [] } }))
+export const stopReset = () => set((m) => ({ ...m, reset: undefined }))
+export const markResetChecked = (day = dayKey()) =>
+  set((m) => (m.reset ? { ...m, reset: { ...m.reset, checked: [...new Set([...(m.reset.checked ?? []), day])] } } : m))
+
+/** One quiet evening nudge while the program runs and today was not marked yet. The words never say what it is about. */
+function resetReminders(s: AppState, now: number): Reminder[] {
+  const today = dayKey(new Date(now))
+  const r = resetInfo(s, today)
+  if (!r || !r.active || r.checked) return []
+  const at = new Date(now)
+  at.setHours(21, 40, 0, 0)
+  return at.getTime() > now ? [{ id: `reset-${today}`, at: at.getTime(), title: `30 יום · יום ${r.day}`, url: '#/mastery/urge', text: 'דקה אחת לסמן איך עבר היום, והצעד של מחר מחכה.' }] : []
+}
+export const toggleProtect = (id: string) =>
+  set((m) => ({ ...m, protect: (m.protect ?? []).includes(id) ? (m.protect ?? []).filter((x) => x !== id) : [...(m.protect ?? []), id] }))
