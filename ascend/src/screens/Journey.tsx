@@ -1,3 +1,4 @@
+import { IconChevron } from '../ui/Icons'
 import { useEffect, useRef } from 'react'
 import { journey, type Level, type Stage } from '../lib/journey'
 import { useStore } from '../lib/store'
@@ -49,7 +50,7 @@ function Node({ st, x, y }: { st: Stage; x: number; y: number }) {
         <button className="jnode__card" onClick={go}>
           <small>השלב הבא · {st.book}</small>
           <strong>{st.title}</strong>
-          <span>להתחיל ‹</span>
+          <span>להתחיל <IconChevron size={16} className="chev" /></span>
         </button>
       ) : (
         <span className="jnode__label">{st.title}</span>

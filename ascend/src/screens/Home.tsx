@@ -1,4 +1,5 @@
 import { createPortal } from "react-dom";
+import { onScroll as onViewScroll, scrollY as viewY } from '../lib/scroller'
 import { useEffect, useRef, useState } from "react";
 import {
   bookById,
@@ -11,29 +12,28 @@ import {
 } from "../content";
 import { usePlayer } from "../engine/player";
 import { dayKey, greeting } from "../lib/dates";
-import { todaySeconds } from "../lib/insights";
+import { completedIds, todaySeconds } from "../lib/insights";
 import { streakOf } from "../lib/streak";
-import { Flame } from "./Streak";
-import { bookPercent, bookStatus, libraryStats } from "../lib/learn";
+import { bookPercent, bookStatus } from "../lib/learn";
 import { navigate } from "../lib/router";
 import { useStore } from "../lib/store";
 import { Cover, bookHue } from "../ui/Cover";
 import {
+  IconAward,
+  IconBook,
   IconFlame,
   IconPlay,
   IconSearch,
 } from "../ui/Icons";
 import { Eq, Ring, SectionHead, startLesson } from "../ui/Kit";
 import { Learned } from "../ui/Books";
-import { TodayPeek } from "./Today";
+import { TodayPeek, dayItems } from "./Today";
 import { CATEGORY_PHOTO } from "../content/topics";
-import { JourneyCard } from "./Journey";
 import { load } from "../engine/player";
 import { nextProgramDay, todayChecks } from "../lib/daily";
-import { openPlayer, setMenu } from "../ui/uiState";
+import { openPlayer } from "../ui/uiState";
 import { mastery, rank, readToday, readWhenNow, tasksFor } from "../lib/mastery";
 import { voiceLine } from "../lib/voice";
-import { Spark, SparkChip } from "../ui/Spark";
 import { momentNow } from "../lib/spark";
 
 const fmtListen = (sec: number) => {
@@ -149,16 +149,16 @@ function useHeroScroll() {
       raf = requestAnimationFrame(() => {
         const el = hero.current;
         if (!el) return;
-        const y = window.scrollY;
+        const y = viewY();
         const h = el.offsetHeight;
         if (!still) el.style.setProperty("--sy", String(Math.min(y, h)));
         setStuck(y > Math.min(160, h - 120));
       });
     };
     on();
-    window.addEventListener("scroll", on, { passive: true });
+    const off = onViewScroll(on);
     return () => (
-      window.removeEventListener("scroll", on),
+      off(),
       cancelAnimationFrame(raf)
     );
   }, []);
@@ -169,9 +169,7 @@ export function Home() {
   const { hero, stuck } = useHeroScroll();
   const s = useStore((x) => x);
   const p = usePlayer();
-  const stats = libraryStats(s);
   const st = streakOf(s);
-  const streak = st.count;
   const today = Math.round(todaySeconds(s) / 60);
 
   // Books in progress, most recent first
@@ -252,6 +250,9 @@ export function Home() {
   const rot = dayN % mixed.length;
   const featured = [...mixed.slice(rot), ...mixed.slice(0, rot)].slice(0, 12);
 
+  const items = dayItems(s);
+  const dayPct = items.length ? Math.round((items.filter((x) => x.done).length / items.length) * 100) : 0;
+
   const featureImg = active[0] ? (CATEGORY_PHOTO[active[0].category]?.img ?? "library") : !checks.practice ? "calm" : "library";
 
   return (
@@ -274,24 +275,23 @@ export function Home() {
           </div>,
           document.body,
         )}
-        <div className="ed-mast" aria-hidden="true">
-          <span>המסע שלי</span>
-          <span>גיליון {String(streak).padStart(2, "0")}</span>
-        </div>
         <p className="ed-date">
-          {greeting()}
-          {s.name ? `, ${s.name}` : ""} · {new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}
+          {greeting()} · {new Date().toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" })}
         </p>
-        <h1 className="ed-title">היום.</h1>
-        <span className="ed-rule" aria-hidden="true" />
+        <h1 className="ed-title">{s.name ? `שלום ${s.name}` : "היום."}</h1>
         <p className="ed-quote">{heroLine}</p>
-        <div className="ed-chips">
-        <button className={`ed-streak ${st.todayDone ? "is-lit" : ""} ${st.best >= 30 ? "is-gold" : ""}`} onClick={() => navigate("/streak")}>
-          <Flame size={16} gold={st.best >= 30} lit={st.todayDone} />
-          {streak ? `${streak} ימים ברצף` : st.comeback ? "רצף חדש מתחיל היום" : "היום מתחיל רצף"}
-          {st.comeback ? <small>השיא שלך {st.best}</small> : st.next && <small>עוד {st.next.days - streak} לפרס</small>}
-        </button>
-        <SparkChip />
+        <div className="hring">
+          <Ring value={dayPct / 100} size={208} stroke={12} className="hring__ring">
+            <span className="hring__in">
+              <strong>{dayPct}%</strong>
+              <small>מהיעד היומי</small>
+            </span>
+          </Ring>
+        </div>
+        <div className="hstats">
+          <button className="hstat" onClick={() => navigate("/streak")}><IconFlame size={20} /><strong>{st.count}</strong><small>ימים ברצף</small></button>
+          <button className="hstat" onClick={() => navigate("/progress")}><IconBook size={20} /><strong>{completedIds(s).length}</strong><small>פרקים</small></button>
+          <button className="hstat" onClick={() => navigate("/progress")}><IconAward size={20} /><strong>{Object.keys(s.achievements).length}</strong><small>הישגים</small></button>
         </div>
       </header>
 
@@ -315,25 +315,7 @@ export function Home() {
       </button>
       </section>
 
-      <Spark />
-
       <TodayPeek />
-
-      <button
-        className="learnrow"
-        onClick={() => navigate("/progress")}
-        aria-label={`למדת ${stats.percent} אחוז מהספרייה`}
-      >
-        <span className="learnrow__top">
-          <strong>{stats.percent}%</strong>
-          <span>מהספרייה למדת</span>
-          <span className="learnrow__facts">
-            {stats.done} פרקים · {stats.booksDone} ספרים ·{" "}
-            <IconFlame size={13} /> {streak} ימים ברצף
-          </span>
-        </span>
-        <Learned value={stats.percent} />
-      </button>
 
       {active.length > 0 && (
         <section className="block">
@@ -371,18 +353,9 @@ export function Home() {
           action="לכל הספרייה"
           onAction={() => navigate("/explore")}
         />
-        <JourneyCard />
         <Showcase ids={featured} />
       </section>
 
-      <button className="homemenu" onClick={() => setMenu(true)}>
-        <span className="homemenu__lines" aria-hidden="true"><i /><i /></span>
-        <span className="homemenu__t">
-          <strong>כל העולמות</strong>
-          <small>{books.length} ספרים, שליטה עצמית, גוף ונפש, כסף והצלחה</small>
-        </span>
-        <span className="toptask__go" aria-hidden="true">‹</span>
-      </button>
     </div>
   );
 }

@@ -35,8 +35,23 @@ Run `art-direction`: 5-line brief, one written direction ("Direction: X, because
 | Money, business idea, opportunity | `money-engine` (+ `strategist` agent) |
 | Marketing, campaign, content plan | `marketer` agent, marketing skills |
 | Agent (Instagram replies etc.) | agree tone and limits with David first; never act toward real people without that |
+| Company / studio website, landing page that must not look templated | `art-direction`, then `design-taste-frontend` (its gate checks the page in a real browser), `make-interfaces-feel-better` |
+| Banner, ad visual, website hero, print | `banner-design` + `art-direction` |
+| Anything spoken in Hebrew (video narration, Reels, ads, app lessons, books, voice messages) | `hebrew-nikud-voice` FIRST (full niqqud for the voice, plain captions, checker before render), then `global-voice-intelligence` |
+| Presentation, deck, PPTX | `ppt-master` (editable PPTX; Hebrew: pass `--primary-language he-IL`, never SVG `direction`) |
+| Diagram, flow, timeline, org chart, journey map | `diagram-design` |
+| What's trending now (cuts, creators, apps, a topic) | `last30days` — Reddit and Hacker News are blocked by the network here, so pair it with Firecrawl / web search |
+| Editing real footage, posting a finished Reel/TikTok | `video-editing`; `short-video-distribution` (never posts without David's explicit OK) |
+| Any text that sounds AI-written (English) | `humanizer`; for Hebrew apply the same tells by hand |
+| Code work | `karpathy-guidelines` + `ponytail` (smallest change that fully solves it); review: `requesting-code-review` / `receiving-code-review`; finishing: `finishing-a-development-branch` |
+| Writing or fixing a skill | `writing-skills` |
 
-If a needed skill is missing: search GitHub (official vendor repos first), read it fully, install under `.claude/skills/`, add it to this table and to CLAUDE.md, commit.
+## 3b. The skill library (463 more skills, not auto-loaded)
+Only the skills above are loaded into every session, so the list stays short and nothing gets cut. A much larger, already installed library lives in `TITAN-BUSINESS-OS/skill-library/` (ECC, the rest of the marketing set, Caveman, Ponytail extras, OpenMontage video skills, Understand-Anything, Anthropic document skills, UI-UX-Pro-Max extras, career-ops).
+**Before saying a skill doesn't exist, and whenever no row above fits:** `grep -i '<topic>' TITAN-BUSINESS-OS/skill-library/CATALOG.md`, read the matching `SKILL.md` in full, and follow it as if it were loaded. David never has to type a slash command for any of this.
+Never use the Caveman voice skills (`caveman`, `ultracave`, `megacave`) toward David: they make replies terse English, and David reads Hebrew only.
+
+If a needed skill is in neither place: search GitHub (official vendor repos first), read it fully, check license and risk, install under `.claude/skills/` (or the library when it's niche), add it here, run `TITAN-BUSINESS-OS/scripts/build-skill-catalog.sh`, and commit.
 
 ## 4. Self-review before showing anything
 **Premium gate (David's standing order, 27.11.2026: premium without being asked).** Do not show anything that would make him ask for "premium", "better" or "not boring". Check: real photography or rendered art on every main screen; a memorable first screen; an icon/cover at store level; motion that feels alive; nothing generic; viewed at phone size as he will see it. If any item fails, fix it before delivering.

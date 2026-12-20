@@ -4,6 +4,7 @@ import { programDays } from '../content/program'
 import { load, usePlayer } from '../engine/player'
 import { challengeOfDay, ideaOfDay, nextProgramDay, todayChecks } from '../lib/daily'
 import { todaySeconds } from '../lib/insights'
+import { chapterCount } from '../lib/checkins'
 import { dayKey } from '../lib/dates'
 import { navigate } from '../lib/router'
 import { enablePush, isIOS, isStandalone } from '../lib/push'
@@ -29,6 +30,47 @@ export function nextChapterId() {
   const last = s.lastTrack && !s.lastTrack.startsWith('calm:') ? s.lastTrack : undefined
   const book = (last && books.find((b) => last.startsWith(b.id + '-'))) || books[0]
   return (book.lessons.find((l) => !s.progress[l.id]?.done) ?? book.lessons[0]).id
+}
+
+/** The day's chapters as segments, one per chapter of the goal, filled as they are finished. */
+export function GoalBar({ n, goal }: { n: number; goal: number }) {
+  return (
+    <span className="cgoal__bar" role="img" aria-label={`${Math.min(n, goal)} מתוך ${goal} פרקים היום`}>
+      {Array.from({ length: goal }, (_, i) => (
+        <i key={i} className={i < n ? 'is-on' : ''} />
+      ))}
+    </span>
+  )
+}
+
+/** Home: the day's chapter goal, what is left to finish the day, and the next chapter one tap away. */
+export function ChapterGoal() {
+  const s = useStore((x) => x)
+  const { chapters: n, goal } = todayChecks(s)
+  const met = n >= goal
+  const play = () => (load(nextChapterId(), { autoplay: true }), openPlayer())
+  return (
+    <section className={`cgoal ${met ? 'is-met' : ''}`} aria-label="היעד של היום">
+      <div className="cgoal__count" aria-hidden="true">
+        <strong>{Math.min(n, goal)}</strong>
+        <span>/{goal}</span>
+      </div>
+      <div className="cgoal__body">
+        <span className="cgoal__kicker">{met ? 'היום סגור' : 'היעד של היום'}</span>
+        <strong className="cgoal__title">{met ? `שמעת היום ${chapterCount(n)}` : n ? `עוד ${chapterCount(goal - n)}, וסיימת את היום` : `${chapterCount(goal)} ביום. מתחילים עכשיו`}</strong>
+        <GoalBar n={n} goal={goal} />
+      </div>
+      {met ? (
+        <span className="cgoal__seal" aria-hidden="true">
+          <IconCheck size={18} />
+        </span>
+      ) : (
+        <button className="cgoal__go" onClick={play} aria-label="לשמוע את הפרק הבא">
+          <IconPlay size={16} />
+        </button>
+      )}
+    </section>
+  )
 }
 
 /** Home: "Your day" — three small things, new every day, and how far you got today. */
@@ -72,8 +114,8 @@ export function TodayCard() {
           <button onClick={() => (load(nextChapterId(), { autoplay: true }), openPlayer())}>
             <span className="myday__mark">{checks.chapter ? <IconCheck size={14} /> : <IconPlay size={12} />}</span>
             <span className="myday__body">
-              <small>פרק אחד מספר</small>
-              <strong>{checks.chapter ? 'שמעת היום פרק' : 'עוד לא שמעת היום פרק. כמה דקות ואתה שם'}</strong>
+              <small>{checks.chapters} מתוך {checks.goal} פרקים היום</small>
+              <strong>{checks.chapter ? 'סגרת את הפרקים של היום' : checks.chapters ? `עוד ${chapterCount(checks.goal - checks.chapters)}, וסיימת את היום` : 'עוד לא שמעת היום פרק. כמה דקות ואתה שם'}</strong>
             </span>
           </button>
         </li>

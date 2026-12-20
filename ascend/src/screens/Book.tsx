@@ -15,6 +15,7 @@ import { IconChat, IconPen, IconQuiz } from '../ui/Icons'
 import { Learned } from '../ui/Books'
 import { NoteEditor } from './Notebook'
 import { useState } from 'react'
+import { gains } from '../content/gains'
 
 /** Asking the book needs Claude around the page; a standalone install hides it. */
 const canAsk = !!(globalThis as unknown as { claude?: unknown }).claude
@@ -49,7 +50,16 @@ export function BookScreen({ id }: { id: string }) {
           <Backdrop book={b} />
         </div>
         <BackButton fallback="/explore" />
-        <Cover book={b} size="xl" className="bhero__cover" />
+        {/* The book itself, turned to the side and a little open, floating over the rocks. */}
+        <div className="book3d" aria-hidden="true">
+          <div className="book3d__body">
+            <span className="book3d__back" />
+            <span className="book3d__spine" />
+            <span className="book3d__pages" />
+            <Cover book={b} size="xl" className="bhero__cover" />
+          </div>
+          <span className="book3d__shadow" />
+        </div>
         {full && <span className="bhero__full">{b.complete ? 'כל הספר, רק העיקר. לקריאה ולהאזנה' : 'הספר המלא בעברית, לקריאה ולהאזנה'}</span>}
         <h1 className="bhero__title">{b.title}</h1>
         <p className="bhero__author">{b.author}</p>
@@ -65,15 +75,17 @@ export function BookScreen({ id }: { id: string }) {
             <IconBook size={18} />
             {reading ? 'המשך קריאה' : full ? 'קרא את הספר' : 'קריאה'}
           </button>
+        </div>
+        <div className="bhero__row">
+          <button className="quick" onClick={() => (load(`${b.id}-quick`, { autoplay: true, from: 0 }), openPlayer())}>
+            <IconSpark size={16} />
+            <span>הספר בדקה</span>
+          </button>
           <OfflineButton bookId={b.id} />
           <button className={`icon-btn icon-btn--ring ${saved ? 'is-on' : ''}`} onClick={() => toggleSaved(b.id)} aria-pressed={saved} aria-label={saved ? 'הסר משמורים' : 'שמור לספרייה'}>
             <IconBookmark filled={saved} size={20} />
           </button>
         </div>
-        <button className="quick" onClick={() => (load(`${b.id}-quick`, { autoplay: true, from: 0 }), openPlayer())}>
-          <IconSpark size={16} />
-          <span>הספר בדקה: הרעיונות המרכזיים בהאזנה קצרה</span>
-        </button>
         <ul className="bhero__facts">
           <li>
             <strong>{b.lessons.length}</strong>
@@ -95,6 +107,15 @@ export function BookScreen({ id }: { id: string }) {
           </li>
         </ul>
       </div>
+
+      {gains[b.id] && (
+        <section className="block gains" aria-labelledby="gains-h">
+          <h2 id="gains-h" className="gains__h">מה תצא עם הספר הזה</h2>
+          <ul className="gains__list">
+            {gains[b.id].map((g) => <li key={g}>{g}</li>)}
+          </ul>
+        </section>
+      )}
 
       <section className="block learnbox">
         <div className="learnbox__head">

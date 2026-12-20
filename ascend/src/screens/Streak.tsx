@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react'
-import { MILESTONES, celebratedToday, markCelebrated, streakOf, type Streak } from '../lib/streak'
+import { useEffect, useRef, useState } from 'react'
+import { haptic } from '../lib/haptics'
+import { burst, launch } from '../lib/sfx'
+import { MILESTONES, celebratedToday, enteredToday, markCelebrated, markEntered, streakOf, type Streak } from '../lib/streak'
 import { navigate } from '../lib/router'
 import { useStore } from '../lib/store'
 import { useUI } from '../ui/uiState'
@@ -139,7 +141,119 @@ export function StreakScreen() {
   )
 }
 
-/** The moment: the first real step of the day lights the flame, the number climbs, a reward opens on milestone days. */
+// ice, electric and white: the same light as the glass
+const SPARKS = ['#ffffff', 'rgb(255, 232, 217)', 'rgb(255, 203, 169)', 'rgb(255, 148, 77)', 'rgb(255, 130, 47)', 'rgb(255, 178, 127)']
+
+/**
+ * Fireworks behind the streak card: rockets rise with a trail and burst into ice-blue and white sparks that fall and
+ * fade, each with its sound (sfx.ts) panned to where it bursts. Plays once, about four seconds. None with reduced motion.
+ */
+function Fireworks({ shots }: { shots: number }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const c = ref.current
+    const ctx = c?.getContext('2d')
+    if (!c || !ctx || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const dpr = Math.min(2, devicePixelRatio || 1)
+    const W = c.clientWidth
+    const H = c.clientHeight
+    c.width = W * dpr
+    c.height = H * dpr
+    ctx.scale(dpr, dpr)
+    type Spark = { x: number; y: number; vx: number; vy: number; life: number; max: number; color: string; r: number; glitter: boolean }
+    type Rocket = { x0: number; x: number; y: number; ty: number; t0: number; rise: number; size: number; color: string; done: boolean }
+    const sparks: Spark[] = []
+    const plan = [0, 0.5, 0.95, 1.5, 1.85, 2.5].slice(0, shots)
+    const xs = [0.3, 0.72, 0.5, 0.2, 0.82, 0.5]
+    const rockets: Rocket[] = plan.map((t0, i) => ({
+      x0: W * xs[i],
+      x: W * xs[i],
+      y: H + 10,
+      ty: H * (0.12 + ((i * 37) % 31) / 100),
+      t0,
+      rise: 0.75 + (i % 3) * 0.08,
+      size: i === plan.length - 1 ? 1.25 : 0.8 + (i % 3) * 0.12,
+      color: SPARKS[i % SPARKS.length],
+      done: false,
+    }))
+    rockets.forEach((r) => launch(r.t0, (r.x0 / W) * 2 - 1, r.rise))
+    const start = performance.now()
+    let last = start
+    let raf = 0
+    const frame = (now: number) => {
+      const t = (now - start) / 1000
+      const dt = Math.min(0.05, (now - last) / 1000)
+      last = now
+      ctx.globalCompositeOperation = 'destination-out'
+      ctx.fillStyle = 'rgba(0,0,0,0.2)'
+      ctx.fillRect(0, 0, W, H)
+      ctx.globalCompositeOperation = 'lighter'
+      for (const r of rockets) {
+        if (r.done || t < r.t0) continue
+        const p = Math.min(1, (t - r.t0) / r.rise)
+        const e = 1 - Math.pow(1 - p, 3)
+        r.y = H + 10 - (H + 10 - r.ty) * e
+        r.x = r.x0 + Math.sin(p * 3) * 6
+        ctx.fillStyle = '#fff1d6'
+        ctx.beginPath()
+        ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2)
+        ctx.fill()
+        if (p >= 1) {
+          r.done = true
+          burst(0, (r.x / W) * 2 - 1, r.size)
+          if (r.size > 1) haptic([12, 30, 12])
+          const n = Math.round(70 * r.size)
+          for (let i = 0; i < n; i++) {
+            const a = (i / n) * Math.PI * 2 + Math.random() * 0.2
+            const v = (150 + Math.random() * 150) * r.size
+            sparks.push({
+              x: r.x,
+              y: r.y,
+              vx: Math.cos(a) * v,
+              vy: Math.sin(a) * v,
+              life: 0,
+              max: 1.1 + Math.random() * 0.7,
+              color: Math.random() < 0.7 ? r.color : SPARKS[(Math.random() * SPARKS.length) | 0],
+              r: 1.2 + Math.random() * 1.4,
+              glitter: Math.random() < 0.3,
+            })
+          }
+        }
+      }
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i]
+        s.life += dt
+        if (s.life > s.max) {
+          sparks.splice(i, 1)
+          continue
+        }
+        s.vx *= 0.975
+        s.vy = s.vy * 0.975 + 70 * dt
+        s.x += s.vx * dt
+        s.y += s.vy * dt
+        const fade = 1 - s.life / s.max
+        if (s.glitter && Math.random() < 0.4) continue
+        ctx.globalAlpha = Math.pow(fade, 0.6) // bright, then a quick fade at the end
+        ctx.fillStyle = s.color
+        ctx.beginPath()
+        ctx.arc(s.x, s.y, s.r * (0.6 + fade * 0.6), 0, Math.PI * 2)
+        ctx.fill()
+      }
+      ctx.globalAlpha = 1
+      if (t < plan[plan.length - 1] + 3.2) raf = requestAnimationFrame(frame)
+      else ctx.clearRect(0, 0, W, H)
+    }
+    raf = requestAnimationFrame(frame)
+    return () => cancelAnimationFrame(raf)
+  }, [shots])
+  return <canvas ref={ref} className="scele__fireworks" aria-hidden="true" />
+}
+
+/**
+ * The moment, twice a day at most: on the first open of the day the streak greets you with fireworks (14.12.2026,
+ * David: "every day I come in, a streak with fireworks"), and when the first real step of the day lights the flame
+ * the number climbs. A reward opens on milestone days.
+ */
 export function StreakCelebration() {
   const s = useStore((x) => x)
   const { playerOpen } = useUI()
@@ -152,7 +266,8 @@ export function StreakCelebration() {
       return false
     }
   })()
-  const due = st.todayDone && !celebratedToday(s) && s.onboarded && !quiet
+  const entry = !enteredToday(s)
+  const due = (entry || (st.todayDone && !celebratedToday(s))) && s.onboarded && !quiet
   const [open, setOpen] = useState(false)
   const [shown, setShown] = useState(0)
   useEffect(() => {
@@ -162,21 +277,25 @@ export function StreakCelebration() {
   }, [due, open, playerOpen])
   useEffect(() => {
     if (!open) return
-    setShown(Math.max(0, st.count - 1))
+    // Climb from yesterday's count only when today's step is what lit it; the morning greeting shows the run as it stands.
+    const climb = st.todayDone && !celebratedToday(s)
+    setShown(climb ? Math.max(0, st.count - 1) : st.count)
     const t = setTimeout(() => setShown(st.count), 650)
-    try {
-      navigator.vibrate?.([10, 40, 18])
-    } catch {
-      /* no haptics */
-    }
+    haptic([10, 40, 18])
     return () => clearTimeout(t)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
   if (!open) return null
   const reward = MILESTONES.find((m) => m.days === st.count)
-  const close = () => (markCelebrated(), setOpen(false))
+  const close = () => {
+    markEntered()
+    if (st.todayDone) markCelebrated()
+    setOpen(false)
+  }
+  const fresh = st.count === 0
   return (
-    <div className="scele" role="dialog" aria-label={`רצף של ${st.count} ימים`} onClick={close}>
+    <div className="scele" role="dialog" aria-label={fresh ? 'מתחילים רצף חדש' : `רצף של ${st.count} ימים`} onClick={close}>
+      <Fireworks shots={reward || st.count >= 7 ? 6 : 4} />
       <div className="scele__embers" aria-hidden="true">
         {Array.from({ length: 18 }, (_, i) => (
           <i key={i} style={{ left: `${(i * 41) % 100}%`, animationDelay: `${(i % 6) * 0.25}s`, animationDuration: `${2.6 + (i % 5) * 0.4}s` }} />
@@ -185,10 +304,17 @@ export function StreakCelebration() {
       <div className="scele__card" onClick={(e) => e.stopPropagation()}>
         <span className="scele__glow" aria-hidden="true" />
         <Flame size={110} gold={st.best >= 30} />
-        <strong className="scele__n" key={shown}>
-          {shown}
-        </strong>
-        <span className="scele__l">{st.count === 1 ? 'היום הראשון ברצף' : 'ימים ברצף'}</span>
+        {fresh ? (
+          <span className="scele__l scele__l--big">היום מתחיל רצף חדש</span>
+        ) : (
+          <>
+            <strong className="scele__n" key={shown}>
+              {shown}
+            </strong>
+            <span className="scele__l">{st.count === 1 ? 'היום הראשון ברצף' : 'ימים ברצף'}</span>
+          </>
+        )}
+        {!st.todayDone && <p className="scele__keep">{fresh ? 'צעד אחד אמיתי היום, וזה היום הראשון.' : 'צעד אחד היום, והרצף ממשיך.'}</p>}
         {reward ? (
           <div className="scele__reward">
             <span className="smedal__disc is-on" aria-hidden="true">
@@ -201,7 +327,11 @@ export function StreakCelebration() {
             </span>
           </div>
         ) : (
-          st.next && <p className="scele__next">עוד {st.next.days - st.count} ימים לפרס הבא: {st.next.title}</p>
+          st.next && (
+            <p className="scele__next">
+              {st.next.days - st.count === 1 ? 'עוד יום אחד' : `עוד ${st.next.days - st.count} ימים`} לפרס הבא: {st.next.title}
+            </p>
+          )
         )}
         <div className="scele__actions">
           <button className="btn btn--primary btn--wide" onClick={close}>

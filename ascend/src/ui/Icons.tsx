@@ -87,6 +87,9 @@ export const IconList = (p: P) => (
 export const IconFlame = (p: P) => (
   <svg {...base(p)}><path d="M12 21c3.6 0 6-2.4 6-5.8 0-3.7-3-6-4-9.2-1.8 1.6-2.4 3.5-2.3 5.2C10.6 10.4 9.8 9.3 9.6 8 7.4 10 6 12.4 6 15.2 6 18.6 8.4 21 12 21z" /></svg>
 )
+export const IconAward = (p: P) => (
+  <svg {...base(p)}><path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5v1.5A3.5 3.5 0 0 0 8.5 11M16 6h3v1.5A3.5 3.5 0 0 1 15.5 11M12 13v4M8.5 20h7M10 17h4" /></svg>
+)
 export const IconUpload = (p: P) => (
   <svg {...base(p)}><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M5 15v4h14v-4" /></svg>
 )
@@ -157,6 +160,12 @@ export function AreaIcon({ id, size = 22 }: { id: string; size?: number }) {
         <svg {...p}>
           <rect x="3.5" y="7.5" width="17" height="12" rx="2.5" />
           <path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3.5 13h17" />
+        </svg>
+      )
+    case 'intimacy':
+      return (
+        <svg {...p}>
+          <path d="M12 3.5c1.6 3 5.5 5.2 5.5 9.6A5.5 5.5 0 0 1 12 18.6a5.5 5.5 0 0 1-5.5-5.5c0-2.4 1.3-3.9 2.6-5.2.2 1.6 1 2.7 2.2 3.2-.4-2.7.2-5.2.7-7.6z" />
         </svg>
       )
     case 'attraction':

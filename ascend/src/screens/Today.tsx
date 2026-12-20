@@ -1,8 +1,9 @@
+import { TodayDeck } from '../ui/Edge'
 import { useState, type ReactNode } from 'react'
 import { situationOfDay, questionOfDay } from '../content/nudges'
 import { addDays, dayKey } from '../lib/dates'
 import { challengeOfDay, ideaOfDay, todayChecks } from '../lib/daily'
-import { markRead, mastery, meditatedToday, readToday, tasksFor, toggleMeditated, toggleTask, type Task } from '../lib/mastery'
+import { markRead, mastery, resetInfo, meditatedToday, readToday, tasksFor, toggleMeditated, toggleTask, type Task } from '../lib/mastery'
 import { navigate } from '../lib/router'
 import { toggleHabitToday, useStore, type AppState } from '../lib/store'
 import { mustToday, reviewStatus } from '../lib/discipline'
@@ -12,7 +13,10 @@ import { openSpark } from '../ui/Spark'
 import { momentNow, sparkFor, sparksTaken } from '../lib/spark'
 import { load } from '../engine/player'
 import { openPlayer, toast } from '../ui/uiState'
-import { IconCheck, IconPlay } from '../ui/Icons'
+import { IconCheck, IconChevron, IconLock, IconPlay } from '../ui/Icons'
+import { useEffect, useRef } from 'react'
+import { haptic } from '../lib/haptics'
+import { streakOf } from '../lib/streak'
 import { DayTools, QuickAdd, TaskRow } from './Mastery'
 import { journey } from '../lib/journey'
 
@@ -49,6 +53,8 @@ export const partNow = (h = new Date().getHours()): Part => (h >= 4 && h < 11 ? 
 const byTime = (a: Task, b: Task) => (a.time ?? '99:99').localeCompare(b.time ?? '99:99') || a.at - b.at
 
 /** Every item of today, from the real state. The same list drives this screen and the home summary. */
+export { TodayDeck }
+
 export function dayItems(s: AppState): Item[] {
   const k = dayKey()
   const c = todayChecks(s)
@@ -84,7 +90,7 @@ export function dayItems(s: AppState): Item[] {
       id: 'chapter',
       part: 'learn',
       title: ref ? `שלב ${journey(s).current?.n ?? ''} · ${ref.lesson.title}`.replace('שלב  · ', '') : 'פרק אחד',
-      sub: c.chapter ? 'שמעת היום פרק' : s.daily?.learnCue ? `${s.daily.learnCue} · ${ref?.book.title ?? ''}`.replace(/ · $/, '') : ref?.book.title,
+      sub: c.chapter ? `סגרת ${c.goal} מתוך ${c.goal} פרקים היום` : `${c.chapters} מתוך ${c.goal} פרקים היום · ${s.daily?.learnCue ?? ref?.book.title ?? ''}`.replace(/ · $/, ''),
       done: c.chapter,
       open: () => (load(chapterId, { autoplay: true }), openPlayer()),
     },
@@ -106,6 +112,10 @@ export function dayItems(s: AppState): Item[] {
       toggle: () => (markRead('evening'), !readToday(s, 'evening') && toast('קראת בערב')),
       open: () => navigate('/texts'),
     },
+    ...(() => {
+      const r = resetInfo(s, k)
+      return r?.active ? [{ id: 'reset', part: 'evening' as Part, title: `30 יום חופשי · יום ${r.day}`, sub: 'סימון של דקה, והצעד של היום', done: r.checked, open: () => navigate('/mastery/urge') }] : []
+    })(),
     { id: 'checkin', part: 'evening', title: 'איך אתה מרגיש', sub: questionOfDay(), done: !!s.checkins?.[k], open: () => navigate('/checkin') },
     { id: 'close', part: 'evening', title: 'סיכום היום', sub: 'דקה אחת: מה עשית, ומה מחר', done: !!plan?.closed, open: () => navigate('/evening') },
   ]
@@ -138,7 +148,7 @@ function Row({ it, due, i }: { it: Item; due: boolean; i: number }) {
       {it.time && <time className="trow__time">{it.time}</time>}
       {it.open && !it.task && (
         <span className="trow__go" aria-hidden="true">
-          {it.id === 'chapter' && !it.done ? <IconPlay size={12} /> : '‹'}
+          {it.id === 'chapter' && !it.done ? <IconPlay size={12} /> : <IconChevron size={16} className="chev" />}
         </span>
       )}
     </>
@@ -222,7 +232,7 @@ export function TodayScreen() {
         <img src="photos/summit.webp" alt="" decoding="async" fetchPriority="high" />
         <div className="thero__text">
           <span className="thero__date">{date}</span>
-          <h1>היום שלך</h1>
+          <h1>משמעת</h1>
           <div className="thero__progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done} aria-label="התקדמות היום">
             <span className="thero__bar">
               <i style={{ width: `${pct * 100}%` }} />
@@ -234,13 +244,15 @@ export function TodayScreen() {
         </div>
       </header>
 
+      <TodayDeck />
+
       {!s.push?.on && (
         <button className="tpush" onClick={() => setPush(true)}>
           <span>
             <strong>תזכורות למשימות</strong>
             <small>האפליקציה תזכיר לך בשעה שקבעת, ובערב מה שנשאר</small>
           </span>
-          <i aria-hidden="true">‹</i>
+          <IconChevron size={16} className="chev" />
         </button>
       )}
       <PushSheet open={push} onClose={() => setPush(false)} />
@@ -258,7 +270,7 @@ export function TodayScreen() {
             <span>האתגר של היום</span>
             <p>{challengeOfDay().text}</p>
             <button className="tquote__link" onClick={() => navigate('/situation')}>
-              מצב מהחיים: {situationOfDay().title} ‹
+              מצב מהחיים: {situationOfDay().title} <IconChevron size={16} className="chev" />
             </button>
           </div>
         </Part_>
@@ -266,7 +278,7 @@ export function TodayScreen() {
           <div className="ttomorrow">
             <div className="ttomorrow__head">
               <strong>מחר</strong>
-              <button onClick={() => navigate('/tomorrow')}>{tomorrow.length ? `${tomorrow.length} משימות ‹` : 'לתכנן ‹'}</button>
+              <button onClick={() => navigate('/tomorrow')}>{tomorrow.length ? `${tomorrow.length} משימות` : 'לתכנן'} <IconChevron size={16} className="chev" /></button>
             </div>
             <QuickAdd day={tomorrowKey} placeholder="משימה למחר" />
           </div>
@@ -283,7 +295,27 @@ export function TodayScreen() {
         </button>
         {tools && <DayTools />}
       </section>
+
+      <PrivateDoor />
     </div>
+  )
+}
+
+/** The private place: always at the end of the discipline tab, in the same spot. Its name says nothing; it opens only with the code. */
+function PrivateDoor() {
+  const day = useStore((x) => resetInfo(x)?.day ?? 0) // a number, so the store sees no change unless the day does
+  const r = day >= 1 && day <= 30 ? { active: true, day } : null
+  return (
+    <button className="tprivate" onClick={() => navigate('/mastery/urge')}>
+      <span className="tprivate__lock" aria-hidden="true">
+        <IconLock size={18} />
+      </span>
+      <span className="tprivate__body">
+        <strong>המקום הפרטי שלי</strong>
+        <small>{r?.active ? `30 יום · יום ${r.day} · נעול בקוד` : 'נעול בקוד שרק אתה יודע'}</small>
+      </span>
+      <IconChevron size={16} className="chev" />
+    </button>
   )
 }
 
@@ -301,13 +333,15 @@ export function TodayPeek() {
   return (
     <section className="tpeek" aria-label="היום שלך">
       <button className="tpeek__head" onClick={() => navigate('/mastery/day')}>
-        <span className="tpeek__k">היום שלך</span>
-        <strong>{done === items.length ? 'הכל סגור להיום' : open.length ? `${items.length - done} דברים מחכים` : ''}</strong>
+        <span className="tpeek__k">המשמעת של היום</span>
+        <strong>{done === items.length ? 'היום סגור' : items.length - done === 1 ? 'עוד דבר אחד וסגרת את היום' : `עוד ${items.length - done} וסגרת את היום`}</strong>
         <span className="tpeek__n">
           {done}/{items.length}
         </span>
-        <span className="tpeek__bar" aria-hidden="true">
-          <i style={{ width: `${(done / Math.max(1, items.length)) * 100}%` }} />
+        <span className="tseg" aria-hidden="true">
+          {items.map((x) => (
+            <i key={x.id} className={x.done ? 'is-on' : ''} />
+          ))}
         </span>
       </button>
       {open.length > 0 && (
@@ -318,8 +352,31 @@ export function TodayPeek() {
         </ul>
       )}
       <button className="tpeek__all" onClick={() => navigate('/mastery/day')}>
-        לכל היום ‹
+        לכל המשימות <IconChevron size={16} className="chev" />
       </button>
     </section>
   )
+}
+
+/** Mounted once. When a thing of the day is done, anywhere in the app: a tick under the finger and the distance to closing the day. */
+export function DayPulse() {
+  const s = useStore((x) => x)
+  const items = dayItems(s)
+  const done = items.filter((x) => x.done).length
+  const prev = useRef<number | null>(null)
+  useEffect(() => {
+    const was = prev.current
+    prev.current = done
+    if (was === null || done <= was) return
+    const left = items.length - done
+    if (left === 0) {
+      haptic([10, 50, 10, 50, 24])
+      const n = streakOf(s).count
+      toast(n > 1 ? `היום סגור. ${n} ימים ברצף.` : 'היום סגור. ככה בונים רצף.')
+    } else {
+      haptic(10)
+      toast(left === 1 ? 'עוד דבר אחד וסגרת את היום' : `${done} מתוך ${items.length}. עוד ${left} וסגרת את היום`)
+    }
+  }, [done]) // eslint-disable-line react-hooks/exhaustive-deps
+  return null
 }

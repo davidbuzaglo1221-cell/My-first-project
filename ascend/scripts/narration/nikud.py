@@ -78,8 +78,10 @@ def merge(text: str, vocalized: str) -> str:
     return ' '.join(out)
 
 
-def voice_text(text: str) -> str:
-    """What the voice should read for one sentence of the script."""
+def voice_text(text: str, voice=None) -> str:
+    """What the voice should read for one sentence of the script. A reading the sweep heard better for this voice wins."""
+    if voice and text in best().get(voice, {}):
+        return best()[voice][text]
     if MODE == '0':
         return masc(text)
     v = table().get(text) if MODE == 'full' else None
@@ -87,14 +89,27 @@ def voice_text(text: str) -> str:
     if OVERRIDES:
         words = [_override(w) for w in words]
     src = text.split(' ')
-    for i, (form, say) in fixes().get(text, {}).items():
-        if i < len(words) and ' ' not in form and (say or plain(form) == LETTERS.sub('', src[i])):
+    for i, form in fixes().get(text, {}).items():
+        if i < len(words) and plain(form) == LETTERS.sub('', src[i]):
             lead, tail = re.match('^[^א-ת]*', src[i]).group(0), re.search('[^א-ת]*$', src[i]).group(0)
             words[i] = lead + form + tail
-    return ' '.join(words)
+    # hebrew-nikud-voice: the voice ignores the Hebrew geresh (reads ג׳ as a hard G); an ASCII apostrophe is read as j/zh/ch
+    return ' '.join(words).replace('\u05F3', "'")
 
 
 _fixes = None
+_best = None
+# sweep.py: per voice, the reading of a sentence that Hebrew Whisper heard best ({voice: {sentence: voice text}}).
+BEST_PATH = os.path.join(HERE, 'nikud_best.json')
+
+
+def best():
+    global _best
+    if _best is None:
+        _best = json.load(open(BEST_PATH, encoding='utf-8')) if os.path.exists(BEST_PATH) and MODE != '0' else {}
+    return _best
+
+
 LETTERS = re.compile('[^א-ת]')
 
 
@@ -104,8 +119,7 @@ def fixes():
         _fixes = {}
         if os.path.exists(FIXES_PATH):
             for f in json.load(open(FIXES_PATH, encoding='utf-8')):
-                # 'say' is a voice-only spelling for a word no marking can fix (the caption keeps the original letters)
-                _fixes.setdefault(f['sent'], {})[int(f['word'])] = (f.get('say') or f['form'], 'say' in f)
+                _fixes.setdefault(f['sent'], {})[int(f['word'])] = f['form']
     return _fixes
 
 

@@ -6,6 +6,7 @@
 ## הותקן ונבדק בפועל
 | כלי | מקור | רישיון | מה הותקן | בדיקה |
 |---|---|---|---|---|
+| ניקוד לקריינות עברית | נבנה בבית (13.12.2026) | שלנו | hebrew-nikud-voice: הקריין קורא טקסט מנוקד במלואו, הכתוביות בלי ניקוד; בודק שעוצר הקלטה בלי ניקוד | **בודק רץ על 6 משפטי ניסיון ועל הסרטון האחרון ✓** |
 | Superpowers | obra/superpowers | MIT | brainstorming, writing-plans, executing-plans, systematic-debugging, test-driven-development, verification-before-completion, subagent-driven-development, dispatching-parallel-agents | נטען ✓ |
 | find-skills + CLI | vercel-labs/skills | MIT | find-skills; ה-CLI רץ ב-`npx skills` | נטען ✓ |
 | UI UX Pro Max | nextlevelbuilder/ui-ux-pro-max-skill | MIT | ui-ux-pro-max (מאגר סגנונות, פלטות, פונטים) | חיפוש רץ ✓ |
@@ -21,6 +22,33 @@
 
 **הערות התקנה:** agent-browser ו-HyperFrames צריכים `AGENT_BROWSER_EXECUTABLE_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`. ל-animate: Playwright באותה גרסה כמו הסביבה (1.63.0). אתרים חדשים צריכים אישור ברשימת הרשת של הסביבה.
 
+## סבב התקנה 13.12.2026 (17 מאגרים שדוד שלח)
+`/plugin` לא קיים בסביבת הענן, ולכן כל מאגר הורד, נקרא, נבדק (רישיון, סריקת שליחת נתונים ופקודות מסוכנות) והועתק לתוך הפרויקט. שני מקומות:
+- **פעילים** (`.claude/skills/`, נטענים בכל שיחה): רק מה שדוד צריך באמת, כדי שרשימת הסקילים לא תיחתך.
+- **ספרייה** (`TITAN-BUSINESS-OS/skill-library/`, 463 סקילים): מותקנת ולא נטענת. כשאין סקיל פעיל מתאים, `director` מחפש ב-`CATALOG.md`, קורא את הסקיל ומשתמש בו. דוד לא כותב שום סלש. הקטלוג נבנה מחדש ב-`TITAN-BUSINESS-OS/scripts/build-skill-catalog.sh`.
+
+| מאגר | רישיון | פעיל | בספרייה | בדיקה |
+|---|---|---|---|---|
+| obra/superpowers | MIT | 8 הקיימים עודכנו + requesting-code-review, receiving-code-review, finishing-a-development-branch, using-git-worktrees, writing-skills | using-superpowers, diagnosing-superpowers | נטען ✓ |
+| DietrichGebert/ponytail | MIT | ponytail | 6 נוספים (review, audit, debt...) | נטען ✓ |
+| nextlevelbuilder/ui-ux-pro-max-skill | MIT | ui-ux-pro-max עודכן, banner-design | brand, design-system, design, slides, ui-styling | נטען ✓ |
+| Leonxlnx/taste-skill | MIT | design-taste-frontend (עם שער בדיקה בדפדפן) | — | השער רץ ✓ |
+| Egonex-AI/Understand-Anything | MIT | — | כל התוסף (9 סקילים) | צריך בנייה (`pnpm`) לפני דשבורד |
+| cathrynlavery/diagram-design | MIT | diagram-design | — | בדיקת תרשים עברה ✓ |
+| career-ops-hq/career-ops | MIT | — | career-ops (חיפוש עבודה, לא רלוונטי כרגע) | — |
+| mvanhorn/last30days-skill | MIT | last30days | — | רץ ✓; רדיט והאקר ניוז חסומים ברשת, עובד יחד עם פיירקרול |
+| anthropics/skills (document-skills) | Apache-2.0 | (כבר זמינים בחשבון כ-anthropic-skills) | docx, pdf, pptx, xlsx, mcp-builder, skill-creator ועוד 5 | — |
+| calesthio/OpenMontage | AGPL-3.0 | — | 40 סקילי וידאו ותלת־ממד | ערכת הכלים המלאה (93MB) לא הועתקה: `git clone --depth 1 https://github.com/calesthio/OpenMontage.git` בעת צורך |
+| hugohe3/ppt-master | MIT | ppt-master | — | **מצגת עברית מימין לשמאל נוצרה ונפתחה ✓** (`--primary-language he-IL`) |
+| blader/humanizer | MIT | humanizer | — | נטען ✓ |
+| coreyhaines31/marketingskills | MIT | 20 הקיימים עודכנו | 21 הנותרים | נטען ✓ |
+| affaan-m/ECC | MIT | make-interfaces-feel-better, video-editing, short-video-distribution | 325 הנותרים | נטען ✓ |
+| forrestchang/andrej-karpathy-skills | MIT | karpathy-guidelines | — | נטען ✓ |
+| JuliusBrussee/caveman | Apache-2.0 | — | 22 סקילים. **קול "איש המערות" לא בשימוש מול דוד** (אנגלית קצוצה) | — |
+| thedotmack/claude-mem | Apache-2.0 | — | — | **לא הותקן**: צריך שרת זיכרון שרץ תמיד (פורט 37777) ווים בכל פעולה; הסביבה נמחקת בין שיחות. הזיכרון שלנו כבר קבוע בקבצים (`LESSONS`, `DECISIONS`, `MY_CREATIVE_DNA`) |
+
+תלויות פייתון של ppt-master הותקנו בקונטיינר הזה בלבד (`pip install -r .claude/skills/ppt-master/requirements.txt`); בשיחה חדשה מריצים שוב לפני מצגת.
+
 ## סקילים של הבית (נכתבו כאן)
 | סקיל | תפקיד |
 |---|---|
@@ -28,7 +56,7 @@
 | `art-direction` | בחירת כיוון אמנותי לכל פרויקט ויזואלי + סף איכות לאתרים, אפליקציות, צילום ופרסומות, CGI (23.11.2026) |
 | `david-brand`, `premium-app`, `fast-video`, `social-content`, `money-engine`, `replica-*` | מותג, אפליקציות, וידאו, תוכן, כסף, שכפול אפליקציות |
 
-> לבדיקה עתידית: 76 סקילים, ותיאורי כולם נטענים בכל סשן (~22 אלף תווים). ייתכן שחלקם נחתכים. ניקוי כפילויות (למשל `social` מול `social-content`, `video` מול `fast-video`) רק באישור דוד.
+> לבדיקה עתידית: 93 סקילים פעילים (אחרי 13.12.2026), ותיאורי כולם נטענים בכל סשן (~22 אלף תווים). ייתכן שחלקם נחתכים. ניקוי כפילויות (למשל `social` מול `social-content`, `video` מול `fast-video`) רק באישור דוד.
 
 ## לא הותקן, ולמה
 | כלי | סיבה | מתי כן |

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>DNSSettings</key>
+			<dict>
+				<key>DNSProtocol</key>
+				<string>HTTPS</string>
+				<key>ServerURL</key>
+				<string>https://family.cloudflare-dns.com/dns-query</string>
+				<key>ServerAddresses</key>
+				<array>
+					<string>1.1.1.3</string>
+					<string>1.0.0.3</string>
+					<string>2606:4700:4700::1113</string>
+					<string>2606:4700:4700::1003</string>
+				</array>
+			</dict>
+			<key>PayloadDescription</key>
+			<string>חוסם אתרים למבוגרים ואתרים מזיקים בכל הטלפון: בספארי, בכל האפליקציות, בווייפיי ובסלולר.</string>
+			<key>PayloadDisplayName</key>
+			<string>מסנן תוכן</string>
+			<key>PayloadIdentifier</key>
+			<string>io.github.davidbuzaglo1221-cell.hamasa.filter.dns</string>
+			<key>PayloadType</key>
+			<string>com.apple.dnsSettings.managed</string>
+			<key>PayloadUUID</key>
+			<string>18F66291-7B9C-4A5A-A987-2B914691CEB1</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>מסנן חינמי של קלאודפלייר (1.1.1.3) שחוסם תוכן למבוגרים ואתרים מזיקים. אפשר להסיר בכל רגע: הגדרות, כללי, ניהול התקן.</string>
+	<key>PayloadDisplayName</key>
+	<string>המסע שלי · מסנן תוכן</string>
+	<key>PayloadIdentifier</key>
+	<string>io.github.davidbuzaglo1221-cell.hamasa.filter</string>
+	<key>PayloadOrganization</key>
+	<string>המסע שלי</string>
+	<key>PayloadRemovalDisallowed</key>
+	<false/>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>BECF014D-5F10-4B71-B758-E0E23CB3343A</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

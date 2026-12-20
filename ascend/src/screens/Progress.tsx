@@ -3,12 +3,11 @@ import { bookPercent, libraryStats } from '../lib/learn'
 import { Learned } from '../ui/Books'
 import { Cover } from '../ui/Cover'
 import { hebrewWeekday } from '../lib/dates'
-import { achievementList, categoryMastery, completedIds, consistency, currentStreak, heatmap, longestStreak, totalSeconds, weekSeries } from '../lib/insights'
-import { PhotoTile } from '../ui/PhotoTile'
+import { achievementList, categoryMastery, completedIds, consistency, heatmap, totalSeconds, weekSeries } from '../lib/insights'
 import { navigate } from '../lib/router'
 import { useStore } from '../lib/store'
+import { streakOf } from '../lib/streak'
 import { weekReview } from '../lib/weekly'
-import { IconAscend, IconLock } from '../ui/Icons'
 import { Bar, SectionHead } from '../ui/Kit'
 
 const fmtHours = (sec: number) => {
@@ -30,37 +29,48 @@ export function Progress() {
 
   return (
     <div className="screen progress">
-      <header className="photohero photohero--progress">
-        <img src="photos/progress.webp" alt="" decoding="async" />
-        <div className="photohero__text">
-          <span className="photohero__kicker">ההתקדמות</span>
-          <h1>ההתקדמות שלך</h1>
-          <p>רק מה שבאמת עשית: פרקים, ספרים, דקות וימים.</p>
-        </div>
+      <header className="ach-head">
+        <h1>הישגים</h1>
+        <p>{Object.keys(s.achievements).length} מתוך {achievementList.length} נפתחו. כל אחד מהם נפתח רק ממה שבאמת עשית.</p>
       </header>
+
+      {(() => {
+        const next = achievementList.find((a) => !s.achievements[a.id])
+        const last = achievementList.filter((a) => s.achievements[a.id]).sort((a, b) => s.achievements[b.id] - s.achievements[a.id])[0]
+        const hero = next ?? last
+        if (!hero) return null
+        return (
+          <section className={`ach-hero ${next ? '' : 'is-on'}`}>
+            <Hex on={!next} size={132} />
+            <strong>{hero.title}</strong>
+            <span>{next ? `ההישג הבא: ${hero.detail}` : hero.detail}</span>
+          </section>
+        )
+      })()}
+
+      <ul className="badges badges--hex">
+        {achievementList.map((a, n) => {
+          const at = s.achievements[a.id]
+          return (
+            <li key={a.id} className={`badge ${at ? 'is-on' : ''}`} style={{ ['--n' as string]: n }}>
+              <Hex on={!!at} size={64} />
+              <strong>{a.title}</strong>
+              <span>{a.detail}</span>
+            </li>
+          )
+        })}
+      </ul>
+
+      <h2 className="ach-sub">ההתקדמות שלך</h2>
 
       <ProgressBooks />
 
-      <section className="block">
-        <SectionHead title="עוד בשבילך" />
-      </section>
-      <div className="ptiles ptiles--grid">
-        <PhotoTile img="notebook" kicker="המחברת" title="מה שחשוב לזכור" to="/notes" />
-        <PhotoTile img="wealth" kicker="הצמיחה" title="הרגלים ותחומים" to="/growth" />
-        <PhotoTile img="evening" kicker="מצב רוח" title="איך הרגשת" to="/checkin" pos="50% 70%" />
-        <PhotoTile img="situation" kicker="מצבים" title="מה היית עושה?" to="/situation" pos="38% 50%" />
-      </div>
-      <nav className="morelinks" aria-label="עוד בשבילך">
-        <button onClick={() => navigate('/library')}>ההאזנות והקבצים שלי</button>
-        <button onClick={() => navigate('/voices')}>בחירת קריין</button>
-        <button onClick={() => navigate('/settings')}>הגדרות</button>
-      </nav>
 
       <section className="stats">
         <div className="stat stat--lead">
-          <strong>{currentStreak(s)}</strong>
+          <strong>{streakOf(s).count}</strong>
           <span>ימים ברצף</span>
-          <small>השיא שלך: {longestStreak(s)}</small>
+          <small>השיא שלך: {streakOf(s).best}</small>
         </div>
         <div className="stat">
           <strong>{total.v}</strong>
@@ -137,22 +147,28 @@ export function Progress() {
         </ul>
       </section>
 
-      <section className="block">
-        <SectionHead title="הישגים" sub={`${Object.keys(s.achievements).length} מתוך ${achievementList.length}`} />
-        <ul className="badges">
-          {achievementList.map((a) => {
-            const at = s.achievements[a.id]
-            return (
-              <li key={a.id} className={`badge ${at ? 'is-on' : ''}`}>
-                <span className="badge__mark">{at ? <IconAscend size={20} /> : <IconLock size={16} />}</span>
-                <strong>{a.title}</strong>
-                <span>{a.detail}</span>
-              </li>
-            )
-          })}
-        </ul>
-      </section>
     </div>
+  )
+}
+
+/** A badge: a hexagon of molten gold when earned, dark stone with a lock while still ahead of you. */
+function Hex({ on, size }: { on: boolean; size: number }) {
+  const id = on ? 'hexg' : 'hexs'
+  return (
+    <svg className={`hex ${on ? 'is-on' : ''}`} width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+          {on ? (<><stop offset="0" stopColor="#ffe2a8" /><stop offset=".5" stopColor="#f2a33a" /><stop offset="1" stopColor="#a8480a" /></>) : (<><stop offset="0" stopColor="#2a2420" /><stop offset="1" stopColor="#0e0c0b" /></>)}
+        </linearGradient>
+      </defs>
+      <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill={`url(#${id})`} stroke={on ? '#ffd08a' : 'rgba(255,140,60,.25)'} strokeWidth="1.5" />
+      <path d="M32 11 50 21.5v21L32 53 14 42.5v-21z" fill="none" stroke={on ? 'rgba(90,30,0,.45)' : 'rgba(255,255,255,.06)'} strokeWidth="1.2" />
+      {on ? (
+        <path d="M21 39h22l2.5-14-8 6L32 21l-5.5 10-8-6z" fill="#3a1602" fillOpacity=".78" stroke="#3a1602" strokeOpacity=".5" strokeLinejoin="round" />
+      ) : (
+        <g fill="none" stroke="rgba(251,243,234,.4)" strokeWidth="2" strokeLinecap="round"><rect x="25" y="30" width="14" height="11" rx="2" /><path d="M28 30v-3a4 4 0 0 1 8 0v3" /></g>
+      )}
+    </svg>
   )
 }
 

@@ -4,6 +4,7 @@ import { ALTERNATIVES, GOAL_SUGGESTIONS, STATES, urgePatterns, type UrgeEntry, t
 import { destroyVault, open, seal, vaultExists } from '../lib/vault'
 import { BackButton } from '../ui/Kit'
 import { toast } from '../ui/uiState'
+import { ResetCard } from '../ui/Reset'
 
 /**
  * Urges. Private by design: everything is encrypted on this device with a code only the user knows, nothing is sent
@@ -50,7 +51,7 @@ function Gate({ onOpen }: { onOpen: (code: string, v: UrgeVault) => void }) {
         <img src="photos/inner-power.webp" alt="" decoding="async" />
         <InnerLight />
         <div className="photohero__top">
-          <BackButton fallback="/more" />
+          <BackButton fallback="/mastery/day" />
         </div>
         <div className="photohero__text">
           <span className="photohero__kicker">כוח פנימי</span>
@@ -117,7 +118,7 @@ function Unlocked({ v, save, lock }: { v: UrgeVault; save: (v: UrgeVault) => Pro
         <img src="photos/inner-power.webp" alt="" decoding="async" />
         <InnerLight />
         <div className="photohero__top">
-          <BackButton fallback="/more" />
+          <BackButton fallback="/mastery/day" />
         </div>
         <div className="photohero__text">
           <span className="photohero__kicker">כוח פנימי</span>
@@ -128,6 +129,8 @@ function Unlocked({ v, save, lock }: { v: UrgeVault; save: (v: UrgeVault) => Pro
         <strong>יש דחף עכשיו</strong>
         <span>שש דקות שמחזירות לך את הבחירה</span>
       </button>
+
+      <ResetCard v={v} save={save} />
 
       <section className="block">
         <h2 className="glist__title">השבוע</h2>

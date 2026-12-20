@@ -10,7 +10,7 @@ export function useMotion(key: string) {
     if (still) return
     const root = document.querySelector('.view')
     if (!root) return
-    const els = Array.from(root.querySelectorAll<HTMLElement>('.block, .tpart, .ed-feature, .tpeek, .jcard, .jsection, .glist, .tlist, .snext, .smedals, .life-goal, .tgrid > *, .cn4row, .showcase, .homemenu, .learnrow'))
+    const els = Array.from(root.querySelectorAll<HTMLElement>('.block, .tpart, .ed-feature, .tpeek, .jcard, .jsection, .glist, .tlist, .snext, .smedals, .life-goal, .tgrid > *, .cn4row, .showcase, .deck, .homemenu, .learnrow'))
     const vh = window.innerHeight
     els.forEach((el) => {
       if (el.getBoundingClientRect().top > vh * 0.92) el.classList.add('rv')

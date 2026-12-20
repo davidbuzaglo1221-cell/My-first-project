@@ -125,7 +125,7 @@ const withTransition = (go: () => void) => {
         setTimeout(r, 120)
       }),
   ) as VT
-  const done = () => (busy = false)
+  const done = () => ((busy = false), delete document.documentElement.dataset.dir)
   vt.ready?.catch(() => {})
   vt.updateCallbackDone?.catch(() => {})
   vt.finished ? vt.finished.then(done, done) : done()
@@ -141,13 +141,13 @@ export const back = (fallback = '/') => (history.length > 1 ? history.back() : n
 /** Tab a route belongs to: home, today, library, coach, progress. Every other world is reached from the side menu and marks no tab. */
 export const tabOf = (r: Route): string =>
   r.name === 'home' || r.name === 'hub'
-    ? 'home'
-    : (r.name === 'mastery' && r.sub === 'day') || r.name === 'morning' || r.name === 'evening' || r.name === 'tomorrow' || r.name === 'texts'
-      ? 'today'
+    ? 'journey'
+    : r.name === 'mastery' || ['morning', 'evening', 'tomorrow', 'texts', 'pause', 'body', 'breathe', 'freedom'].includes(r.name)
+      ? 'discipline'
       : ['explore', 'category', 'library', 'book', 'read', 'quiz', 'ask', 'journey'].includes(r.name)
         ? 'library'
-        : r.name === 'coach'
-          ? 'coach'
-          : ['progress', 'growth', 'history', 'streak'].includes(r.name)
-            ? 'progress'
+        : ['progress', 'growth', 'history', 'streak'].includes(r.name)
+          ? 'achievements'
+          : ['settings', 'voices'].includes(r.name)
+            ? 'me'
             : 'none'

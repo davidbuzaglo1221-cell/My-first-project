@@ -29,18 +29,22 @@ SR = 24000
 SENT_GAP, PARA_GAP, TRACK_GAP = 0.11, 0.42, 1.2
 books = json.load(open(os.path.join(TTS, 'books.json')))
 
-def key(voice, text, rate='+0%'):
-    sent = voice_text(text) if voice in NATIVE else masc(text)
+def spoken_text(voice, text):
+    return voice_text(text, voice) if voice in NATIVE else masc(text)
+
+def key(voice, text, rate='+0%', sent=None):
+    sent = spoken_text(voice, text) if sent is None else sent
     tag = f'|{sent}' if sent != masc(text) else ''  # a changed reading gets its own cache entry; old ones stay
     return os.path.join(CACHE, voice, hashlib.sha1(f'{rate}|{PITCH.get(voice)}|{text}{tag}'.encode()).hexdigest() + '.mp3')
 
-async def synth_one(sem, voice, text, rate='+0%'):
-    path = key(voice, text, rate)
+async def synth_one(sem, voice, text, rate='+0%', sent=None):
+    sent = spoken_text(voice, text) if sent is None else sent
+    path = key(voice, text, rate, sent)
     if os.path.exists(path) and os.path.exists(path + '.w.json') and os.path.getsize(path) > max(600, len(text) * 80): return
     async with sem:
         for attempt in range(5):
             try:
-                c = edge_tts.Communicate(voice_text(text) if voice in NATIVE else masc(text), VOICES[voice], rate=rate, pitch=PITCH.get(voice, '+0Hz'), boundary='WordBoundary')
+                c = edge_tts.Communicate(sent, VOICES[voice], rate=rate, pitch=PITCH.get(voice, '+0Hz'), boundary='WordBoundary')
                 data, words = b'', []
                 async for ch in c.stream():
                     if ch['type'] == 'audio': data += ch['data']
@@ -55,14 +59,14 @@ async def synth_one(sem, voice, text, rate='+0%'):
 async def synth_all(texts_by_voice):
     # workers take sentences strictly in book order, so whole books finish early and can ship
     n = int(os.environ.get('CONC', '8'))
-    queue = [(v, t, r) for v, items in texts_by_voice.items() for (t, r) in items]
+    queue = [(v, *item) for v, items in texts_by_voice.items() for item in items]  # item: (text, rate[, voice text])
     total, done = len(queue), 0
     it = iter(queue)
     async def worker():
         nonlocal done
         sem = asyncio.Semaphore(1)
-        for v, t, r in it:
-            await synth_one(sem, v, t, r); done += 1
+        for v, *rest in it:
+            await synth_one(sem, v, *rest); done += 1
             if done % 250 == 0: print(f'{done}/{total}', flush=True)
     await asyncio.gather(*[worker() for _ in range(n)])
 

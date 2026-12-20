@@ -22,7 +22,7 @@ function Radar({ now, base }: { now: number[]; base: number[] }) {
   }
   const poly = (vals: number[]) => vals.map((v, i) => pt(i, v).join(',')).join(' ')
   return (
-    <svg viewBox="0 0 300 300" className="radar" role="img" aria-label="מפת הצמיחה בתשעה תחומים">
+    <svg viewBox="-40 -6 380 312" className="radar" role="img" aria-label="מפת הצמיחה בתשעה תחומים">
       {[25, 50, 75, 100].map((r) => (
         <polygon key={r} points={poly(Array(n).fill(r))} className="radar__grid" />
       ))}

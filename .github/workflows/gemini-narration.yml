@@ -1,0 +1,75 @@
+# Charon and Kore (Gemini 3.1 Flash TTS) record the books a little every day, inside the free API quota (render_gemini.py).
+# Chapters are cached on the gemini-cache branch; each finished book replaces the Avri/Hila copy on main and the app redeploys.
+# Needs the repository secret GEMINI_API_KEY (Settings > Secrets and variables > Actions). Without it the run only says so.
+name: Gemini narration
+on:
+  schedule:
+    - cron: '20 8 * * *'   # just after the daily quota resets (midnight Pacific)
+    - cron: '20 20 * * *'  # a second pass in case the morning one stopped early
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: gemini-narration, cancel-in-progress: false }
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - name: Key
+        id: key
+        env: { K: '${{ secrets.GEMINI_API_KEY }}' }
+        run: |
+          if [ -z "$K" ]; then
+            echo "No GEMINI_API_KEY secret yet. Add it under Settings > Secrets and variables > Actions, then run again." | tee -a $GITHUB_STEP_SUMMARY
+            echo ok=no >> $GITHUB_OUTPUT
+          else echo ok=yes >> $GITHUB_OUTPUT; fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.ok == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.ok == 'yes'
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        if: steps.key.outputs.ok == 'yes'
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        if: steps.key.outputs.ok == 'yes'
+        with: { path: ~/.cache/huggingface, key: whisper-ivrit-turbo-ct2 }
+      - name: Tools, scripts and the chapter cache
+        if: steps.key.outputs.ok == 'yes'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper numpy
+          cd ascend && npm ci --silent && TTS_DIR=$RUNNER_TEMP/tts node scripts/export-scripts.mjs
+          R="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}"
+          C=$RUNNER_TEMP/tts/gemini_cache
+          if ! git clone -q --depth 1 -b gemini-cache "$R" $C; then
+            mkdir -p $C && cd $C && git init -q && git checkout -q --orphan gemini-cache && git remote add origin "$R"
+          fi
+      - name: Record until the daily quota ends
+        if: steps.key.outputs.ok == 'yes'
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+        run: |
+          set -o pipefail
+          cd ascend/scripts/narration && export TTS_DIR=$RUNNER_TEMP/tts
+          # the one-sentence check costs one of the ~10 free requests a day: only on a manual run
+          if [ "${{ github.event_name }}" = workflow_dispatch ]; then python render_gemini.py probe | tee -a $GITHUB_STEP_SUMMARY; fi
+          python render_gemini.py synth | tee -a $GITHUB_STEP_SUMMARY
+      - name: Save the recorded chapters
+        if: always() && steps.key.outputs.ok == 'yes'
+        run: |
+          cd $RUNNER_TEMP/tts/gemini_cache
+          git config user.name "github-actions[bot]" && git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A && (git diff --cached --quiet || (git commit -qm "Gemini chapters $(date -u +%F)" && git push -q origin HEAD:gemini-cache))
+      - name: Build finished books and publish
+        if: steps.key.outputs.ok == 'yes'
+        run: |
+          cd ascend/scripts/narration && TTS_DIR=$RUNNER_TEMP/tts python render_gemini.py build | tee -a $GITHUB_STEP_SUMMARY
+          cd ../../..
+          git config user.name "github-actions[bot]" && git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A ascend/public/audio ascend/public/voices
+          if git diff --cached --quiet; then echo "No new finished book today." | tee -a $GITHUB_STEP_SUMMARY; exit 0; fi
+          git commit -qm "Narration: new books read by Charon and Kore (Gemini 3.1)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 10; done
+          gh workflow run ascend-pages.yml --ref main
+        env: { GH_TOKEN: '${{ github.token }}' }

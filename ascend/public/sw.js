@@ -1,12 +1,12 @@
 // Instant launches: the app shell is served from cache and refreshed in the background.
 // Audio streams straight from the network (range requests for seeking are never cached).
-const CACHE = 'hamasa-v46'
+const CACHE = 'hamasa-v80'
 // Hashed build files never change, so they live in their own cache that survives updates:
 // a page that is still running the previous version can always finish loading its own files.
 const ASSETS = 'hamasa-assets'
 // Chapters saved for listening without a network: kept across every update, removed only from the app.
 const AUDIO = 'hamasa-audio'
-const SHELL = ['./manifest.json', './apple-touch-icon.png', './icon-192.png', './icon-512.png']
+const SHELL = ['./manifest.json', './mark.webp', './apple-touch-icon.png', './icon-192.png', './icon-512.png']
 self.addEventListener('install', (e) => {
   self.skipWaiting()
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).catch(() => {}))
@@ -25,6 +25,12 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url)
   if (req.method !== 'GET' || url.origin !== location.origin) return
   if (url.pathname.includes('/audio/') || req.headers.has('range')) return
+  // Files the phone hands to the system (an iPhone profile, a calendar): straight from the network, never stored as the page.
+  if (/\.(mobileconfig|ics)$/.test(url.pathname)) return
+  // The version check (and any other fresh read) asks for no-store: it must reach the network, never a saved copy.
+  // Before 19.12.2026 the check of "./" was answered from this cache, so the app saw its own old page and kept waiting.
+  if (req.cache === 'no-store' || req.cache === 'reload') return
+  if (req.mode !== 'navigate' && (url.pathname.endsWith('/') || url.pathname.endsWith('.html'))) return
   // The page itself: always the newest version when online (so it never points at files that are gone),
   // the saved copy only when offline or the network is very slow.
   if (req.mode === 'navigate') {

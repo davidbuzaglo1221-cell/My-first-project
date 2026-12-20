@@ -134,7 +134,11 @@ export function coverStyle(seedId: string): CoverStyle {
   return n < 5 ? 'noir' : n < 8 ? 'emerald' : 'ivory'
 }
 
+/** The ember board: every book colour lives between red-orange and gold. Hues already warm pass through. */
+export const warmHue = (h: number) => (h <= 60 ? h : Math.min(48, Math.max(8, 8 + (h - 139) * 0.8)))
+
 export function coverSvg(seedId: string, motif: Motif, hue: number, opts: { square?: boolean; style?: CoverStyle } = {}) {
+  hue = warmHue(hue)
   const style = opts.style ?? 'noir'
   const key = `${seedId}|${motif}|${hue}|${opts.square ? 1 : 0}|${style}`
   const hit = cache.get(key)

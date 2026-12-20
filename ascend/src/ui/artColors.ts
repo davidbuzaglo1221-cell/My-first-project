@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
  * cached per image. Falls back to the app's emerald when the image cannot be read.
  */
 const cache = new Map<string, string[]>()
-const FALLBACK = ['#1d3a2b', '#10261b', '#2a2a24']
+const FALLBACK = ['#3a1c0a', '#1c0d05', '#120a06']
 
 function pick(data: Uint8ClampedArray) {
   const buckets = new Map<number, { r: number; g: number; b: number; n: number; s: number }>()
@@ -23,8 +23,9 @@ function pick(data: Uint8ClampedArray) {
   }
   const ranked = [...buckets.values()].sort((a, b) => b.n * (0.4 + b.s / b.n) - a.n * (0.4 + a.s / a.n)).slice(0, 3)
   const dark = (k: { r: number; g: number; b: number; n: number }) => {
-    const f = 0.55
-    return `rgb(${Math.round((k.r / k.n) * f)}, ${Math.round((k.g / k.n) * f)}, ${Math.round((k.b / k.n) * f)})`
+    // the cover's lightness, in the ember hue (the app has one colour; a blue cover must not paint the player blue)
+    const l = Math.round(((Math.max(k.r, k.g, k.b) + Math.min(k.r, k.g, k.b)) / k.n / 510) * 55)
+    return `hsl(24 62% ${Math.max(6, Math.min(26, l))}%)`
   }
   const out = ranked.map(dark)
   while (out.length < 3) out.push(out[out.length - 1] ?? FALLBACK[out.length])

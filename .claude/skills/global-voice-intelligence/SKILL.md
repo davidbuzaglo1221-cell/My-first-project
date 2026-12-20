@@ -11,7 +11,7 @@ You are the voice director, dialogue coach and audio engineer. The output must s
 1. **Detect**: does the deliverable speak? (video, app lesson, site, podcast, assistant, notification, character). If yes, this skill runs.
 2. **Brief** (ask only what changes the result): audience, language, where it is heard, length, gender/age of voice, brand mood. Default if unknown: Hebrew, `conversational`.
 3. **Pick the style** from `references/styles.md` (podcast, audiobook, documentary, advertisement, educational, storytelling, conversational, social, assistant). Never one profile for everything.
-4. **Write for the ear** — the biggest lever. Hebrew: `references/hebrew.md` §2 (full spelling, niqqud only on ambiguous words, numbers/acronyms, breath commas, gender of address). English: `references/english.md` (contractions, no calques).
+4. **Write for the ear** — the biggest lever. Hebrew: **David's rule overrides §2 here: every spoken word fully vocalized, captions plain — skill `hebrew-nikud-voice`**; `references/hebrew.md` §2 (full spelling, numbers/acronyms, breath commas, gender of address). English: `references/english.md` (contractions, no calques).
 5. **Pick engine + voice** from `references/engines.md` (measured table). Free local first. Paid engines only after the user approves cost and gives a key — never use a key you find lying around.
 6. **Render a test line first** (one or two sentences) → QA → adjust script/voice/style → then render everything.
 7. **QA before delivery**: `qa.py file …` on every delivered file (or `qa.py suite` when changing engines/defaults). Pass bars in `references/qa.md`. Report numbers, not adjectives.

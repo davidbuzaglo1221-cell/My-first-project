@@ -3,11 +3,34 @@ import { categories } from '../content'
 import type { CategoryId } from '../content/types'
 import { navigate } from '../lib/router'
 import { store, updateSettings, useStore, type AppState } from '../lib/store'
-import { IconAscend } from '../ui/Icons'
-import { BackButton, Segmented } from '../ui/Kit'
+import { chapterGoal } from '../lib/daily'
+import { IconAscend, IconAward, IconBook, IconChevron, IconFlame, IconHeadphones, IconHeart, IconPen } from '../ui/Icons'
+import { completedIds } from '../lib/insights'
+import { streakOf } from '../lib/streak'
+import { Segmented } from '../ui/Kit'
 import { toast } from '../ui/uiState'
-import { Assessment } from './Growth'
 import { PushSheet, ReminderSheet } from '../ui/Daily'
+
+/** Your own things, one tap each. The self-assessment lives in "מטרות והרגלים". */
+const MINE = [
+  { t: 'היומן האישי', d: 'המחברת, מה שחשוב לזכור', to: '/notes', I: IconPen },
+  { t: 'מטרות והרגלים', d: 'התחומים שלך והערכה עצמית', to: '/growth', I: IconAscend },
+  { t: 'מצב רוח', d: 'איך הרגשת לאורך הימים', to: '/checkin', I: IconHeart },
+  { t: 'ההאזנות והקבצים שלי', d: 'מה ששמרת והורדת', to: '/library', I: IconHeadphones },
+]
+
+// Every photo behind the app and every leaf in the wind, as their CC licences ask (v73).
+const PHOTO_CREDITS = [
+  { what: 'מגדל אייפל בלילה', author: 'Suicasmo', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Eiffel_Tower_at_night_20071222-2.jpg' },
+  { what: 'קלויסטר מנזר צוֶוטל', author: 'Uoaei1', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Stift_Zwettl_Kreuzgang_Nordfl%C3%BCgel_02.JPG' },
+  { what: 'גפן אדומה על אבן, סן-ליזייה', author: 'Olybrius', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Saint-Lizier_-_Rue_du_Pont_du_Baup_-_20241107_(1).jpg' },
+  { what: 'עלים שנשרו', author: 'পাপৰি বৰা', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:Fallen_Leaves_4.jpg' },
+  { what: 'כנסיית סנט ויקטור בערפל', author: 'Dietmar Rabich', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:D%C3%BClmen,_St.-Viktor-Kirche_--_2015_--_9906.jpg' },
+  { what: 'עלה שקמה', author: 'Ninjatacoshell', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Autumn_American_Sycamore_Leaf.jpg' },
+  { what: 'עלה ערמון הסוסים', author: 'Ninjatacoshell', license: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Autumn_Horse_Chestnut_Leaf.jpg' },
+  { what: 'עלה דולב', author: 'Lmbuga', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2025_Platanus_x_hispanica_._Alameda_de_Santiago_de_Compostela_2.jpg' },
+  { what: 'עלה אדר', author: 'Bärbel Miemietz', license: 'CC BY-SA 4.0', url: 'https://commons.wikimedia.org/wiki/File:2021-10-09_Ahornblatt.JPG' },
+]
 
 export function Settings() {
   const s = useStore((x) => x)
@@ -15,6 +38,10 @@ export function Settings() {
   const [confirmReset, setConfirmReset] = useState(false)
   const [remind, setRemind] = useState(false)
   const [push, setPush] = useState(false)
+  // A level is five finished chapters: a small, near goal that always shows (the goal-gradient effect).
+  const PER = 5
+  const done = completedIds(s).length
+  const lv = Math.floor(done / PER) + 1
 
   function exportData() {
     const blob = new Blob([JSON.stringify(store.get(), null, 2)], { type: 'application/json' })
@@ -39,16 +66,35 @@ export function Settings() {
 
   return (
     <div className="screen settings">
-      <header className="photohero">
-        <img src="photos/coach.webp" alt="" decoding="async" />
-        <div className="photohero__top">
-          <BackButton fallback="/" />
+      <header className="profile">
+        <h1 className="profile__h">אני</h1>
+        <span className="profile__avatar" aria-hidden="true">{s.name ? s.name.trim()[0] : <IconAscend size={34} />}</span>
+        <strong className="profile__name">{s.name || 'הפרופיל שלך'}</strong>
+        <span className="profile__level">רמה {lv}</span>
+        <div className="profile__bar" role="progressbar" aria-valuemin={0} aria-valuemax={PER} aria-valuenow={done % PER} aria-label={`עוד ${PER - (done % PER)} פרקים לרמה ${lv + 1}`}>
+          <i style={{ width: `${((done % PER) / PER) * 100}%` }} />
         </div>
-        <div className="photohero__text">
-          <span className="photohero__kicker">הגדרות</span>
-          <h1>המסע, בדרך שלך</h1>
+        <small className="profile__next">עוד {PER - (done % PER)} פרקים לרמה {lv + 1}</small>
+        <div className="hstats" role="list">
+          <span role="listitem" className="hstat"><IconFlame size={20} /><strong>{streakOf(s).count}</strong><small>ימים ברצף</small></span>
+          <span role="listitem" className="hstat"><IconBook size={20} /><strong>{done}</strong><small>פרקים</small></span>
+          <span role="listitem" className="hstat"><IconAward size={20} /><strong>{Object.keys(s.achievements).length}</strong><small>הישגים</small></span>
         </div>
       </header>
+
+      <section className="group">
+        <h2 className="group__title">שלי</h2>
+        <nav className="melinks" aria-label="שלי">
+          {MINE.map((m) => (
+            <button key={m.to} onClick={() => navigate(m.to)}>
+              <span className="melinks__ic"><m.I size={20} /></span>
+              <strong>{m.t}</strong>
+              <small>{m.d}</small>
+              <IconChevron size={16} className="chev" />
+            </button>
+          ))}
+        </nav>
+      </section>
 
       <section className="group">
         <h2 className="group__title">אתה</h2>
@@ -56,6 +102,16 @@ export function Settings() {
           <span>איך לקרוא לך</span>
           <input value={s.name} onChange={(e) => store.set({ name: e.target.value })} placeholder="שם פרטי" />
         </label>
+        <div className="field">
+          <span>כמה פרקים ביום</span>
+          <Segmented
+            label="פרקים ביום"
+            value={String(chapterGoal(s))}
+            onChange={(v) => store.set({ chapterGoal: Number(v) }, { immediate: true })}
+            options={['1', '2', '3', '4', '5'].map((m) => ({ id: m, label: m }))}
+          />
+          <small className="field__note">היום לא נסגר עד שסיימת אותם. אם חסר, תקבל תזכורת אחר הצהריים ובערב.</small>
+        </div>
         <div className="field">
           <span>יעד האזנה יומי</span>
           <Segmented
@@ -116,16 +172,20 @@ export function Settings() {
         </label>
       </section>
 
-      <section className="group">
-        <h2 className="group__title">הערכה עצמית</h2>
-        <Assessment />
-      </section>
 
       <section className="group">
         <h2 className="group__title">קרדיטים</h2>
         <p className="credits">
           צילומים: Unsplash, ברישיון Unsplash. מוזיקה במדיטציות ובתוכנית: "Dreams Become Real" מאת Kevin MacLeod (incompetech.com), ברישיון Creative Commons Attribution 4.0. המדיטציה "מהישרדות לחופש" בקולה של דנית (ElevenLabs).
         </p>
+        <p className="credits">צילומי הרקע והעלים, מ-Wikimedia Commons, מעובדים (חיתוך, הכהיה וגוון חם; העלים נגזרו מהרקע):</p>
+        <ul className="credits credits--list">
+          {PHOTO_CREDITS.map((c) => (
+            <li key={c.url}>
+              {c.what}: <a href={c.url} target="_blank" rel="noreferrer">{c.author}</a>, {c.license}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="group">

@@ -53,7 +53,7 @@ describe('spark lines in the check-ins', () => {
     expect(sparkLine(opened, 'noon', day)).toBe('')
   })
   it('the evening spark never makes an afternoon reminder on its own', () => {
-    const s: AppState = { ...base(), mastery: { days: { [dayKey(day)]: { meditated: day.getTime() } } }, readDone: { x: day.getTime() } as AppState['readDone'] }
+    const s: AppState = { ...base(), mastery: { days: { [dayKey(day)]: { meditated: day.getTime() } } }, readDone: { x: day.getTime(), y: day.getTime(), z: day.getTime() } as AppState['readDone'], edgeLog: { [dayKey(day)]: ['cold-end'] } }
     expect(checkinReminders(s, day.getTime()).find((x) => x.id === `aft-${dayKey(day)}`)).toBeUndefined()
   })
 })

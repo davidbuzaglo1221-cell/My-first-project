@@ -118,3 +118,7 @@ export function streakOf(s: AppState, now = Date.now()): Streak {
 /** Has the celebration for today's step already been shown? Kept in the store so it shows once a day. */
 export const celebratedToday = (s: AppState) => s.streakSeen === dayKey()
 export const markCelebrated = () => store.set({ streakSeen: dayKey() }, { immediate: true })
+
+/** Has today's entry moment (the streak with fireworks on the first open of the day) been shown? */
+export const enteredToday = (s: AppState) => s.streakEntry === dayKey()
+export const markEntered = () => store.set({ streakEntry: dayKey() }, { immediate: true })

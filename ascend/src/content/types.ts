@@ -9,6 +9,7 @@ export type CategoryId =
   | 'leadership'
   | 'mindset'
   | 'attraction'
+  | 'intimacy'
 
 export type Motif = 'rings' | 'arc' | 'grid' | 'wave' | 'orbit' | 'stairs' | 'prism' | 'pillar' | 'sun'
 

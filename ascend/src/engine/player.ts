@@ -15,26 +15,28 @@ export type TrackKind = 'lesson' | 'quick' | 'file' | 'calm'
 /** f/o: the chapter lives inside one file per book (f), starting at o seconds. */
 type Narration = Record<string, { d: number; s: number[]; f?: string; o?: number }>
 const byVoice = audioManifest as Record<string, Narration>
-/** The two narrators the listener can choose: native Hebrew voices (30.11.2026). Hila is the default. */
+/** The narrators, a woman and a man. Charon and Kore (Gemini 3.1, 14.12.2026) replace Avri and Hila book by book: once
+ *  either has a recorded book they are the two choices, and a chapter not yet recorded in them plays in the old voice of
+ *  the same gender. The default is the woman's voice. */
 export const DEFAULT_VOICE = 'hila'
 /** Earlier narrators map to the narrator that replaced them (same gender). */
 const RENAMED: Record<string, string> = { danit: 'hila', maya: 'hila', duo: 'hila', itamar: 'avri', yoav: 'avri', yonatan: 'avri', eitan: 'avri', sara: 'hila' }
-/** While a chapter is still being recorded in the chosen voice, it plays in the other native voice. */
-const STAND_IN: Record<string, string> = { hila: 'avri', avri: 'hila' }
-/** Every narrator the listener can pick. The three free local voices of 11.12.2026 sounded robotic and were taken out the same day. */
-const ALL_VOICES = ['hila', 'avri']
-/** The narrator the listener chose: Hila or Avri. */
+const FEMALE = ['kore', 'hila']
+const MALE = ['charon', 'avri']
+/** The two narrators the listener picks: Kore and Charon. Until a chapter is recorded in them it plays in Hila or Avri. */
+export const activeVoices = () => ['kore', 'charon']
+/** The narrator the listener chose, as one of the active pair (a choice of Hila means the woman's voice). */
 export const currentVoice = () => {
   const raw = store.get().narrator
   const v = raw ? (RENAMED[raw] ?? raw) : DEFAULT_VOICE
-  return ALL_VOICES.includes(v) ? v : DEFAULT_VOICE
+  return activeVoices()[MALE.includes(v) ? 1 : 0]
 }
-/** The chosen voice when this chapter is recorded in it, otherwise its stand-in, otherwise anyone who recorded it. */
+/** The chosen voice when this chapter is recorded in it, then the other new (Gemini) voice, then the older voices,
+ *  then anyone who recorded it: a chapter recorded in a new voice never plays in an old one. */
 const voiceFor = (id: string) => {
   const v = currentVoice()
-  if (byVoice[v]?.[id]) return v
-  if (byVoice[STAND_IN[v]]?.[id]) return STAND_IN[v]
-  return Object.keys(byVoice).find((k) => k !== 'calm' && byVoice[k][id])
+  const order = MALE.includes(v) ? ['charon', 'kore', 'avri', 'hila'] : ['kore', 'charon', 'hila', 'avri']
+  return order.find((k) => byVoice[k]?.[id]) ?? Object.keys(byVoice).find((k) => k !== 'calm' && byVoice[k][id])
 }
 /** How much of the library is recorded in a voice (0..1). */
 export const voiceCoverage = (v: string) => Object.keys(byVoice[v] ?? {}).length / Math.max(1, Object.keys(lessonIndex).length)
@@ -189,15 +191,42 @@ function fileWordAt(t: number) {
 /** Where the current chapter starts inside its book file, and whether its length comes from the manifest. */
 let base = 0
 let fixedDur = false
-const filePos = () => (audio ? Math.max(0, audio.currentTime - base) : 0)
-
+// While the voice is sounding the screen always shows where the voice really is; the asked-for spot only while silent.
+const filePos = () => (audio ? Math.max(0, pendingSeek != null && (audio.paused || audio.readyState < 3) ? pendingSeek : audio.currentTime - base) : 0)
+/** Where the voice has to be, until the audio has really moved there while sounding. iPhone Safari can drop a jump made
+ *  before the sound starts, or report the new time while the voice carries on from the file start, so the jump is made
+ *  again when playback starts; it counts as done once the voice is sounding there (17.12.2026). */
+let pendingSeek: number | null = null
+let seekTries = 0
+function applySeek(force = false) {
+  const a = audio
+  if (!a || pendingSeek == null || a.readyState < 1) return
+  const want = base + pendingSeek
+  if (!a.paused && a.readyState >= 3 && Math.abs(a.currentTime - want) <= 0.5) return void (pendingSeek = null)
+  if (!force && Math.abs(a.currentTime - want) <= 0.3) return
+  // shortcut: gives up after 4 retries so a file that cannot seek still plays, with the screen following the voice
+  if (!force && ++seekTries > 4) return void (pendingSeek = null)
+  a.currentTime = want
+}
+function moveAudio(t: number) {
+  ensureAudio()
+  pendingSeek = t
+  seekTries = 0
+  applySeek(true)
+}
 const SILENCE = 'data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
 
 function ensureAudio() {
   if (!audio) {
     audio = new Audio()
     audio.preload = 'auto'
-    audio.addEventListener('loadedmetadata', () => !fixedDur && emit({ duration: audio!.duration || snap.duration }))
+    audio.addEventListener('loadedmetadata', () => {
+      applySeek(true)
+      if (!fixedDur) emit({ duration: audio!.duration || snap.duration })
+    })
+    // once, as the sound starts: iPhone can drop a jump made while silent
+    audio.addEventListener('playing', () => pendingSeek != null && Math.abs(audio!.currentTime - base - pendingSeek) > 0.5 && applySeek(true))
+    for (const ev of ['loadeddata', 'canplay', 'timeupdate', 'seeked']) audio.addEventListener(ev, () => applySeek())
     audio.addEventListener('ended', () => finish())
     audio.addEventListener('error', () => snap.mode === 'file' && emit({ status: 'paused', notice: 'לא הצלחנו לנגן את קובץ האודיו.' }))
   }
@@ -383,7 +412,8 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
     fixedDur = !!n0
     // Chapters of the same book share one file: switching chapters only moves the playhead.
     // A chapter saved on the device plays from there (only then is there anything to wait for).
-    if (track.kind !== 'file' && isSavedSrc(src!)) src = await playableSrc(src!)
+    // The saved copy only without a network: iPhone Safari cannot reliably jump inside a saved (blob) file.
+    if (track.kind !== 'file' && !navigator.onLine && isSavedSrc(src!)) src = await playableSrc(src!)
     if (new URL(src!, location.href).href !== a.src) a.src = src!
     a.playbackRate = rate
     ;(a as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true
@@ -396,9 +426,8 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
       track,
       mode: 'file',
       segments: fileTimes.length ? segments : [],
-      segment: 0,
-      word: -1,
-      wordCount: 0,
+      // a chapter resumed halfway shows the sentence it resumes on, not the first one
+      ...(fileTimes.length ? fileWordAt(from) : { segment: 0, word: -1, wordCount: 0 }),
       status: 'paused',
       position: from,
       duration: n?.d ?? saved?.dur ?? 0,
@@ -406,11 +435,8 @@ export async function load(id: string, opts: { autoplay?: boolean; from?: number
       notice: undefined,
       endedId: undefined,
     })
-    const seekWhenReady = () => {
-      if (from < (n?.d ?? a.duration ?? Infinity) - 1) a.currentTime = base + from
-    }
-    if (a.readyState >= 1) seekWhenReady()
-    else a.addEventListener('loadedmetadata', seekWhenReady, { once: true })
+    // a chapter that was listened to the end starts over
+    moveAudio(n && from >= n.d - 1 ? 0 : from)
   } else {
     const segments = toSegments(track.script ?? '')
     const o = offsets(segments)
@@ -478,7 +504,7 @@ export const toggle = () => (snap.status === 'playing' ? pause() : play())
 export function seek(t: number, andPlay = snap.status === 'playing') {
   const target = Math.max(0, Math.min(t, snap.duration || 0))
   if (snap.mode === 'file') {
-    if (audio) audio.currentTime = base + target
+    moveAudio(target)
     emit({ position: target, ...fileWordAt(target), status: andPlay ? 'playing' : snap.status === 'ended' ? 'paused' : snap.status })
     if (andPlay && audio?.paused) play()
     persistPosition()

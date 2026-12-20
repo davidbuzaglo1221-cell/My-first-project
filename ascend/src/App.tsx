@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { onScroll as onViewScroll, scrollTo as viewTo, scrollY as viewY } from './lib/scroller'
 import { UpNext } from './ui/UpNext'
+import { Leaves } from './ui/Leaves'
 import { bookById } from './content'
 import { load, player, registerArtwork, usePlayer } from './engine/player'
 import { evaluateAchievements } from './lib/insights'
@@ -13,6 +15,8 @@ import { LessonComplete } from './screens/LessonComplete'
 import { Library } from './screens/Library'
 import { NowPlaying } from './screens/NowPlaying'
 import { Opening } from './screens/Opening'
+import { DayPulse } from './screens/Today'
+import { Onboarding } from './screens/Onboarding'
 import { Checkin } from './screens/Checkin'
 import { Coach } from './screens/Coach'
 import { MasteryDiscipline, MasteryHub, MasteryScreen, MasterySleep, ScrollPause } from './screens/Mastery'
@@ -55,17 +59,26 @@ registerArtwork((t) => {
 })
 
 /** A glass strip that settles under the status bar once a screen scrolls, so titles and cards never slide under the menu button. One listener; state flips only at the threshold. */
+// Which photograph stands behind each part of the app (styles.css, v73).
+const SCENES: Record<string, string> = {
+  explore: 'cloister', category: 'cloister', library: 'cloister', book: 'cloister', path: 'cloister', read: 'cloister',
+  notes: 'cloister', quiz: 'cloister', ask: 'cloister', texts: 'cloister', voices: 'cloister',
+  growth: 'ivy', mastery: 'ivy', freedom: 'ivy', checkin: 'ivy', coach: 'ivy', pause: 'ivy', breathe: 'ivy', body: 'ivy', situation: 'ivy',
+  progress: 'leaves', journey: 'leaves', streak: 'leaves', history: 'leaves', settings: 'leaves', more: 'leaves',
+  morning: 'church', evening: 'church', tomorrow: 'church', hub: 'church', wealth: 'church',
+}
+
 function TopVeil({ hash }: { hash: string }) {
   const [on, setOn] = useState(false)
   useEffect(() => {
     let raf = 0
     const f = () => {
       cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => setOn(window.scrollY > 28))
+      raf = requestAnimationFrame(() => setOn(viewY() > 28))
     }
     f()
-    window.addEventListener('scroll', f, { passive: true })
-    return () => (window.removeEventListener('scroll', f), cancelAnimationFrame(raf))
+    const off = onViewScroll(f)
+    return () => (off(), cancelAnimationFrame(raf))
   }, [hash])
   return <div className={`topveil ${on ? 'is-on' : ''}`} aria-hidden="true" />
 }
@@ -73,6 +86,7 @@ function TopVeil({ hash }: { hash: string }) {
 export function App() {
   const hash = useHash()
   const route = useMemo(() => parse(hash), [hash])
+  useEffect(() => { document.body.dataset.scene = SCENES[route.name] ?? 'eiffel' }, [route.name])
   const onboarded = useStore((s) => s.onboarded)
   // The opening plays once per launch (and always before the very first visit).
   const [opened, setOpened] = useState(() => {
@@ -122,7 +136,7 @@ export function App() {
 
   // New route: start at the top, and move focus for screen readers.
   useEffect(() => {
-    window.scrollTo({ top: 0 })
+    viewTo(0)
     main.current?.focus({ preventScroll: true })
   }, [hash])
 
@@ -268,6 +282,7 @@ export function App() {
 
   return (
     <div className={`app ${p.track ? 'has-mini' : ''} ${ui.playerOpen ? 'player-open' : ''} ${route.name === 'read' ? 'is-reading' : ''} ${route.name === 'breathe' ? 'is-breathing' : ''}`}>
+      <Leaves />
       <main ref={main} tabIndex={-1} key={hash} className="view" inert={ui.playerOpen || ui.menuOpen || undefined}>
         <Guard resetKey={hash}>{screen}</Guard>
       </main>
@@ -279,11 +294,13 @@ export function App() {
       </div>
       <Drawer route={route} />
       {opened && <StreakCelebration />}
+      {opened && onboarded && <DayPulse />}
       <NowPlaying />
       <LessonComplete />
       <UpNext />
       {ui.toast && <Toast text={ui.toast} onDone={() => toast(undefined)} />}
-      {(!opened || !onboarded) && <Opening onEnter={enter} />}
+      {opened && !onboarded && <Onboarding />}
+      {!opened && <Opening onEnter={enter} />}
     </div>
   )
 }

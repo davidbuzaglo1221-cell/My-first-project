@@ -116,7 +116,7 @@ const ALL_MENU: MenuGroup[] = [
   {
     id: 'presence',
     title: 'נוכחות ותקשורת',
-    items: [topic('speech'), topic('confidence'), topic('communication'), topic('attraction')],
+    items: [topic('speech'), topic('confidence'), topic('communication'), topic('attraction'), topic('intimacy')],
   },
   {
     id: 'money',
@@ -139,10 +139,11 @@ const ALL_MENU: MenuGroup[] = [
  */
 const item = (id: string) => ALL_MENU.flatMap((g) => g.items).find((i) => i.id === id)!
 export const MENU: MenuGroup[] = [
-  { id: 'daily', title: 'כל יום', items: [item('home'), item('day'), { ...item('discipline'), title: 'מערכת המשמעת', hint: 'הרגלים, המילה שלך' }, item('journey'), item('library'), item('freedom')] },
-  { id: 'growth', title: 'ההתקדמות', items: [item('progress'), item('growth'), item('notes')] },
-  { id: 'body', title: 'גוף', items: [item('body'), item('sleep')] },
-  { id: 'app', title: 'עוד', items: [item('more'), item('voices'), item('settings')] },
+  { id: 'daily', title: 'כל יום', items: [item('texts'), item('evening'), item('tomorrow'), item('coach')] },
+  { id: 'growth', title: 'משמעת', items: [{ ...item('discipline'), title: 'האתגרים והמשמעת', hint: 'הרגלים, המילה שלך' }, item('streak'), item('growth'), item('history')] },
+  { id: 'body', title: 'גוף ונפש', items: [item('freedom'), item('body'), item('sleep')] },
+  { id: 'learn', title: 'ידע', items: [item('journey'), { ...item('notes'), title: 'היומן האישי', hint: 'המחברת' }, item('situation')] },
+  { id: 'app', title: 'עוד', items: [item('more'), item('voices')] },
 ]
 
 /** Which menu row is "you are here": the exact page, or the world a book or category belongs to. */
@@ -299,7 +300,7 @@ export function Drawer({ route }: { route: Route }) {
       <nav id="drawer" ref={panel} className="drawer__panel" aria-label="כל הנושאים" onTouchStart={onStart} onTouchMove={onMove} onTouchEnd={onEnd} onTouchCancel={onEnd}>
         <header className="drawer__head">
           <span className="drawer__brand">
-            <span className="drawer__kicker">כל הנושאים</span>
+            <span className="drawer__kicker">מרכז השליטה</span>
             <strong>המסע שלי</strong>
           </span>
           <button ref={close} className="drawer__close" onClick={() => setMenu(false)} aria-label="סגירת התפריט">
