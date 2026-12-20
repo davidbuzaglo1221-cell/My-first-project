@@ -28,6 +28,8 @@ OUT = os.environ.get('AUDIO_OUT', os.path.join(os.path.dirname(os.path.abspath(_
 SR = 24000
 SENT_GAP, PARA_GAP, TRACK_GAP = 0.11, 0.42, 1.2
 books = json.load(open(os.path.join(TTS, 'books.json')))
+if os.environ.get('BOOKS'):  # limit a run to these books (comma-separated ids), e.g. a re-record of a few fixed sentences
+    books = [b for b in books if b['book'] in os.environ['BOOKS'].split(',')]
 
 def spoken_text(voice, text):
     return voice_text(text, voice) if voice in NATIVE else masc(text)

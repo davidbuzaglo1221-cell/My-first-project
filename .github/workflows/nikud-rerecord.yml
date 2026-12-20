@@ -4,9 +4,16 @@
 name: Nikud re-record
 on:
   workflow_dispatch:
+    inputs:
+      books:
+        description: 'Only these books (comma-separated ids); empty means all'
+        required: false
+        default: ''
   push:
     branches: ['claude/nikud-rerecord']
     paths: ['.github/workflows/nikud-rerecord.yml', 'ascend/scripts/narration/rerecord_fixed.py']
+env:
+  BOOKS: ${{ github.event.inputs.books }}
 permissions:
   contents: write
 jobs:
