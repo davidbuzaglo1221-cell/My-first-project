@@ -9,11 +9,16 @@ on:
         description: 'Only these books (comma-separated ids); empty means all'
         required: false
         default: ''
+      voices:
+        description: 'Voices to record and rebuild (hila,avri)'
+        required: false
+        default: 'hila,avri'
   push:
     branches: ['claude/nikud-rerecord']
     paths: ['.github/workflows/nikud-rerecord.yml', 'ascend/scripts/narration/rerecord_fixed.py']
 env:
   BOOKS: ${{ github.event.inputs.books }}
+  ONLY: ${{ github.event.inputs.voices || 'hila,avri' }}
 permissions:
   contents: write
 jobs:
@@ -69,6 +74,7 @@ jobs:
         with: { name: 'books-${{ matrix.voice }}', path: '${{ runner.temp }}/books', retention-days: 5 }
   publish:
     needs: [record, build]
+    if: always() && needs.record.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
