@@ -16,11 +16,11 @@ old_key = lambda v, t: os.path.join(R.CACHE, v, hashlib.sha1(f'{R.RATE}|{R.PITCH
 
 
 def synth():
-    missing = {v: sum(not os.path.exists(R.key(v, t, R.RATE)) for t in texts if t not in set(changed)) for v in R.NATIVE}
+    missing = {v: sum(not os.path.exists(R.key(v, t, R.RATE)) for t in texts if t not in set(changed)) for v in R.VOICES}
     print(f'{len(texts)} sentences, {len(changed)} changed; unchanged missing from cache: {missing}', flush=True)
     if any(missing.values()): sys.exit('cache incomplete: refusing to re-record more than the fixed sentences')
-    asyncio.run(R.synth_all({v: [(t, R.RATE) for t in changed] for v in R.NATIVE}))
-    left = {v: sum(not os.path.exists(R.key(v, t, R.RATE)) for t in changed) for v in R.NATIVE}
+    asyncio.run(R.synth_all({v: [(t, R.RATE) for t in changed] for v in R.VOICES}))
+    left = {v: sum(not os.path.exists(R.key(v, t, R.RATE)) for t in changed) for v in R.VOICES}
     print('changed sentences still missing:', left, flush=True)
     if any(left.values()): sys.exit('some fixed sentences did not record')
 
@@ -36,7 +36,7 @@ def asr(n):
         return clean(' '.join(s.text for s in segs))
     sample = random.Random(7).sample(changed, min(n, len(changed)))
     out = {'summary': {}, 'rows': []}
-    for v in R.NATIVE:
+    for v in R.VOICES:
         refs, before, after, sync = [], [], [], 0
         for t in sample:
             b, a = hear(old_key(v, t)), hear(R.key(v, t, R.RATE))
