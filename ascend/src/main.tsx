@@ -14,6 +14,9 @@ import { Guard } from './ui/Guard'
 import { installHaptics } from './lib/haptics'
 import { player } from './engine/player'
 import { store } from './lib/store'
+import { lockFrame } from './lib/frame'
+
+lockFrame()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

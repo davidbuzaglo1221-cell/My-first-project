@@ -17,7 +17,7 @@ export function Leaves() {
     const img = new Image()
     let w = 0, h = 0, raf = 0, last = performance.now(), t = 0, cell = 0
     const dpr = Math.min(2, devicePixelRatio || 1)
-    const size = () => { w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0) }
+    const size = () => { w = innerWidth; h = cv.clientHeight || innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0) }
     size()
     const spawn = (anywhere: boolean): Leaf => ({
       x: anywhere ? Math.random() * w : -40 - Math.random() * w * 0.3,
