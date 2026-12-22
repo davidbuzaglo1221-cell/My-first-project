@@ -1,0 +1,32 @@
+# Listens to every recording on the site with Hebrew Whisper and checks that the captions follow the voice.
+name: Sync check
+on:
+  workflow_dispatch:
+    inputs:
+      voices: { description: 'Voices', required: false, default: 'avri,hila,charon,kore' }
+      books: { description: 'Only these books (empty: all)', required: false, default: '' }
+permissions: { contents: read }
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/huggingface, key: whisper-ivrit-turbo-ct2 }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy faster-whisper
+      - env: { PART: '${{ matrix.part }}', PARTS: '9', BOOKS: '${{ inputs.books }}' }
+        run: |
+          export TTS_DIR=$RUNNER_TEMP/tts REPORT=$RUNNER_TEMP/sync-${{ matrix.part }}.json
+          cd ascend && npm ci --silent && node scripts/export-scripts.mjs
+          cd scripts/narration && python verify_sync.py ${{ inputs.voices }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: 'sync-${{ matrix.part }}', path: '${{ runner.temp }}/sync-*.json', retention-days: 14 }

@@ -36,7 +36,7 @@ def model_for(voice, i):
     side = FIRST_40.index(bid) % 2 if bid in FIRST_40 else sum(map(ord, bid)) % 2
     return (MODEL, MODEL_B)[side]
 VOICES = {'charon': 'Charon', 'kore': 'Kore'}
-REPLACES = {'charon': 'avri', 'kore': 'hila'}  # a finished book in the new voice takes the old voice's file out (Pages size)
+OLD_VOICES = ('avri', 'hila')  # a book recorded in a new voice never plays in an old one (player.ts voiceFor), so both old copies leave (Pages size)
 STYLE = ('Read the following Hebrew text aloud as a warm, charismatic Israeli narrator, like a close friend who believes in '
          'the listener: natural, alive and confident, unhurried, with real pauses between sentences and paragraphs. '
          'Read only the text itself.')
@@ -343,8 +343,7 @@ def build():
                             '-ar', str(SR), '-ac', '1', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', m4a], check=True)
             os.remove(raw)
             json.dump({'voice': v, 'tracks': tracks}, open(meta, 'w'), ensure_ascii=False)
-            for ext in ('m4a', 'json', 'mp3'):  # the old voice's copy of this book leaves the site
-                old = f'{OUT}/{REPLACES[v]}/{bid}.{ext}'
+            for old in [f'{OUT}/{o}/{bid}.{ext}' for o in OLD_VOICES for ext in ('m4a', 'json', 'mp3')]:
                 if os.path.exists(old):
                     os.remove(old)
             sample = os.path.join(SAMPLES, f'{v}.mp3')
