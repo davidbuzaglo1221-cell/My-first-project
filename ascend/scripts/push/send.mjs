@@ -7,7 +7,7 @@ import { build } from 'esbuild'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import webpush from 'web-push'
 import { createDecipheriv, createECDH } from 'node:crypto'
-import { dailyDue, reminderDue } from './due.mjs'
+import { dailyDue, isPushEndpoint, reminderDue } from './due.mjs'
 
 const STATE = process.env.PUSH_STATE || '.push-state'
 // The same list as RELAYS in src/lib/push.ts.
@@ -56,6 +56,7 @@ const { morningNudge, eveningNudge } = await import('data:text/javascript;base64
 
 const subs = read('subs.json', {})
 const rems = read('rems.json', {})
+for (const all of [subs, rems]) for (const ep of Object.keys(all)) if (!isPushEndpoint(ep)) delete all[ep]
 const local = (tz, now) => {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' }).formatToParts(now).map((x) => [x.type, x.value]))
   return { day: `${p.year}-${p.month}-${p.day}`, hour: Number(p.hour), date: new Date(Number(p.year), Number(p.month) - 1, Number(p.day)) }
@@ -88,7 +89,7 @@ async function pass(now) {
           since[relay] = m.id
           const v = JSON.parse(m.message)
           // Reminder lists: the newest list per device replaces the older one.
-          if (v?.rem && v.ep) {
+          if (v?.rem && isPushEndpoint(v.ep)) {
             const prev = rems[v.ep]
             if (!prev || (prev.t ?? 0) < m.time) {
               try { rems[v.ep] = { list: decrypt(v), t: m.time, sent: prev?.sent ?? {} }; count.fresh++ } catch { console.log('reminder list unreadable') }
@@ -96,7 +97,7 @@ async function pass(now) {
             continue
           }
           const ep = v?.sub?.endpoint
-          if (!ep || !v.sub.keys?.p256dh || !v.sub.keys?.auth) continue
+          if (!isPushEndpoint(ep) || !v.sub.keys?.p256dh || !v.sub.keys?.auth) continue
           const prev = subs[ep]
           if (prev && (prev.t ?? 0) >= m.time) continue
           subs[ep] = { sub: v.sub, hours: (v.hours ?? [9, 21]).slice(0, 3), tz: v.tz || 'Asia/Jerusalem', sent: prev?.sent ?? {}, t: m.time }
