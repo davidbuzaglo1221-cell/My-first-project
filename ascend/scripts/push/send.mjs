@@ -7,10 +7,11 @@ import { build } from 'esbuild'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import webpush from 'web-push'
 import { createDecipheriv, createECDH } from 'node:crypto'
-import { dailyDue, messageText, reminderDue } from './due.mjs'
+import { dailyDue, reminderDue } from './due.mjs'
 
 const STATE = process.env.PUSH_STATE || '.push-state'
-const RELAY = process.env.PUSH_RELAY || 'https://ntfy.sh/hamasa-b6yabftyvx7gkkn2chriyk'
+// The same list as RELAYS in src/lib/push.ts.
+const RELAYS = (process.env.PUSH_RELAY || 'https://ntfy.envs.net/hamasa-b6yabftyvx7gkkn2chriyk,https://ntfy.hostux.net/hamasa-b6yabftyvx7gkkn2chriyk').split(',')
 const TEST = process.argv.includes('--test')
 const END = Date.now() + (TEST ? 0 : Number(process.env.LOOP_MIN || 0)) * 60000
 mkdirSync(STATE, { recursive: true })
@@ -71,38 +72,41 @@ async function push(ep, data, options) {
     return e.statusCode >= 400 && e.statusCode < 500 && e.statusCode !== 429
   }
 }
-let count, since = 'all'
+let count
+const since = {}
 
 async function pass(now) {
   count = { sent: 0, gone: 0, fresh: 0 }
   // 3. New subscribers and reminder lists from the relay (it keeps messages for 12 hours).
-  try {
-    const r = await fetch(`${RELAY}/json?poll=1&since=${since}`, { signal: AbortSignal.timeout(20000) })
-    if (!r.ok) throw new Error(`relay ${r.status}`)
-    for (const line of (await r.text()).split('\n').filter(Boolean)) {
-      try {
-        const m = JSON.parse(line); if (m.event !== 'message') continue
-        const v = JSON.parse(await messageText(m))
-        since = m.id
-        // Reminder lists: the newest list per device replaces the older one.
-        if (v?.rem && v.ep) {
-          const prev = rems[v.ep]
-          if (!prev || (prev.t ?? 0) < m.time) {
-            try { rems[v.ep] = { list: decrypt(v), t: m.time, sent: prev?.sent ?? {} }; count.fresh++ } catch { console.log('reminder list unreadable') }
+  for (const relay of RELAYS) {
+    try {
+      const r = await fetch(`${relay}/json?poll=1&since=${since[relay] ?? 'all'}`, { signal: AbortSignal.timeout(20000) })
+      if (!r.ok) throw new Error(`relay ${r.status}`)
+      for (const line of (await r.text()).split('\n').filter(Boolean)) {
+        try {
+          const m = JSON.parse(line); if (m.event !== 'message') continue
+          since[relay] = m.id
+          const v = JSON.parse(m.message)
+          // Reminder lists: the newest list per device replaces the older one.
+          if (v?.rem && v.ep) {
+            const prev = rems[v.ep]
+            if (!prev || (prev.t ?? 0) < m.time) {
+              try { rems[v.ep] = { list: decrypt(v), t: m.time, sent: prev?.sent ?? {} }; count.fresh++ } catch { console.log('reminder list unreadable') }
+            }
+            continue
           }
-          continue
-        }
-        const ep = v?.sub?.endpoint
-        if (!ep || !v.sub.keys?.p256dh || !v.sub.keys?.auth) continue
-        const prev = subs[ep]
-        if (prev && (prev.t ?? 0) >= m.time) continue
-        subs[ep] = { sub: v.sub, hours: (v.hours ?? [9, 21]).slice(0, 3), tz: v.tz || 'Asia/Jerusalem', sent: prev?.sent ?? {}, t: m.time }
-        count.fresh++
-        // Just switched on by a tap: answer right away, so the person sees that messages really arrive.
-        if (v.hello && now.getTime() / 1000 - m.time < 1800) await push(ep, { title: 'ההודעות מחוברות', body: 'זו הודעה אמיתית מהשרת. מכאן הן יגיעו בשעות שבחרת.', url: './', tag: 'welcome' }, { TTL: 3600, urgency: 'high' })
-      } catch (e) { console.log('relay message skipped:', e.message) }
-    }
-  } catch (e) { console.log('relay unavailable:', e.message) }
+          const ep = v?.sub?.endpoint
+          if (!ep || !v.sub.keys?.p256dh || !v.sub.keys?.auth) continue
+          const prev = subs[ep]
+          if (prev && (prev.t ?? 0) >= m.time) continue
+          subs[ep] = { sub: v.sub, hours: (v.hours ?? [9, 21]).slice(0, 3), tz: v.tz || 'Asia/Jerusalem', sent: prev?.sent ?? {}, t: m.time }
+          count.fresh++
+          // Just switched on by a tap: answer right away, so the person sees that messages really arrive.
+          if (v.hello && now.getTime() / 1000 - m.time < 1800) await push(ep, { title: 'ההודעות מחוברות', body: 'זו הודעה אמיתית מהשרת. מכאן הן יגיעו בשעות שבחרת.', url: './', tag: 'welcome' }, { TTL: 3600, urgency: 'high' })
+        } catch (e) { console.log('relay message skipped:', e.message) }
+      }
+    } catch (e) { console.log('relay unavailable:', new URL(relay).host, e.message) }
+  }
 
   // 4. The message of the day.
   for (const [ep, s] of Object.entries(subs)) {

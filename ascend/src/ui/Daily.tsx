@@ -212,7 +212,8 @@ export function PushSheet({ open, onClose }: { open: boolean; onClose: () => voi
             ))}
           </div>
           {state === 'denied' && <p className="sheet__note">ההתראות חסומות. הגדרות ← התראות ← המסע שלי ← לאפשר, ואז לנסות שוב.</p>}
-          {(state === 'error' || state === 'unsupported') && <p className="sheet__note">לא הצלחנו להפעיל כרגע. בדוק חיבור לאינטרנט ונסה שוב.</p>}
+          {state === 'unsupported' && <p className="sheet__note">הדפדפן הזה לא תומך בהתראות. פתח את האפליקציה מהאייקון במסך הבית, ובאייפון ודא שהמערכת מעודכנת.</p>}
+          {state === 'error' && <p className="sheet__note">{navigator.onLine ? 'שרת ההודעות לא ענה. התקלה אצלנו, לא באינטרנט שלך. נסה שוב בעוד דקה.' : 'אין כרגע חיבור לאינטרנט. התחבר ונסה שוב.'}</p>}
           <div className="sheet__actions">
             <button className="btn btn--primary btn--wide" disabled={state === 'busy'} onClick={go}>
               {state === 'busy' ? 'מפעיל…' : cur?.on ? 'עדכון השעות' : 'הפעל התראות'}

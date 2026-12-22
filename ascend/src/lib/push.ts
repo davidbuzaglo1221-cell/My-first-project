@@ -5,8 +5,10 @@
  */
 import { store } from './store'
 
-/** Relay topic the sender reads subscriptions from. Subscriptions alone cannot send: only the sender's key can. */
-export const RELAY = 'https://ntfy.sh/hamasa-b6yabftyvx7gkkn2chriyk'
+/** Relay topics the sender reads subscriptions from. Subscriptions alone cannot send: only the sender's key can.
+ *  22.12.2026: ntfy.sh stopped accepting messages from websites (403), so nobody could switch notifications on. These two
+ *  public ntfy servers accept them; the second is used when the first does not answer. send.mjs reads both. */
+export const RELAYS = ['https://ntfy.envs.net/hamasa-b6yabftyvx7gkkn2chriyk', 'https://ntfy.hostux.net/hamasa-b6yabftyvx7gkkn2chriyk']
 
 export const pushSupported = () => typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
 export const isStandalone = () =>
@@ -19,10 +21,16 @@ const b64 = (s: string) => {
   return Uint8Array.from(raw, (c) => c.charCodeAt(0))
 }
 
-/** Hands something to the sender. The relay can refuse (too many messages): that is a failure, not a success. */
+/** Hands something to the sender through the first relay that accepts it. */
 async function relay(body: object) {
-  const r = await fetch(RELAY, { method: 'POST', body: JSON.stringify(body) })
-  if (!r.ok) throw new Error(`relay ${r.status}`)
+  for (const url of RELAYS) {
+    try {
+      if ((await fetch(url, { method: 'POST', body: JSON.stringify(body), signal: AbortSignal.timeout(10000) })).ok) return
+    } catch {
+      /* the next relay */
+    }
+  }
+  throw new Error('no relay accepted the message')
 }
 
 const REG = 'push-registered'
@@ -111,8 +119,11 @@ export function syncReminders(list: Reminder[]) {
       const sub = await reg.pushManager.getSubscription()
       if (!sub) return
       const { publicKey } = await fetch('push/remind.json', { cache: 'no-store' }).then((r) => r.json() as Promise<{ publicKey: string }>)
-      const sealed = await sealReminders(list, publicKey)
-      await relay({ rem: 1, ep: sub.endpoint, ...sealed })
+      // A relay message holds 4 KB: when the list is longer, the furthest reminders wait for a later sync.
+      const near = [...list].sort((a, b) => a.at - b.at)
+      let body = { rem: 1, ep: sub.endpoint, ...(await sealReminders(near, publicKey)) }
+      while (JSON.stringify(body).length > 4000 && near.pop()) body = { ...body, ...(await sealReminders(near, publicKey)) }
+      await relay(body)
       last = sig
     } catch {
       /* offline or not set up yet: the next change or the next open tries again */
