@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מספרת בוטיק לגברים</title>
+<meta name="description" content="מספרת בוטיק לגברים. תספורת, זקן וחפיפה, עם מחיר ברור לכל שירות.">
+<meta name="theme-color" content="#d5dfe1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menu">דילוג למחירים</a>
+<header class="top"><span class="name" data-name>שם המספרה</span><a href="#menu">מחירים</a></header>
+<canvas id="hair" aria-hidden="true"></canvas>
+<div id="plate" aria-hidden="true"></div>
+<div id="blade" aria-hidden="true"></div>
+
+<main>
+  <section class="hero" data-scene="hero">
+    <h1>נקי.</h1>
+    <div class="hero-foot">
+      <p class="lead">מספרת בוטיק לגברים.<br>באים עם שיער, יוצאים עם צורה.</p>
+      <a class="btn" href="#menu">לבחור תספורת</a>
+      <div class="play" hidden>
+        <p class="hint"><span class="touch">תעביר אצבע לרוחב השיער</span><span class="mouse">תעביר את העכבר על השיער</span> <b id="pct" aria-hidden="true"></b></p>
+        <fieldset class="guards"><legend>מספר במכונה</legend>
+          <label><input type="radio" name="guard" value="0" checked><span>0</span></label>
+          <label><input type="radio" name="guard" value="1"><span>1</span></label>
+          <label><input type="radio" name="guard" value="2"><span>2</span></label>
+          <label><input type="radio" name="guard" value="4"><span>4</span></label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" data-scene="grow"><div class="col">
+    <h2>קודם מבינים<br>איך הוא גדל.</h2>
+    <p>לכל ראש יש מערבולת משלו בקודקוד, והיא קובעת לאן השיער נופל. מסתכלים עליה לפני שנוגעים, כדי שהגזרה תעבוד עם השיער ולא נגדו.</p>
+  </div></section>
+
+  <section class="step" data-scene="fade"><div class="col">
+    <h2>אחר כך<br>יורדים במספרים.</h2>
+    <p>ארבע, שתיים, אחת, אפס. כל מספר במכונה משאיר אורך אחר, והמעבר ביניהם צריך להיעלם. שם נמצאת רוב העבודה.</p>
+  </div></section>
+
+  <section class="step" data-scene="line"><div class="col">
+    <h2>ובסוף, קו.</h2>
+    <p>עורף, פאות, תער. הקו הוא הדבר הראשון שרואים, ולכן הוא נעשה אחרון.</p>
+  </div></section>
+
+  <section class="menu" id="menu" data-scene="menu" tabindex="-1"><div class="col">
+    <h2 id="menu-h">מה עושים היום?</h2>
+    <form id="pick" aria-labelledby="menu-h">
+      <div class="rows" id="rows" role="radiogroup" aria-labelledby="menu-h"></div>
+      <p class="sum" id="sum" aria-live="polite"></p>
+      <button class="btn" type="submit" id="done">סגור על זה</button>
+      <p class="end" id="end" role="status"></p>
+    </form>
+    <noscript><p>תספורת: 80 ₪. תספורת וזקן: 100 ₪. תספורת וחפיפה: 110 ₪. זקן בלבד: מחיר טרם נקבע.</p></noscript>
+    <footer><span data-name>שם המספרה</span><span>עמוד הדגמה</span></footer>
+  </div></section>
+</main>
+<script src="config.js"></script>
+<script src="hair.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
