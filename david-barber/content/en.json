@@ -1,0 +1,57 @@
+{
+  "dir": "ltr",
+  "title": "David Barber | Men's barber",
+  "description": "Men's haircuts, beard work and full grooming. Book directly on WhatsApp.",
+  "skip": "Skip to content",
+  "menu": "Menu",
+  "close": "Close",
+  "nav": { "about": "About", "services": "Services", "work": "Work", "visit": "The visit", "book": "Book" },
+  "hero": {
+    "title": ["PRECISION", "IS AN ART."],
+    "sub": "Not another haircut. Grooming built around you.",
+    "cta": "BOOK YOUR EXPERIENCE"
+  },
+  "about": {
+    "title": "I'm David.",
+    "lead": "A barber who looks before he cuts.",
+    "body": "At your face, at how the hair grows, at how you wear it on an ordinary day. That's where it starts. The right haircut looks like it was always yours."
+  },
+  "services": {
+    "title": "Services",
+    "book": "Book this",
+    "items": [
+      { "name": "Men's haircut", "text": "Scissors, clippers and razor, matched to your hair and face.", "price": "" },
+      { "name": "Haircut and beard", "text": "Hair and beard as one shape, joined by one clean line.", "price": "" },
+      { "name": "Full grooming", "text": "Haircut, beard, care and finish. Before an event, or for no reason at all.", "price": "" }
+    ]
+  },
+  "work": {
+    "title": "Work",
+    "titleInspiration": "Styles",
+    "note": "Reference photography, until my own work goes up here.",
+    "prev": "Previous photos",
+    "next": "Next photos",
+    "alt": "Haircut photograph"
+  },
+  "visit": {
+    "title": "From the moment you sit down",
+    "steps": [
+      { "name": "We talk", "text": "Before the clippers go on. What works, what doesn't, how long you spend at the mirror." },
+      { "name": "I read the head", "text": "Growth direction, face shape, hairline. The plan is built on what's there." },
+      { "name": "I cut", "text": "Layer after layer, no shortcuts. In a good fade you can't see where it starts." },
+      { "name": "We check again", "text": "From the side, from behind, in other light. You stand up when every line is closed." }
+    ]
+  },
+  "book": {
+    "title": "When suits you?",
+    "hint": "Change the underlined words. The message is sent exactly as it reads.",
+    "before": "Hi David, I'd like to book",
+    "between": ",",
+    "after": ".",
+    "serviceLabel": "Service",
+    "when": { "label": "When", "options": ["this week", "next week", "on a date we agree"] },
+    "time": { "label": "Time", "options": ["in the morning", "around noon", "in the evening", "at any free time"] },
+    "cta": "Send on WhatsApp"
+  },
+  "footer": { "instagram": "Instagram", "whatsapp": "WhatsApp", "soon": "soon", "credits": "Photography" }
+}

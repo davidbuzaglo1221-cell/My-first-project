@@ -1,0 +1,15 @@
+{
+  "name": "david-barber",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.cjs"
+  },
+  "devDependencies": {
+    "@fontsource/bellefair": "^5.2.0",
+    "@fontsource/ibm-plex-sans-hebrew": "^5.2.0",
+    "sharp": "^0.34.0"
+  }
+}
