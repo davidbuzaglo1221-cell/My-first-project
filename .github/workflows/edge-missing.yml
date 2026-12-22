@@ -28,7 +28,7 @@ jobs:
       fail-fast: false
       max-parallel: 9
       matrix: { book: '${{ fromJson(needs.list.outputs.books) }}' }
-    env: { BOOKS: '${{ matrix.book }}', ONLY: avri, KBPS: '44', CONC: '4' }
+    env: { BOOKS: '${{ matrix.book }}', ONLY: avri, KBPS: '44', CONC: '6' }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "ascend/src\nascend/scripts" }

@@ -44,7 +44,7 @@ async def synth_one(sem, voice, text, rate='+0%', sent=None):
     path = key(voice, text, rate, sent)
     if os.path.exists(path) and os.path.exists(path + '.w.json') and os.path.getsize(path) > max(600, len(text) * 80): return
     async with sem:
-        for attempt in range(5):
+        for attempt in range(25):  # 22.12.2026: the service answered 'no audio' to about half the requests, at random
             try:
                 c = edge_tts.Communicate(sent, VOICES[voice], rate=rate, pitch=PITCH.get(voice, '+0Hz'), boundary='WordBoundary')
                 data, words = b'', []
@@ -55,7 +55,7 @@ async def synth_one(sem, voice, text, rate='+0%', sent=None):
                     open(path + '.tmp', 'wb').write(data); os.replace(path + '.tmp', path)
                     json.dump(words, open(path + '.w.json', 'w')); return
             except Exception as e:
-                await asyncio.sleep(2 + attempt * 3)
+                await asyncio.sleep(min(2 + attempt, 10))
         print('FAILED', voice, text[:40], flush=True)
 
 async def synth_all(texts_by_voice):
