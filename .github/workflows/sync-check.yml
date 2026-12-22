@@ -25,7 +25,7 @@ jobs:
       - env: { PART: '${{ matrix.part }}', PARTS: '9', BOOKS: '${{ inputs.books }}' }
         run: |
           export TTS_DIR=$RUNNER_TEMP/tts REPORT=$RUNNER_TEMP/sync-${{ matrix.part }}.json
-          cd ascend && npm ci --silent && node scripts/export-scripts.mjs
+          cd ascend && npm ci --silent && ALL_BOOKS=1 node scripts/export-scripts.mjs
           cd scripts/narration && python verify_sync.py ${{ inputs.voices }}
       - uses: actions/upload-artifact@v4
         if: always()

@@ -12,7 +12,9 @@ const { toSegments } = await import(
 const SPOKEN = [[/מערכת 1/g, 'מערכת אחת'], [/מערכת 2/g, 'מערכת שתיים'], [/48/g, 'ארבעים ושמונה'], [/21/g, 'עשרים ואחד'], [/\b7 /g, 'שבעה '], [/אג״ח/g, 'אגרות חוב'], [/נדל״ן/g, 'נדלן'], [/מנכ״ל/g, 'מנכל'], [/חו״ל/g, 'חוץ לארץ'], [/למד״א/g, 'למגן דוד אדום'], [/באו״ם/g, 'באום'], [/ל״כן״/g, 'לכן'], [/״/g, '']]
 const spoken = (t) => SPOKEN.reduce((s, [re, to]) => s.replace(re, to), t)
 const items = []
-for (const b of mod.books) {
+// ALL_BOOKS=1: the extra shelf too (sync-check.yml); the recorders keep to the main shelf.
+const shelf = process.env.ALL_BOOKS ? mod.allBooks : mod.books
+for (const b of shelf) {
   for (const l of b.lessons) items.push({ id: l.id, paras: mod.spokenScript(l).split(/\n+/).map((p) => toSegments(p).map(spoken)) })
   const quick = [`${b.title}, מאת ${b.author}. ${b.tagline}`, ...b.ideas.map((i) => `${i.title}. ${i.body}`), 'זה הסיכום בדקה. כשיהיה לך זמן, הספר המלא מחכה לך כאן, פרק אחר פרק.']
   items.push({ id: `${b.id}-quick`, paras: quick.map((p) => toSegments(p).map(spoken)) })
@@ -24,6 +26,6 @@ items.sort((a, b) => rank(a.id) - rank(b.id))
 writeFileSync(`${TTS}/scripts.json`, JSON.stringify(items))
 // One narration file per book: its chapters in order, then the one-minute summary.
 const byId = Object.fromEntries(items.map((x) => [x.id, x]))
-const booksOut = mod.books.map((b) => ({ book: b.id, tracks: [...b.lessons.map((l) => byId[l.id]), byId[`${b.id}-quick`]] }))
+const booksOut = shelf.map((b) => ({ book: b.id, tracks: [...b.lessons.map((l) => byId[l.id]), byId[`${b.id}-quick`]] }))
 writeFileSync(`${TTS}/books.json`, JSON.stringify(booksOut))
 console.log(items.length, 'items')
