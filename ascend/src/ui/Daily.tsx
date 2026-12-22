@@ -168,7 +168,7 @@ export function PushSheet({ open, onClose }: { open: boolean; onClose: () => voi
     setState('busy')
     const r = await enablePush([am, pm])
     if (r === 'on') {
-      toast('ההתראות פעילות. ההודעה הראשונה כבר אצלך')
+      toast('ההתראות פעילות. הודעה מהשרת תגיע תוך כמה דקות')
       setState('idle')
       onClose()
     } else setState(r)

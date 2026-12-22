@@ -23,7 +23,7 @@ import { MasteryDiscipline, MasteryHub, MasteryScreen, MasterySleep, ScrollPause
 import { SpeechLab } from './screens/Speech'
 import { More } from './screens/More'
 import { navigate } from './lib/router'
-import { syncReminders } from './lib/push'
+import { healPush, syncReminders } from './lib/push'
 import { remindersOf } from './lib/mastery'
 import { Evening, Morning, Read, Tomorrow, maybeMorning } from './screens/Daybook'
 import { Hub } from './screens/Hub'
@@ -123,9 +123,10 @@ export function App() {
       clearTimeout(t)
       t = setTimeout(() => syncReminders(remindersOf(store.get())), 2500)
     }
-    sync()
+    const open = () => healPush().finally(sync)
+    open()
     const off = store.subscribe(sync)
-    const vis = () => document.visibilityState === 'visible' && sync()
+    const vis = () => document.visibilityState === 'visible' && open()
     document.addEventListener('visibilitychange', vis)
     return () => {
       off()

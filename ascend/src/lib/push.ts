@@ -19,6 +19,43 @@ const b64 = (s: string) => {
   return Uint8Array.from(raw, (c) => c.charCodeAt(0))
 }
 
+/** Hands something to the sender. The relay can refuse (too many messages): that is a failure, not a success. */
+async function relay(body: object) {
+  const r = await fetch(RELAY, { method: 'POST', body: JSON.stringify(body) })
+  if (!r.ok) throw new Error(`relay ${r.status}`)
+}
+
+const REG = 'push-registered'
+/** Subscribes if needed and registers with the sender: once a day per subscription, or right now after a tap. */
+async function register(hours: number[], tapped = false) {
+  const reg = await navigator.serviceWorker.ready
+  let sub = await reg.pushManager.getSubscription()
+  if (!sub) {
+    const key = await fetch('push/vapid.json', { cache: 'no-store' }).then((r) => r.json() as Promise<{ publicKey: string }>)
+    sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(key.publicKey) })
+  }
+  const sig = `${new Date().toDateString()} ${hours} ${sub.endpoint}`
+  if (!tapped && localStorage.getItem(REG) === sig) return
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jerusalem'
+  await relay({ sub: sub.toJSON(), hours, tz, v: 1, ...(tapped && { hello: 1 }) })
+  localStorage.setItem(REG, sig)
+  last = '' // the sender needs the reminder list again
+}
+
+/** On every open: the phone can drop a subscription, and the sender can lose one, without anyone noticing. Register again,
+ *  and when notifications were blocked in the phone, say so by showing the button again. */
+export async function healPush() {
+  const p = store.get().push
+  if (!p?.on || !pushSupported()) return
+  const off = () => store.set((x) => ({ push: { ...x.push!, on: false } }), { immediate: true })
+  if (Notification.permission !== 'granted') return off()
+  try {
+    await register(p.hours)
+  } catch (e) {
+    if ((e as Error).name === 'NotAllowedError') off() // needs a tap; anything else (offline) tries again on the next open
+  }
+}
+
 export type PushResult = 'on' | 'denied' | 'install' | 'unsupported' | 'error'
 
 /** Ask permission, subscribe, and register with the sender. Must run from a tap. */
@@ -28,14 +65,8 @@ export async function enablePush(hours: number[] = [9, 21]): Promise<PushResult>
   try {
     const perm = await Notification.requestPermission()
     if (perm !== 'granted') return 'denied'
-    const key = await fetch('push/vapid.json', { cache: 'no-store' }).then((r) => r.json() as Promise<{ publicKey: string }>)
-    const reg = await navigator.serviceWorker.ready
-    const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(key.publicKey) }))
-    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Jerusalem'
-    await fetch(RELAY, { method: 'POST', body: JSON.stringify({ sub: sub.toJSON(), hours, tz, v: 1 }) })
+    await register(hours, true)
     store.set((x) => ({ push: { on: true, hours, checks: x.push?.checks } }), { immediate: true })
-    last = '' // send the reminder list again now that notifications are on
-    reg.showNotification('המסע שלי', { body: 'מעולה. מעכשיו אשלח לך כל יום משהו קטן: מצב, שאלה, או רעיון.', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'welcome' })
     return 'on'
   } catch {
     return 'error'
@@ -81,7 +112,7 @@ export function syncReminders(list: Reminder[]) {
       if (!sub) return
       const { publicKey } = await fetch('push/remind.json', { cache: 'no-store' }).then((r) => r.json() as Promise<{ publicKey: string }>)
       const sealed = await sealReminders(list, publicKey)
-      await fetch(RELAY, { method: 'POST', body: JSON.stringify({ rem: 1, ep: sub.endpoint, ...sealed }) })
+      await relay({ rem: 1, ep: sub.endpoint, ...sealed })
       last = sig
     } catch {
       /* offline or not set up yet: the next change or the next open tries again */
