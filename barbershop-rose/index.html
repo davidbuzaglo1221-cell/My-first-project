@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>דוד בוזגלו, ספר</title>
+<meta name="description" content="תספורות וזקן לגברים. עבודת יד, כיסא אחד, מחיר ברור.">
+<meta name="theme-color" content="#11140d">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#menu">דילוג למחירים</a>
+<header class="top"><span data-name>דוד בוזגלו</span><a href="#menu">מחירים</a></header>
+<main>
+  <section class="hero">
+    <div class="watch"><img class="fb" src="img/dial.jpg" alt="כיסא ספרים מעור ירוק וכרום, מול מראה עגולה מוארת"><canvas data-gl="hero" aria-hidden="true"></canvas></div>
+    <div class="say">
+      <h1>עבודת יד.</h1>
+      <p>תספורת וזקן לגברים, בדיוק של שען.</p>
+      <a class="btn" href="#menu">לבחור תספורת</a>
+    </div>
+  </section>
+
+  <section class="seat">
+    <img src="img/chair.jpg" alt="עמדת העבודה: כיסא ירוק, קיר בטון, מראה עגולה עם אור חם ומדפי עץ" loading="lazy">
+    <div class="seat-say"><h2>שב.</h2><p>הטלפון בכיס, הראש לאחור.<br>מכאן זה עליי.</p></div>
+  </section>
+
+  <section class="plate">
+    <canvas data-gl="plate" aria-hidden="true"></canvas>
+    <p><b>שען עובד על מה שאף אחד לא רואה.</b> <b>ספר עובד על מה שכולם רואים.</b></p>
+  </section>
+
+  <section class="menu" id="menu" tabindex="-1">
+    <div class="watch dial"><canvas data-gl="dial" aria-hidden="true"></canvas><div class="window" aria-hidden="true"><b></b></div></div>
+    <form id="pick" aria-labelledby="mh">
+      <h2 id="mh">מה עושים היום?</h2>
+      <div id="rows" role="radiogroup" aria-labelledby="mh"></div>
+      <p class="sr" id="sum" aria-live="polite"></p>
+      <button class="btn" type="submit">לקבוע תור</button>
+      <p id="end" role="status"></p>
+    </form>
+  </section>
+</main>
+<footer><span data-name>דוד בוזגלו</span><span>ספר</span></footer>
+<script src="config.js"></script>
+<script src="metal.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
