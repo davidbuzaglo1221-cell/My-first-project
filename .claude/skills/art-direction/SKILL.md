@@ -40,5 +40,8 @@ Gold, black, gradients and glass are allowed **when the direction calls for them
 - Is there more than one idea fighting for attention? More than 2 typefaces? Effects that exist only to impress?
 - Does it copy a known brand, character or artwork instead of learning its principle?
 
-## 5. Record
+## 5. Studio gate (mandatory)
+Read `reference/studio-gate.md` before starting and pass its loop before David sees anything: explore 3 ideas, build, review the render hostilely, fix, repeat, deliver one. **Logo, monogram or brand identity:** follow its logo section and run `scripts/logo-proof.cjs`.
+
+## 6. Record
 If David corrects the direction, add a lesson to `TITAN-BUSINESS-OS/LESSONS.md` and the taste rule to `TITAN-BUSINESS-OS/MY_CREATIVE_DNA.md`.
