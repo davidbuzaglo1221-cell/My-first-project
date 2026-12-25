@@ -1,0 +1,7 @@
+/* the client in the opening stands in his own dim room, and the room melts away in a round pool of light: no edge of a photo anywhere */
+.portrait{mask:none}.portrait img{mask:linear-gradient(#000 74%,#0006 88%,#0000 98%),radial-gradient(66% 62% at 34% 62%,#000 60%,#000c 70%,#0006 82%,#0002 92%,#0000);mask-composite:intersect}
+@media (max-width:860px){.slice{height:clamp(250px,40svh,460px)}}
+/* David's portrait stays above his words, then the chair (his decision). Its height is known before it loads */
+#detail figure img{aspect-ratio:1400/1861}
+/* a finger that scrolls over a picture or the diary must not leave it lifted or half open */
+@media (hover:none){.pic:hover{transform:none}.closed:hover .cover,.closed:active .cover{transform:rotateY(calc(var(--v)*30deg - 6deg))!important}}

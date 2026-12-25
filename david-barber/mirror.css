@@ -1,0 +1,41 @@
+/* the round lit mirror from David's wall: it replaces the three frames */
+#works{gap:0}#works .intro{padding-bottom:clamp(40px,8svh,90px)}#works .more{padding-top:clamp(56px,9svh,110px)}
+.mirror{--d:min(80vw,45svh);margin:0 calc(var(--side)*-1);display:grid;gap:80px}
+.turnpin{position:relative;display:grid;gap:90px;justify-items:center;padding:0 var(--side)}
+.orb{position:relative;width:var(--d);aspect-ratio:1;perspective:1100px}
+.halo{position:absolute;inset:-42%;border-radius:50%;opacity:.35;transition:opacity .7s;background:radial-gradient(closest-side,#ffe9c4 0 55.2%,#ffdfae 55.8%,#ffd79bb8 57.5%,#ffcb8480 61%,#f8b96a4d 67%,#f2a9532b 75%,#f2a95312 86%,#f2a95300)}
+/* the wall seen through the ring while the mirror is on its side */
+.halo::after{content:"";position:absolute;inset:calc(50% - 50%/1.84 + 1px);border-radius:50%;background:#2a221c;opacity:0;transition:opacity .7s}.night .halo::after{opacity:1}
+.disc{position:absolute;inset:0;border-radius:50%;transform:rotateY(calc(var(--a,0)*1deg));background:#141416;box-shadow:0 0 0 1px #000;padding:clamp(6px,1.7vw,10px);will-change:transform}
+.face-of{position:absolute;inset:clamp(6px,1.7vw,10px);border-radius:50%;overflow:hidden;clip-path:circle(50%);background:#16130f}
+.face-of img{filter:saturate(.84) brightness(1.06)}
+.face-of .plate{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.shine{position:absolute;inset:clamp(6px,1.7vw,10px);border-radius:50%;pointer-events:none;box-shadow:inset 0 0 0 1px #fff3,inset 0 8px 22px #000a;background:linear-gradient(112deg,#0000 36%,#fff6e226 44%,#fff6e20d 52%,#0000 53%,#0000 57%,#fff6e214 58%,#0000 64%) calc(50% + var(--a,0)*1.6%) 0/260% 100% no-repeat}
+.dim{display:none}.word-of{text-align:center}.word-of h3{font-size:clamp(50px,15vw,68px);line-height:1}.word-of .line{margin:12px auto 0;max-width:13em;font-size:clamp(25px,7vw,30px)}.word-of b{display:block;margin-top:14px;font-weight:600;font-size:18px;color:#6b4d22}
+.live .mirror{display:block;height:calc(110svh + var(--n)*62svh)}
+.live .turnpin{position:sticky;top:0;height:100svh;align-content:center;gap:clamp(34px,6svh,58px);padding-bottom:max(84px,10svh)}
+.live .dim{display:block;position:absolute;inset:-22svh 0;pointer-events:none;background:#2a231d;opacity:0;transition:opacity .7s;mask:linear-gradient(#0000,#000 22svh,#000 calc(100% - 22svh),#0000);mix-blend-mode:multiply}
+.live .orb,.live .told-by{z-index:1}.live .night .dim{opacity:.95}.live .night .halo{opacity:1}
+.live .told-by{position:relative;display:grid;width:100%;opacity:var(--w,1)}
+.live .word-of,.live .face-of{visibility:hidden}.live .word-of{grid-area:1/1}.live .word-of.on,.live .face-of.on{visibility:visible}
+.word-of h3,.word-of .line,.word-of b{transition:color .7s}.night .word-of h3,.night .word-of .line{color:var(--bone)}.night .word-of b{color:var(--champ)}
+.night :focus-visible{outline-color:var(--champ)}
+/* the hours that are really free, before the diary is opened */
+#soon{margin:0 0 26px;max-width:520px}#soon h3{font:600 18px/1.3 Assistant,sans-serif;color:var(--champ);margin-bottom:6px}
+#book #soon ul{display:grid}#book #soon li{display:grid;grid-template-columns:minmax(0,1.35fr) repeat(3,minmax(0,1fr));align-items:center;gap:8px;min-height:66px;border-top:1px solid #cdb99433}#soon li:last-child{border-bottom:1px solid #cdb99433}
+#soon b{font:300 clamp(21px,5.8vw,26px)/1.1 var(--serif);color:var(--bone)}
+#soon button{min-height:46px;border-radius:23px;font-size:18px;font-weight:600;font-variant-numeric:lining-nums tabular-nums;color:var(--bone);box-shadow:inset 0 0 0 1px #cdb99459;transition:background .25s,color .25s,transform .25s var(--ease)}#soon button:active{transform:scale(.96)}
+@media (hover:hover){#soon button:hover{background:var(--champ);color:var(--dark)}}
+@media (min-width:861px){
+.mirror{--d:min(44vw,74svh);grid-column:1/-1}.turnpin{grid-template-columns:5fr 6fr;align-items:center;justify-items:start}.orb{justify-self:center}.told-by{order:-1}
+.live .turnpin{padding-bottom:0}.word-of{text-align:start}.word-of h3{font-size:clamp(76px,9.4vw,170px)}.word-of .line{margin:22px 0 0;font-size:clamp(30px,2.7vw,46px)}.word-of b{margin-top:22px;font-size:21px}
+}
+@media (orientation:landscape) and (max-height:500px){.mirror{--d:78svh}.live .turnpin{grid-template-columns:1fr 1fr;padding-bottom:0}.told-by{order:-1}.word-of h3{font-size:40px}.word-of .line{font-size:22px}}
+#book #soon li{align-items:center}#book #soon li::before{content:none}#soon b{white-space:nowrap}
+.live .turnpin{margin-bottom:0}.live .mirror{margin-bottom:-14svh}#works .more{position:relative;z-index:1}
+@media (max-width:360px){#book #soon li{gap:6px}#soon button{font-size:16.5px}#soon b{font-size:19px}}
+@media (min-width:861px){.live .mirror{margin-bottom:-8svh}}
+/* whoever asked for less motion gets the three pictures one under the other, each with its own words */
+:root:not(.live) .orb,:root:not(.live) .disc,:root:not(.live) .told-by{display:contents}:root:not(.live) .halo,:root:not(.live) .shine{display:none}
+:root:not(.live) .turnpin{grid-template-columns:1fr;justify-items:center;gap:30px}:root:not(.live) .face-of{position:relative;inset:auto;width:var(--d);aspect-ratio:1}:root:not(.live) .word-of{text-align:center;margin-bottom:60px}:root:not(.live) .word-of .line{margin-inline:auto}
+@media (orientation:landscape) and (max-height:500px){.mirror{--d:62svh}.live .turnpin{padding-bottom:64px}}
