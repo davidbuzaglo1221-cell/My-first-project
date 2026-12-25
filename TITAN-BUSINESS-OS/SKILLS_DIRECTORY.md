@@ -7,6 +7,7 @@
 | כלי | מקור | רישיון | מה הותקן | בדיקה |
 |---|---|---|---|---|
 | ניקוד לקריינות עברית | נבנה בבית (13.12.2026) | שלנו | hebrew-nikud-voice: הקריין קורא טקסט מנוקד במלואו, הכתוביות בלי ניקוד; בודק שעוצר הקלטה בלי ניקוד | **בודק רץ על 6 משפטי ניסיון ועל הסרטון האחרון ✓** |
+| מצב עצמאי ובטוח | נכתב על ידי דוד (25.12.2026) | שלנו | autonomous-safe-mode: עבודה עצמאית בעברית עם מינימום הפרעות וגבולות בטיחות ברורים | **הותקן, הקובץ נבדק ✓** |
 | Superpowers | obra/superpowers | MIT | brainstorming, writing-plans, executing-plans, systematic-debugging, test-driven-development, verification-before-completion, subagent-driven-development, dispatching-parallel-agents | נטען ✓ |
 | find-skills + CLI | vercel-labs/skills | MIT | find-skills; ה-CLI רץ ב-`npx skills` | נטען ✓ |
 | UI UX Pro Max | nextlevelbuilder/ui-ux-pro-max-skill | MIT | ui-ux-pro-max (מאגר סגנונות, פלטות, פונטים) | חיפוש רץ ✓ |
