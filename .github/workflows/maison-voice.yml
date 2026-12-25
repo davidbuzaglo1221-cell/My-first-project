@@ -1,0 +1,14 @@
+name: Maison voice
+on:
+  push: { branches: [claude/trusting-volta-yy7lev], paths: ['reels/maison-01/script.txt', 'reels/maison-01/tools/voice.py', '.github/workflows/maison-voice.yml'] }
+permissions: { contents: read }
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 reels/maison-01/tools/voice.py
+        env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
+      - uses: actions/upload-artifact@v4
+        with: { name: voice, path: voice-out, if-no-files-found: ignore }
