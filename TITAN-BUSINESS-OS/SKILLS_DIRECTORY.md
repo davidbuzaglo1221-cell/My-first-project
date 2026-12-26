@@ -49,6 +49,18 @@
 
 תלויות פייתון של ppt-master הותקנו בקונטיינר הזה בלבד (`pip install -r .claude/skills/ppt-master/requirements.txt`); בשיחה חדשה מריצים שוב לפני מצגת.
 
+## סבב התקנה 26.12.2026 (פלאגינים)
+`claude plugin` עובד עכשיו גם בסביבת הענן. פלאגין שמותקן עם `--scope project` נרשם ב-`.claude/settings.json`.
+
+| כלי | מקור | רישיון | איפה | הערות |
+|---|---|---|---|---|
+| pstack 0.15.51 | cursor/plugins | MIT | פלאגין של הפרויקט | עבודת קוד קפדנית. `/pstack:poteto-mode`, `/pstack:poteto-help`. שלבים שדורשים את Cursor מדולגים |
+| Matt Pocock Skills 1.3.2 | mattpocock/skills | MIT | פלאגין של הפרויקט | 27 סקילים, למשל `grill-me`, `to-spec`, `tdd` |
+| gstack 1.115.0.0 | garrytan/gstack | MIT | `~/.claude/skills/gstack`, **נמחק עם סביבת הענן** | 9 סקילי ליבה ועדכון. `gstack-doctor`: 10 תקינים, 0 תקלות. בלי דפדפן, ובלי וו בדיקת הפקודות (מקפיץ אישורים; יש לנו חסימות משלנו) |
+
+התקנה מחדש של gstack בסביבה חדשה (צריך `git` ו-`bun` 1.4.2 ומעלה):
+`git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack && cd ~/.claude/skills/gstack && ./setup --host claude --no-browser --no-destructive-guard --no-timeline-stop-hook --no-plan-tune-hooks --no-team`
+
 ## סקילים של הבית (נכתבו כאן)
 | סקיל | תפקיד |
 |---|---|
