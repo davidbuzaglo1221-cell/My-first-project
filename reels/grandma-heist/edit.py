@@ -17,6 +17,15 @@ def vid(p):
 def cover(im,z,cx=.5,cy=.5):
     h,w=im.shape[:2];s=max(W/w,H/h)*z;cw,ch=W/s,H/s;x=(w-cw)*cx;y=(h-ch)*cy
     M=np.float32([[s,0,-x*s],[0,s,-y*s]]);return cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+_pl={}
+def plate(i):   # dark soft plate behind a caption that sits on the light booking page
+    if i not in _pl:
+        r=np.where(caps[i][...,3].max(1)>40)[0];c=np.where(caps[i][...,3].max(0)>40)[0]
+        m=np.zeros((H,W),np.float32);y0,y1,x0,x1=r[0]-34,r[-1]+34,c[0]-48,c[-1]+48
+        cv2.rectangle(m,(x0+26,y0),(x1-26,y1),1,-1);cv2.rectangle(m,(x0,y0+26),(x1,y1-26),1,-1)
+        for p in((x0+26,y0+26),(x1-26,y0+26),(x0+26,y1-26),(x1-26,y1-26)): cv2.circle(m,p,26,1,-1,cv2.LINE_AA)
+        _pl[i]=m[...,None]*.93
+    return _pl[i]
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);vig=(1-.30*np.clip(((xx/W-.5)**2*1.4+(yy/H-.5)**2)/.5,0,1)**1.3)[...,None]
 grains=[cv2.GaussianBlur(rng.normal(0,1,(H,W)).astype(np.float32),(0,0),.9)[...,None] for _ in range(8)]
 def grade(f,n,real=False):
@@ -53,7 +62,7 @@ for name,a,b in T["shots"]:
         t=fr/F
         for i,s,e in CAP:
             if s<=t<e:
-                c=caps[i];o=min(1,(t-s)/.09+.35);al=c[...,3:]/255*o;f=f*(1-al)+c[...,2::-1]/255*al
+                c=caps[i];o=min(1,(t-s)/.09+.35);al=c[...,3:]/255*o;f=f*(1-plate(i)*o) if name=='book' else f;f=f*(1-al)+c[...,2::-1]/255*al
         q=(np.clip(f,0,1)*255+.5).astype(np.uint8)
         if pv: q=cv2.resize(q,sz,interpolation=cv2.INTER_AREA)
         p.stdin.write(q.tobytes());fr+=1
