@@ -21,7 +21,7 @@ for name,src,t0,t1 in json.load(open(sys.argv[1])):
     for x in F:
         _,f=det.detect(x); L.append(f[f[:,2].argmax()][:14] if f is not None else L[-1])
     L=np.array(L); k=np.ones(5)/5; L=np.stack([np.convolve(np.pad(L[:,c],2,'edge'),k,'valid') for c in range(14)],1); out=cv2.VideoWriter(f'ngt/_{name}.mp4',cv2.VideoWriter_fourcc(*'mp4v'),25,(W_,H_))
-    P=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W_}x{H_} -r 25 -i - -c:v libx264 -crf 10 -pix_fmt yuv420p clips/{name}.mp4',shell=True,stdin=subprocess.PIPE); out.release()
+    CA=[]; P=subprocess.Popen(f'ffmpeg -v error -y -f rawvideo -pix_fmt bgr24 -s {W_}x{H_} -r 25 -i - -c:v libx264 -crf 10 -pix_fmt yuv420p ngt/_{name}.mp4',shell=True,stdin=subprocess.PIPE); out.release()
     for x,l,au in zip(F,L,ch):
         bx,by,bw,bh=l[:4]; ey=(l[5]+l[7])/2; ny=l[9]; mid=ey+.5*(ny-ey); bot=by+bh+4; y1,y2=int(2*mid-bot),int(bot+10); x1,x2=int(bx),int(bx+bw); y1=max(0,y1); c=x[y1:y2,x1:x2]; z=cv2.resize(c,(256,256),interpolation=cv2.INTER_LANCZOS4)
         t=torch.from_numpy(z[:,:,::-1].copy()).permute(2,0,1).float()[None]/255; m=t.clone(); m[:,:,128:]=0
@@ -29,8 +29,9 @@ for name,src,t0,t1 in json.load(open(sys.argv[1])):
             la=torch.cat([vae.encode(m*2-1).latent_dist.mode()*sf_,vae.encode(t*2-1).latent_dist.mode()*sf_],1)
             r=vae.decode(un(la,torch.tensor([0]),encoder_hidden_states=au).sample/sf_).sample[0]
         r=((r/2+.5).clamp(0,1)*255).permute(1,2,0).numpy()[:,:,::-1].astype('u1'); r=cv2.resize(r,(x2-x1,y2-y1),interpolation=cv2.INTER_LANCZOS4)
+        CA.append((x,r,(x1,y1,x2,y2),l))
         h_,w_=r.shape[:2]; mx=((l[10]+l[12])/2-x1); my=(l[11]+l[13])/2-y1; M=np.zeros((h_,w_),'f4'); cv2.ellipse(M,(int(mx),int(my+.03*h_)),(int(.30*w_),int(.19*h_)),0,0,360,1,-1); M=cv2.GaussianBlur(M,(0,0),w_*.045)[...,None]
         # keep the original colour: match the low frequencies around the mouth
         rf=r.astype('f4'); cf=c.astype('f4'); s=w_*.12; rf+=cv2.GaussianBlur(cf,(0,0),s)-cv2.GaussianBlur(rf,(0,0),s) if 0 else 0
         y=x.copy(); y[y1:y2,x1:x2]=(rf*M+cf*(1-M)).clip(0,255); P.stdin.write(y.tobytes())
-    P.stdin.close(); P.wait(); print('OK',name,n,round(time.time()-T),flush=True)
+    P.stdin.close(); P.wait(); import pickle; pickle.dump(CA,open(f'ngt/ca_{name}.pkl','wb')); print('OK',name,n,round(time.time()-T),flush=True)
