@@ -1,0 +1,14 @@
+<!doctype html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>השארת פרטים</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14120f;color:#efe9dc;font:18px/1.5 "Heebo","Noto Sans Hebrew","DejaVu Sans",sans-serif}
+main{width:min(560px,92vw)}h1{font-size:40px;line-height:1.15;margin:0 0 8px}p{margin:0 0 28px;color:#b8b0a0}
+label{display:block;margin:0 0 20px}input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px 14px;font:inherit;color:inherit;background:#211e19;border:1px solid #5a5140;border-radius:8px}
+textarea{height:96px;resize:none}:focus-visible{outline:2px solid #c9a15c;outline-offset:2px}button{font:inherit;font-weight:700;padding:13px 34px;border:0;border-radius:8px;background:#efe9dc;color:#14120f;cursor:pointer}
+</style>
+<main id="main"><h1>השארת פרטים</h1><p>עמוד בדיקה. הפרטים לא נשלחים לאף אחד.</p>
+<form method="post" action="/send">
+<label>שם מלא<input name="name" required></label>
+<label>שירות<select name="service" required><option value="">בחירת שירות</option><option>תספורת</option><option>תספורת וזקן</option><option>עיצוב זקן</option></select></label>
+<label>הודעה<textarea name="message" required></textarea></label>
+<button>שליחה</button></form></main></html>

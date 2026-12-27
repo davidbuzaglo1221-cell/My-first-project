@@ -25,3 +25,15 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 
 התוצאה של כל סוכן נשמרת ב-`output.md` ברגע שהיא מוכנה. הצוות רק כותב טיוטות ולא מפרסם כלום.
 לסוכנים אין גישה לרשת, ולכן ה"חוקר" עובד מהידע של המודל בלבד.
+
+## 2. אוטומציית דפדפן (browser-use)
+
+```
+cd 02-browser
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python agent.py   # במחשב עם מסך: חלון דפדפן נפתח מול העיניים
+./run.sh                    # בענן: מסך וירטואלי, עם הקלטה ל-run.mp4
+```
+
+הסוכן ממלא טופס בדיקה מקומי (`form_site.py`) ושולח אותו. הבדיקה עוברת רק אם השרת קיבל בדיוק את הפרטים שביקשנו (`submission.json`), ולא לפי מה שהסוכן מספר.
+נמדד: 167 שניות, 4 צעדים. להפעיל את המודל עם `-c 16384`. הסוכן מוגבל לעמוד הבדיקה (`allowed_domains`).
