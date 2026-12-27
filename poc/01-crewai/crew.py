@@ -1,4 +1,4 @@
-"""POC 1: four CrewAI agents on Claude. Run: .venv/bin/python crew.py ["נושא"]"""
+"""POC 1: four CrewAI agents. Run: .venv/bin/python crew.py ["נושא"]"""
 import os
 import sys
 from pathlib import Path
@@ -10,20 +10,36 @@ from crewai import LLM, Agent, Crew, Process, Task
 
 TOPIC = sys.argv[1] if len(sys.argv) > 1 else "טיפ אחד לחיסכון בזמן לבעלי עסקים קטנים"
 
-# In the cloud the network proxy swaps the dummy key for the real one.
-llm = LLM(
-    model="anthropic/claude-opus-5-6",
-    api_key=os.environ.get("ANTHROPIC_API_KEY") or "proxy-injected",
-    base_url=os.environ.get("POC_CLAUDE_URL", "https://api.anthropic.com"),
-    max_tokens=16000,
-    reasoning_effort="low",
-)
+# Free by default: an open model served locally by llama-server (see README.md).
+# POC_BRAIN=claude switches to the paid Claude API and needs ANTHROPIC_API_KEY.
+if os.environ.get("POC_BRAIN") == "claude":
+    llm = LLM(
+        model="anthropic/claude-opus-5-6",
+        api_key=os.environ.get("ANTHROPIC_API_KEY") or "proxy-injected",
+        base_url="https://api.anthropic.com",
+        max_tokens=16000,
+        reasoning_effort="low",
+    )
+else:
+    llm = LLM(
+        model="openai/gemma-4",
+        api_key="local",
+        base_url=os.environ.get("POC_LOCAL_URL", "http://127.0.0.1:8080/v1"),
+        max_tokens=1200,
+        temperature=0.6,
+        timeout=900,
+        context_window_size=8192,
+    )
 
-RULES = "כותבים בעברית טבעית וקצרה. לא ממציאים מספרים, מחקרים או מקורות."
+RULES = (
+    "כותבים בעברית תקנית, טבעית וקצרה, בפנייה ברבים, כמו שישראלי מדבר. "
+    "בלי אימוג'ים, בלי מילים באנגלית ובלי תרגום מילולי מאנגלית. "
+    "לא ממציאים מספרים, מחקרים או מקורות."
+)
 
 STEPS = [
     ("חוקר", "למצוא את הטיפ המועיל ביותר בנושא",
-     "בחן שלושה כיוונים לנושא: {topic}. בחר אחד, נמק במשפט, ותן שלושה צעדים לביצוע. אין לך גישה לרשת: סמן הערכה כהערכה.",
+     "בחן שלושה כיוונים לנושא: {topic}. בחר טיפ אחד מוחשי שאפשר ליישם היום בלי לקנות כלום, נמק במשפט, ותן שלושה צעדים לביצוע. אין לך גישה לרשת: סמן הערכה כהערכה.",
      "שלושה כיוונים, בחירה מנומקת ושלושה צעדים"),
     ("כותב", "להפוך ממצאים לפוסט שאנשים קוראים עד הסוף",
      "כתוב פוסט של עד 90 מילים על הטיפ שהחוקר בחר: פתיחה חזקה, הטיפ, הצעדים, קריאה לפעולה.",
@@ -42,12 +58,18 @@ for role, goal, description, expected in STEPS:
     agents.append(agent)
     tasks.append(Task(description=description, expected_output=expected, agent=agent, context=tasks[:]))
 
-result = Crew(agents=agents, tasks=tasks, process=Process.sequential).kickoff(inputs={"topic": TOPIC})
+OUT = Path(os.environ.get("POC_OUT", "output.md"))
+OUT.write_text(f"# {TOPIC}\n", encoding="utf-8")
 
-parts = [f"# {TOPIC}"]
-parts += [f"## {step[0]}\n\n{out.raw}" for step, out in zip(STEPS, result.tasks_output, strict=True)]
-if any(not out.raw.strip() for out in result.tasks_output):
-    sys.exit("סוכן החזיר פלט ריק")
-Path(os.environ.get("POC_OUT", "output.md")).write_text("\n\n".join(parts) + "\n", encoding="utf-8")
-print("\n\n".join(parts))
-print("\nאסימונים:", result.token_usage.total_tokens)
+
+def save(output):
+    """Write each agent's work as soon as it is ready: a local model is slow."""
+    if not output.raw.strip():
+        raise RuntimeError(f"פלט ריק מהסוכן {output.agent}")
+    with OUT.open("a", encoding="utf-8") as f:
+        f.write(f"\n## {output.agent.strip()}\n\n{output.raw.strip()}\n")
+
+
+result = Crew(agents=agents, tasks=tasks, process=Process.sequential, task_callback=save).kickoff(inputs={"topic": TOPIC})
+print(OUT.read_text(encoding="utf-8"))
+print("אסימונים:", result.token_usage.total_tokens)
