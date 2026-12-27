@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>כרטיס תספורת</title>
+<style>
+@font-face{font-family:FR;font-weight:900;src:url(data:font/woff2;base64,__FR__)}
+@font-face{font-family:HB;font-weight:500;src:url(data:font/woff2;base64,__H5__);unicode-range:U+0590-05FF,U+20AA}
+@font-face{font-family:HB;font-weight:500;src:url(data:font/woff2;base64,__L5__);unicode-range:U+0000-024F,U+2000-206F}
+*{box-sizing:border-box;margin:0}
+body{background:#171411;color:#ece5d8;font:500 17px/1.45 HB,Arial,sans-serif;padding:max(20px,env(safe-area-inset-top)) 18px 110px}
+main{max-width:430px;margin:auto}h1{font:900 40px/1.1 FR,serif;margin-bottom:16px}
+#c{display:block;width:78%;margin:0 auto;border-radius:12px;touch-action:pan-y;cursor:grab}
+#pick{display:block;margin:14px auto 22px;text-align:center;color:#ece5d8;padding:11px;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
+#pick:focus-within{outline:2px solid #ece5d8;border-radius:8px}#f{position:absolute;opacity:0;width:1px;height:1px}
+fieldset,.t{border:0;border-top:1px solid #4a4239;padding:14px 0 16px;display:block}legend{float:right;width:100%;color:#b9ad99;margin-bottom:9px}
+.o{clear:both;display:flex;flex-wrap:wrap;gap:8px}.o button{min-width:46px;height:44px;padding:0 13px;border-radius:9px;border:1px solid #5a5045;background:none;color:inherit;font:inherit}
+.o button[aria-pressed=true]{background:#ece5d8;color:#171411;border-color:#ece5d8}
+.t span{display:block;color:#b9ad99;margin-bottom:6px}.t input{width:100%;height:46px;background:#231f1a;border:1px solid #5a5045;border-radius:9px;color:inherit;font:inherit;padding:0 13px}
+footer{position:fixed;inset:auto 0 0;padding:12px 18px max(14px,env(safe-area-inset-bottom));background:#171411}
+#go{display:block;width:100%;max-width:430px;margin:auto;height:52px;border:0;border-radius:12px;background:#ece5d8;color:#171411;font:inherit;font-size:18px}
+#go:disabled{opacity:.45}#done{position:fixed;inset:0;background:#171411;padding:18px;text-align:center;display:none;overflow:auto;z-index:2}#done.on{display:block}#done img{height:76vh;max-width:100%;object-fit:contain;-webkit-touch-callout:default}#done button{background:none;color:inherit;border:0;font:inherit;padding:14px;text-decoration:underline}
+</style></head><body><main><h1>כרטיס תספורת</h1>
+<canvas id="c" width="1080" height="1920" aria-label="תצוגה של הכרטיס"></canvas>
+<label id="pick">לצלם או לבחור תמונה<input id="f" type="file" accept="image/*"></label>
+<div id="form"></div></main><footer><button id="go" disabled>קודם תמונה</button></footer>
+<div id="done"><p>לחיצה ארוכה על התמונה כדי לשמור או לשלוח</p><img alt="הכרטיס המוכן"><br><button id="x">חזרה</button></div>
+<script>
+const $=q=>document.querySelector(q),C=$('#c'),g=C.getContext('2d');let img=null,ox=.5,oy=.5;
+const mem=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const v={client:'',side:'',fade:'',top:'',neck:'',weeks:'',barber:mem('barber')||'דוד בוזגלו'};
+const F=[['client','שם הלקוח, אם הוא רוצה'],['side','צדדים',['עור','1','2','3','4','מספריים']],['fade','דירוג',['בלי','נמוך','בינוני','גבוה']],['top','למעלה, בסנטימטרים',['1','2','3','4','5','6','8','10']],['neck','עורף',['מדורג','ישר','מעוגל']],['weeks','לחזור בעוד כמה שבועות',['2','3','4','5','6']],['barber','השם שלך']];
+for(const[k,l,o]of F){let e;if(o){e=document.createElement('fieldset');const L=document.createElement('legend');L.textContent=l;const d=document.createElement('div');d.className='o';for(const x of o){const b=document.createElement('button');b.type='button';b.textContent=x;b.setAttribute('aria-pressed',v[k]==x);b.onclick=()=>{v[k]=v[k]==x?'':x;[...d.children].forEach(q=>q.setAttribute('aria-pressed',q==b&&v[k]==x));draw()};d.append(b)}e.append(L,d)}
+else{e=document.createElement('label');e.className='t';const s=document.createElement('span');s.textContent=l;const i=document.createElement('input');i.maxLength=16;i.value=v[k];i.oninput=()=>{v[k]=i.value;if(k=='barber')mem('barber',i.value);draw()};e.append(s,i)}$('#form').append(e)}
+const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear()};
+function draw(){g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='#2f2923';g.fillRect(0,0,1080,1920);
+ if(img){const s=Math.max(1080/img.width,1920/img.height),w=img.width*s,h=img.height*s;g.drawImage(img,(1080-w)*ox,(1920-h)*oy,w,h);
+  g.globalCompositeOperation='saturation';g.globalAlpha=.45;g.fillStyle='#808080';g.fillRect(0,0,1080,1920);g.globalAlpha=1;g.globalCompositeOperation='multiply';g.fillStyle='#f6eadb';g.fillRect(0,0,1080,1920);g.globalCompositeOperation='source-over'}
+ const G=g.createLinearGradient(0,880,0,1920);G.addColorStop(0,'rgba(20,17,14,0)');G.addColorStop(.36,'rgba(20,17,14,.8)');G.addColorStop(1,'rgba(20,17,14,.97)');g.fillStyle=G;g.fillRect(0,880,1080,1040);
+ const Y=1262+92*['side','fade','top','neck'].filter(k=>!v[k]).length;g.direction='rtl';g.textBaseline='alphabetic';g.fillStyle='#f4eddf';g.textAlign='right';let t=v.client.trim()?'התספורת של '+v.client.trim():'התספורת שלך',z=104;do{g.font='900 '+z+'px FR';z-=4}while(g.measureText(t).width>920&&z>50);g.fillText(t,1000,Y);
+ const R=[['צדדים',v.side=='עור'||v.side=='מספריים'?v.side:'מספר '+v.side],['דירוג',v.fade],['למעלה',v.top=='1'?'סנטימטר אחד':v.top+' ס״מ'],['עורף',v.neck]].filter((_,i)=>[v.side,v.fade,v.top,v.neck][i]);
+ R.forEach(([a,b],i)=>{const y=Y+102+i*92;g.fillStyle='rgba(244,237,223,.28)';g.fillRect(80,y-62,920,2);g.fillStyle='#c6baa6';g.font='500 42px HB';g.textAlign='right';g.fillText(a,1000,y);g.fillStyle='#f4eddf';g.font='500 50px HB';g.textAlign='left';g.fillText(b,80,y)});
+ g.fillStyle='rgba(244,237,223,.28)';g.fillRect(80,1670,920,2);g.font='500 40px HB';g.fillStyle='#f4eddf';g.textAlign='right';if(v.weeks)g.fillText('להתראות סביב '+day(v.weeks*7),1000,1738);g.fillStyle='#c6baa6';g.fillText(v.barber+', '+day(0),1000,v.weeks?1796:1738);
+}
+$('#f').onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{img=i;ox=oy=.5;$('#go').disabled=false;$('#go').textContent='לשלוח ללקוח';draw();URL.revokeObjectURL(u)};i.onerror=()=>{$('#go').textContent='התמונה לא נפתחה, נסה אחרת'};i.src=u};
+let p=null;C.onpointerdown=e=>{p=[e.clientX,e.clientY,ox,oy];C.setPointerCapture(e.pointerId)};C.onpointermove=e=>{if(!p||!img)return;const c=x=>Math.min(1,Math.max(0,x));ox=c(p[2]-(e.clientX-p[0])/300);oy=c(p[3]-(e.clientY-p[1])/500);draw()};C.onpointerup=C.onpointercancel=()=>p=null;
+$('#go').onclick=()=>C.toBlob(async b=>{const f=new File([b],'haircut.jpg',{type:'image/jpeg'});if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}$('#done img').src=C.toDataURL('image/jpeg',.92);$('#done').classList.add('on')},'image/jpeg',.92);
+$('#x').onclick=()=>$('#done').classList.remove('on');
+Promise.all([document.fonts.load('900 90px FR','א'),document.fonts.load('500 40px HB','א'),document.fonts.load('500 40px HB','1')]).then(draw);draw();
+</script></body></html>

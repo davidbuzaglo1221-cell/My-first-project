@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ריל: רק קצת</title>
+<style>
+@font-face{font-family:FR;font-weight:900;src:url(data:font/woff2;base64,__FR__)}
+@font-face{font-family:HB;font-weight:700;src:url(data:font/woff2;base64,__H7__)}
+@font-face{font-family:HB;font-weight:400;src:url(data:font/woff2;base64,__H4__)}
+*{box-sizing:border-box;margin:0}
+body{background:#141210;color:#ece5d8;font:400 17px/1.5 HB,Arial,sans-serif;min-height:100vh;padding:max(14px,env(safe-area-inset-top)) 16px 28px}
+main{max-width:430px;margin:auto}
+#fit{position:relative;width:100%;max-width:calc(62vh*9/16);aspect-ratio:9/16;margin:auto;overflow:hidden;border-radius:14px}
+#stage{position:absolute;top:0;left:0;width:1080px;height:1920px;transform-origin:0 0;overflow:hidden;background:radial-gradient(ellipse at 30% 38%,#5b5044,#2b2621 55%,#171411)}
+#card{position:absolute;right:240px;left:60px;top:270px;font:900 158px/1 FR,serif;color:#f4eddf}
+#gap{position:absolute;left:150px;width:560px;top:900px;transform:translateY(-50%)}
+#gap i{display:block;height:14px;background:#f4eddf;border-radius:7px}
+#gap b{display:block;width:8px;margin:0 auto;background:#d8412f}
+#sub{position:absolute;right:240px;left:60px;bottom:510px;font:700 68px/1.3 HB,sans-serif;text-shadow:0 3px 18px #000a;color:#fff}
+#sub span{opacity:.38}#sub span.on{opacity:1}
+#row{display:flex;align-items:center;gap:14px;margin:16px 0 14px}
+#play{font:700 17px HB,sans-serif;background:#ece5d8;color:#171411;border:0;border-radius:24px;height:48px;padding:0 26px;min-width:104px}
+#bar{flex:1;height:44px;accent-color:#d8412f;min-width:0}
+#time{font-variant-numeric:tabular-nums;color:#b3a894;min-width:44px;text-align:left}
+#who{color:#e8705f;font-weight:700}#shot{min-height:5.2em}
+body.render{padding:0;overflow:hidden}body.render main{max-width:none;margin:0}body.render #fit{width:1080px;height:1920px;max-width:none;margin:0;border-radius:0}body.render #ui{display:none}
+body.clear,body.clear #stage{background:transparent}
+</style></head><body><main>
+<div id="fit"><div id="stage"><div id="card"></div><div id="gap"><i></i><b></b><i></i></div><div id="sub"></div></div></div>
+<div id="ui"><div id="row"><button id="play">נגן</button><input id="bar" type="range" min="0" max="28" step="0.01" value="0" aria-label="מיקום בסרטון"><span id="time">0.0</span></div>
+<div id="shot"><div id="who"></div><div id="v"></div></div></div>
+</main><script>
+/* render: open with #render (or #render-clear for a transparent caption layer), then call seek(t) per frame. 1080x1920, 30fps, 28s */
+const S=__DATA__,D=28,$=q=>document.querySelector(q);let t=0,on=false,last=0,cur=-1;
+const h=location.hash;if(h.startsWith('#render'))document.body.classList.add('render');if(h=='#render-clear')document.body.classList.add('clear');
+function fit(){$('#stage').style.transform='scale('+$('#fit').clientWidth/1080+')'}addEventListener('resize',fit);
+const ease=x=>1-Math.pow(1-Math.min(1,Math.max(0,x)),3);
+function seek(x){t=Math.min(D,Math.max(0,x));let i=S.findIndex(s=>t<s.b);if(i<0)i=S.length-1;const s=S[i],p=t-s.a;
+ if(i!=cur){cur=i;$('#card').textContent=s.c;$('#sub').replaceChildren(...s.s.split(' ').filter(Boolean).flatMap(w=>{const e=document.createElement('span');e.textContent=w;return[e,' ']}));
+  $('#who').textContent='שוט '+(i+1)+' מתוך '+S.length+(s.w?', מדבר: '+s.w:'');$('#v').textContent=s.v;$('#gap').style.display=i==2||i==3?'block':'none'}
+ const k=i==0?1:ease(p/.18);$('#card').style.transform='translateY('+(1-k)*36+'px)';$('#card').style.opacity=k;
+ if(i==2||i==3)$('#gap b').style.height=(i==2?34:34+396*ease((p-.25)/.45))+'px';
+ const w=[...$('#sub').children],L=w.reduce((a,e)=>a+e.textContent.length,0);let c=0;w.forEach(e=>{e.className=p>=(s.b-s.a)*.92*c/L?'on':'';c+=e.textContent.length});
+ $('#bar').value=t;$('#time').textContent=t.toFixed(1)}
+function tick(n){if(!on)return;seek(t+(n-last)/1000);last=n;if(t>=D)seek(0);requestAnimationFrame(tick)}
+$('#play').onclick=()=>{on=!on;$('#play').textContent=on?'עצור':'נגן';if(on){last=performance.now();requestAnimationFrame(tick)}};
+$('#bar').oninput=e=>seek(+e.target.value);window.seek=seek;fit();seek(0);document.fonts.ready.then(()=>{fit();document.documentElement.dataset.ready=1});
+</script></body></html>

@@ -40,6 +40,7 @@
 | anthropics/skills (document-skills) | Apache-2.0 | (כבר זמינים בחשבון כ-anthropic-skills) | docx, pdf, pptx, xlsx, mcp-builder, skill-creator ועוד 5 | — |
 | calesthio/OpenMontage | AGPL-3.0 | — | 40 סקילי וידאו ותלת־ממד | ערכת הכלים המלאה (93MB) לא הועתקה: `git clone --depth 1 https://github.com/calesthio/OpenMontage.git` בעת צורך |
 | hugohe3/ppt-master | MIT | ppt-master | — | **מצגת עברית מימין לשמאל נוצרה ונפתחה ✓** (`--primary-language he-IL`) |
+| Jakeschincariol/instagram-agent-skill (d03c56b) | MIT | ig-* (13) | נתיבים שונו ל־`social/`; הבודקים לאנגלית בלבד | נטען ✓ |
 | blader/humanizer | MIT | humanizer | — | נטען ✓ |
 | coreyhaines31/marketingskills | MIT | 20 הקיימים עודכנו | 21 הנותרים | נטען ✓ |
 | affaan-m/ECC | MIT | make-interfaces-feel-better, video-editing, short-video-distribution | 325 הנותרים | נטען ✓ |

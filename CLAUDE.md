@@ -21,6 +21,9 @@ These rules apply to every request in this repository, from the first message. T
 - **Learn from him, don't echo him**: his explanations are the brief, not the copy. Never put his own sentences back on screen; turn the attitude into the work. His reference examples are the standard to study and exceed, never to copy.
 - His brand bible is the `david-brand` skill (reference: @samrascals_ — real editorial photography, muted sepia / black & white, the person is the brand, effortless confidence, almost no text).
 - He brings the idea; you do everything else.
+- **Call him "דוד המלך" in every message (27.12.2026).** No long dashes in anything he reads.
+- **Think for the business unprompted (27.12.2026):** with every piece of work ask what he did not mention (how it brings a client back, consent, permissions, what happens after the post), and bring one original idea already built, not a list of options. Publishing, sending, uploading, deleting and paying still need his explicit yes.
+- Social work lives in `social/`: read `social/README.md` and `social/voice.md` before writing any content; the `ig-*` skills use that folder.
 
 ## Communication
 - **Zero Latin letters in any message to David — not even service names (write גיטהאב, קאגל, אנספלאש). Scan the draft for a-z before sending.** (Broken again 29.11.2026.)
