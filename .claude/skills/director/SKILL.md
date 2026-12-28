@@ -41,7 +41,7 @@ Run `art-direction`: 5-line brief, one written direction ("Direction: X, because
 | Presentation, deck, PPTX | `ppt-master` (editable PPTX; Hebrew: pass `--primary-language he-IL`, never SVG `direction`) |
 | Diagram, flow, timeline, org chart, journey map | `diagram-design` |
 | What's trending now (cuts, creators, apps, a topic) | `last30days` — Reddit and Hacker News are blocked by the network here, so pair it with Firecrawl / web search |
-| Editing real footage, posting a finished Reel/TikTok | `video-editing`; `short-video-distribution` (never posts without David's explicit OK) |
+| Editing real footage, posting a finished Reel/TikTok | `ffmpeg-skill` (cut, vertical with face tracking, captions; read its `HEBREW.md` first: setup and the Hebrew caption steps), `video-editing`; `short-video-distribution` (never posts without David's explicit OK) |
 | Any text that sounds AI-written (English) | `humanizer`; for Hebrew apply the same tells by hand |
 | Code work | `karpathy-guidelines` + `ponytail` (smallest change that fully solves it); review: `requesting-code-review` / `receiving-code-review`; finishing: `finishing-a-development-branch` |
 | Writing or fixing a skill | `writing-skills` |
