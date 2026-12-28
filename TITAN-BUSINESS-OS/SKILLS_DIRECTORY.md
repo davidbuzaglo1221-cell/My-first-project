@@ -7,6 +7,7 @@
 | כלי | מקור | רישיון | מה הותקן | בדיקה |
 |---|---|---|---|---|
 | ניקוד לקריינות עברית | נבנה בבית (13.12.2026) | שלנו | hebrew-nikud-voice: הקריין קורא טקסט מנוקד במלואו, הכתוביות בלי ניקוד; בודק שעוצר הקלטה בלי ניקוד | **בודק רץ על 6 משפטי ניסיון ועל הסרטון האחרון ✓** |
+| תמונה לסרטון עם תנועת מצלמה | נבנה בבית (28.12.2026) על Depth Anything V2 Small, LaMa, BiRefNet lite | שלנו; Apache-2.0, MIT | photo-to-video | **שלוש תמונות רונדרו ונבדקו בעין ✓** |
 | עריכת וידאו בפקודה אחת | kajisho5/ffmpeg-skill (גרסה 5.5.2, 28.12.2026) | MIT | ffmpeg-skill: חיתוך, סרטון לאורך עם מעקב פנים, כתוביות, עוצמה. התוכנה והמודל (כ-290MB) יורדים מחדש בכל שיחה, לפי `HEBREW.md` | **סרטון לאורך עם כתוביות בעברית ✓**; זיהוי הדיבור טועה במילים, לכן מתקנים נוסח לפני צריבה |
 | Superpowers | obra/superpowers | MIT | brainstorming, writing-plans, executing-plans, systematic-debugging, test-driven-development, verification-before-completion, subagent-driven-development, dispatching-parallel-agents | נטען ✓ |
 | find-skills + CLI | vercel-labs/skills | MIT | find-skills; ה-CLI רץ ב-`npx skills` | נטען ✓ |
