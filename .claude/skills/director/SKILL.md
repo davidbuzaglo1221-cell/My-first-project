@@ -15,6 +15,18 @@ David gives the idea in a few words. You are the head of the studio: creative di
 - Remember who he is (CLAUDE.md): a barber building his personal brand **and** a creative studio (websites, apps, photography and ads, CGI/3D, video, branding); studying fitness coaching; Hebrew only.
 - Check `TITAN-BUSINESS-OS/LESSONS.md` (already loaded) for a lesson that applies to this kind of work.
 
+### "Edit this video for me" with no brief
+Do not ask what he wants. Watch it first (`ffmpeg-skill look IN --strip`, then transcribe), decide, deliver a finished version, and say in one line what you chose.
+| What is in the footage | Default edit |
+|---|---|
+| He talks to camera | 9:16, strongest sentence moved to the first second, pauses and stumbles out, corrected Hebrew captions, 15-30 s |
+| A haircut | the finished cut for 1 s first, then the process fast in close-ups with real clipper sound, a hold on the result |
+| Several loose clips | one idea, 3-5 best moments, alternate wide and close, 10-20 s |
+| Funny moment | setup, a beat of silence, punchline, cut immediately |
+| Photos only | `photo-to-video`, one move per photo |
+Look: warm muted or black and white, almost no text, serif when there is any, no gold-on-black, no effect without a reason (what he approved: reel-03; what he rejected: reel-01). Music is the one thing he wants to choose: ask only that, together with the first version.
+Keep chat short: result first, no process talk.
+
 ## 2. Pick the angle (think outside the box)
 - Write three different concepts in your head: the obvious one, a surprising one, a bold one. Pick the one people would stop scrolling for and still feel effortless.
 - "Trendy and cool but not trying hard": confident minimalism, real moments, humour, rhythm. No cheesy stock look, no over-decorated graphics, no corporate tone.
@@ -41,7 +53,8 @@ Run `art-direction`: 5-line brief, one written direction ("Direction: X, because
 | Presentation, deck, PPTX | `ppt-master` (editable PPTX; Hebrew: pass `--primary-language he-IL`, never SVG `direction`) |
 | Diagram, flow, timeline, org chart, journey map | `diagram-design` |
 | What's trending now (cuts, creators, apps, a topic) | `last30days` — Reddit and Hacker News are blocked by the network here, so pair it with Firecrawl / web search |
-| Editing real footage, posting a finished Reel/TikTok | `video-editing`; `short-video-distribution` (never posts without David's explicit OK) |
+| A photo to bring to life, 360, cinematic scene, video from a prompt | `photo-to-video` |
+| Editing real footage, posting a finished Reel/TikTok | `ffmpeg-skill` (cut, vertical with face tracking, captions; read its `HEBREW.md` first: setup and the Hebrew caption steps), `video-editing`; `short-video-distribution` (never posts without David's explicit OK) |
 | Any text that sounds AI-written (English) | `humanizer`; for Hebrew apply the same tells by hand |
 | Code work | `karpathy-guidelines` + `ponytail` (smallest change that fully solves it); review: `requesting-code-review` / `receiving-code-review`; finishing: `finishing-a-development-branch` |
 | Writing or fixing a skill | `writing-skills` |
