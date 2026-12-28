@@ -1,0 +1,71 @@
+[
+  {
+    "type": "draft",
+    "date": "2026-12-29T17:30:00.000Z",
+    "shortLink": false,
+    "tags": [],
+    "posts": [
+      {
+        "integration": {
+          "id": "CHANNEL_ID:instagram"
+        },
+        "value": [
+          {
+            "content": "תספורת טובה נמדדת ביום העשירי.\n\nביום הראשון כולם נראים טוב.\nההבדל מתגלה כשהשיער גדל והצורה נשארת.\n\nבפעם הבאה בכיסא, תשאל שאלה אחת: איך זה ייראה בעוד שבועיים?\n\nשמור את זה לתור הבא.",
+            "image": []
+          }
+        ],
+        "settings": {
+          "__type": "instagram",
+          "post_type": "post"
+        }
+      }
+    ]
+  },
+  {
+    "type": "draft",
+    "date": "2026-12-31T11:00:00.000Z",
+    "shortLink": false,
+    "tags": [],
+    "posts": [
+      {
+        "integration": {
+          "id": "CHANNEL_ID:instagram"
+        },
+        "value": [
+          {
+            "content": "״תוריד רק קצת.״\n\nשלוש מילים, ארבע משמעויות:\nסנטימטר.\nמכונה שלוש.\nכמו בתמונה מלפני עשר שנים.\nתעשה מה שאתה מבין.\n\nתייג את החבר שתמיד אומר את זה.",
+            "image": []
+          }
+        ],
+        "settings": {
+          "__type": "instagram",
+          "post_type": "post"
+        }
+      }
+    ]
+  },
+  {
+    "type": "draft",
+    "date": "2027-01-03T18:00:00.000Z",
+    "shortLink": false,
+    "tags": [],
+    "posts": [
+      {
+        "integration": {
+          "id": "CHANNEL_ID:instagram"
+        },
+        "value": [
+          {
+            "content": "תמונה אחת שווה יותר מעשר דקות של הסברים בכיסא.\n\nולא של שחקן. שלך, מהפעם שהכי אהבת את השיער.\nאותו ראש, אותו שיער, אותו קו צמיחה.\n\nשלח את זה למי שיש לו תור השבוע.",
+            "image": []
+          }
+        ],
+        "settings": {
+          "__type": "instagram",
+          "post_type": "post"
+        }
+      }
+    ]
+  }
+]

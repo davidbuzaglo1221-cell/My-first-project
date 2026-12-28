@@ -37,3 +37,37 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 
 הסוכן ממלא טופס בדיקה מקומי (`form_site.py`) ושולח אותו. הבדיקה עוברת רק אם השרת קיבל בדיוק את הפרטים שביקשנו (`submission.json`), ולא לפי מה שהסוכן מספר.
 נמדד: 167 שניות, 4 צעדים. להפעיל את המודל עם `-c 16384`. הסוכן מוגבל לעמוד הבדיקה (`allowed_domains`).
+
+## 3. תזמון פוסטים (Postiz)
+
+```
+cd 03-postiz
+./up.sh                  # מרים את Postiz מהקבצים הרשמיים (צריך Docker Desktop). אחר כך: http://localhost:4007
+python3 posts.py         # בודק את posts.csv ומכין את posts.json. שום דבר לא נשלח
+POSTIZ_API_KEY=... python3 posts.py send    # שומר בפוסטיז כטיוטות
+```
+
+- `posts.csv`: תאריך, שעה (שעון ישראל), ערוץ וטקסט. `posts.json`: אותם פוסטים במבנה של ה-API, בשעון עולמי. ל-Postiz אין ייבוא CSV, ולכן `posts.py` ממיר ושולח.
+- ברירת המחדל היא טיוטה. פרסום אמיתי רק עם `--schedule`, ואינסטגרם דורש תמונה.
+- אחרי ההרשמה הראשונה: להוסיף `DISABLE_REGISTRATION=true` ל-`official/.env` ולהריץ שוב.
+- כדי לחבר אינסטגרם אמיתי צריך חשבון עסקי ואפליקציית מפתחים של Meta.
+- נבדק: Postiz נבנה כאן מקוד המקור (גרסה b38eb7d) ורץ עם מסדי הנתונים; שלושת הפוסטים נשמרו כטיוטות דרך ה-API ומופיעים ביומן (`calendar.png`), מול ערוץ דמה שנוסף ישירות למסד הנתונים.
+- לא נבדק: `up.sh` עד הסוף, כי התמונה המוכנה של Postiz יושבת על שרת שחסום בסביבת הענן. הגדרות ה-Compose עצמן נבדקו.
+
+## 4. סוכן קולי לתורים (Pipecat)
+
+```
+cd 04-voice
+uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
+.venv/bin/python simulate.py           # שיחת הבדיקה בטקסט. עם --chat אתה הלקוח
+.venv/bin/hf download notmax123/BlueV3-onnx --include "onnx/*" --include "voices/*" --include "frontend/*" --local-dir models/bluev3_onnx
+.venv/bin/hf download ivrit-ai/whisper-large-v3-turbo-ct2 --local-dir models/ivrit-turbo
+.venv/bin/python voice.py --file       # אותה שיחה בקול, מהקלטה
+.venv/bin/python voice.py              # מיקרופון ורמקול (להתקין גם pipecat-ai[local])
+```
+
+- המודל המקומי צריך לרוץ עם `--jinja -c 4096`. מעבר לקלוד (בתשלום): `POC_BRAIN=claude` ו-`ANTHROPIC_API_KEY`.
+- הכללים יושבים ב-`diary.py` ולא בהנחיה: קובעים רק שעה שהוצעה, רק אחרי שהלקוח ענה, רק עם שם, ובלי כפילויות. הבדיקה קוראת את היומן, לא את מה שהסוכן מספר.
+- הקול קורא טקסט מנוקד מתוך `nikud.txt`. מילה שלא שם נקראת לפי ניחוש של המנוע ומודפסת בסוף, כדי להוסיף אותה.
+- נמדד על 4 ליבות בלי כרטיס מסך: כ-30 שניות עד תשובה קולית. לשיחת טלפון אמיתית צריך כשנייה, כלומר מודל מהיר בענן או מחשב חזק.
+- לא נבדק: מיקרופון חי, טלפוניה, וקלוד האמיתי (רק מבנה הבקשה, מול שרת דמה). ביום שישי "מחר" הוא שבת והיומן סגור, ולכן שיחת הבדיקה תיכשל אז.

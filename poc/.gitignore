@@ -5,3 +5,6 @@ workspace/
 models/
 *.log
 run.mp4
+official/
+call.wav
+diary.json

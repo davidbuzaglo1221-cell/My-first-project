@@ -1,0 +1,3 @@
+pipecat-ai[openai,anthropic,whisper]==1.19.0
+blue-onnx[hebrew] @ git+https://github.com/maxmelichov/BlueTTS@ab6af96b47c594729ff289fb0021530bc0747591
+huggingface_hub

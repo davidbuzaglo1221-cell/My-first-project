@@ -1,0 +1,8 @@
+# Laid over the official Postiz compose file: a private random secret, and reachable only from this computer.
+services:
+  postiz:
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?run up.sh}
+      DISABLE_REGISTRATION: ${DISABLE_REGISTRATION:-false}
+    ports: !override
+      - "127.0.0.1:4007:5000"
