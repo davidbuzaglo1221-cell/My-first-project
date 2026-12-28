@@ -44,6 +44,14 @@ Report honestly what cannot be checked: nothing here can listen, so tone is prov
 ## Short version for new clients (about 20 s)
 `short.py` + `short_mix.py` recut the long edit by frame ranges: open on the question the viewer knows, his answer, the face lines, three results, address. No "it's official" news. Cut speech only at real word boundaries (check a spectrogram, neighbouring words glue together), punch in slightly after a cut inside one shot, and keep the booking line readable for at least 1.5 s.
 
+## The one-pass rule (David, 28.12.2026)
+David must never be the one who finds a defect. Do not send a version, wait for his correction and fix one thing. On the finished file, in this order, before he sees anything:
+1. `scripts/full_check.py video.mp4 words.txt outdir <python with faster-whisper>`: format, loudness, dead sound, clicks, black or wrong frames, a foreign picture flashing inside a cut, still background, every spoken word heard. Set `ASR_MODEL` to the line that loads the Hebrew model.
+2. Look with your own eyes at every sheet it writes (`look_*.png` with the app-covered areas in red, `cuts.png` = 8 consecutive frames around every cut), then lip sync (`sync.py`) and the list below.
+3. Watch it once as a customer (section above).
+4. Fix everything found, then run **the whole check again on the new file**, not only the part that changed. Repeat until it passes.
+A red line is either fixed, or explained after looking at those exact frames; only then list it in `CLICKS_OK` / `MOVES_OK`. If a check is new or changed, first prove it catches a planted defect. A defect found in one version is checked in every other version of that video. Tell David what was checked and what cannot be (nobody here hears the sound).
+
 ## Check before sending (each of these was a real defect)
 - **App safe area** (1080x1920): TikTok and Instagram cover about the bottom 384 px, the right 140 px below y 820, and the top 200 px. Every caption, address, call to action and photo card must sit inside; two-line captions start at y 1320. Draw the covered areas over a sheet before the full render.
 - **Lip sync** (`sync.py`): near 0 ms per segment. DeepFilterNet delays sound by exactly 30 ms (1440 samples at 48 kHz); trim it.

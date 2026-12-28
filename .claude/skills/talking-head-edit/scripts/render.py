@@ -133,7 +133,7 @@ def full(out,rt):
             gl=cv2.GaussianBlur(ov[...,0],(0,0),9)[...,None]; im=im*(1-.95*ov)+ov*.95*np.float32((.55,.83,1.0))+gl*.55*np.float32((.30,.62,1.0))
         z=(1.0+.055*u)/1.10*(1+.05*(1-eo((rt-a)/.22))); hw,hh=im.shape[1]/2,im.shape[0]/2; im=cv2.warpAffine(im,np.float32([[z,0,W/2-hw*z],[0,z,H/2-hh*z-UP[k]]]),(W,H),flags=cv2.INTER_AREA if z<.9 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
         im*=(1-.8*(1-VIG))[...,None]*(1-.985*ss((yy-1200)/(640)))[...,None]
-        op=(.6 if (rt-a)*30<.9 else 1.)
+        op=(.6 if (rt-a)*30<.9 and not any(abs(a-q[2])<.02 for q in FULL) else 1.)   # photo after photo: never let the shot under them flash through
         if rt>=b: op=.35 if (rt-b)*30<.9 else 0.
         fl_=(.30,.14,.05)[int((rt-a)*30+.01)] if (rt-a)*30<2.95 else 0
         out=out*(1-op)+im*op*(1+fl_)

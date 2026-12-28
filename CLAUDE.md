@@ -50,6 +50,8 @@ These rules apply to every request in this repository, from the first message. T
 - Fast. Quick cuts (≈0.4–1.2 s per shot), punchy transitions, kinetic captions, a hook in the first second, beat-synced music. Never slow.
 - Vertical 9:16 1080×1920 for Reels/TikTok unless told otherwise. Built with Remotion (skills `remotion-*`).
 
+- **One pass, fully checked (28.12.2026):** every video David sends gets the complete check on the finished file before he sees it, all fixes in one round, then the whole check again (`talking-head-edit`, "The one-pass rule"). Never guess, never send a version for him to debug.
+
 ## Voice
 - Spoken content sounds alive, energetic and high-level — like a top presenter, not a reader. Faster rate, lively pitch, short sentences.
 - Learning content (books) keeps the calm narration standard below; marketing/social content uses the energetic style.
