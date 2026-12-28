@@ -1,51 +1,50 @@
-import numpy as np,subprocess,wave,json
-SR=48000; X="/home/user/My-first-project/reels/ad-01/sfx/"; P=json.load(open("plan.json")); st=[x/30 for x in P["start"]]; T=(len(P["T"])+42)/30; N=int(T*SR)
-def ld(f,extra="anull"): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-af",extra,"-ac","2","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32).reshape(-1,2).copy()
-vo=ld("vo.wav"); vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N]
-m=ld("mus/50992.mp3"); mono=m[:SR*60].mean(1); h=256; e=np.array([np.sum(mono[i:i+1024]**2) for i in range(0,len(mono)-1024,h)]); o=np.maximum(np.diff(np.log1p(e*50)),0)
-best=max(((o[(np.round((ph+np.arange(100)*60/b)*SR/h)).astype(int)].sum(),b,ph) for b in np.arange(107,114,.1) for ph in np.arange(0,.56,.01))); _,bpm,ph=best; print("bpm",bpm,"phase",ph)
-bar=240/bpm; off=ph+bar*4-1.10; m=m[int(off*SR):]; m=m[:N]; m=np.pad(m,((0,N-len(m)),(0,0)))
-lp=m.copy(); 
-def low(x,fc):
-    F=np.fft.rfft(x,axis=0); f=np.fft.rfftfreq(len(x),1/SR); return np.fft.irfft(F/(1+(f/fc)**4)[:,None],n=len(x),axis=0).astype(np.float32)
-lo=low(m,420); t=np.arange(N)/SR
-story=(st[29],st[32]); J=json.load(open('times.json')); EM=J['em']; BE=[b[0] for b in J['beats']]; op=np.interp(t,[0,1.08,1.12,story[0]-.3,story[0]+.4,story[1]-.05,story[1]+.05,T],[0,0,1,1,0.12,.12,1,1]); mus=m*op[:,None]+lo*(1-op)[:,None]*1.1
-g=np.interp(t,[0,.05,story[0],story[0]+.5,story[1]-.02,story[1]+.05,st[42],T-1.2,T],[.5,.8,1,.7,.7,1.1,1,1.35,0])
-env=np.sqrt(np.convolve((vo.mean(1)**2),np.ones(4800)/4800,"same")); duck=1-.55*np.clip(env/.06,0,1); duck=np.convolve(duck,np.ones(7200)/7200,"same")
-def gap(x,a,b): x*=(1-np.interp(t,[a-.03,a,b-.004,b],[0,1,1,0])*.97)[:,None]
-for a,b in ((.98,1.12),(BE[3]-.20,BE[3]),(st[32]-.28,st[32]),(BE[4]-.16,BE[4])): gap(mus,a,b)
-mus*=(.40*10**(-20/20)/np.sqrt((m**2).mean())*2.2*g*duck)[:,None]
-fx=np.zeros((N,2),np.float32)
-def s(f,at,db,extra="anull",peak=True,cut=None):
-    x=ld(X+f+".wav",extra); x=x/np.abs(x).max()*10**(db/20)
-    if cut: x=x[:int(cut*SR)]; x[-2400:]*=np.linspace(1,0,2400)[:,None]
-    p=int((at*SR)-(np.abs(x).max(1).argmax() if peak else 0)); q=max(0,p); x=x[q-p:][:N-q]; fx[q:q+len(x)]+=x
-c=lambda src,i:st[i]+src-P["S"][i][1]
-s("tap_194650",1.10,-9); s("thump_114182",1.12,-7); s("whoosh_389690",1.75,-11); s("thump_114184",2.45,-14)
-s("typing_250390",10.95+.0,-13,peak=False,cut=.75)
-for i,cam in zip((11,14,17,20),("camera_270872","camera_270875","camera_270877","camera_270872")):
-    s("whoosh_269315",st[i]-.04,-14); s(cam,st[i]+.03,-5); s("tap_194648",st[i]+.13,-15); s("whoosh_269316",st[i+1]+.02,-17)
-s("whoosh_269327",st[23]+.05,-13); s("camera_270875",st[23]+.07,-9); s("whoosh_77937",st[23]+.72,-8); s("thump_114182",st[24]+.02,-12)
-s("whoosh_269329",st[27],-13); s("thump_114182",st[27]+.49,-6)
-s("wind_371719",st[29]-.2,-25,"lowpass=f=700",peak=False,cut=10.4); s("whoosh_269325",st[30]-.05,-13); s("tap_194650",c(23.45,30),-17)
-s("tap_194650",st[32]+.0,-8); s("thump_114182",st[32]+.02,-7); s("whoosh_389690",st[32]+.12,-14)
-s("zip_63518",c(49.2,35)+.15,-15); s("thump_114182",c(54.41,37),-8); s("whoosh_269313",st[38],-13)
-s("whoosh_77936",c(8.45,41),-9); 
-for k in range(11): s("tap_194648",c(7.95,41)+k*.12,-24-k%3,"asetrate=48000*1.8,aresample=48000,highpass=f=1500")
-s("thump_114184",st[42]+.55,-13)
-def rise(at,db,ln=.75,f="whoosh_269329"):   # a recorded whoosh played backwards, ending exactly on the hit
-    x=ld(X+f+".wav","highpass=f=180")[::-1]; x=x/np.abs(x).max()*10**(db/20); x=x[-int(ln*SR):].copy(); x*=np.linspace(0,1,len(x))[:,None]**1.6; e=int(at*SR); b=max(0,e-len(x)); fx[b:e]+=x[len(x)-(e-b):]
-def sub(at,db,f0=78,f1=38,ln=.55):          # deep hit under the big words
-    k=np.arange(int(ln*SR))/SR; ph=2*np.pi*(f1*k+(f0-f1)*(1-np.exp(-k*9))/9); y=np.sin(ph)*np.exp(-k*6.5)*np.minimum(1,k*400)*10**(db/20); p=int(at*SR); y=y[:N-p]; fx[p:p+len(y)]+=y[:,None].astype(np.float32)
-for at,d in ((1.12,-7),(BE[1],-11),(BE[2],-11),(BE[3],-6),(st[32],-6),(BE[4],-7),(st[42]+.1,-11)): sub(at,d)
-for at,d in ((1.12,-15),(BE[3],-13),(st[32],-12),(st[38],-14),(st[24],-15)): rise(at,d)
-s("whoosh_395368",st[38]-.02,-12); s("whoosh_269325",st[24],-14)
-pn=0
-for at,w in EM:
-    if w in("כאן","פה","למעלה","וואו","דבר","כזה","הפנים"): continue
-    s("tap_194648" if pn%2 else "tap_194650",at+.01,-21,"highpass=f=250"); pn+=1
-fx-=low(fx,28)
-
-
-mix=vo*1.0+mus+fx; w=wave.open("mix_raw.wav","wb"); w.setparams((2,2,SR,0,"NONE","")); w.writeframes((np.clip(mix*.7,-1,1)*32767).astype(np.int16).tobytes())
-r=lambda x:20*np.log10(np.sqrt((x**2).mean())); print("vo",r(vo),"mus",r(mus),"fx",r(fx))
+import json,subprocess,numpy as np,wave
+SR=48000; P=json.load(open("plan.json")); SG=P["S"]; st=[x/30 for x in P["start"]]; L=(len(P["T"])+42)/30; N=int(L*SR); t=np.arange(N)/SR
+def ld(f,af="anull",ch=1): return np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-af",af,"-ac",str(ch),"-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32).copy().reshape(-1,ch).squeeze()
+def save(f,x):
+    w=wave.open(f,"wb"); w.setparams((1 if x.ndim==1 else 2,2,SR,0,"NONE","")); w.writeframes((np.clip(x,-1,1)*32767).astype(np.int16).tobytes()); w.close()
+X=dict(A=ld("vA.wav"),B=ld("vB.wav"),C=ld("../c_voice.wav")); out=np.zeros(N+SR,np.float32)
+def rms(x): f=x[:len(x)//960*960].reshape(-1,960); e=(f**2).mean(1); return np.sqrt(e[e>=np.quantile(e,.5)].mean())
+E=st+[len(P["T"])/30]
+for i,s in enumerate(SG):
+    au=s[4]
+    if not au: continue
+    v,a=au[0],au[1]; d=au[2] if len(au)>2 else E[i+1]-E[i]; p=int(a*SR); n=int(d*SR); x=X[v][max(0,p-480):p+n+480].copy()
+    x*=np.clip(.10/rms(X[v][max(0,p-int(1.2*SR)):p+n+int(1.2*SR)]),.2,14); r=np.sin(np.linspace(0,np.pi/2,900))**2; x[:900]*=r; x[-900:]*=r[::-1]; q=int(st[i]*SR)-480; k=max(q,0); out[k:q+len(x)]+=x[k-q:]
+save("vo_raw.wav",out[:N])
+# his own recorded voice: a touch lower, fuller chest, no mud, clear consonants
+af="rubberband=pitch=0.935:formant=preserved:pitchq=quality:transients=smooth,highpass=f=62,equalizer=f=115:t=q:w=0.9:g=4,equalizer=f=330:t=q:w=1.1:g=-3,equalizer=f=3400:t=q:w=1:g=2.5,treble=g=2:f=9000,deesser=i=0.35,acompressor=threshold=-22dB:ratio=3:attack=6:release=120:makeup=3,agate=threshold=0.006:ratio=2.5:attack=4:release=180:range=0.12"
+vo=ld("vo_raw.wav",af)[:N]; vo=np.pad(vo,(0,N-len(vo))); raw=out[:N]
+e=lambda x:np.sqrt(np.convolve(x**2,np.ones(960)/960,"same"))[::240]; a,b=e(raw),e(vo); lag=max(range(-60,61),key=lambda k:float((a[100:-100]*np.roll(b,-k)[100:-100]).sum())); print("lag ms",lag*5); vo=np.roll(vo,-lag*240)
+save("vo.wav",vo)
+D="reels/ad-01/sfx/"; fx=np.zeros((N,2),np.float32)
+def s(f,at,db,af="highpass=f=90",cut=None,peak=True,rev=False,ln=None):
+    x=ld(D+f+".wav",af+",afftdn=nr=10:nf=-45",2); x=x/np.abs(x).max()*10**(db/20); x=x[::-1].copy() if rev else x
+    if rev: x=x[-int(ln*SR):]; x*=np.linspace(0,1,len(x))[:,None]**1.8; p=int(at*SR)-len(x)
+    else:
+        if cut: x=x[:int(cut*SR)]
+        k=min(2400,len(x)); x[-k:]*=np.linspace(1,0,k)[:,None]; p=int(at*SR)-(int(np.abs(x).max(1).argmax()) if peak else 0)
+    q=max(0,p); x=x[q-p:][:N-q]; fx[q:q+len(x)]+=x
+def hit(at,db,ln=.6):
+    k=np.arange(int(ln*SR))/SR; ph=2*np.pi*(40*k+36*(1-np.exp(-k*9))/9); y=np.sin(ph)*np.exp(-k*6)*np.minimum(1,k*300)*10**(db/20); p=int(at*SR); y=y[:N-p]; fx[p:p+len(y)]+=y[:,None].astype(np.float32)
+import sys; sys.argv=["x","n"]; import render as R; nt=R.newt
+s("whoosh_269329",1.12,-17,rev=True,ln=.7); s("tap_194650",1.10,-10); s("thump_114182",1.12,-11,"highpass=f=40"); hit(1.12,-8)
+s("whoosh_389690",1.75,-17); s("thump_114184",2.45,-18,"highpass=f=40")
+hit(nt(7.86),-12); hit(nt(10.2),-12); s("typing_250390",nt(10.92),-17,cut=.72,peak=False)
+for i,c in zip((11,14,17,20),("camera_270872","camera_270875","camera_270877","camera_270872")): s(c,st[i]+.02,-7); s("whoosh_269316",st[i+1]+.06,-21)
+s("camera_270875",st[23]+.02,-11); s("whoosh_77937",st[23]+.72,-13)
+b=nt(22.58); s("whoosh_269329",b,-18,rev=True,ln=.6); hit(b,-7); s("thump_114182",b,-12,"highpass=f=40")
+s("whoosh_269325",st[27],-19); s("whoosh_269325",st[28],-20)
+s("whoosh_269329",st[32],-16,rev=True,ln=.7); s("tap_194650",st[32],-11); hit(st[32],-7)
+hit(nt(43.88),-8); s("whoosh_269313",st[38],-19); q=st[41]+(8.45-7.74); s("whoosh_77936",q,-15); hit(st[42]+.45,-13)
+F=np.fft.rfft(fx,axis=0); f=np.fft.rfftfreq(N,1/SR); fx=np.fft.irfft(F*(f/(f+1e-9))[:,None]*(1/(1+(25/(f+1e-3))**4))[:,None],n=N,axis=0).astype(np.float32)
+mix=vo[:,None]*np.float32((1,1))+fx; save("mix_raw.wav",mix*.7); r=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); print("vo",r(vo),"fx",r(fx))
+def f0(x):
+    r=[]
+    for k in range(0,len(x)-4096,4800):
+        y=x[k:k+4096]*np.hanning(4096)
+        if y.std()<.02: continue
+        a=np.fft.irfft(np.abs(np.fft.rfft(y,8192))**2); lo,hi=SR//260,SR//70; p=lo+a[lo:hi].argmax()
+        if a[p]>.45*a[0]: r.append(SR/p)
+    return np.median(r)
+print("pitch",f0(raw),"->",f0(vo)); g=e(raw); h=e(vo); print("quiet floor dB",20*np.log10(np.quantile(h,.03)+1e-7))
