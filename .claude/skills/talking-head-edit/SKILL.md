@@ -18,6 +18,8 @@ Rules David set (28.12.2026):
 - **Tension he likes** (`mix.py`): real cello and violin section tremolo (CC0, Samulis, FSD50K) bent slowly upward, 15 to 23 dB under his words, cut dead on the big moment, plus a one-second pull inside each freeze.
 - Never alter his face or body.
 
+- **His sound style (28.12.2026, from the clip he sent)**: metallic riser that stops dead before the reveal, camera click and camera shutter alternating on each photo, short punch riser, deep cinematic impact on the big word, tiny ding, mouse click or gear for small details. Grown-up, few, each on a frame that earns it. Effects duck about 14 dB above 170 Hz while he speaks. Voice about 4 semitones down with formants only slightly lowered (.955), so it is deep and still him; final loudness about -12.5 LUFS.
+
 ## Pipeline (scripts are the working reference from the first edit, not a turnkey tool: paths and cue times belong to that video)
 1. ASR word times, then a cut plan (segment, source in/out, speed, frame list). Freeze = speed near 0.
 2. `plate.py`: take an empty-room frame, mask the clutter, fill with LaMa, register it to each camera position with SIFT (fixed shots: one homography; handheld: smoothed per frame).
@@ -27,6 +29,9 @@ Rules David set (28.12.2026):
 6. Render 60-frame pieces, 3 at a time, then join; re-render only the pieces that changed.
 
 ## Check before sending (each of these was a real defect)
+- **Lip sync** (`sync.py`): near 0 ms per segment. DeepFilterNet delays sound by exactly 30 ms (1440 samples at 48 kHz); trim it.
+- **Clipped words** (`cutq.py`), then speech recognition per segment on the **final mix**, not only on the voice: a word lost under an effect means the effect goes down there.
+- **Captions**: show the not-yet-spoken words of the line faintly so the line stays centred; time them on the new timeline, with onsets inside a freeze measured on the finished voice.
 - **Motion, not stills**: `m` strips over every freeze and gesture, and `qa_motion.py` (background movement per shot must stay near 0.1 px per frame; larger only when he crosses the measured area) plus its sheet of 3 frames before and after every cut.
 - A sheet of every half second, read word by word: fonts here have no comma or digits (they show as an empty box).
 - Dark spots on forehead or arm: a background-cleaning mask ate skin. Exclude skin from every such mask, then run `chk.py` over all frames (it must print only `end`).
