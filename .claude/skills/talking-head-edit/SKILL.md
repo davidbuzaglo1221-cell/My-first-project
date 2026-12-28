@@ -12,9 +12,10 @@ Rules David set (28.12.2026):
 - He stays steady in frame. Movement comes from light, words and photos.
 - Everything he says gets a caption; one or two gold words per line. Cut repeats, keep the most confident take. Send him the exact word list first.
 - **Never cut him out and paste him on a rebuilt background.** The real footage is the picture; the camera is locked, so the crop per shot is constant. No head lock, no zoom or whip inside a shot: they move the background.
-- **No melody** (he rejected it twice). Voice, recorded effects matching the picture, silence. He can add a trending sound in Instagram.
+- **No melody** (he rejected it twice). Voice, few recorded effects matching the picture, tension strings. He can add a trending sound in Instagram.
 - **A freeze resumes on the very same source frame** and at normal motion; the picture must not jump after it.
-- His voice: his own recording, vocals separated, pitch about 6% lower with formants kept, chest up, mud down, de-essed, gated.
+- His voice (`voice.py`): start from the ORIGINAL mic track. The lapel mic is already clean (floor about -89 dB): vocal separation on it ADDED hiss, so only a noisy phone clip gets separation plus DeepFilterNet. Deepen with Praat Change gender (pitch 129 to 103 Hz, body 0.93): under 3 semitones nobody hears it. Static gain and limiter to -14 LUFS, never dynamic loudnorm (it lifts noise).
+- **Tension he likes** (`mix.py`): real cello and violin section tremolo (CC0, Samulis, FSD50K) bent slowly upward, 15 to 23 dB under his words, cut dead on the big moment, plus a one-second pull inside each freeze.
 - Never alter his face or body.
 
 ## Pipeline (scripts are the working reference from the first edit, not a turnkey tool: paths and cue times belong to that video)
@@ -31,5 +32,6 @@ Rules David set (28.12.2026):
 - Dark spots on forehead or arm: a background-cleaning mask ate skin. Exclude skin from every such mask, then run `chk.py` over all frames (it must print only `end`).
 - Leftovers stuck to the person (bottles, tap, dustpan) when a hand passes in front.
 - Captions over hands need a soft shade beneath.
+- `voice_quality.py` (DNSMOS): background score of the finished speech must stay near the source (about 4.0). Compare a spectrogram with the source: between words it must be black.
 - ASR on the final mix, to prove every word is audible over the music.
 - Wait for an earlier render to end before starting another on the same files.
