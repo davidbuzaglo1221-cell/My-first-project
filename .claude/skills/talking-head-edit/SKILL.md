@@ -20,11 +20,12 @@ Rules David set (28.12.2026):
 3. Person matte with MODNet; BiRefNet for fast entrances, where MODNet breaks.
 4. `render.py` (`t` = contact sheet at given seconds, `r` = frame range): tidied room, warm grade, rays, behind-the-person titles, person, captions, photos. `morph.py` smooths jump cuts.
 5. `mix.py`: voice, ducked music on the beat grid, effects. Then loudnorm to -14 LUFS, -1.5 dBTP.
+   Impact kit he asked for: riser (whoosh reversed) into each big word, deep hit under it, music cut to silence just before, soft tap on gold words, viewfinder corners on each photo, small zoom on hits, whip and light leak between scenes.
 6. Render 90-frame pieces, 3 at a time, then join.
 
 ## Check before sending (each of these was a real defect)
 - A sheet of every half second, read word by word: fonts here have no comma or digits (they show as an empty box).
-- Dark spots on forehead or arm: a background-cleaning mask ate skin. Exclude skin from every such mask.
+- Dark spots on forehead or arm: a background-cleaning mask ate skin. Exclude skin from every such mask, then run `chk.py` over all frames (it must print only `end`).
 - Leftovers stuck to the person (bottles, tap, dustpan) when a hand passes in front.
 - Captions over hands need a soft shade beneath.
 - ASR on the final mix, to prove every word is audible over the music.
