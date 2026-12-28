@@ -41,6 +41,9 @@ Report honestly what cannot be checked: nothing here can listen, so tone is prov
 5. `mix.py`: voice chain and effects, no music. Then loudnorm to -14 LUFS, -1.5 dBTP.
 6. Render 60-frame pieces, 3 at a time, then join; re-render only the pieces that changed.
 
+## Short version for new clients (about 20 s)
+`short.py` + `short_mix.py` recut the long edit by frame ranges: open on the question the viewer knows, his answer, the face lines, three results, address. No "it's official" news. Cut speech only at real word boundaries (check a spectrogram, neighbouring words glue together), punch in slightly after a cut inside one shot, and keep the booking line readable for at least 1.5 s.
+
 ## Check before sending (each of these was a real defect)
 - **App safe area** (1080x1920): TikTok and Instagram cover about the bottom 384 px, the right 140 px below y 820, and the top 200 px. Every caption, address, call to action and photo card must sit inside; two-line captions start at y 1320. Draw the covered areas over a sheet before the full render.
 - **Lip sync** (`sync.py`): near 0 ms per segment. DeepFilterNet delays sound by exactly 30 ms (1440 samples at 48 kHz); trim it.
