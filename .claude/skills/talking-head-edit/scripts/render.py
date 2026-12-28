@@ -4,7 +4,7 @@ from gfx import *
 import caps
 from off import OFF as OFFf
 cv2.setNumThreads(1)
-P=json.load(open("plan.json")); SG=P["S"]; T=P["T"]; ST=P["start"]; N=len(T); TAIL=42; NT=N+TAIL; HX=540
+P=json.load(open("plan.json")); SG=P["S"]; T=P["T"]; ST=P["start"]; N=len(T); TAIL=72; NT=N+TAIL; HX=540
 OP=json.load(open("plan_old.json")); CS=next(i for i,x in enumerate(SG) if x[0]=="C"); FZ=[i for i,x in enumerate(SG) if isinstance(x[3],str)]; NF=lambda s:(ST+[N])[s+1]-ST[s]
 PK=dict(zip(FZ,("a","b","d","c",None))); CA=caps.build(); yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 def ss(x): x=np.clip(x,0,1); return x*x*(3-2*x)
@@ -69,7 +69,7 @@ def eimg(n):
     im=cv2.imread(f"src/E/{min(n,109):05d}.jpg"); m=cv2.imread(f"src/E/{min(n,109):05d}.png",0); m=cv2.resize(m,(W,H)).astype(np.float32)/255; im=cv2.resize(im,(W,H)).astype(np.float32)
     k=np.interp(n,[37,57,100],[1.0,1.32,1.46]); cx,cy=np.interp(n,[37,57,100],[540,640,640]),np.interp(n,[37,57,100],[960,1010,1060]); M=np.float32([[k,0,540-cx*k],[0,k,960-cy*k]])
     M[0,2]=np.clip(M[0,2],W-W*k,0); M[1,2]=np.clip(M[1,2],H-H*k,0); im=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC); m=cv2.warpAffine(m,M,(W,H))
-    im=255*np.clip(im/255,0,1)**1.55*.86; g=im.mean(2,keepdims=True); im=g+(im-g)*.80; o=light(im,np.full((H,W),.8,np.float32),1.0,0,.35); return o
+    im=np.clip(im/255,0,1)**1.32; g=im@np.float32((.11,.55,.34)); g=g[...,None]; im=(g+(im-g)*.80)*np.float32((.90,.965,1.0))*.93; return im*(1-.75*(1-VIG))[...,None]   # natural skin: neutral white balance, no orange
 # --- time: new frame -> old caption clock
 def clock(i):
     s,v,n=T[i]; src=n/60; k=i-ST[s]; q=SG[s][4]
@@ -92,14 +92,60 @@ def COLD(x):
     return o
 LK=[next(i for i,x in enumerate(SG) if x[0]=='B')]; LK+=[LK[0]+1 if SG[LK[0]+1][1]>SG[LK[0]][2]+.5 else LK[0]+2,CS]
 def newt(u): return next((i/30 for i in range(N) if T[i][1]!="E" and i>30 and clock(i)>=u-.001),0)
+def newt2(u): return next((i/30 for i in range(N) if (i>30 or u<1) and clock(i)>=u-.001),(N-1)/30)
+FIXT=[("כאן",14.4,14.9,14.90),("כאן",16.2,16.7,16.63),("גם",18,19,18.50),("פה",18,19,18.82),("למעלה",20,22,21.07),("לא",38.2,38.4,38.12)]   # onsets measured on the finished voice
+def fixt(w,x): return next((v for a,lo,hi,v in FIXT if a==w and lo<=x<=hi),x)
+def capnew():
+    o=[]
+    for L,t0,t1 in CA:
+        L2=[[(w,em,fixt(w,newt2(ts))) for w,em,ts in row] for row in L]; o.append([L2,L2[0][0][2]-.05,newt2(t1)])
+    for a,b in zip(o,o[1:]): a[2]=min(a[2],b[1])
+    return o
+CN=capnew()
 HERO=[]
+# --- his work, full screen: one portrait with the lines of the face, then three results on the promise
+FULL=[("a",45.70,47.93,(550,0)),("b",52.80,53.34,(560,0)),("c",53.34,53.76,(520,0)),("d",53.76,54.60,(600,40))]
+LINES=[[(782,462),(745,436),(699,421),(640,421),(594,426),(562,436),(548,470),(538,506),(505,520),(471,526)],[(362,690),(358,760),(366,838),(396,898),(446,938),(500,964),(556,982),(604,986),(640,972)]]
+_F={}
+UP=dict(a=215,b=300,c=150,d=190)
+def fimg(k,cx,y0):
+    if k not in _F:
+        im=cv2.imread(f"../ph/photo-{k}.png"); hh=im.shape[0]-y0*2; hh=min(hh,int(im.shape[1]*16/9)); ww=hh*9/16; x0=min(max(cx-ww/2,0),im.shape[1]-ww); K=1.10*W/ww
+        im=cv2.warpAffine(im,np.float32([[K,0,-x0*K],[0,K,-y0*K]]),(int(W*1.10),int(H*1.10)),flags=cv2.INTER_LANCZOS4,borderMode=cv2.BORDER_REFLECT).astype(np.float32)/255
+        im+=(im-cv2.GaussianBlur(im,(0,0),2.2))*.45; g=(im@np.float32((.11,.55,.34)))[...,None]; im=np.clip(g+(im-g)*.88,0,1)*np.float32((.93,.985,1.02))
+        if k=="d":
+            B,G_,R_=cv2.split(im); g=im@np.float32((.11,.55,.34)); bad=((g<.26)&((R_>1.32*G_+.012)|(B>1.06*G_+.008))).astype(np.float32); bad[1000:]=0; bad=cv2.GaussianBlur(cv2.dilate(bad,np.ones((5,5),np.uint8)),(0,0),3)*np.clip((.34-g)/.08,0,1); im=im+(g[...,None]*np.float32((.90,.98,1.08))-im)*bad[...,None]
+        _F[k]=(np.clip(im,0,1),x0,K)
+    return _F[k]
+def full(out,rt):
+    for k,a,b,(cx,y0) in FULL:
+        if not a<=rt<b+.17: continue
+        nxt=any(abs(b-q[1])<.02 for q in FULL)
+        if nxt and rt>=b: continue
+        u=(rt-a)/(b-a); im,x0,K=fimg(k,cx,y0); im=im.copy()
+        if k=="a":
+            ov=np.zeros((*im.shape[:2],1),np.float32)
+            for j,l in enumerate(LINES):
+                p=ss((rt-a-.10-.50*j)/.75); q=np.float32([((x-x0)*K,(y-y0)*K) for x,y in l]); 
+                t_=np.linspace(0,1,len(q)); tt=np.linspace(0,1,160); c=np.stack([np.interp(tt,t_,q[:,0]),np.interp(tt,t_,q[:,1])],1); c=cv2.GaussianBlur(c.astype(np.float32),(1,0),1e-6+0,sigmaY=5,borderType=cv2.BORDER_REPLICATE); m_=max(2,int(160*p)); 
+                if p>0:
+                    o1=np.zeros(im.shape[:2],np.float32); cv2.polylines(o1,[np.int32(c[:m_]*8)],False,1.,3,cv2.LINE_AA,3); e_=c[m_-1]; cv2.circle(o1,(int(c[0][0]),int(c[0][1])),7,1.,-1,cv2.LINE_AA); cv2.circle(o1,(int(e_[0]),int(e_[1])),7,1.,-1,cv2.LINE_AA); ov[...,0]=np.maximum(ov[...,0],o1)
+            gl=cv2.GaussianBlur(ov[...,0],(0,0),9)[...,None]; im=im*(1-.95*ov)+ov*.95*np.float32((.55,.83,1.0))+gl*.55*np.float32((.30,.62,1.0))
+        z=(1.0+.055*u)/1.10*(1+.05*(1-eo((rt-a)/.22))); hw,hh=im.shape[1]/2,im.shape[0]/2; im=cv2.warpAffine(im,np.float32([[z,0,W/2-hw*z],[0,z,H/2-hh*z-UP[k]]]),(W,H),flags=cv2.INTER_AREA if z<.9 else cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT)
+        im*=(1-.8*(1-VIG))[...,None]*(1-.985*ss((yy-1290)/(400)))[...,None]
+        op=(.6 if (rt-a)*30<.9 else 1.)
+        if rt>=b: op=.35 if (rt-b)*30<.9 else 0.
+        fl_=(.30,.14,.05)[int((rt-a)*30+.01)] if (rt-a)*30<2.95 else 0
+        out=out*(1-op)+im*op*(1+fl_)
+    return out
 def hero(t0,t1,it): HERO.append((t0,t1,it))
 hero(1.02,3.9,[(spr("זה רשמי","frank",290,CREAM,.9,.25),420)]); hero(7.84,8.5,[(spr("עצמאי","frank",330,CREAM,.9,.25),430)])
 hero(10.18,11.72,[(spr("השם","frank",236,CREAM,.9,.25),380),(spr("ספר גברים","heebo8",92,AMB,.95,.1),570)]); hero(22.56,24.28,[(spr("בול","frank",400,CREAM,.9,.3),420)])
 hero(43.86,44.56,[(spr("אין","frank",210,CREAM,.9,.25),290),(spr("ניחושים","frank",270,AMB,.9,.3),500)])
 CD={k:card(cv2.imread(f"card_{k}.png"),dict(a=400,b=400,c=390,d=420)[k],rot=dict(a=3,b=-3,d=-2,c=2)[k]) for k in "abcd"}; POS=dict(a=(850,440),b=(230,440),c=(540,380),d=(540,1500))
 nm=cv2.imread("name.png",-1); nm=cv2.resize(nm,(760,int(760*nm.shape[0]/nm.shape[1])),interpolation=cv2.INTER_AREA).astype(np.float32)/255; NAL=np.pad(nm[...,3],40); NC=np.pad(nm[...,:3]*nm[...,3:],((40,40),(40,40),(0,0)))
-CTA=[(num("רחוב","1",196),1330),(spr("עיר","heebo8",92,AMB,.9,.2),1478)]
+BOOK=spr('לקביעת תור שלחו הודעה','heebo8',74,CREAM,.9,.12)
+CTA=[(num("הרחוב","00",196),1330),(spr("העיר","heebo8",92,AMB,.9,.2),1478)]
 WS={}
 def wspr(t,em,act):
     k=(t,em,act)
@@ -113,13 +159,14 @@ _k=sorted(int(a) for a in OFC); TRC=cv2.GaussianBlur(np.interp(np.arange(700),_k
 random.seed(5); STARS=[(7.85+1.3*q/60,tip(7.85+1.3*q/60)+random.uniform(-30,60),1300+random.uniform(-110,240),random.uniform(-40,60),random.uniform(10,120),random.choice((13,18,24,34)),random.uniform(.5,1.25)) for q in range(60)]
 SR={r:star(r) for r in(13,18,24,34)}
 def frame(f):
-    i=min(f,N-1); s,v,n=T[i]; k=i-ST[s]; t=clock(i)+(f-i)/30; rt=f/30; src=n/60; cold=.75*pw(t,[(24.2,0),(24.9,1),(34.7,1),(34.95,0)]); m=None
+    i=min(f,N-1); s,v,n=T[i]; k=i-ST[s]; t=clock(i)+(f-i)/30; rt=f/30; src=n/60; cold=.58*pw(t,[(24.2,0),(24.9,1),(34.7,1),(34.95,0)]); m=None
     if v=="E": out=eimg(n//2); lv=1
     else:
-        im,m0=source(s,v,n); im=warp(im,s,v); m=np.clip(warp(m0,s,v),0,1); lv=pw(rt,[(0,.42),(1.0,.42),(1.08,.24),(1.12,1.2),(1.20,.6),(1.28,1.25),(1.7,1)]) if rt<1.8 else 1; lv*=pw(t,[(24.2,1),(24.9,.72),(34.7,.66),(34.9,1.12),(35.5,1)])
+        im,m0=source(s,v,n); im=warp(im,s,v); m=np.clip(warp(m0,s,v),0,1); lv=pw(rt,[(0,.42),(1.0,.42),(1.08,.24),(1.12,1.2),(1.20,.6),(1.28,1.25),(1.7,1)]) if rt<1.8 else 1; lv*=pw(t,[(24.2,1),(24.9,.86),(34.7,.80),(34.9,1.12),(35.5,1)])
         lm=m if s else np.zeros_like(m)+np.exp(-(((xx-540)/420)**4+((yy-1300)/520)**4))*.6
         out=light(im,lm,lv,cold,pw(t,[(34.7,1),(35,1.35),(37,1)]))
     out=finish(out,f)
+    if 45<rt<55: out=full(out,rt)
     for t0,t1,it in HERO:
         if v!="E" and t0<=t<=t1+.2:
             for j,((c,al,w),y) in enumerate(it):
@@ -138,16 +185,16 @@ def frame(f):
         if -5<=d<=8: a=ss((d+6)/6) if d<0 else 1-ss(d/9); cxl=1250-95*(d+5); out+=(a*.62*np.exp(-((xx+.35*(yy-960)-cxl)/560)**2))[...,None]*np.float32((.38,.70,1))+a*.10*np.float32((.5,.8,1))
     end=ss((f-N+4)/14)
     if end>0: out=cv2.GaussianBlur(out,(0,0),.1+16*end)*(1-.5*end)
-    for L,t0,t1 in CA:
-        if not t0<=t<t1 or (s==FZ[-1] and k>20): continue
+    for L,t0,t1 in CN:
+        if not t0<=rt<t1 or (s==FZ[-1] and k>20) or (v=='C' and src>=7.80): continue
         cy=1420 if len(L)>1 else 1470
-        if 16.2<=t0<16.6: cy=1790 if s in PK or k<7 else 1470
-        ex=ss((t-t1+.08)/.08); yc=cy-10+64*(len(L)-1); out*=(1-.42*ss((t-t0)/.15)*(1-ex)*np.exp(-(np.abs(xx-HX)/430)**4-(np.abs(yy-yc)/(105+60*(len(L)-1)))**4))[...,None]
+        if 18<=t0<19: cy=1790 if s in PK or k<7 else 1470
+        ex=ss((rt-t1+.08)/.08); yc=cy-10+64*(len(L)-1); out*=(1-.42*ss((rt-t0)/.15)*(1-ex)*np.exp(-(np.abs(xx-HX)/430)**4-(np.abs(yy-yc)/(105+60*(len(L)-1)))**4))[...,None]
         for li,row in enumerate(L):
             sp=[wspr(w.replace(',',''),em,False) for w,em,_ in row]; tot=sum(x[2] for x in sp)+24*(len(row)-1); fit=min(1,930/tot); x=HX+tot*fit/2; y=cy+li*128
             for w,em,ts in row:
-                w=w.replace(',',''); nx=[q[2] for r2 in L for q in r2 if q[2]>ts]; act=t<(min(nx) if nx else t1) and not em; c,al,ww=wspr(w,em,act); z=(t-ts+.04)/.16; e=eo(z)
-                put(out,c,al,x-ww*fit/2,y+(1-e)*22,fit*(1.06-.06*e),min(1,max(0,z*2.2))*(1-ex)); x-=(ww+24)*fit
+                w=w.replace(',',''); nx=[q[2] for r2 in L for q in r2 if q[2]>ts]; act=ts-.04<=rt<(min(nx) if nx else t1) and not em; c,al,ww=wspr(w,em,act); z=(rt-ts+.04)/.16; e=eo(z)
+                put(out,c,al,x-ww*fit/2,y,fit*(1+.05*math.sin(math.pi*min(1,max(0,z*.7)))),(.42+.58*min(1,max(0,z*2.2)))*min(1,(rt-t0+.034)/.1)*(1-ex)); x-=(ww+24)*fit
     if v=="C" and src>=7.80:
         sr=src+(f-i)/30 if i<N-1 else 10.5+(f-i)/30; tx=tip(sr); ma=np.clip((xx-tx)/70,0,1) if sr<9.25 else None
         out*=1-.42*np.clip((yy-1130)/220,0,1)[...,None]*ss((sr-7.8)/.4)*(1-.5*end)
@@ -155,6 +202,8 @@ def frame(f):
         for b,x,y,vx,vy,r,lf in STARS:
             z=(sr-b)/lf
             if 0<=z<1: c,al=SR[r]; put(out,c,al,x+vx*z*lf,y-190*end+vy*z*lf+60*(z*lf)**2,.25+math.sin(math.pi*min(1,z*1.2+.08))*.95,1-z**2)
+    if end>0:
+        z_=eo((f-N-14)/12); put(out,*BOOK[:2],HX,1475+24*(1-z_),1,z_)
     if end>0: put(out,NC,NAL,HX,700,.94+.06*eo(end),end)
     out=np.clip(out,0,None); out=np.where(out>.82,.82+.18*np.tanh((out-.82)/.18),out); return (np.clip(out,0,1)*255+.5).astype(np.uint8)
 if __name__=="__main__":
@@ -164,7 +213,7 @@ if __name__=="__main__":
         r+=[r[0]*0]*(-len(r)%6); cv2.imwrite(sys.argv[2],np.vstack([np.hstack(r[k:k+6]) for k in range(0,len(r),6)]))
     elif sys.argv[1]=="r":
         import subprocess; a,b,o=int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
-        p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s","1080x1920","-r","30","-i","-","-c:v","libx264","-preset","veryfast","-crf","1","-pix_fmt","yuv420p","-threads","1",o],stdin=subprocess.PIPE)
+        p=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s","1080x1920","-r","30","-i","-","-c:v","libx264","-preset","veryfast","-crf","12","-pix_fmt","yuv420p","-threads","1",o],stdin=subprocess.PIPE)
         for f in range(a,min(b,NT)): p.stdin.write(frame(f).tobytes())
         p.stdin.close(); p.wait()
     elif sys.argv[1]=="m":   # motion strip: every frame, from each start time

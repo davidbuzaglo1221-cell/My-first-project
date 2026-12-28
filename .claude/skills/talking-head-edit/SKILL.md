@@ -14,11 +14,23 @@ Rules David set (28.12.2026):
 - **Never cut him out and paste him on a rebuilt background.** The real footage is the picture; the camera is locked, so the crop per shot is constant. No head lock, no zoom or whip inside a shot: they move the background.
 - **No melody** (he rejected it twice). Voice, few recorded effects matching the picture, tension strings. He can add a trending sound in Instagram.
 - **A freeze resumes on the very same source frame** and at normal motion; the picture must not jump after it.
-- His voice (`voice.py`): start from the ORIGINAL mic track. The lapel mic is already clean (floor about -89 dB): vocal separation on it ADDED hiss, so only a noisy phone clip gets separation plus DeepFilterNet. Deepen with Praat Change gender (pitch 129 to 103 Hz, body 0.93): under 3 semitones nobody hears it. Static gain and limiter to -14 LUFS, never dynamic loudnorm (it lifts noise).
+- **His voice (`voice.py`): deep but natural, never hoarse.** Start from the ORIGINAL lapel track (already clean, about -89 dB; vocal separation only adds hiss). Lower ONLY the pitch, with Praat PSOLA (`pitch.py`), by 2 to 2.8 semitones, and spare the phrase ends that are already low. No formant shift, no tanh saturation, no fast compressor release, no strong treble: that recipe (4 semitones) made him hoarse. Depth comes from +4 dB around 125 Hz and one slow 2:1 compressor. Proof: `hoarse.py` on old and new, HNR and CPPS must not be below the raw track.
+- **Movement noise**: his hand, cloth and chair reach the lapel mic between words. The gate in `voice.py` opens only on speech and keeps soft consonants before it. Check with `spectro.py`: black between words. **The gate also eats a quiet s at the start or end of a word** (it happened on three words, among them the street name): run `gate_check.py`, list real consonants in `KEEP`, and confirm with speech recognition on the final file.
+- **Effects must not sound like handling noise**: no gear, typing or mouse sounds; keep only the ringing part of the riser and only the hit plus the deep tail of the impact (`tonal`, `tailclean` in `mix.py`).
 - **Tension he likes** (`mix.py`): real cello and violin section tremolo (CC0, Samulis, FSD50K) bent slowly upward, 15 to 23 dB under his words, cut dead on the big moment, plus a one-second pull inside each freeze.
 - Never alter his face or body.
 
-- **His sound style (28.12.2026, from the clip he sent)**: metallic riser that stops dead before the reveal, camera click and camera shutter alternating on each photo, short punch riser, deep cinematic impact on the big word, tiny ding, mouse click or gear for small details. Grown-up, few, each on a frame that earns it. Effects duck about 14 dB above 170 Hz while he speaks. Voice about 4 semitones down with formants only slightly lowered (.955), so it is deep and still him; final loudness about -12.5 LUFS.
+- **His sound style (28.12.2026, from the clip he sent)**: metallic riser that stops dead before the reveal, camera click and camera shutter alternating on each photo, short punch riser, deep cinematic impact on the big word, tiny ding. Grown-up, few, each on a frame that earns it. Effects duck about 14 dB above 170 Hz while he speaks. Final loudness about -13.5 LUFS.
+
+## Customer review, before AND after the edit (standing order, 28.12.2026)
+David should not have to list what is missing. Watch the whole thing as a man looking for a good barber who knows David only from this video, and fix or add without asking:
+1. First second: do I stop? Is it clear who he is and what he offers?
+2. Do I see the haircuts big and long enough to judge them (full screen, not only small cards), in natural skin colour?
+3. When he explains something, do I see it (face structure: thin gold lines on a real client photo)?
+4. Is any stretch of about 8 s without a visual event?
+5. Does his voice sound natural, close and clean, with nothing scratching?
+6. At the end: where is it, how do I book, and do I have about 2 s to read it?
+Report honestly what cannot be checked: nothing here can listen, so tone is proven by measurements and he listens once.
 
 ## Pipeline (scripts are the working reference from the first edit, not a turnkey tool: paths and cue times belong to that video)
 1. ASR word times, then a cut plan (segment, source in/out, speed, frame list). Freeze = speed near 0.
