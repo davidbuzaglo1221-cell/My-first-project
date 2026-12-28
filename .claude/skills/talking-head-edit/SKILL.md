@@ -42,6 +42,7 @@ Report honestly what cannot be checked: nothing here can listen, so tone is prov
 6. Render 60-frame pieces, 3 at a time, then join; re-render only the pieces that changed.
 
 ## Check before sending (each of these was a real defect)
+- **App safe area** (1080x1920): TikTok and Instagram cover about the bottom 384 px, the right 140 px below y 820, and the top 200 px. Every caption, address, call to action and photo card must sit inside; two-line captions start at y 1320. Draw the covered areas over a sheet before the full render.
 - **Lip sync** (`sync.py`): near 0 ms per segment. DeepFilterNet delays sound by exactly 30 ms (1440 samples at 48 kHz); trim it.
 - **Clipped words** (`cutq.py`), then speech recognition per segment on the **final mix**, not only on the voice: a word lost under an effect means the effect goes down there.
 - **Captions**: show the not-yet-spoken words of the line faintly so the line stays centred; time them on the new timeline, with onsets inside a freeze measured on the finished voice.

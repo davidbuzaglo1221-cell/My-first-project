@@ -68,24 +68,24 @@ f("impact",nt["7.86"],-13,ln=.9,fade=.75); f("ding",nt["10.2"]+1.36,-18,fade=.2)
 # every photo: camera, alternating the two camera sounds he chose
 for i,n in zip((11,14,17,20),("shutter","click","shutter","click")): f(n,st[i],-5.5 if i<20 else -10,fade=.06)
 f("click",st[23],-6,fade=.06); f("impact",st[24]+.02,-14,ln=1.0,fade=.85)
-f("punch",nt["22.58"]-.02,-13,end=True,ln=.7); f("impact",nt["22.58"],-13,ln=1.3,fade=1.05)
+f("impact",nt["22.58"],-13,ln=1.3,fade=1.05)
 # twist: the story tightens, everything stops, light returns
-f("metal",st[32]-.05,-20,end=True,ln=1.5); f("impact",st[32],-13,ln=1.8,fade=1.5)
-f("punch",nt["43.88"]-.03,-18,end=True,ln=.75); f("impact",nt["43.88"],-14,ln=1.2,fade=1.0)
+f("impact",st[32],-13,ln=1.8,fade=1.5)
+f("impact",nt["43.88"],-14,ln=1.2,fade=1.0)
 # the full-screen work: one click for the face lines, one per result
 f("shutter",45.70,-11,fade=.06); f("ding",46.30,-23,fade=.25)
 for a_,n_ in ((52.80,"click"),(53.34,"shutter"),(53.76,"click")): f(n_,a_,-12,ln=.30,fade=.08)
 # address under his hand, then the closing card
-f("ding",st[41]+1.5,-14,fade=.25); f("punch",st[42]+.42,-16,end=True,ln=.7); f("impact",st[42]+.45,-8,ln=2.25,fade=2.0)
+f("ding",st[41]+1.5,-14,fade=.25); f("impact",st[42]+.45,-8,ln=2.25,fade=2.0)
 d2=np.clip(env/.06,0,1); d2=np.convolve(d2,np.ones(2880)/2880,"same"); lo_=fl(fx,'low',170); fx=lo_*(1-.40*d2)[:,None]+(fx-lo_)*(1-.80*d2)[:,None]   # his words always stay in front
-S=tonal(S)[:N]; S*=10**(float(sys.argv[1])/20)/np.abs(S).max(); 
+S=S*0; 
 S*=10**(np.interp(t,[st[29]-.4,st[29]-.2,35.4,st[32]-.03,st[32]+.07,st[32]+.6,st[32]+1.5],[3,-11,-10,-6,-6,-6,3])/20)[:,None]
 r=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9); w=lambda x,a,b:r(x[int(a*SR):int(b*SR)])
 print("voice",r(v),"strings in story",w(S,30,38),"voice in story",w(v,30,38),"freeze",w(S,21,21.9),"fx",r(fx))
-m=v[:,None]+S+fx; sf.write("m.wav",m.astype(np.float32),SR,subtype="FLOAT"); sf.write("fx.wav",fx.astype(np.float32),SR,subtype="FLOAT"); sf.write("strings.wav",S.astype(np.float32),SR,subtype="FLOAT")
+m=v[:,None]+S+fx; sf.write("m.wav",m.astype(np.float32),SR,subtype="FLOAT"); sf.write("fx6.wav",fx.astype(np.float32),SR,subtype="FLOAT"); sf.write("strings6.wav",S.astype(np.float32),SR,subtype="FLOAT")
 def lufs(f,af="anull"):
     o=subprocess.run(["ffmpeg","-hide_banner","-i",f,"-af",af+",ebur128=peak=true","-f","null","-"],capture_output=True,text=True).stderr; import re; return float(re.findall(r"I:\s+(-?[\d.]+) LUFS",o)[-1]),float(re.findall(r"Peak:\s+(-?[\d.]+)",o)[-1])
 g=-13.5-lufs("m.wav")[0]
 for _ in range(4):
     af=f"volume={g}dB,aresample=192000,alimiter=limit=0.84:attack=5:release=160:level=0,aresample=48000"; q=lufs("m.wav",af); g+=-13.5-q[0]
-subprocess.run(["ffmpeg","-v","error","-y","-i","m.wav","-af",af,"-ar","48000","-c:a","pcm_s24le","mix5.wav"]); print("gain",g,lufs("mix5.wav"))
+subprocess.run(["ffmpeg","-v","error","-y","-i","m.wav","-af",af,"-ar","48000","-c:a","pcm_s24le","mix6.wav"]); print("gain",g,lufs("mix6.wav"))
