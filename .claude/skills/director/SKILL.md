@@ -39,6 +39,7 @@ Run `art-direction`: 5-line brief, one written direction ("Direction: X, because
 | Request | Skills |
 |---|---|
 | Video, reel, promo, clip | `fast-video` + `david-brand`; engine per `TITAN-BUSINESS-OS/VIDEO_STYLE_GUIDE.md` (Remotion, `code-cartoon`, `animate`, `hyperframes`) |
+| Barbershop ad, viral promo, hook, shot list, phone effect, AI video engine or its price, weekly video review | `david-video-ads` first (gates, zero budget), then the video skills it names |
 | Website, brand identity, product photo, ad, CGI/3D | `art-direction` first, then `impeccable`, `canvas-design`, `frontend-design`; Three.js via `code-cartoon` for 3D; image tools only with David's OK on credits |
 | Carousel, post, landing page, flyer | `social-content`, `canvas-design`, `theme-factory`, `frontend-design` |
 | App | `premium-app`, `frontend-design`, `webapp-testing` |

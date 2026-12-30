@@ -3,3 +3,6 @@ ascend/public/remind/
 ascend/.push-state/
 __pycache__/
 studio-share/
+
+# פרטים אישיים של דוד: המאגר ציבורי, הקובץ נשאר רק במחשב שלו
+.claude/skills/david-video-ads/references/brand-private.md
