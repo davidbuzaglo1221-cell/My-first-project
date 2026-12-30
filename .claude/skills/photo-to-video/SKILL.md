@@ -11,7 +11,16 @@ Say honestly which of the two it is. Never present camera motion as generated fo
 |---|---|---|
 | The photo to feel filmed: camera moves around the person, light crosses the face | `scripts/photo3d.py` (local, free, commercial use OK, private: nothing is uploaded) | An arc of a few degrees. No walking, talking, blinking, no back of the head |
 | A full 360 orbit, or people who move, or a scene from a prompt | Canva `create-video`, guide `generic`, engine `h3max` (up to 15 s, 9:16, first frame from his photo) | Canva monthly AI limit (used up until 1.1.2027). Each call may show him a card: collect the whole job into ONE call |
-| A story with people who walk, ride and talk, free | `scripts/film/` (local: FLUX.2 klein stills + LTX-Video motion), see its README | About 3 hours for a 70 s film; fictional people only; lips move but are not matched to the words |
+| A story with people who walk, ride and talk, free | `scripts/film/` (local: FLUX.2 klein stills + LTX-Video motion), see its README | About 3 hours for a 70 s film; fictional people only; lips not matched. **Rejected by David for quality, see below** |
+
+### Free generative engines, best first (researched 30.12.2026; none test-rendered yet)
+| Engine | Free allowance | Catch |
+|---|---|---|
+| **Kaggle, 2x T4 GPU, LTX-2.3 22B distilled GGUF** (picture + sound + lip sync to our own audio) | about 30 GPU hours a week (Kaggle docs), 12 h per session, no watermark added | Needs David's Kaggle account (phone verified) and an API token saved for `www.kaggle.com`. The host is reachable from here, so everything after that is automatic. Third-party guides: github `damnquan07082004-hue/comfyui-kaggle-ltx23`, `rlna4e/Kaggle_Workspace_FreeGPU` (read before running). Fallback model: Wan 2.2 GGUF, silent |
+| **Google Flow** (Veo 3.1 Lite, with sound) | 50 credits a day, 10 per clip of up to 8 s; Israel is on Google's country list | By hand in his Google account; no 1080p upscale; may be blocked at peak hours; sources disagree on the visible watermark |
+| PixVerse app (not `platform.pixverse`, which is the developer site and showed 0) | 60 at signup + 30 a day | Watermark, 540p, no commercial use on the free plan: not for his business |
+
+The local CPU film (LTX 2B) was judged "garbage" by David on 30.12.2026: do not use it for a finished film again. Always make ONE hard test shot before a whole film.
 
 Rejected (checked 28.12.2026): Hugging Face Spaces (generation is switched off in his connector, and his card settings ask each time); Picsart (5 credits); local Wan / MiniMax H3 (no GPU here; LTX 2B works, see above).
 
