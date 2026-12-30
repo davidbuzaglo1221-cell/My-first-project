@@ -8,12 +8,13 @@
     "seedance-2.5-480p": {"unit": "second", "rate": 0.2205, "min": 4, "grade": "A", "connected": false},
     "seedance-2.5-720p": {"unit": "second", "rate": 0.473, "min": 4, "grade": "A", "connected": false},
     "seedance-2.5-1080p": {"unit": "second", "rate": 1.164, "min": 4, "grade": "A", "connected": false},
-    "kling-4.0-720p": {"unit": "second", "rate": 0.157, "min": 3, "grade": "B", "connected": false},
-    "kling-4.0-1080p": {"unit": "second", "rate": 0.235, "min": 3, "grade": "B", "connected": false},
+    "kling-4.0-720p": {"unit": "second", "rate": 0.157, "min": 3, "grade": "A", "connected": false},
+    "kling-4.0-1080p": {"unit": "second", "rate": 0.235, "min": 3, "grade": "A", "connected": false},
     "wan-3.0-480p": {"unit": "second", "rate": 0.05, "min": 5, "grade": "A", "connected": false},
-    "wan-3.0-720p": {"unit": "second", "rate": 0.10, "min": 5, "grade": "A", "connected": false},
-    "wan-3.0-1080p": {"unit": "second", "rate": 0.20, "min": 5, "grade": "A", "connected": false},
+    "wan-3.0-720p": {"unit": "second", "rate": 0.1, "min": 5, "grade": "A", "connected": false},
+    "wan-3.0-1080p": {"unit": "second", "rate": 0.2, "min": 5, "grade": "A", "connected": false},
     "nano-banana-3-2k": {"unit": "image", "rate": 0.0504, "grade": "A", "connected": false},
-    "nano-banana-3-4k": {"unit": "image", "rate": 0.113, "grade": "A", "connected": false}
+    "nano-banana-3-4k": {"unit": "image", "rate": 0.113, "grade": "A", "connected": false},
+    "kling-v3-pro-silent": {"unit": "second", "rate": 0.112, "min": 3, "grade": "A", "connected": false}
   }
 }
