@@ -11,8 +11,9 @@ Say honestly which of the two it is. Never present camera motion as generated fo
 |---|---|---|
 | The photo to feel filmed: camera moves around the person, light crosses the face | `scripts/photo3d.py` (local, free, commercial use OK, private: nothing is uploaded) | An arc of a few degrees. No walking, talking, blinking, no back of the head |
 | A full 360 orbit, or people who move, or a scene from a prompt | Canva `create-video`, guide `generic`, engine `h3max` (up to 15 s, 9:16, first frame from his photo) | Canva monthly AI limit (used up until 1.1.2027). Each call may show him a card: collect the whole job into ONE call |
+| A story with people who walk, ride and talk, free | `scripts/film/` (local: FLUX.2 klein stills + LTX-Video motion), see its README | About 3 hours for a 70 s film; fictional people only; lips move but are not matched to the words |
 
-Rejected (checked 28.12.2026): Hugging Face Spaces (generation is switched off in his connector, and his card settings ask each time); Picsart (5 credits); local Wan / LTX / MiniMax H3 (no GPU here).
+Rejected (checked 28.12.2026): Hugging Face Spaces (generation is switched off in his connector, and his card settings ask each time); Picsart (5 credits); local Wan / MiniMax H3 (no GPU here; LTX 2B works, see above).
 
 ## Run
     bash .claude/skills/photo-to-video/scripts/setup.sh          # once per container, about half a minute
