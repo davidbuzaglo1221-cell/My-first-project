@@ -1,0 +1,52 @@
+# Model routing
+
+**Checked 30.12.2026.** Prices in US dollars before tax. They move: re-open the provider page on the day of Gate 4 and update this file and `scripts/prices.json`.
+Source grade: **A** read from the provider's own page. **B** third party report or search excerpt. Never quote B as confirmed.
+
+## Route by job
+| Job | First choice, zero cost | When filming is impossible | Needs | Why |
+|---|---|---|---|---|
+| David talking | Real phone footage, his recorded voice | None. No synthetic David. Drawn character if the idea needs one | phone, 2 m, window light | a real mouth is always in sync |
+| David in silent action | Real phone footage, or `photo-to-video` on a real photo | Hands, shoes, silhouette, stand in from behind | outfit, clean shoes | likeness stays his |
+| Chase or stunt, no David | Phone at night, runner from behind | Seedance 2.5, 4 to 30 s | anchor still, direction of movement | motion and many references, 480p draft mode |
+| Fictional character, camera control, dialogue | A friend on camera | Kling 4.0, 3 to 30 s | anchor stills, up to 10 images | one long take, lip sync for fictional people |
+| Camera move over a place | Phone, slow walk, or `photo-to-video` | Kling, or Wan 3.0 for less | real photo of the place, not mirrored | real place first, it is his address |
+| Background, insert, draft | Phone, or licensed stock | Wan 3.0 | first frame | lowest listed price here |
+| Product or tool close up | Phone macro and one warm lamp | Wan or Kling, generic object only | anchor still | never pass a generated tool as his own |
+| Anchor stills, covers | Frame from real footage | Nano Banana 3 for props, places, fictional people | references | 2K still costs about five cents |
+| Titles, captions, colour, mix | ffmpeg, Remotion, HyperFrames | no paid route needed | the cut | edit work |
+
+## Prices and limits
+| Family | Current names found | Price | Limits | Grade |
+|---|---|---|---|---|
+| Seedance (ByteDance) | 2.5, 2.5 Flash, 2.0 | 2.5 on fal: about 0.2205 per second at 480p, 0.4730 at 720p, 1.164 at 1080p. Flash: 0.1345 at 480p, 0.3024 at 720p | 4 to 30 s, up to 50 references. **fal says faces may need separate approval** | A |
+| Kling (Kuaishou) | 4.0, 4.5 Preview, v3, avatar v2, lipsync | 4.0 on fal: 0.157 per second at 720p, 0.235 at 1080p, defaults to 1080p | 3 to 30 s, up to 10 images, sound always on | B |
+| Kling v3 pro | v3 | 0.14 per second on fal, sound option may differ | confirm at Gate 4 | A |
+| Wan (Alibaba) | 3.0, 3.0 Prime, 2.7 | 3.0 on fal: 0.05 at 480p, 0.10 at 720p, 0.20 at 1080p. Prime: 0.068, 0.14, 0.28 | up to 30 s, default 5 s and 1080p | A |
+| Wan 2.2, open | TI2V-5B | no fee, Apache 2.0, commercial use allowed | needs a GPU with 24 GB. Will not run in this cloud or usefully on his M2 with 16 GB | A |
+| Nano Banana (Google) | 3, 2.1, 2, 2 Lite, Pro | 3: 0.0336 for 1K, 0.0504 for 2K, 0.113 for 4K. Pro: 0.134 for 2K, 0.24 for 4K. No free tier in the API | per image | A |
+| Higgsfield subscription | Starter, Plus, Ultra | Starter 19 a month for 270 credits, Ultra 375 a month for 9,000, monthly billing. Plus has 1,200 credits, price not captured | credits are used per generation and expire at renewal. Free plan is not for commercial use | B, excerpts of its own page dated 21.12.2026 |
+| Higgsfield per clip | | one outside report: 90 credits for 10 s at 1080p, so Starter would cover about 3 clips | not verified | B |
+
+**Billing on fal (aggregator, grade A):** prepaid, no subscription needed for the API, credits expire after 365 days. Server errors are not charged. Invalid input may still be charged. **A take that rendered but looks bad is charged in full.** Minimum top up not verified.
+**Commercial use:** fal marks models with a Commercial use badge and prohibits violating anyone's publicity or privacy rights. The Wan and Seedance pages carry the badge. Re-check the badge for the exact model at Gate 4. Kling's own terms and Higgsfield's full terms were not opened.
+
+**Not opened on 30.12.2026:** kling.ai, higgsfield.ai full page and terms, replicate.com, byteplus.com. Verify before spending there.
+
+## Connected for David? (30.12.2026)
+| Engine | State |
+|---|---|
+| Phone footage + ffmpeg, Remotion, `photo-to-video` | Ready, no generation fee |
+| Mac video studio (`~/Documents/AI-VIDEO-STUDIO`) | Exists, usable when the Mac is on |
+| Canva video | Connected. Monthly AI allowance was used up, renews 1.1.2027. Never tested for video. Collect the job into one call |
+| Picsart | Connected, about 5 credits seen on 28.12.2026, not enough for a video plan |
+| Higgsfield | Connection not completed |
+| fal, Replicate, Kling direct, BytePlus, Google image API | Not connected, no account or key found |
+| Metricool | Connected for scheduling and statistics. Not a renderer |
+
+State goes stale. Look at the live tool list before writing "connected".
+
+## Voice and music
+- Narrator, free: BlueTTS voices already used in his project (Yonatan, Eitan, deep). MIT code, CC BY 4.0 voices, so keep the credit. Good default for F1: Eitan.
+- ElevenLabs is reachable from the cloud session, his plan is free and he decided not to pay. Confirm commercial rights before using it in an ad.
+- Music: a producer's track with a license that covers ads (CC BY or CC0), credit saved. Never a trending song in a paid ad without a license.
