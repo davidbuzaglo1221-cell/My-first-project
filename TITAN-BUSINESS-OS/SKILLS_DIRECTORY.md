@@ -66,7 +66,7 @@
 ## סבב התקנה 30.12.2026 (מחקר מניות)
 | מאגר | רישיון | פעיל | בדיקה |
 |---|---|---|---|
-| maverickmaltin/day-trader-skill (b85c173) | MIT | 11: morning-scan, politician-trades, simulate-trade, read-chart, why-moving, earnings-check, backtest, position-size, bear-case, paper-trade, trade-journal | הקוד נסרק: בלי מפתחות, בלי חיבור לברוקר, בלי פקודות מסחר. מחשבון גודל הפוזיציה רץ ✓. כל השאר צריך גישת רשת ל-`query1.finance.yahoo.com`, `feeds.finance.yahoo.com`, `disclosures-clerk.house.gov`; בודקים עם `python3 .claude/skills/morning-scan/trader.py check` |
+| maverickmaltin/day-trader-skill (b85c173) | MIT | 11: morning-scan, politician-trades, simulate-trade, read-chart, why-moving, earnings-check, backtest, position-size, bear-case, paper-trade, trade-journal | הקוד נסרק: בלי מפתחות, בלי חיבור לברוקר, בלי פקודות מסחר. כל הפקודות הורצו על נתונים אמיתיים ✓ (30.12.2026). **תיקון מקומי ב-`trader.py`** (הפונקציה `_connect`): חיבור דרך השרת המתווך של הענן; בעדכון מהמקור צריך להוסיף אותו שוב. גישת רשת נפתחה ל-`query1.finance.yahoo.com`, `feeds.finance.yahoo.com`, `disclosures-clerk.house.gov`; בודקים עם `python3 .claude/skills/morning-scan/trader.py check` |
 
 כל 11 הסקילים משתמשים ב-`morning-scan/trader.py`, אז לא מוחקים את `morning-scan` לבד. תיק הדמה והיומן נשמרים ב-`~/.claude/day-trader/` ונמחקים עם סביבת הענן.
 

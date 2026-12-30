@@ -43,6 +43,7 @@ import sys
 import threading
 import time
 import urllib.parse
+import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
@@ -93,6 +94,17 @@ def _curl(url):
     return int(code or 0), body
 
 
+def _connect(host):
+    """Local patch: http.client ignores HTTPS_PROXY, and cloud sessions only reach the web through it."""
+    proxy = urllib.request.getproxies().get("https")
+    if not proxy or urllib.request.proxy_bypass(host):
+        return http.client.HTTPSConnection(host, timeout=25)
+    p = urllib.parse.urlsplit(proxy if "://" in proxy else "http://" + proxy)
+    c = http.client.HTTPSConnection(p.hostname, p.port or 80, timeout=25)
+    c.set_tunnel(host, 443)
+    return c
+
+
 def fetch(url, ttl=600, tries=3):
     """GET a page, with a small cache so asking twice doesn't download twice. Returns bytes, or None."""
     os.makedirs(CACHE, exist_ok=True)
@@ -107,7 +119,7 @@ def fetch(url, ttl=600, tries=3):
         try:
             c = pool.get(u.netloc)
             if c is None:
-                c = pool[u.netloc] = http.client.HTTPSConnection(u.netloc, timeout=25)
+                c = pool[u.netloc] = _connect(u.netloc)
             c.request("GET", target, headers={"User-Agent": UA, "Accept-Encoding": "gzip"})
             r = c.getresponse()
             body, code = r.read(), r.status
