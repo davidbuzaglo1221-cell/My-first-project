@@ -1,0 +1,27 @@
+{
+ "start": 3007.0,
+ "trades": [
+  {
+   "id": 1,
+   "symbol": "PANW",
+   "side": 1,
+   "shares": 2.8169,
+   "entry": 533.56,
+   "stop": 516.09,
+   "target": 568.5,
+   "opened": 1798642054.4702134,
+   "why": "break of first 15-min high, plan fixed before the open"
+  },
+  {
+   "id": 2,
+   "symbol": "CSCO",
+   "side": 1,
+   "shares": 10.8638,
+   "entry": 138.35,
+   "stop": 136.22,
+   "target": 142.61,
+   "opened": 1798642095.2311385,
+   "why": "break of first 15-min high, plan fixed before the open"
+  }
+ ]
+}
