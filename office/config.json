@@ -1,0 +1,7 @@
+{
+  "port": 4317,
+  "owner": "דוד",
+  "rooms": [
+    { "id": "barber", "name": "המספרה", "color": "#B08D6A", "folders": ["barber-business"], "lead": "אורי" }
+  ]
+}
