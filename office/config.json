@@ -1,6 +1,6 @@
 {
   "port": 4317,
-  "owner": "דוד",
+  "owner": "דוד בוזגלו",
   "rooms": [
     { "id": "barber", "name": "המספרה", "color": "#B08D6A", "folders": ["barber-business"], "lead": "אורי" }
   ]

@@ -7,7 +7,7 @@ import { Office } from './lib/office.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.hdr': 'application/octet-stream' };
+  '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2', '.gltf': 'model/gltf+json', '.hdr': 'application/octet-stream' };
 
 export function createServer(office, publicDir = path.join(here, 'public')) {
   const clients = new Set();
@@ -29,15 +29,16 @@ export function createServer(office, publicDir = path.join(here, 'public')) {
       return void res.write(`data: ${JSON.stringify(await office.snapshot())}\n\n`);
     }
     let name; try { name = decodeURIComponent(url.pathname); } catch { return res.writeHead(400).end(); }
-    const file = path.join(publicDir, name === '/' ? 'index.html' : name);
-    if (!file.startsWith(publicDir + path.sep)) return res.writeHead(403).end();
+    const lib = name.startsWith('/three/'), base = lib ? path.join(here, 'node_modules') : publicDir;
+    const file = path.join(base, name === '/' ? 'index.html' : name);
+    if (!file.startsWith(path.join(base, lib ? 'three' : '') + (lib ? path.sep : '')) || !file.startsWith(base + path.sep)) return res.writeHead(403).end();
     try { const body = await readFile(file); res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' }).end(body); }
     catch { res.writeHead(404).end(); }
   });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const config = JSON.parse(await readFile(path.join(here, 'config.json'), 'utf8'));
+  const config = JSON.parse(await readFile(process.env.OFFICE_CONFIG ?? path.join(here, 'config.json'), 'utf8'));
   const claude = process.env.CLAUDE_CONFIG_DIR ?? path.join(homedir(), '.claude');
   const office = new Office({ root: path.join(claude, 'projects'), config, limitsFile: path.join(here, '.data', 'limits.json') });
   createServer(office).listen(config.port, '127.0.0.1', () => console.log(`המשרד פתוח: http://localhost:${config.port}`));

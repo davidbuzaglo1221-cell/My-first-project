@@ -1,0 +1,3 @@
+- Character and animations: Microsoft Rocketbox (MIT, see lead/LICENSE-Rocketbox.md). Male_Adult_08, sitting clips. Textures resized, clips resampled to 12 fps.
+- Furniture: Poly Haven (CC0): BarberShopChair_01, ornate_mirror_01, metal_office_desk, modern_arm_chair_01, wooden_display_shelves_01, potted_plant_04, industrial_wall_lamp, side_table_01.
+- three.js 0.188.0 (MIT), installed with npm.

@@ -58,6 +58,8 @@ test('live server: updates on change, stays local, leaks no text, leaves logs un
   const get = (p, headers) => new Promise((ok, no) => http.get({ port, host: '127.0.0.1', path: p, headers }, ok).on('error', no));
   assert.equal((await get('/events', { host: 'evil.example' })).statusCode, 403);
   assert.equal((await get('/..%2fconfig.json')).statusCode, 403);
+  assert.equal((await get('/three/..%2f..%2fconfig.json')).statusCode, 403);
+  assert.equal((await get('/three/build/three.module.js')).statusCode, 200);
   assert.equal(office.watcher, null);
   const res = await get('/events'); let raw = ''; res.setEncoding('utf8'); res.on('data', d => raw += d);
   const wait = async f => { for (let i = 0; i < 60; i++) { if (f()) return; await new Promise(r => setTimeout(r, 50)); } assert.fail('timeout: ' + raw); };
