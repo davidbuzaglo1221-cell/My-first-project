@@ -16,6 +16,7 @@ description: >-
 
 > **House rules (David's studio).** Paths written `~/.claude/skills/X` are `.claude/skills/X` in this repo. Hebrew is the default language (local ivrit-ai model). Missing tools: `bash TITAN-BUSINESS-OS/scripts/setup-video-tools.sh`.
 > Correct the Hebrew transcript before burning captions. `anonymize.py` does not work here: its face model and the compiled `ocr_boxes` were left out (a binary nobody can read; build it on the Mac from the `.swift` source). Finish with `quality-critic`.
+> `plan` cuts by speech only: it deletes jokes, looks and reveals that happen in silence. Look at the frames of every span it drops before accepting it. Captions never cover a mouth or eyes, break at the end of an idea (order the text by hand when needed), and are off when the source already has burned-in captions.
 
 One engine, one JSON per reel, every edit reproducible.
 
