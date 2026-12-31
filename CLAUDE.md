@@ -3,6 +3,7 @@
 > **TITAN BUSINESS OS** is the control center: read `TITAN-BUSINESS-OS/CLAUDE.md` first on every request, and the memory files it points to. Agents: `.claude/agents/` (see `TITAN-BUSINESS-OS/AGENT_DIRECTORY.md`). Tools: `TITAN-BUSINESS-OS/SKILLS_DIRECTORY.md`. Money: the `money-engine` skill.
 
 ## Core memory (loaded automatically every session)
+@TITAN-BUSINESS-OS/WORK_PROTOCOL.md
 @TITAN-BUSINESS-OS/MY_CREATIVE_DNA.md
 @TITAN-BUSINESS-OS/DECISIONS.md
 @TITAN-BUSINESS-OS/LESSONS.md
@@ -84,4 +85,5 @@ Use the `premium-app` skill (`.claude/skills/premium-app/SKILL.md`) for every ne
 - Business and marketing: `copywriting`, `social`, `offers`, `pricing`, `launch`, `content-strategy`, `competitors`, `customer-research`, `marketing-ideas`, `ad-creative`, `video`, `lead-magnets`, `seo-audit`, `ai-seo`, `cold-email`, `emails`, `sales-enablement`, `marketing-psychology`, `cro`, `marketing-plan`.
 - Engineering: `brainstorming`, `writing-plans`, `executing-plans`, `systematic-debugging`, `test-driven-development`, `verification-before-completion`, `subagent-driven-development`, `dispatching-parallel-agents`, `requesting-code-review`, `receiving-code-review`, `finishing-a-development-branch`, `using-git-worktrees`, `writing-skills`, `karpathy-guidelines`, `ponytail`, `find-skills`, `webapp-testing`, `agent-browser` (CLI installed globally per container: `npm i -g agent-browser`).
 - Added 13.12.2026: `design-taste-frontend`, `banner-design`, `make-interfaces-feel-better`, `diagram-design`, `ppt-master`, `last30days`, `humanizer`, `video-editing`, `short-video-distribution`.
+- Added 31.12.2026: `quality-critic` (gate before anything is shown), `reel-editor`, `video-agent`, `video-understanding`, `watch-video`, `cinetic`, `motion-director`, `motionmaxxing`. Tools per container: `bash TITAN-BUSINESS-OS/scripts/setup-video-tools.sh`.
 - **Skill library (not auto-loaded, 463 skills):** `TITAN-BUSINESS-OS/skill-library/CATALOG.md`. When no loaded skill fits, grep the catalog, read that `SKILL.md` and use it — David never types a slash command. Details: `director` §3b.

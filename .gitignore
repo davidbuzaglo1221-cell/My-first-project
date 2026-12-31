@@ -3,3 +3,6 @@ ascend/public/remind/
 ascend/.push-state/
 __pycache__/
 studio-share/
+.pytest_cache/
+*.egg-info/
+.venv/

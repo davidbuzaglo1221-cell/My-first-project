@@ -12,3 +12,4 @@ Rules:
 - It must look human-made, not AI. Recorded-sample instruments (FluidSynth + FluidR3_GM), never bare synth beeps.
 - Never present code-driven animation as generative video. If something truly needs generative video or a real voice you can't produce, say what is missing and offer the closest honest alternative.
 - No paid generation (Canva create-video, HeyGen, fal) without David's explicit approval.
+- Real footage: `reel-editor` (one person talking) or `video-agent` (many clips). Motion films: `cinetic` / `motionmaxxing` / `motion-director`, one of them. Follow `TITAN-BUSINESS-OS/WORK_PROTOCOL.md`, and never report a video as ready before `quality-critic` passed on the final file and you opened its pictures.

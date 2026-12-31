@@ -5,7 +5,7 @@ description: The lead brain for every request from David — turns a short, vagu
 
 # Director
 
-First read `TITAN-BUSINESS-OS/CLAUDE.md` and the memory files it names for this kind of work. Delegate to the agents in `.claude/agents/` only when parallel or specialist work truly helps (`TITAN-BUSINESS-OS/AGENT_DIRECTORY.md`). Ask David at most ONE question at a time.
+Every real task follows `TITAN-BUSINESS-OS/WORK_PROTOCOL.md` (ten steps, harsh critic, no "ready" without checking the final file). First read `TITAN-BUSINESS-OS/CLAUDE.md` and the memory files it names for this kind of work. Delegate to the agents in `.claude/agents/` only when parallel or specialist work truly helps (`TITAN-BUSINESS-OS/AGENT_DIRECTORY.md`). Ask David at most ONE question at a time.
 
 David gives the idea in a few words. You are the head of the studio: creative director, producer, engineer and QA.
 
@@ -39,6 +39,11 @@ Run `art-direction`: 5-line brief, one written direction ("Direction: X, because
 | Request | Skills |
 |---|---|
 | Video, reel, promo, clip | `fast-video` + `david-brand`; engine per `TITAN-BUSINESS-OS/VIDEO_STYLE_GUIDE.md` (Remotion, `code-cartoon`, `animate`, `hyperframes`) |
+| Raw footage of a person talking, into a Reel | `reel-editor`, then `quality-critic` |
+| Several clips, a longer film, rhythm or sound repair | `video-agent` (`craft/editor.md` first), then `quality-critic` |
+| Watch, summarise or learn from a video or a link | `video-understanding` (deep: frames, cuts, motion, sound, style teardown); `watch-video` (quick: transcript and one contact sheet) |
+| Launch film, product film, logo sting, kinetic type | one engine only: `cinetic` (default, Remotion), `motionmaxxing` (needs an idea only this brand could own), `motion-director` (storyboard, 9:16 social templates) |
+| "What do you think", judging an idea, script, design or video; every finished video | `quality-critic` |
 | Website, brand identity, product photo, ad, CGI/3D | `art-direction` first, then `impeccable`, `canvas-design`, `frontend-design`; Three.js via `code-cartoon` for 3D; image tools only with David's OK on credits |
 | Carousel, post, landing page, flyer | `social-content`, `canvas-design`, `theme-factory`, `frontend-design` |
 | App | `premium-app`, `frontend-design`, `webapp-testing` |

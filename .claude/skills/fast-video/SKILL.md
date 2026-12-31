@@ -25,6 +25,7 @@ Never slow. The viewer decides in the first second.
 - Word timestamps drive the captions (`remotion-captions`).
 
 ## Build and check
+- **Last gate, always:** `quality-critic` on the final MP4. Exit code 1 or unopened contact sheets = not ready.
 - Build with Remotion (`remotion-best-practices` routes to the rest); one composition per format.
 - Before showing David: render, extract a contact sheet of frames every 0.5 s and look at it; check no shot exceeds 1.5 s, captions never overflow or overlap the safe zones, audio has no clipping (loudnorm −14 LUFS for social), and the hook works with sound off.
 - Deliver the MP4 file plus a cover frame, with a Hebrew one-line caption and hashtags ready to paste.
