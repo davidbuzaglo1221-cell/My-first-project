@@ -16,11 +16,17 @@ Say honestly which of the two it is. Never present camera motion as generated fo
 ### Free generative engines, best first (researched 30.12.2026)
 | Engine | Free allowance | Catch |
 |---|---|---|
-| **Kaggle, 2x T4 GPU, LTX-2.3 22B distilled GGUF** (picture + sound + lip sync to our own audio) | about 30 GPU hours a week (Kaggle docs), 12 h per session, no watermark added | Connected, see below. Third-party guides: github `damnquan07082004-hue/comfyui-kaggle-ltx23`, `rlna4e/Kaggle_Workspace_FreeGPU` (read before running). Fallback model: Wan 2.2 GGUF, silent |
+| **Kaggle, 2x T4 GPU, LTX-2.5 22B distilled GGUF** (picture + sound + lip sync to our own audio) | about 30 GPU hours a week (Kaggle docs), 12 h per session, no watermark added | Connected, see below. Third-party guides: github `damnquan07082004-hue/comfyui-kaggle-ltx23`, `rlna4e/Kaggle_Workspace_FreeGPU` (read before running). Fallback model: Wan 2.2 GGUF, silent |
 | **Google Flow** (Veo 3.1 Lite, with sound) | 50 credits a day, 10 per clip of up to 8 s; Israel is on Google's country list | By hand in his Google account; no 1080p upscale; may be blocked at peak hours; sources disagree on the visible watermark |
 | PixVerse app (not `platform.pixverse`, which is the developer site and showed 0) | 60 at signup + 30 a day | Watermark, 540p, no commercial use on the free plan: not for his business |
 
-**Kaggle is connected and proven (31.12.2026).** The key is saved in the Default environment and injected for `www.kaggle.com`; no variable needed. Downloads redirect to `www.kaggleusercontent.com` (allowed). Existing private kernels under `davidbuzaglo20269` already work, so start from them, not from the third-party notebooks: `david-film-stills` (Qwen-Image-Edit 2511 Q4, 4 steps, stills) and `david-film-chase` (stills, then Wan 2.2 I2V 14B Q4 high+low noise, 4-step LoRA). Measured there: 544x960, 16 fps, 3 s per clip, 12-23 min per clip, silent. Frames checked: far better than the CPU film. LTX-2.3 with sound and lip sync is still untested.
+**Kaggle is connected and proven (31.12.2026).** The key is saved in the Default environment and injected for `www.kaggle.com`; no variable needed. Downloads redirect to `www.kaggleusercontent.com` (allowed). Existing private kernels under `davidbuzaglo20269` already work, so start from them, not from the third-party notebooks: `david-film-stills` (Qwen-Image-Edit 2511 Q4, 4 steps, stills) and `david-film-chase` (stills, then Wan 2.2 I2V 14B Q4 high+low noise, 4-step LoRA). Measured there: 544x960, 16 fps, 3 s per clip, 12-23 min per clip, silent. Frames checked: far better than the CPU film. 
+
+**Main engine now: LTX-2.5 22B distilled GGUF in ComfyUI on 2x T4 (used for the full film on 31.12.2026).** Scripts: `scripts/kaggle/` (`push.py`, `wait.sh`, `out.sh`, `j_stills*.py` = Z-Image-Turbo stills 1088x1920, `mk.py` + `j_vid.py` = shots with native sound and lip sync to our own Hebrew audio, `still.py` = macro insert from a still, `cut.py` = final edit). Output 896x1600, 24 fps, 26-40 min per 4-6 s clip per GPU. Hebrew voice starts exactly 0.30 s into the clip.
+- One clear action per shot. A jump + crash + breaking glass + running camera turned to mush.
+- No Hebrew, quotes or the word "subtitles" in prompts (it burns text in). The last ~8 frames can glitch: trim them.
+- Check the frames of every shot, large, before it goes into the edit. A weak shot is dropped, not hidden.
+- The GPU queue can stall for hours even with quota left (31.12.2026: over 1.5 h). Push all shots early, and cut a complete film from what passed instead of waiting.
 - Read source: `GET /api/v1/kernels/pull?userName=..&kernelSlug=..`; status: `/kernels/status`; file: `/kernels/output/download/USER/SLUG/FILE`; quota: `POST /api/v1/kernels.KernelsApiService/GetAcceleratorQuotaStatistics` with `{}` (30 h a week, resets Saturday 00:00 UTC).
 - Real people: camera movement only, never generated actions.
 

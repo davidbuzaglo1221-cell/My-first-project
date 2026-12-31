@@ -2,16 +2,16 @@
 import cv2,numpy as np,librosa,soundfile as sf,subprocess as S,glob,base64,sys
 F=24; SR=48000; W,H=1080,1920
 # shot: file, in frame, frames, zoom from, zoom to
-C=[('gm-vid1/a_chase',0,108,1,1.03),('gm-vid2/b_talk',4,133,1,1.05),('gm-vid2/c_crash',2,93,1,1.02),('gm-vid2/d_chair',3,107,1,1.06),
-   ('gm-clip/f_clip',4,44,1.05,1),('gm-vid2/e_hero',2,116,1,1.03),('gm-vid2/g_boys',4,90,1,1.06)]
+C=[('gm-vid1/a_chase',0,108,1,1.03),('gm-vid2/b_talk',4,133,1,1.05),('gm-vid2/d_chair',3,107,1,1.06),
+   ('still/f_clip',0,30,1,1),('gm-vid2/e_hero',2,116,1,1.03),('gm-vid2/g_boys',4,90,1,1.06)]
 END=60
 exec(open('over.py').read()) if glob.glob('over.py') else None
 st=[0]
 for c in C: st.append(st[-1]+c[2])
-K=list('abcdfeg'); T={k:st[i]/F for i,k in enumerate(K)}; T['end']=st[-1]/F; TOT=T['end']+END/F
+K=[c[0].split('/')[1][0] for c in C]; T={k:st[i]/F for i,k in enumerate(K)}; T['end']=st[-1]/F; TOT=T['end']+END/F; T.setdefault('c',T['d'])
 off={k:C[i][1]/F for i,k in enumerate(K)}
 vt=T['b']-off['b']+.3; vc=T['d']-off['d']+.3
-CAP=[(vt,vt+2.35,'שלושים שנה אני מחכה<br><b>לתור הזה!</b>'),(vt+2.35,vt+5.15,'אף אחד לא לוקח<br><b>לי אותו!</b>'),(vc,vc+1.25,'<b>דירוג נמוך.</b>'),(vc+1.25,vc+3.9,'ותזדרז, יש לי<br><b>ריקודים בשמונה.</b>')]
+CAP=[(vt,vt+2.9,'שלושים שנה אני מחכה<br><b>לתור הזה!</b>'),(vt+3.2,vt+5.2,'אף אחד לא לוקח<br><b>לי אותו!</b>'),(vc,vc+1.35,'<b>דירוג נמוך.</b>'),(vc+1.45,vc+3.95,'ותזדרז, יש לי<br><b>ריקודים בשמונה.</b>')]
 exec(open('cap.py').read()) if glob.glob('cap.py') else None
 fd='/home/user/My-first-project/reels/ad-01/public/fonts/'; b=lambda f:base64.b64encode(open(fd+f,'rb').read()).decode()
 css=f"@font-face{{font-family:H;src:url(data:font/woff2;base64,{b('heebo-hebrew-800-normal.woff2')})}}@font-face{{font-family:R;src:url(data:font/woff2;base64,{b('frank-ruhl-libre-hebrew-900-normal.woff2')})}}body{{margin:0;width:1080px;height:1920px;direction:rtl;text-align:center;position:relative;font-family:H}}.c{{position:absolute;left:60px;right:60px;bottom:430px;font-size:78px;line-height:1.12;color:#fff;text-shadow:0 3px 6px #000c,0 0 34px #000b}}.c b{{color:#FFD15C}}.t{{position:absolute;top:760px;width:100%;font:900 172px/1 R;color:#F3ECDD}}.s{{position:absolute;top:1130px;width:100%;font-size:44px;color:#C9A15C}}.f{{position:absolute;bottom:300px;width:100%;font-size:28px;color:#8b857a}}"
@@ -69,7 +69,7 @@ music('Zarathustra',68.2-1.0,T['e'],T['g'],.2,.02,.03)
 music('Faster',0,T['g']+1.6,TOT,.12,.02,.9)
 fx('passby',T['b'],.10,0,5,.1,.2); fx(A('wind_371719'),T['b'],.10,1,T['c']-T['b'],.1,.05)
 for t in ('b','e'): fx(A('whoosh_389690'),T[t]-.25,.35)
-fx(A('thump_114182'),T['c']+.35,.9); fx('tubular',T['d'],.25,o=2); fx('clipper',T['f'],.3,.5,min(2,T['e']-T['f']),.03,.05)
+fx(A('thump_114182'),T['c']+(.35 if 'c' in K else 0),.9); fx('tubular',T['d'],.25,o=2); fx('clipper',T['f'],.3,.5,min(2,T['e']-T['f']),.03,.05)
 fx(A('thump_114182'),T['end'],.8); fx('scissors',T['end']+.5,.4)
 exec(open('snd.py').read()) if glob.glob('snd.py') else None
 for k,t in (('g_talk',vt),('g_chair',vc)): put(vo,rms(ld(f'vo/{k}.wav'),.17),t)
