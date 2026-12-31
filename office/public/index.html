@@ -9,9 +9,20 @@
 <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
 </head>
 <body>
-<canvas id="scene" aria-label="חדר המספרה בתלת־ממד"></canvas>
-<button id="tag" class="tag" hidden><b id="tagName"></b><span id="tagState"></span><i id="tagTask"></i></button>
-<button id="back" class="back" hidden>כל המשרד</button>
+<canvas id="scene" aria-label="המשרד בתלת־ממד"></canvas>
+<div id="tags"></div>
+<button id="back" class="back glass" hidden>כל המשרד</button>
+<button id="toggle" class="toggle glass" aria-expanded="false" aria-controls="menu"><span id="toggleText">הצוות</span></button>
+<nav id="menu" class="menu glass" aria-label="הצוותים">
+  <header><div><b id="active">פותח…</b><button id="all">כל המשרד</button></div><button id="closeMenu" class="x" aria-label="סגירת התפריט">✕</button></header>
+  <div id="limits" class="limits" hidden></div>
+  <div id="alerts"></div>
+  <div id="teams"></div>
+</nav>
+<aside id="card" class="card glass" aria-label="כרטיס עובד" inert>
+  <header><div><h2 id="cardName"></h2><p id="cardRole"></p></div><button id="closeCard" class="x" aria-label="סגירת הכרטיס">✕</button></header>
+  <div id="cardBody"></div>
+</aside>
 <p id="note" class="note" role="status">פותח את המשרד…</p>
 <script type="module" src="/main.js"></script>
 </body>

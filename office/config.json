@@ -1,7 +1,24 @@
 {
   "port": 4317,
   "owner": "דוד בוזגלו",
+  "roles": {
+    "lead": "קבלת המשימה ממך, חלוקה לצוות, חיבור התוצאות ותשובה אחת מסודרת בחזרה.",
+    "developer": "בניית הדבר עצמו: קוד, מסכים, קבצים ותיקונים.",
+    "tester": "בדיקת העבודה לפני שהיא מגיעה אליך: עברית, טלפון, תקלות ואבטחה.",
+    "guest": "מומחיות למשימה אחת, כמו שיווק, עיצוב או וידאו. האורח הולך כשהיא נגמרת."
+  },
   "rooms": [
-    { "id": "barber", "name": "המספרה", "color": "#B08D6A", "folders": ["barber-business"], "lead": "אורי" }
+    { "id": "barber", "name": "המספרה", "color": "#B08D6A", "folders": ["barber-business"],
+      "people": { "lead": ["אורי", "m", "m09"], "developer": ["נועה", "f", "f14"], "tester": ["איתי", "m", "m17"] } },
+    { "id": "journey", "name": "המסע שלי", "color": "#C9A15C", "folders": ["ascend"],
+      "people": { "lead": ["תמר", "f", "f09"], "developer": ["עידו", "m", "m08"], "tester": ["מיכל", "f", "f17"] } },
+    { "id": "fitness", "name": "אימונים ותזונה", "color": "#5CC79A", "folders": ["My-first-project/web"],
+      "people": { "lead": ["עומר", "m", "m12"], "developer": ["ליאור", "m", "m17"], "tester": ["שירה", "f", "f13"] } },
+    { "id": "video", "name": "סטודיו הווידאו", "color": "#8E2F3C", "folders": ["AI-VIDEO-STUDIO", "reels"],
+      "people": { "lead": ["רוני", "f", "f13"], "developer": ["אלון", "m", "m04"], "tester": ["גיא", "m", "m09"] } },
+    { "id": "system", "name": "מערכת ההפעלה", "color": "#3F6699", "folders": ["AI-OS", "My-first-project"],
+      "people": { "lead": ["יונתן", "m", "m08"], "developer": ["דנה", "f", "f17"], "tester": ["עמית", "m", "m12"] } },
+    { "id": "site", "name": "האתר", "color": "#B9674A", "folders": ["first-website"],
+      "people": { "lead": ["דניאל", "m", "m04"], "developer": ["יעל", "f", "f09"], "tester": ["הילה", "f", "f14"] } }
   ]
 }

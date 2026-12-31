@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtemp, mkdir, writeFile, appendFile, readFile, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
@@ -46,14 +47,26 @@ test('roles follow the task description', () => {
   assert.equal(roleOf({ agentType: 'qa-security' }), 'tester');
   assert.equal(roleOf({ agentType: 'marketer', description: 'תוכנית תוכן' }), 'guest');
 });
+test('deepest folder decides the room', () => {
+  const o = new Office({ root: '/', config: { rooms: [{ id: 'sys', folders: ['My-first-project'] }, { id: 'fit', folders: ['My-first-project/web'] }] } });
+  assert.equal(o.roomOf('/Users/d/my-first-project/web/src').id, 'fit'); assert.equal(o.roomOf('/Users/d/My-first-project').id, 'sys');
+  assert.equal(o.roomOf('/Users/d/web'), null); assert.equal(o.roomOf(null), null);
+});
+test('status line stores only usage, and stays quiet without it', async () => {
+  const dir = await mkdtemp(path.join(os.tmpdir(), 'sl-')); await writeFile(path.join(dir, 's.mjs'), await readFile(new URL('../statusline.mjs', import.meta.url)));
+  const run = input => execFileSync(process.execPath, [path.join(dir, 's.mjs')], { input: JSON.stringify(input), encoding: 'utf8' }).trim();
+  assert.equal(run({ model: {} }), ''); await assert.rejects(stat(path.join(dir, '.data')));
+  assert.equal(run({ cwd: '/secret', rate_limits: { five_hour: { used_percentage: 23.5, resets_at: 9e9 } } }), 'חמש שעות 24%');
+  assert.deepEqual(JSON.parse(await readFile(path.join(dir, '.data', 'limits.json'), 'utf8')), { five_hour: { used_percentage: 23.5, resets_at: 9e9 } });
+});
 test('live server: updates on change, stays local, leaks no text, leaves logs untouched', async () => {
-  const root = await mkdtemp(path.join(os.tmpdir(), 'office-')), proj = path.join(root, 'p'), subs = path.join(proj, 's1', 'subagents');
+  const root = await mkdtemp(path.join(os.tmpdir(), 'office-')), proj = path.join(root, '-Users-d-barber-business'), subs = path.join(proj, 's1', 'subagents');
   await mkdir(subs, { recursive: true });
   const main = path.join(proj, 's1.jsonl'), limitsFile = path.join(root, 'limits.json');
   await writeFile(main, lines(user(0, 'SECRET-PROMPT'), asst(1, 'a', [tool('1', 'Bash', { command: 'SECRET-CMD' })])));
   await writeFile(path.join(subs, 'agent-a1.jsonl'), lines(user(1, 'SECRET-TASK')));
   await writeFile(path.join(subs, 'agent-a1.meta.json'), JSON.stringify({ agentType: 'qa-security', description: 'בדיקה' }));
-  const office = new Office({ root, limitsFile, config: { owner: 'ד', rooms: [{ id: 'barber', name: 'המספרה', color: '#000', folders: ['barber-business'] }] } });
+  const office = new Office({ root, limitsFile, config: { owner: 'ד', rooms: [{ id: 'barber', name: 'המספרה', color: '#000', folders: ['barber-business'], people: { lead: ['אורי', 'm', 'x'] } }] } });
   const srv = createServer(office); await new Promise(r => srv.listen(0, '127.0.0.1', r)); const { port } = srv.address();
   const get = (p, headers) => new Promise((ok, no) => http.get({ port, host: '127.0.0.1', path: p, headers }, ok).on('error', no));
   assert.equal((await get('/events', { host: 'evil.example' })).statusCode, 403);
@@ -66,10 +79,11 @@ test('live server: updates on change, stays local, leaks no text, leaves logs un
   const last = () => JSON.parse(raw.trim().split('\n\n').at(-1).slice(6));
   await wait(() => raw.endsWith('\n\n'));
   assert.equal(last().limits, null);
-  assert.deepEqual(last().rooms[0].agents.map(a => [a.role, a.state]).sort(), [['lead', 'working'], ['tester', 'working']]);
+  assert.deepEqual(last().rooms[0].people.map(a => [a.role, a.state]), [['lead', 'working'], ['developer', 'idle'], ['tester', 'working'], ['guest', 'idle']]);
+  assert.equal(last().rooms[0].people[2].tasks[0].title, 'בדיקה');
   await appendFile(main, lines(user(5, done('1')), asst(6, 'b', [{ type: 'text', text: 'SECRET-ANSWER' }], 'end_turn')));
   const before = await stat(main);
-  await wait(() => raw.endsWith('\n\n') && last().rooms[0].agents.find(a => a.role === 'lead').state === 'idle');
+  await wait(() => raw.endsWith('\n\n') && last().rooms[0].people[0].state === 'idle');
   assert.ok(!raw.includes('SECRET')); assert.equal((await stat(main)).mtimeMs, before.mtimeMs); assert.ok((await readFile(main)).length);
   res.destroy(); await wait(() => office.watcher === null); srv.close();
   await writeFile(limitsFile, JSON.stringify({ five_hour: { used_percentage: 20, resets_at: 1 }, seven_day: { used_percentage: 40, resets_at: 9e9 } }));

@@ -5,6 +5,7 @@ import { Transcript } from './transcript.js';
 
 const TEST = /\b(qa|test\w*|review\w*|verif\w*|audit\w*|check\w*)\b|בודק|בדיק|ביקורת/i;
 const BUILD = /\b(build\w*|develop\w*|implement\w*|fix\w*|code|engineer)\b|מפתח|בני|לבנות|תיקון/i;
+const RANK = { waiting: 0, working: 1, idle: 2 };
 export function roleOf({ agentType = '', description = '' } = {}) {
   if (TEST.test(description)) return 'tester';       // the task description decides first
   if (BUILD.test(description)) return 'developer';
@@ -20,10 +21,11 @@ export class Office {
   async scan() {
     let entries = [];
     try { entries = await readdir(this.root, { recursive: true, withFileTypes: true }); } catch { return; }
-    const live = new Set();
+    const live = new Set(), slug = x => x.toLowerCase().replace(/[^a-z0-9]/g, '-'), wanted = this.config.rooms.flatMap(r => r.folders.map(slug));
     for (const e of entries) {
       if (!e.isFile() || !e.name.endsWith('.jsonl')) continue;
       const file = path.join(e.parentPath, e.name), parts = path.relative(this.root, file).split(path.sep);
+      if (!wanted.some(w => slug(parts[0]).includes(w))) continue; // never read logs of folders that have no room
       const sub = parts.includes('subagents');
       if (sub ? !e.name.startsWith('agent-') : parts.length !== 2) continue;
       live.add(file);
@@ -37,9 +39,14 @@ export class Office {
     for (const f of this.files.keys()) if (!live.has(f)) { this.files.delete(f); this.meta.delete(f); }
   }
   refresh() { return this.busy ??= this.scan().finally(() => { this.busy = null; }); }
+  /** The deepest matching folder wins, so a sub-project beats the repository around it. */
   roomOf(cwd) {
-    const parts = (cwd ?? '').split(/[\\/]/);
-    return this.config.rooms.find(r => r.folders.some(f => parts.includes(f)));
+    const parts = (cwd ?? '').toLowerCase().split(/[\\/]/); let best = null, depth = -1;
+    for (const r of this.config.rooms) for (const f of r.folders) {
+      const want = f.toLowerCase().split('/');
+      for (let i = parts.length - want.length; i >= 0; i--) if (want.every((w, k) => parts[i + k] === w)) { if (i + want.length > depth) { best = r; depth = i + want.length; } break; }
+    }
+    return best;
   }
   async limits(now = Date.now()) {
     let d; try { d = JSON.parse(await readFile(this.limitsFile, 'utf8')); } catch { return null; }
@@ -49,18 +56,29 @@ export class Office {
     return out.fiveHour || out.week ? out : null; // nothing real to show: the meter stays hidden
   }
   async snapshot(now = Date.now()) {
-    const rooms = this.config.rooms.map(({ id, name, color, lead }) => ({ id, name, color, lead, agents: [] }));
-    const cwdBySession = new Map();
-    for (const t of this.files.values()) if (!t.sub) cwdBySession.set(t.session, t.cwd);
+    const cwd = new Map(), groups = new Map();
+    for (const t of this.files.values()) if (!t.sub) cwd.set(t.session, t.cwd);
     for (const [file, t] of this.files) {
-      const room = this.roomOf(cwdBySession.get(t.session) ?? t.cwd);
+      const room = this.roomOf(cwd.get(t.session) ?? t.cwd);
       if (!room) continue;
-      const meta = this.meta.get(file), v = t.view(now);
-      rooms.find(r => r.id === room.id).agents.push({ id: path.basename(file, '.jsonl'), session: t.session,
-        role: t.sub ? roleOf(meta) : 'lead', kind: meta?.agentType ?? null, ...v, title: t.sub ? meta?.description ?? null : v.title });
+      const meta = this.meta.get(file), role = t.sub ? roleOf(meta) : 'lead', v = t.view(now), key = room.id + role;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push({ ...v, title: t.sub ? meta?.description ?? null : v.title });
     }
-    for (const r of rooms) r.agents.sort((a, b) => (b.lastAt ?? 0) - (a.lastAt ?? 0));
-    return { at: now, owner: this.config.owner, rooms, limits: await this.limits(now) };
+    const rooms = this.config.rooms.map(r => ({ id: r.id, name: r.name, color: r.color,
+      people: ['lead', 'developer', 'tester', 'guest'].map(role => this.person(r, role, groups.get(r.id + role) ?? [])) }));
+    return { at: now, owner: this.config.owner, roles: this.config.roles, rooms, limits: await this.limits(now) };
+  }
+  /** One person stands for every conversation that had this role in the project. */
+  person(room, role, logs) {
+    logs.sort((a, b) => RANK[a.state] - RANK[b.state] || (b.lastAt ?? 0) - (a.lastAt ?? 0));
+    const top = logs[0], tokens = { input: 0, output: 0, cacheWrite: 0, cacheRead: 0 };
+    for (const l of logs) for (const k in tokens) tokens[k] += l.tokens[k];
+    const [name, gender, model] = room.people[role] ?? ['אורח', 'm', null], byTime = [...logs].sort((a, b) => (b.lastAt ?? 0) - (a.lastAt ?? 0));
+    return { id: `${room.id}-${role}`, role, name, gender, model, state: top?.state ?? 'idle', activity: top?.activity ?? null, title: top?.title ?? null,
+      question: top?.question ?? null, since: top?.since ?? null, lastAt: byTime[0]?.lastAt ?? null, workMs: logs.reduce((n, l) => n + l.workMs, 0), tokens,
+      running: logs.filter(l => l.state === 'working').length, skills: [...new Set(byTime.flatMap(l => l.skills))].slice(0, 12),
+      tasks: byTime.filter(l => l.title).slice(0, 5).map(l => ({ title: l.title, at: l.lastAt, state: l.state })) };
   }
   start(onChange) {
     if (this.watcher) return;
