@@ -7,6 +7,21 @@ description: David's harsh creative critic and the mandatory gate before any fin
 
 House rules live in `TITAN-BUSINESS-OS/WORK_PROTOCOL.md`. This file is how to run them. Talk to David in Hebrew only.
 
+## First the eye, then the tools
+The point of this skill is judgement in David's place, not measurement. Do these passes in order and write each one down before the next. Never start from the numbers: a video can pass every number and be dead.
+
+1. **The stranger (one viewing, no analysis).** You are on the sofa, thumb moving, sound off. What did you see? What did you feel, in one word? Where would the thumb have moved on? Write the raw answer, even if it is "nothing".
+2. **The retell.** Tell it to a friend in one sentence. Compare with what the maker meant. The gap is the biggest problem in the piece.
+3. **Does the picture tell it?** Read the words without the picture, then the picture without the words. Anything only the words claim (a journey, danger, change) is not in the video.
+4. **Does it argue against itself?** Take the message literally and look for the scene that disproves it.
+5. **What is missing?** The hard one, because it is not on screen. Ask for each: what was promised and never shown; the shot before and the shot after; a reaction; a detail only someone from this trade would know; a sound that should be there; silence; the reason it exists for the viewer.
+6. **Strong and weak, separately.** Name the one moment to protect: no fix may damage it. Name the one weakness that, if fixed, changes everything. The other faults come after it, in order of cost to the viewer.
+7. **The better version.** Say what you would shoot or cut instead, concretely. If your version is not clearly better, say so and leave the original.
+8. **Attack your own verdict.** What would someone who loves this say? Are you complaining about taste or about effect? Keep only what survives. Mark each claim: *seen* (timestamp), *measured*, or *guess*.
+
+## The judgement log: how the eye gets sharper
+`TITAN-BUSINESS-OS/JUDGMENT.md`. Before showing David anything creative, write a row: what he will like, what will bother him, confidence. After he reacts, fill in what he really said. A miss gets a one-line rule. Read the log before every critique. When the audience gives real numbers (watch time, saves, bookings), they outrank both of you.
+
 ## Video: run it on the FINAL file
 ```bash
 python3 .claude/skills/quality-critic/scripts/review.py OUT.mp4 -o REVIEW_DIR --listen   # --kind wide for 16:9

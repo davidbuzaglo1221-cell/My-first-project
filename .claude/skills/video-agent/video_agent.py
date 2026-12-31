@@ -141,6 +141,18 @@ def speech_segments(path: str, noise_db: float = -30.0,
     return spans
 
 
+def heal(x):
+    """House change: whisper can split one Hebrew letter (two bytes) between two tokens. Files are read with
+    surrogateescape, the pieces are joined, and only then turned back into real letters."""
+    if isinstance(x, str):
+        return x.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+    if isinstance(x, list):
+        return [heal(i) for i in x]
+    if isinstance(x, dict):
+        return {k: heal(v) for k, v in x.items()}
+    return x
+
+
 def _whispercpp_segments(src: str, lang: str, clean: bool) -> list:
     """House change: whisper.cpp with the Hebrew-tuned ivrit-ai model (VIDEO_LANG=he, the default),
     or the multilingual turbo model for other languages. Same shape as mlx-whisper segments."""
@@ -156,7 +168,7 @@ def _whispercpp_segments(src: str, lang: str, clean: bool) -> list:
             cmd += ["--prompt", "אז, אהה, ככה זה היה. אממ..." if lang == "he" else "Um, uh, er, hmm..."]
         _run(cmd)
         import re
-        raw = json.loads(re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", open(f"{base}.json", encoding="utf-8", errors="replace").read()))
+        raw = json.loads(re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", open(f"{base}.json", encoding="utf-8", errors="surrogateescape").read()))
     out = []
     for s in raw.get("transcription", []):
         words = []
@@ -172,7 +184,7 @@ def _whispercpp_segments(src: str, lang: str, clean: bool) -> list:
         if s["text"].strip():
             out.append({"start": s["offsets"]["from"] / 1000, "end": s["offsets"]["to"] / 1000,
                         "text": s["text"], "words": words})
-    return out
+    return heal(out)
 
 
 _HEB_FONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "Heebo-ExtraBold.ttf")

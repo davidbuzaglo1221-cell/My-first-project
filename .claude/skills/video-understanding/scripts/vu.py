@@ -460,6 +460,18 @@ def frange(a: float, b: float, step: float):
         t += step
 
 
+def heal(x):
+    """House change: whisper can split one Hebrew letter (two bytes) between two tokens. Files are read with
+    surrogateescape, the pieces are joined, and only then turned back into real letters."""
+    if isinstance(x, str):
+        return x.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+    if isinstance(x, list):
+        return [heal(i) for i in x]
+    if isinstance(x, dict):
+        return {k: heal(v) for k, v in x.items()}
+    return x
+
+
 def hallucination(text: str) -> bool:
     """whisper's known inventions over music and silence: one repeated character, credits, a lone filler."""
     letters = [c for c in text.lower() if c.isalpha()]
@@ -553,7 +565,7 @@ def whisper(path: Path, model: str = "small", lang: str = "auto", required: bool
         if vad:  # voice detection first, so music and effects are not "heard" as words
             cmd += ["--vad", "-vm", str(vad)]
         run(cmd)
-        raw = json.loads(re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", (Path(str(out) + ".json")).read_text(errors="replace")))
+        raw = json.loads(re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", (Path(str(out) + ".json")).read_text(encoding="utf-8", errors="surrogateescape")))
     segments = []
     for seg in raw.get("transcription", []):
         words, cur = [], None
@@ -579,7 +591,7 @@ def whisper(path: Path, model: str = "small", lang: str = "auto", required: bool
         conf = round(statistics.mean([w["p"] for w in words]), 2) if words else 0.0
         segments.append({"a": seg["offsets"]["from"] / 1000, "b": seg["offsets"]["to"] / 1000,
                          "text": text, "conf": conf, "words": words})
-    return {"model": model, "language": raw.get("result", {}).get("language"), "segments": segments,
+    return {"model": model, "language": raw.get("result", {}).get("language"), "segments": heal(segments),
             "seconds": round(time.time() - t0, 1)}
 
 
@@ -800,7 +812,7 @@ def vision_helper() -> Path | None:
 def ocr_images(paths: list[Path]) -> dict[str, list[dict]]:
     if not paths:
         return {}
-    # House change: Apple Vision does not read Hebrew, so VU_OCR=tesseract picks tesseract (heb+eng) on a Mac too.
+    # House change: Apple Vision does not read Hebrew (checked on macOS, 31.12.2026: he is not in its language list), so VU_OCR=tesseract picks tesseract (heb+eng) on a Mac too.
     helper = None if os.environ.get("VU_OCR") == "tesseract" and shutil.which("tesseract") else vision_helper()
     results: dict[str, list[dict]] = {}
     if helper:

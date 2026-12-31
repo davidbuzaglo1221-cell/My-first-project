@@ -25,10 +25,22 @@ os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # house change: plain HTTPS do
 HE_MODEL = Path.home() / ".cache/whisper.cpp/ggml-ivrit-turbo-q5_0.bin"
 
 
+def heal(x):
+    """House change: whisper can split one Hebrew letter (two bytes) between two tokens. Files are read with
+    surrogateescape, the pieces are joined, and only then turned back into real letters."""
+    if isinstance(x, str):
+        return x.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+    if isinstance(x, list):
+        return [heal(i) for i in x]
+    if isinstance(x, dict):
+        return {k: heal(v) for k, v in x.items()}
+    return x
+
+
 def transcribe_he(wav, out):
     """House change: Hebrew goes through whisper.cpp with the Hebrew-tuned ivrit-ai model."""
     run(["whisper-cli", "-m", str(HE_MODEL), "-f", str(wav), "-l", "he", "-ojf", "-of", str(out / "raw"), "-np"])
-    raw = json.loads(re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", (out / "raw.json").read_text(errors="replace")))
+    raw = json.loads(re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", (out / "raw.json").read_text(encoding="utf-8", errors="surrogateescape")))
     (out / "raw.json").unlink()
     rows = []
     for seg in raw.get("transcription", []):
@@ -45,6 +57,7 @@ def transcribe_he(wav, out):
         if seg["text"].strip():
             rows.append({"start": seg["offsets"]["from"] / 1000, "end": seg["offsets"]["to"] / 1000,
                          "text": seg["text"].strip(), "words": words})
+    rows = heal(rows)
     (out / "transcript.json").write_text(json.dumps({"language": "he", "segments": rows}, indent=1, ensure_ascii=False))
     (out / "transcript.txt").write_text("\n".join(f"[{ts(r['start'])}] {r['text']}" for r in rows) + "\n")
     return "he", len(rows)

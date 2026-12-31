@@ -22,6 +22,7 @@
 |---|---|
 | כל דבר (נטען אוטומטית) | `MY_CREATIVE_DNA.md`, `DECISIONS.md`, `LESSONS.md` |
 | כל עבודה ויזואלית | סקיל `art-direction` |
+| לפני שמראים לדוד יצירה, או כששופטים אחת | `JUDGMENT.md` (ניחוש לפני, תוצאה אחרי) |
 | סרטון | `VIDEO_STYLE_GUIDE.md`, `BRAND_IDENTITY.md` |
 | אפליקציה / אתר / דף נחיתה | `DESIGN_SYSTEM.md`, `BRAND_IDENTITY.md` |
 | עסק, כסף, רעיון | `BUSINESS_PROFILE.md`, `BUSINESS_OPPORTUNITIES.md`, `RESEARCH_LOG.md` |

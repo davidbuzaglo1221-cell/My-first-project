@@ -233,6 +233,18 @@ def refine_to_voice(words, wav):
     return words
 
 
+def heal(x):
+    """House change: whisper can split one Hebrew letter (two bytes) between two tokens. Files are read with
+    surrogateescape, the pieces are joined, and only then turned back into real letters."""
+    if isinstance(x, str):
+        return x.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+    if isinstance(x, list):
+        return [heal(i) for i in x]
+    if isinstance(x, dict):
+        return {k: heal(v) for k, v in x.items()}
+    return x
+
+
 def transcribe(src, outdir, lang="auto", prompt=None, fixes=None):
     outdir = Path(outdir)
     outdir.mkdir(parents=True, exist_ok=True)
@@ -257,7 +269,7 @@ def transcribe(src, outdir, lang="auto", prompt=None, fixes=None):
         cached = Path(f"{base}.json")  # house change: same work dir + unchanged source = no second listen
         if not (cached.exists() and cached.stat().st_mtime > Path(src).stat().st_mtime):
             run(cmd)
-        data = json.loads(cached.read_text())
+        data = json.loads(cached.read_text(encoding="utf-8", errors="surrogateescape"))
         words = []
         for seg in data.get("transcription", []):
             t = re.sub("[\u200e\u200f\u202a-\u202e\u2066-\u2069]", "", seg["text"]).strip()  # house change: no bidi marks
@@ -273,12 +285,16 @@ def transcribe(src, outdir, lang="auto", prompt=None, fixes=None):
             else:
                 s, e = seg["offsets"]["from"] / 1000, seg["offsets"]["to"] / 1000
             ps = [tk.get("p", 1) for tk in toks]
+            if words and "\udc80" <= t[0] <= "\udcff" and "\udc80" <= words[-1]["w"][-1] <= "\udcff":
+                words[-1]["w"] += t   # the second half of a letter: same word
+                words[-1]["e"] = round(max(e, words[-1]["e"]), 3)
+                continue
             words.append({"w": t, "s": round(s, 3), "e": round(max(e, s + 0.05), 3),
                           "p": round(sum(ps) / len(ps), 3) if ps else 1.0})
         for k in range(len(words) - 1):  # words never overlap
             if words[k]["e"] > words[k + 1]["s"]:
                 words[k]["e"] = max(words[k]["s"] + 0.05, words[k + 1]["s"])
-        return data, words
+        return data, heal(words)
 
     # A prompt buys punctuation and disfluencies ("um") but can make whisper silently skip speech
     # (seen when audio opens mid-sentence). Run both; keep the prompted pass only if it lost nothing.
