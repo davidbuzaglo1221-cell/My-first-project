@@ -1,0 +1,5 @@
+set -e
+ffmpeg -nostdin -v error -y -i mix.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json" -f null - 2> ln.txt || true
+ffmpeg -nostdin -y -i mix.wav -af "loudnorm=I=-14:TP=-1.5:LRA=14:print_format=json" -f null - 2>&1 | sed -n '/{/,/}/p' > ln.json
+P=$(python3 -c "import json;d=json.load(open('ln.json'));print(f\"measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}\")")
+ffmpeg -nostdin -v error -y -i raw.mp4 -i mix.wav -filter_complex "[0:v]huesaturation=colors=g+c:saturation=-.75:strength=2,format=gbrp,colorbalance=rs=-.02:bs=.035:rm=.02:bh=-.02,curves=m='0/0 .08/.07 .3/.33 .6/.66 .88/.92 1/.985',eq=saturation=.94,vignette=PI/7,fade=t=in:st=12.4:d=0.3:enable='gte(t,12)',fade=t=out:st=13.8:d=0.8,noise=alls=7:allf=t,format=yuv420p[v];[1:a]loudnorm=I=-14:TP=-1.5:LRA=14:$P:linear=true,aresample=48000[a]" -map "[v]" -map "[a]" -r 24 -c:v libx264 -preset medium -crf 19 -maxrate 14M -bufsize 20M -c:a aac -b:a 256k -movflags +faststart -t 15.0 ignition.mp4
