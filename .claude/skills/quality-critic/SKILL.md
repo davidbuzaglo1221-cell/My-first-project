@@ -32,6 +32,9 @@ Missing whisper-cli or model: `TITAN-BUSINESS-OS/scripts/setup-video-tools.sh`.
 Then OPEN every picture it lists with Read. Unopened pictures mean the video was not checked.
 Something fast or suspicious: `video-understanding` (`vu.py frames/zoom/motion`) at that second. A reference to learn from: `vu.py teardown` or `watch-video`.
 
+### Continuity pass (David, 01.01.2027: he caught a helicopter that flipped direction, we had not)
+Make a dense sheet (6+ frames a second) and follow ONE thing at a time from start to end: each vehicle, person, hand, prop. For each write: which way it travels, which end faces us, colour and markings, size, where it was before the camera turned away. Could it physically get from one frame to the next? Also: lettering, left and right, road and light direction. List every break before showing him, never after he finds it.
+
 ### What to answer, with a timestamp each time
 | Area | Question |
 |---|---|

@@ -30,6 +30,15 @@ Never slow. The viewer decides in the first second.
 - Before showing David: render, extract a contact sheet of frames every 0.5 s and look at it; check no shot exceeds 1.5 s, captions never overflow or overlap the safe zones, audio has no clipping (loudnorm −14 LUFS for social), and the hook works with sound off.
 - Deliver the MP4 file plus a cover frame, with a Hebrew one-line caption and hashtags ready to paste.
 
+## Generated video: the standing level (David, 01.01.2027)
+Floor = the one-take Porsche and helicopter chase he approved ("סבבה לגמרי"); every new video aims above it.
+1. **Model**: before a project, look at the current blind-vote board (artificialanalysis.ai, with audio; image-to-video is a separate board) and use the strongest one he can reach without paying. 01.01.2027: Canva `h3max` (about 13th). Canva's stronger engine is refused on his current plan; Kling 4.5 Preview leads the board. Anything paid: say what it gives and costs, and let him decide.
+2. **Direction plan before the prompt**: for every moving thing write its travel direction and which end faces the lens in EVERY beat. Put it in `continuity` and repeat it in the beat. A chase = everything travels one way.
+3. **Lock the look**: colour, stripes, wheels, clothes, said plainly and the same in every beat. If the subject matters, use a real photo as reference.
+4. **Shape**: one unbroken take or a few motivated cuts; one camera move per beat; a fast, slow, fast contrast; the strongest image on frame 1 and a real payoff at the end.
+5. **Edit**: speed ramp by dropping frames, 1080x1920, -14 LUFS. Sound from the scene itself; if it is thin, layer real recordings (FSD50K CC0/CC BY). Music only after asking him.
+6. **Continuity watch**: see `quality-critic`. A visible contradiction = make it again or cut around it, and tell him.
+
 ## Genre playbook (think outside the box, look human, never try-hard)
 The rule for every genre: **attention-grabbing but effortless**. Real moments, confident rhythm, humour where it fits; no stock-photo look, no over-decorated templates.
 - **Barber / personal brand**: POV shots ("POV: you finally found your barber"), satisfying transformation (before → hard cut on the beat → after), ASMR close-ups of clippers and razor lines, guard numbers as kinetic text, a reveal with a mirror turn. Series mix: one for clients (offer + CTA), one for views (satisfying / trend audio), one for laughs (client situations, "types of clients in the chair"), one for trust (process, hygiene, tips).

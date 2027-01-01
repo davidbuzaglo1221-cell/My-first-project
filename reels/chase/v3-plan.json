@@ -1,0 +1,100 @@
+{
+ "schema_version": 1,
+ "blueprint": {
+  "id": "generic",
+  "selection_reason": "A custom action film; no product, try-on or comparison format describes a car and helicopter chase."
+ },
+ "brief": {
+  "objective": "One unbroken flight through a chase that obeys real physics: car and helicopter always race the same way along the same road.",
+  "audience": "People who stop scrolling for high-end car films on a phone.",
+  "placement": "Vertical social video on a phone, sound on.",
+  "subject": "A solid white Porsche 911 GT3 with a black swan-neck rear wing and a matte black helicopter. The driver is fictional and wears a plain white helmet.",
+  "verified_claims": [],
+  "call_to_action": "none"
+ },
+ "output": {
+  "engine": "h3max",
+  "aspect_ratio": "9:16",
+  "duration_seconds": 15,
+  "resolution": "768p"
+ },
+ "visual_direction": {
+  "concept": "A single unbroken take. The view begins ahead of the car looking back at both hunters' faces, lets the car swallow it through a side window, floats through the cabin in near-frozen time, slips out the other side and falls in behind both machines as they race away into a hairpin.",
+  "setting": "A narrow winding cliff road above a dark sea just after rain at blue hour. Wet black asphalt with puddles, steel guard rail on the sea side, raw rock wall on the other, low cloud over the water. The road is empty apart from the one car.",
+  "look": "Cold blue dusk against red tail lights and yellow-white headlights mirrored on wet asphalt. Real paint with road grime and water beads, real spray. Wide-angle closeness, tilting horizon, heavy motion blur on road and rock, car and helicopter sharp, deep natural contrast, readable shadows, fine grain.",
+  "continuity": "Car and helicopter travel the same way at all times: the helicopter's nose always points the same way as the car's bonnet, the helicopter flying just behind and above the car. One solid white Porsche 911 GT3, bonnet and roof plain white, black wheels, black swan-neck wing, smooth bumpers with no number plate. One all-black helicopter. Driver in plain white helmet, plain grey suit, plain black gloves."
+ },
+ "storyboard": [
+  {
+   "id": "face",
+   "start_ms": 0,
+   "end_ms": 3500,
+   "intention": "Hook: both machines charge straight at the viewer.",
+   "framing": "Very low wide front view centimetres above the wet road just ahead of the car, white bonnet and blazing headlights filling the lower half, the helicopter's nose close behind and above the roof, both facing the lens.",
+   "action": "The white Porsche 911 GT3 charges toward the lens at full speed, weaving over the wet road, tearing water off the surface, the black helicopter charging right behind it and closing in.",
+   "camera_movement": "The view races backward ahead of the car, then lets the car catch up and swings around the front wheel to the open side window.",
+   "lighting": "Headlights flaring through spray, blue dusk from the sea side, the helicopter's white spotlight shaking over the roof.",
+   "reference_ids": [],
+   "dialogue": "",
+   "transition": "continuous"
+  },
+  {
+   "id": "through",
+   "start_ms": 3500,
+   "end_ms": 8000,
+   "intention": "Time nearly stops as the view passes through the car.",
+   "framing": "Through the open near side window into the cabin, close past the white helmet and black gloves on the wheel, toward the open far side window and the sea.",
+   "action": "Time drops to extreme slow motion: beads of water hang in the cabin air while, outside the far window, the black helicopter flies alongside in side profile, its nose pointing the same way as the car's bonnet.",
+   "camera_movement": "The view drifts in a straight line in through the near window, past the helmet and out through the far window.",
+   "lighting": "Warm orange instrument glow on helmet and gloves, a white beam catching every hanging drop.",
+   "reference_ids": [],
+   "dialogue": "",
+   "transition": "continuous"
+  },
+  {
+   "id": "behind",
+   "start_ms": 8000,
+   "end_ms": 11000,
+   "intention": "Full speed snaps back and we join the hunt.",
+   "framing": "Rear view from behind and below the helicopter's tail boom, its tail nearest the lens, the white Porsche's tail lights just ahead below it, both racing away.",
+   "action": "Full speed explodes back: the helicopter dips its nose and accelerates away after the white Porsche, both heading the same way down the road.",
+   "camera_movement": "The view drops back along the helicopter's side, rolls hard and tucks in behind its tail.",
+   "lighting": "Blue dusk rim on the black fuselage, red tail lights smeared on the wet road, white beam locked on the car.",
+   "reference_ids": [],
+   "dialogue": "",
+   "transition": "continuous"
+  },
+  {
+   "id": "slide",
+   "start_ms": 11000,
+   "end_ms": 15000,
+   "intention": "Payoff: a real full drift with the hunter overhead.",
+   "framing": "Road-level view from the outside of a tight hairpin, the white Porsche seen broadside across the frame, the helicopter banking over it in the same turn.",
+   "action": "The Porsche throws its tail out and drifts broadside through the whole hairpin, front wheels steered into the slide, rear tyres smoking and spraying a wall of water over the lens, then grips and launches out of the bend.",
+   "camera_movement": "The view dives past the helicopter down to road level on the outside of the bend.",
+   "lighting": "Headlights sweeping across the rock, tail lights through spray, helicopter beam lighting the water.",
+   "reference_ids": [],
+   "dialogue": "",
+   "transition": "continuous"
+  }
+ ],
+ "reference_images": [],
+ "audio": {
+  "mode": "none",
+  "music": "none",
+  "ambience": "Close, realistic recorded sound: naturally aspirated flat-six howling to its limit with quick gear changes, tyres tearing wet asphalt, deep helicopter blade thump, wind rush. In the cabin everything sinks to a low muffled rumble, then bursts back at full force; ends on long tyre squeal, splash of water and the engine roaring away."
+ },
+ "constraints": [
+  "One continuous take with no cuts.",
+  "The helicopter's nose always points the same way as the car's bonnet; it never flies toward the car's front.",
+  "Only one car and one helicopter; no filming device is ever seen.",
+  "No captions, titles, watermarks or lettering anywhere.",
+  "The car stays solid white with a plain bonnet from first to last frame.",
+  "The view enters and leaves the cabin only through the two open windows."
+ ],
+ "assumptions": [
+  "The user approved this level and asked for it to be raised, and noticed the helicopter changing direction.",
+  "The Porsche is described in words because no photo was supplied.",
+  "No music, so picture and motion can be judged alone."
+ ]
+}
