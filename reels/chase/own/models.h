@@ -46,8 +46,9 @@ static float carExtra(V p,int&m){float z=fabsf(p.z),d=1e9;auto U=[&](float a,int
  U(box(V(p.x+2.10f,p.y-1.235f,z-.91f),V(.18f,.060f,.009f),.006f),BLACK);
  {V q(p.x,p.y,z-.36f);U(max(min(cap(q,V(-1.90,.88,0),V(-1.86,1.20,0),.03f),min(cap(q,V(-1.86,1.20,0),V(-1.97,1.325,0),.028f),cap(q,V(-1.97,1.325,0),V(-2.08,1.25,0),.026f))),fabsf(q.z)-.013f),BLACK);}
  U(box(p-V(2.05f,.105f,0),V(.28f,.012f,.72f-.25f*ss(1.9,2.33,p.x)),.006f),BLACK);
+ for(int i=0;i<3;i++)U(box(V(p.x-2.10f,p.y-.25f-.035f*i,p.z),V(.06f,.004f,.33f),.003f),BLACK);U(box(V(p.x-2.02f,p.y-.30f,z-.62f),V(.07f,.004f,.14f),.003f),BLACK);
  U(box(V(p.x,p.y-.135f,z-.875f),V(.80f,.030f,.035f),.015f),BLACK);
- U(ell(V(p.x-.57f,p.y-.975f,z-.975f),V(.060f,.050f,.090f)),PAINT);U(cap(V(p.x,p.y,z),V(.60f,.90f,.80f),V(.58f,.965f,.93f),.014f),BLACK);
+ {V q(p.x-.57f,p.y-.985f,z-.965f);float h=smax(ell(q,V(.105f,.062f,.118f)),-(q.x+.030f),.012f);h=smax(h,fabsf(q.y)-.046f,.02f);U(h*.9f,PAINT);U(box(q-V(-.030f,0,0),V(.004f,.036f,.085f),.003f),RIM);}U(cap(V(p.x,p.y,z),V(.60f,.90f,.80f),V(.58f,.965f,.93f),.014f),BLACK);
  for(float s:{-.10f,.10f})U(max(fabsf(sqrtf((p.y-.33f)*(p.y-.33f)+(p.z-s)*(p.z-s))-.055f)-.006f,fabsf(p.x+2.30f)-.07f),RIM);U(max(hypotf(p.y-.33f,fabsf(p.z)-.10f)-.050f,fabsf(p.x+2.25f)-.07f),BLACK);
  // underbody fill in arches
  for(float ax:{AXF,AXR}){U(max(fabsf(p.x-ax)-.41f,max(z-.52f,max(.16f-p.y,p.y-(ax>0?.50f:.66f)))),BLACK);U(max(box(p-V(ax-.17f,WR+.05f,p.z),V(.055f,.13f,1)),fabsf(z-.80f)-.035f),CALIPER);}
@@ -60,9 +61,9 @@ static float carExtra(V p,int&m){float z=fabsf(p.z),d=1e9;auto U=[&](float a,int
  U(min(cap(V(p.x,p.y,z),V(-.60f,.75f,.60f),V(-.60f,1.14f,.50f),.02f),min(cap(p,V(-.60f,1.15f,-.50f),V(-.60f,1.15f,.50f),.02f),cap(p,V(-.60f,1.14f,-.50f),V(-.60f,.75f,.55f),.018f))),RIM);
  return d;}
 static float driver(V p,int&m){float d=1e9;auto U=[&](float a,int k){if(a<d){d=a;m=k;}};V h=p-V(-.29f,1.035f,-.37f);
- {float a=ell(h,V(.142f,.140f,.122f));a=smin(a,ell(h-V(.055f,-.075f,0),V(.095f,.065f,.088f)),.05f);a=smin(a,box(h-V(-.13f,.045f,0),V(.03f,.008f,.06f),.006f),.02f);
-  float sl=max(fabsf(h.y-.008f-.03f*fabsf(h.z)*4*0)-.042f,-h.x+.02f);float vis=ell(h,V(.136f,.134f,.116f));
-  U(smax(a,-max(sl,.0f-h.x),.008f),HELMET);U(vis,VISOR);U(len(V(h.x-.02f,h.y-.005f,fabsf(h.z)-.118f))-.016f,BLACK);U(box(h-V(.125f,-.085f,0),V(.02f,.010f,.03f),.006f),BLACK);}
+ {float a=ell(h,V(.142f,.140f,.122f));a=smin(a,ell(h-V(.055f,-.075f,0),V(.095f,.065f,.088f)),.05f);a=smin(a,box(h-V(-.118f,.070f,0),V(.045f,.006f,.055f),.005f),.05f);
+  float sl=max(fabsf(h.y-.010f)-.050f+.10f*max(0.f,.05f-h.x),-h.x-.045f);float vis=ell(h,V(.136f,.134f,.116f));
+  U(smax(a,-sl,.008f),HELMET);U(vis,VISOR);U(max(hypotf(h.x+.035f,h.y-.010f)-.020f,fabsf(fabsf(h.z)-.110f)-.014f),BLACK);U(box(h-V(.125f,-.085f,0),V(.02f,.010f,.03f),.006f),BLACK);}
  {V q=p-V(-.33f,.70f,-.37f);float t=smin(ell(q,V(.13f,.25f,.20f)),ell(V(q.x,q.y-.16f,fabsf(q.z)-.15f),V(.085f,.075f,.085f)),.08f);t+=.004f*sinf(p.y*70+5*sinf(p.z*20))*ss(.1f,-.2f,q.y);U(t,SUIT);U(cap(q,V(0,.2f,0),V(.01f,.27f,0),.065f),SUIT);
   for(float s:{-1.f,1.f}){V sh(.02f,.16f,s*.19f),el(.20f,-.03f,s*.235f),ha(.445f,.165f,s*.155f);U(smin(cap(q,sh,el,.062f,.052f),cap(q,el,ha-(ha-el)*.12f,.050f,.040f),.03f)+.0025f*sinf((q.x+q.y)*90),SUIT);
    U(smin(ell(q-ha,V(.045f,.045f,.036f)),cap(q,ha-(ha-el)*.3f,ha,.044f,.036f),.02f),GLOVE);V f=q-ha;for(int i=0;i<4;i++)U(cap(f,V(.01f,.032f-i*.019f,-s*.01f),V(.045f,.030f-i*.019f,-s*.030f),.011f),GLOVE);}

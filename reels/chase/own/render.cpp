@@ -16,8 +16,8 @@ vector<float>TS,TT;void timing(){float s=0,T=0;for(float t=0;t<DUR+1;t+=.005f){T
 float look(vector<float>&a,float t){float q=cl(t/.005f,0,a.size()-2.f);int i=q;return mix(a[i],a[i+1],q-i);}
 // ---------- camera keys (path frame: ahead, up, right)
 struct K{float t;V p,a;float roll,fov;};
-vector<K>CK={{0,{7.6,.42,1.5},{0,1.75,-.1},.05,66},{1.3,{5.0,.34,-1.2},{0,1.35,0},-.16,70},{2.4,{4.1,.62,2.1},{.2,.95,0},.20,70},{3.1,{2.0,1.0,2.45},{.0,.95,0},.10,70},
-{3.75,{.42,1.055,1.25},{-.15,1.02,-.37},.02,72},{4.8,{.24,1.065,.62},{-.24,1.01,-.37},-.03,74},{5.9,{.16,1.07,.10},{-.30,1.03,-.75},-.05,76},{6.7,{.0,1.095,-.42},{.05,1.55,-4.},-.02,74},{7.3,{.0,1.12,-1.25},{.3,1.9,-6},.06,72},
+vector<K>CK={{0,{7.6,.42,1.5},{0,1.75,-.1},.05,66},{1.3,{5.0,.34,-1.2},{0,1.35,0},-.16,70},{2.4,{4.1,.62,2.1},{.2,.95,0},.20,70},{3.1,{1.55,1.30,2.15},{-.1,1.22,0},.10,70},
+{3.75,{.34,1.10,1.12},{-.18,1.10,-.37},.02,70},{4.8,{.24,1.065,.62},{-.24,1.01,-.37},-.03,74},{5.9,{.16,1.07,.10},{-.30,1.03,-.75},-.05,76},{6.7,{.0,1.095,-.42},{.05,1.55,-4.},-.02,74},{7.3,{.0,1.12,-1.25},{.3,1.9,-6},.06,72},
 {8.1,{-4.4,1.9,-3.2},{.5,2.2,-4.6},-.22,74},{9.0,{-9.0,2.1,-2.4},{1,2.1,-1.6},-.10,68},{9.7,{-6.6,1.0,-3.3},{1,1.5,-.8},.14,70},{10.35,{-1.2,.60,-4.0},{.1,1.05,-.4},.10,76},{10.95,{5.0,.55,-3.7},{-.5,1.25,-.5},-.12,72},{11.55,{5.9,.48,-3.3},{-.8,1.3,-.5},-.17,70},{12.05,{1.2,.50,-3.9},{-.2,1.0,-.5},-.02,76},{12.6,{-5.6,.55,-3.5},{.8,1.3,-.3},.10,70},{13.5,{-10.,.60,-1.9},{2,2.05,-.2},.0,60}};
 struct HK{float t;V p;float pitch,roll;};
 vector<HK>HKs={{0,{-7.5,4.7,.3},-.16,.05},{1.5,{-6.2,4.4,-.8},-.18,-.10},{3.0,{-4.0,4.3,-3.6},-.14,-.18},{3.8,{-2.0,3.2,-7.0},-.10,-.06},{6.9,{1.2,2.9,-8.0},-.12,.03},{7.8,{.8,3.6,-6.8},-.22,.10},{9.0,{-1.2,4.9,-2.8},-.26,.12},{10.3,{-4.0,4.6,-.6},-.10,.34},{12.0,{-5.0,4.3,1.0},-.08,.42},{13.5,{-1.5,5.2,-.2},-.26,.05}};
@@ -81,7 +81,7 @@ Surf surf(const Slice&q,V o,V d,const Hit&h){Surf s;s.t=h.t;s.p=o+d*h.t;s.inst=h
  float z=fabsf(p.z);
  if(h.inst==I_CAR&&p.x<.12f&&p.x>-.55f&&p.z<-.05f&&p.z>-.69f&&(s.mat==HELMET||s.mat==VISOR||s.mat==SUIT||s.mat==GLOVE||s.mat==BLACK)){int k=s.mat;if(driver(p,k)<.01f)s.mat=k;}
  switch(s.mat){
- case PAINT:{s.alb=V(.80f,.81f,.82f);s.rough=.05f;
+ case PAINT:{s.alb=V(.58f,.59f,.61f);s.rough=.03f;s.F0=.085f;
   if(isWS(p)){s.thru=true;s.rough=.0f;s.alb=V(.02f);break;}
   float top=cR(p.x);bool blk=false;
   if(p.x<-.62f&&p.x>-1.80f&&p.y>top-.10f&&z<Cw(p.x,p.y)-.07f&&p.y>.90f){blk=true;if(p.x<-1.28f)s.alb=V(.012f)*(1+2*ss(.3,.7,fabsf(sinf(p.x*70))));}
@@ -100,7 +100,7 @@ Surf surf(const Slice&q,V o,V d,const Hit&h){Surf s;s.t=h.t;s.p=o+d*h.t;s.inst=h
   {V c0(1.80f,.735f,.66f);V e=V(p.x,p.y,z)-c0;V ax=norm(V(.80f,.55f,.10f)),uu=norm(cross(V(0,0,1),ax)),vv=cross(ax,uu);float x=dot(e,uu),y=dot(e,vv);float r=sqrtf(x*x/(.112f*.112f)+y*y/(.108f*.108f));if(p.x>1.5f&&p.y>.5f&&z>.48f&&r<1.06f&&dot(n,V(ax.x,ax.y,n.z>0?ax.z:-ax.z))>.1f){s.alb=V(.02f);s.rough=.02f;if(r<.97f){float fw=powf(max(0.f,-ld.x),4);float dt=1e9;for(float i:{-1.f,1.f})for(float j:{-1.f,1.f})dt=min(dt,hypotf(x-i*.048f,y-j*.036f));
     s.emi=V(1,.93f,.80f)*(ss(.030f,.018f,dt)*(1.5f+26*fw)+.10f+.9f*fw*ss(.9,.2,r));s.alb=V(.15f);}}}
   float dirt=ss(.62f,.15f,p.y+.25f*(fbm(p*9)-.5f))*ss(.5,.7,z);s.alb=mix(s.alb,V(.11f,.10f,.085f),dirt*.45f);
-  {V g=p*165.f;float bd=noise(g);if(bd>.70f){n=norm(n+(V(noise(g+V(.35f,0,0)),noise(g+V(0,.35f,0)),noise(g+V(0,0,.35f)))-V(bd))*1.1f);}}
+  {V g=p*165.f;float bd=noise(g);if(bd>.76f&&s.t<4.5f){n=norm(n+(V(noise(g+V(.35f,0,0)),noise(g+V(0,.35f,0)),noise(g+V(0,0,.35f)))-V(bd))*1.1f);}}
   break;}
  case BLACK:s.alb=V(.016f);s.rough=.22f;break; case RUBBER:s.alb=V(.018f);s.rough=.55f;s.F0=.03f;break; case RIM:s.alb=V(.05f);s.rough=.25f;s.F0=.35f;break; case DISC:s.alb=V(.06f);s.rough=.35f;s.F0=.4f;break;
  case CALIPER:s.alb=V(.75f,.50f,.02f);s.rough=.2f;break;
@@ -211,6 +211,7 @@ int main(int ac,char**av){int f0=atoi(av[1]),f1=atoi(av[2]),st=atoi(av[3]),W=ato
      V tl=e.m[I_CAR].ip(e.m[I_CAR].t);(void)tl;V lc=A0.m[I_CAR].ip(a);float rd=ss(-2.2f,-2.8f,lc.x)*ss(-7.f,-3.f,lc.x)*.5f;
      for(int i=0;i<=n;i++){float g=(i+.5f)/(n+1),X=mix(x0,x1,g),Y=mix(y0,y1,g);int q0=ceilf(Y-R-.5f),q1=floorf(Y+R+.5f),p00=ceilf(X-R-.5f),p11=floorf(X+R+.5f);for(int yy=max(0,q0);yy<=min(Hh-1,q1);yy++)for(int xx=max(0,p00);xx<=min(W-1,p11);xx++){int id=yy*W+xx;if(z>D[id]*1.03f)continue;float dd=hypotf(xx-X,yy-Y);float al=cov*cl(R+.5f-dd);if(al<=0)continue;float shd=.75f+.6f*cl((Y-yy)/R*.5f+.3f);acc[id]=acc[id]+(1-acc[id])*al*shd;red[id]=max(red[id],rd);}}}}
    for(int i=0;i<N;i++)if(acc[i]>0){float a=min(1.f,acc[i]);C[i]=C[i]*(1-.75f*a)+(V(.24f,.29f,.38f)+V(.55f,.02f,.01f)*red[i])*a;}}
+  for(int i=0;i<N;i++)if(Id[i]==ROAD){float m=max(C[i].x,max(C[i].y,C[i].z));if(m>.20f)C[i]=C[i]*((.20f+.19f*(1-expf(-(m-.20f)/.19f)))/m);}
   // lens glow
   vector<V>B(N);{for(int i=0;i<N;i++){float l=max(C[i].x,max(C[i].y,C[i].z));B[i]=C[i]*(ss(.9f,3.5f,l));}vector<V>acc(N);for(float sg:{W*.006f,W*.022f,W*.075f}){vector<V>a=B,b(N);for(int ps=0;ps<3;ps++){int R=max(1,int(sg));
      #pragma omp parallel for
