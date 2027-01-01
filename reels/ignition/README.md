@@ -4,8 +4,8 @@ Build: `dl.sh <id>` per clip into `c/` (the `-4k` files are the same ids at `-21
 The scripts expect `c/ mu/ sfx/` beside them (`mu/` = `music/` here).
 
 ## Footage
-Mixkit Stock Video Free License, checked per clip (01.01.2027): 49, 50, 63, 64, 65, 74, 2675, 40127, 40128, 43222, 43227, 43232, 43235, 43236, 43238, 43240, 43242.
-64, 49, 63, 74, 40127, 43240, 43242 from the list pages' licence field, the rest from the clip page; 2675 see note.
+Mixkit Stock Video Free License, checked per clip (01.01.2027): 49, 50, 63, 64, 65, 74, 40127, 40128, 43222, 43227, 43232, 43235, 43236, 43238, 43240, 43242.
+64, 49, 63, 74, 40127, 43240, 43242 from the list pages' licence field, the rest from the clip page.
 
 ## Credits for the post
 Music: "Impact Allegretto" Kevin MacLeod (incompetech.com), CC BY 3.0.

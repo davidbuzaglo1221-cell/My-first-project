@@ -69,3 +69,6 @@ The "AI look" = gold-on-black luxury, centred giant word on every beat, chroma s
 - **Monochrome + one accent** (marker red) instead of gold everything.
 - **Real sound**: recorded-sample instruments (FluidSynth + FluidR3_GM soundfont: `apt-get install fluidsynth fluid-soundfont-gm`), trending genre (phonk: pitched cowbell = GM Agogo program 112, 808 with glide, halftime drums, triplet hat rolls), vinyl crackle, foley (typing, shutter, marker). Never pure synthesized beeps.
 - **Words**: charismatic, short, certain. State, don't persuade. No sales lines, no exclamation marks, no emojis on screen. Example voice: "לא הולך אחרי העדר. יוצר אותו." / "לא מסביר. לא מתנצל. עושה."
+
+## Cinematic reference David loved (01.01.2027): `reels/ignition`
+One idea joining two worlds (barbershop cut as a race car). Real licensed footage from few shoots so faces and light match; licence checked per clip; 4K sources for the vertical crop. Cuts on a producer's track (quiet build, drop, dead stop), recorded SFX, one unified grade, other brands' logos kept out. Then a self-review round before showing.
