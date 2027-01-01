@@ -10,7 +10,7 @@ Say honestly which of the two it is. Never present camera motion as generated fo
 | He wants | Engine | Limits |
 |---|---|---|
 | The photo to feel filmed: camera moves around the person, light crosses the face | `scripts/photo3d.py` (local, free, commercial use OK, private: nothing is uploaded) | An arc of a few degrees. No walking, talking, blinking, no back of the head |
-| A full 360 orbit, or people who move, or a scene from a prompt | Canva `create-video`, guide `generic`, engine `h3max` (up to 15 s, 9:16, first frame from his photo) | Canva monthly AI limit (used up until 1.1.2027). Each call may show him a card: collect the whole job into ONE call |
+| A full 360 orbit, or people who move, or a scene from a prompt | Canva `create-video`, guide `generic`, engine `h3max` (up to 15 s, 9:16, first frame from his photo) | Canva monthly AI limit (renewed: a 15 s text-only job worked on 1.1.2027, ready in under 5 minutes, native 768x1344). Write at most 5 shots, one camera move each, and never name the filming device. Each call may show him a card: collect the whole job into ONE call |
 
 Rejected (checked 28.12.2026): Hugging Face Spaces (generation is switched off in his connector, and his card settings ask each time); Picsart (5 credits); local Wan / LTX / MiniMax H3 (no GPU here).
 
