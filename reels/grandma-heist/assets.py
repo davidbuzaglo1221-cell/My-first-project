@@ -10,7 +10,7 @@ os.makedirs("out/כתוביות",exist_ok=True)
 end=f"""<html dir=rtl><style>{face}*{{margin:0;box-sizing:border-box}}body{{width:1080px;height:1920px;background:radial-gradient(900px 900px at 50% 42%,#33271a,#14100c 75%);color:#efe9dc;font-family:He,La;text-align:center;position:relative}}
 h1{{position:absolute;top:650px;width:100%;font:900 128px/1.08 Fr}}.q{{position:absolute;top:985px;left:390px;width:300px;border-radius:18px}}
 .b{{position:absolute;top:1330px;left:290px;width:500px;height:112px;border-radius:56px;background:#efe9dc;color:#14100c;font:700 50px/108px He}}.u{{position:absolute;top:1474px;width:100%;font:500 30px La;direction:ltr;color:#d9c39a}}.a{{position:absolute;top:1520px;width:100%;font:400 30px He;font-family:He,La;color:#cfc6b4}}</style>
-<h1>תזמין תור,<br>לפני שסבתא תזמין</h1><img class=q src="data:image/png;base64,{qr}"><div class=b>הזמנת תור</div><div class=u>{BOOK.replace('https://','').strip('/')}</div><div class=a>סמילנסקי 12, ראשון לציון</div></html>"""
+<h1>תזמין תור,<br>לפני שסבתא תזמין</h1><img class=q src="data:image/png;base64,{qr}"><div class=b>הזמנת תור</div><div class=u>{BOOK.replace('https://','').strip('/')}</div></html>"""
 srt=lambda t:f"00:00:{int(t):02d},{round(t%1*1000):03d}"
 open("out/כתוביות/כתוביות.srt","w",encoding="utf-8-sig").write("\n".join(f"{i}\n{srt(a)} --> {srt(z)}\n{c}\n" for i,(a,z,c) in enumerate(CAP,1)))
 with sync_playwright() as p:
