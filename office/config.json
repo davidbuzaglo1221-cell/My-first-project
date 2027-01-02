@@ -16,7 +16,7 @@
       "people": { "lead": ["עומר", "m", "m12"], "developer": ["ליאור", "m", "m17"], "tester": ["שירה", "f", "f13"] } },
     { "id": "video", "name": "סטודיו הווידאו", "color": "#8E2F3C", "folders": ["AI-VIDEO-STUDIO", "reels"],
       "people": { "lead": ["רוני", "f", "f13"], "developer": ["אלון", "m", "m04"], "tester": ["גיא", "m", "m09"] } },
-    { "id": "system", "name": "מערכת ההפעלה", "color": "#3F6699", "folders": ["AI-OS", "My-first-project"],
+    { "id": "system", "name": "מערכת ההפעלה", "color": "#3F6699", "folders": ["AI-OS", "TITAN", "My-first-project", "scratch-workspaces"],
       "people": { "lead": ["יונתן", "m", "m08"], "developer": ["דנה", "f", "f17"], "tester": ["עמית", "m", "m12"] } },
     { "id": "site", "name": "האתר", "color": "#B9674A", "folders": ["first-website"],
       "people": { "lead": ["דניאל", "m", "m04"], "developer": ["יעל", "f", "f09"], "tester": ["הילה", "f", "f14"] } }
