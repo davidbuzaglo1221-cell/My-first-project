@@ -1,0 +1,39 @@
+[
+ {
+  "k": "nar",
+  "voice": "Charon",
+  "cap": [
+   "למה כולם רודפים אחרי סבתא?",
+   "דקה קודם לכן.",
+   "הסבתא כבר קבעה תור. ומה לגביך?"
+  ],
+  "say": [
+   "לָמָה כּוּלָם רוֹדְפִים אַחֲרֵי סָבְתָא?",
+   "דַקָה קוֹדֶם לָכֵן.",
+   "הַסָבְתָא כְּבָר קָבְעָה תּוֹר. וּמָה לְגַבֶּיךָ?"
+  ],
+  "style": "Read these three separate Hebrew lines as the young male narrator of a viral comedy video: energetic, charming, crisp articulation, every word fully pronounced to its last letter, with a smile in the voice. Leave a full two second silence between the lines. Read only the lines."
+ },
+ {
+  "k": "sav",
+  "voice": "Gacrux",
+  "cap": [
+   "קודם תתפסו אותי, יא חלשים!"
+  ],
+  "say": [
+   "קוֹדֶם תִּתְפְסוּ אוֹתִי, יָא חַלָשִׁים!"
+  ],
+  "style": "Read this Hebrew line as a cheeky, joyful Israeli grandmother in her seventies shouting over her shoulder while she races away on an electric bike, laughing at the men who chase her. Loud, playful, clear articulation, natural Israeli accent. Read only the line."
+ },
+ {
+  "k": "gua",
+  "voice": "Algenib",
+  "cap": [
+   "זה של הלקוחות שלך, נכון? אתה צודק."
+  ],
+  "say": [
+   "זֶה שֶׁל הַלָקוֹחוֹת שֶׁלְךָ, נָכוֹן? אַתָה צוֹדֵק."
+  ],
+  "style": "Read this Hebrew line as an embarrassed tough Israeli bodyguard, out of breath, who just realised the mysterious box holds only a hair clipper. Natural spoken Hebrew, apologetic, quick, clear articulation. Read only the line."
+ }
+]

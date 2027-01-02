@@ -3,7 +3,7 @@ name: Savta voice
 on:
   push:
     branches: [claude/elegant-rubin-w56gzw]
-    paths: ['reels/maison-savta/gen/vo.txt']
+    paths: ['reels/maison-savta/gen/lines5.json']
 permissions: { contents: read }
 jobs:
   voice:
@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: reels/maison-savta/gen }
-      - run: python3 reels/maison-savta/gen/voice.py
+      - run: python3 reels/maison-savta/gen/voice5.py
         env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
       - uses: actions/upload-artifact@v4
-        with: { name: voice, path: vo.wav }
+        with: { name: voice, path: v5_*.wav }
