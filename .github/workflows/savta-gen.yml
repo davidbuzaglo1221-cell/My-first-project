@@ -3,7 +3,7 @@ name: Savta generation
 on:
   push:
     branches: [claude/elegant-rubin-w56gzw]
-    paths: ['.github/workflows/savta-gen.yml', 'reels/maison-savta/gen/stills.json']
+    paths: ['reels/maison-savta/gen/regen.txt']
 permissions: { contents: read }
 jobs:
   voice:
