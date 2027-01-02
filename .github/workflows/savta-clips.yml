@@ -1,0 +1,30 @@
+# Turns the stills into short clips on free runners. gen/clips-run.json = {"bin": run id of the engine build, "jobs": [...]}
+name: Savta clips
+on:
+  push:
+    branches: [claude/elegant-rubin-w56gzw]
+    paths: ['reels/maison-savta/gen/clips-run.json']
+permissions: { contents: read, actions: read }
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { bin: '${{ steps.p.outputs.bin }}', jobs: '${{ steps.p.outputs.jobs }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: reels/maison-savta/gen }
+      - id: p
+        run: |
+          echo "bin=$(jq -r .bin reels/maison-savta/gen/clips-run.json)" >> $GITHUB_OUTPUT
+          echo "jobs=$(jq -c .jobs reels/maison-savta/gen/clips-run.json)" >> $GITHUB_OUTPUT
+  clip:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy: { fail-fast: false, matrix: { j: '${{ fromJSON(needs.plan.outputs.jobs) }}' } }
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: reels/maison-savta/gen }
+      - run: gh run download ${{ needs.plan.outputs.bin }} -R ${{ github.repository }} -n sd -D . && bash reels/maison-savta/gen/${{ matrix.j.s }} ${{ matrix.j.k }} ${{ matrix.j.seed }} ${{ matrix.j.f }} ${{ matrix.j.w }} ${{ matrix.j.h }}
+      - uses: actions/upload-artifact@v4
+        with: { name: 'clip-${{ matrix.j.k }}-${{ matrix.j.s }}-${{ matrix.j.seed }}', path: out }
