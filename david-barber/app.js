@@ -24,7 +24,6 @@ const q = Math.round(p * (LAST - FIRST) * 4) / 4; hour.textContent = `${FIRST + 
 beats.forEach((b, i) => { const at = p * 3 - i; put(b, '--t', (i ? seg(at, .02, .16) : 1) * (i < 2 ? 1 - seg(at, .86, 1) : 1)); });
 });
 scene(enter($('.seal'), .85, .4), p => put($('.seal'), '--k', p));
-scene(enter($('#way'), .7, .1), p => put($('#way'), '--k', p));
 scene(enter($('.closed'), 1, .35), p => put($('.closed'), '--v', p));
 }
 let busy = false, before = 0;
@@ -90,11 +89,3 @@ const seen = new Set(), watch = new IntersectionObserver(es => { es.forEach(e =>
 [$('.more .btn'), $('.pick .acts'), $('#book .acts'), $('footer [href*=wa]'), ...(calm ? [$('.open .acts')] : [])].forEach(e => watch.observe(e));
 // share the page itself on phones that can, otherwise the link opens WhatsApp
 $('#pass').addEventListener('click', e => { if (navigator.share) { e.preventDefault(); navigator.share({ title: 'David Barber', text: 'זה הספר שלי:', url: document.querySelector('[rel=canonical]').href }).catch(() => {}); } });
-// Moovit on a phone: open the app itself, already on the route to the shop. Whoever does not have it gets a line with the same route in the browser
-const bus = $('#way [href*=moovit]'), site = bus.href, droid = /Android/.test(navigator.userAgent);
-if (droid || /iPhone|iPad/.test(navigator.userAgent)) {
-const route = `directions?dest_lat=31.9586924&dest_lon=34.8052746&dest_name=${encodeURIComponent('סמילנסקי 12, ראשון לציון')}&auto_run=true&partner_id=david-barber`;
-bus.href = droid ? `intent://${route}#Intent;scheme=moovit;package=com.tranzmate;S.browser_fallback_url=${encodeURIComponent(site)};end` : `moovit://${route}`;
-bus.removeAttribute('target');
-bus.addEventListener('click', () => setTimeout(() => bus.parentNode.insertAdjacentHTML('afterend', `<li><a href="${esc(site)}" target="_blank" rel="noopener">אין לך Moovit? המסלול נפתח גם בדפדפן</a></li>`), 1200), { once: true });
-}

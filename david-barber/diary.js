@@ -82,7 +82,7 @@ $('#next').onclick = () => {
 /* 3 and 4. details, then one last look */
 const phoneOk = v => /^(05\d{8}|\+?9725\d{8})$/.test(v.replace(/[^\d+]/g, ''));
 function summary() {
-  const s = chosen(), rows = [['מה', s.name], ['מתי', `${near(day)}${day.in < 7 ? ' ' + date(day.day) : ''}, ${time}`], ['כמה זמן', long(s.mins)], ...(cash(s.price) ? [['מחיר', cash(s.price)]] : []), ['על שם', `${$('#who').value.trim()}, ${$('#tel').value.trim()}`], ['איפה', 'סמילנסקי 12, ראשון לציון']]; if ($('#msg').value.trim()) rows.push(['לדוד', $('#msg').value.trim()]);
+  const s = chosen(), rows = [['מה', s.name], ['מתי', `${near(day)}${day.in < 7 ? ' ' + date(day.day) : ''}, ${time}`], ['כמה זמן', long(s.mins)], ...(cash(s.price) ? [['מחיר', cash(s.price)]] : []), ['על שם', `${$('#who').value.trim()}, ${$('#tel').value.trim()}`]]; if ($('#msg').value.trim()) rows.push(['לדוד', $('#msg').value.trim()]);
   $('#sum').replaceChildren(...rows.flatMap(([k, v]) => [make('dt', k), make('dd', v)])); $('#oops3').textContent = ''; caption(`${near(day)}, ${time}`); leaf('leafSum'); tick();
 }
 let timer; function tick() { clearInterval(timer); const draw = () => { const left = Math.round((ends - Date.now()) / 1000); if (left > 0) $('#clock').textContent = `${time} שמורה לך עוד ${left / 60 | 0}:${String(left % 60).padStart(2, '0')}`; else { clearInterval(timer); $('#clock').textContent = 'הזמן עבר. אם השעה עוד פנויה, היא שלך.'; } }; draw(); timer = setInterval(draw, 1000); }
