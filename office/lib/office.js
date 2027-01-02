@@ -30,7 +30,7 @@ export class Office {
       if (sub ? !e.name.startsWith('agent-') : parts.length !== 2) continue;
       live.add(file);
       let t = this.files.get(file);
-      if (!t) { t = new Transcript(file); t.sub = sub; t.session = sub ? parts[1] : e.name.slice(0, -6); this.files.set(file, t); }
+      if (!t) { t = new Transcript(file); t.sub = sub; t.folder = parts[0]; t.session = sub ? parts[1] : e.name.slice(0, -6); this.files.set(file, t); }
       try { await t.update(); } catch { /* removed or locked: next change retries */ }
       if (sub && !this.meta.has(file)) {
         try { this.meta.set(file, JSON.parse(await readFile(file.replace(/\.jsonl$/, '.meta.json'), 'utf8'))); } catch { /* not written yet */ }

@@ -52,6 +52,11 @@ test('deepest folder decides the room', () => {
   assert.equal(o.roomOf('/Users/d/my-first-project/web/src').id, 'fit'); assert.equal(o.roomOf('/Users/d/My-first-project').id, 'sys');
   assert.equal(o.roomOf('/Users/d/web'), null); assert.equal(o.roomOf(null), null);
 });
+test('a conversation that moved belongs to the folder holding its log', () => {
+  const t = new Transcript('x'); t.folder = '-Users-d-AI-VIDEO-STUDIO';
+  t.feed(Buffer.from(lines({ cwd: '/Users/d/scratch-1' }, { cwd: '/Users/d/AI-VIDEO-STUDIO' }, { cwd: '/Users/d/AI-VIDEO-STUDIO/out' }, { cwd: '/Users/d/scratch-1' })));
+  assert.equal(t.cwd, '/Users/d/AI-VIDEO-STUDIO');
+});
 test('status line stores only usage, and stays quiet without it', async () => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'sl-')); await writeFile(path.join(dir, 's.mjs'), await readFile(new URL('../statusline.mjs', import.meta.url)));
   const run = input => execFileSync(process.execPath, [path.join(dir, 's.mjs')], { input: JSON.stringify(input), encoding: 'utf8' }).trim();

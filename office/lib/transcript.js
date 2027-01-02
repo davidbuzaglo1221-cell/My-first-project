@@ -54,7 +54,7 @@ export class Transcript {
   apply(r) {
     if (r.type === 'ai-title' && r.aiTitle) this.title = r.aiTitle;
     if (r.type === 'custom-title' && r.customTitle) this.title = r.customTitle;
-    if (r.cwd && !this.cwd) this.cwd = r.cwd;
+    if (r.cwd && (!this.cwd || r.cwd.replace(/[^a-zA-Z0-9]/g, '-') === this.folder)) this.cwd = r.cwd; // a moved conversation belongs to the folder that holds its log
     if (r.type !== 'user' && r.type !== 'assistant') return;
     const at = Date.parse(r.timestamp);
     if (Number.isNaN(at)) return;
