@@ -7,4 +7,4 @@ import json,sys
 d=json.load(open('reels/maison-savta/gen/stills.json'));t=d['shots'][sys.argv[1]].format(**d);print(t[0].upper()+t[1:]+d['L'])
 P
 )
-chmod +x sd-cli; time ./sd-cli --diffusion-model m/z.gguf --vae m/ae.safetensors --llm m/q.gguf -p "$p" --cfg-scale 1.0 --steps 8 -W 576 -H 1024 -s $s -t 4 --diffusion-fa -o out/${k}_$s.png 2>&1 | tail -25
+chmod +x sd-cli; time ./sd-cli --diffusion-model m/z.gguf --vae m/ae.safetensors --llm m/q.gguf -p "$p" --cfg-scale 1.0 --steps 8 -W 576 -H 1024 -s $s -t 4 -o out/${k}_$s.png 2>&1 | tail -25
