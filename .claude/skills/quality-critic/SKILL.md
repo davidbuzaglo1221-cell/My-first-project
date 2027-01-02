@@ -32,6 +32,13 @@ Missing whisper-cli or model: `TITAN-BUSINESS-OS/scripts/setup-video-tools.sh`.
 Then OPEN every picture it lists with Read. Unopened pictures mean the video was not checked.
 Something fast or suspicious: `video-understanding` (`vu.py frames/zoom/motion`) at that second. A reference to learn from: `vu.py teardown` or `watch-video`.
 
+### Body count pass (David, 02.01.2027: he caught a grandma with three hands, we had praised the shot)
+Every generated still or frame, opened one at a time at full size, before it is sent or animated:
+- Count per person: hands, arms, legs, fingers on each visible hand. Name what each hand is doing.
+- Count the people and compare with the script. Two characters must not share a face or hair.
+- Every object is held, standing or attached; nothing floats, and its size matches the other shots.
+- Any failure: do not send it, do not animate it, make it again.
+
 ### Continuity pass (David, 01.01.2027: he caught a helicopter that flipped direction, we had not)
 Make a dense sheet (6+ frames a second) and follow ONE thing at a time from start to end: each vehicle, person, hand, prop. For each write: which way it travels, which end faces us, colour and markings, size, where it was before the camera turned away. Could it physically get from one frame to the next? Also: lettering, left and right, road and light direction. List every break before showing him, never after he finds it.
 
