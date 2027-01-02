@@ -1,9 +1,9 @@
-# Free generation for the "savta" film: stills (Z-Image Turbo on CPU) and one narrator sample. Runs only when these files change on the work branch.
-name: Savta generation
+# Narration for the "savta" film, free quota. Runs only when the vocalized text changes on the work branch.
+name: Savta voice
 on:
   push:
     branches: [claude/elegant-rubin-w56gzw]
-    paths: ['reels/maison-savta/gen/regen.txt']
+    paths: ['reels/maison-savta/gen/vo.txt']
 permissions: { contents: read }
 jobs:
   voice:
@@ -15,27 +15,3 @@ jobs:
         env: { GEMINI_API_KEY: '${{ secrets.GEMINI_API_KEY }}' }
       - uses: actions/upload-artifact@v4
         with: { name: voice, path: vo.wav }
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          git clone -q --depth 1 --recursive https://github.com/leejet/stable-diffusion.cpp s && cd s
-          cmake -B b -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DSD_BUILD_SHARED_LIBS=OFF > /dev/null && cmake --build b -j4 --config Release | tail -2; ls b/bin
-          cp b/bin/sd-cli ../sd-cli || cp b/bin/sd ../sd-cli
-      - uses: actions/upload-artifact@v4
-        with: { name: sd, path: sd-cli }
-  still:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    strategy:
-      fail-fast: false
-      matrix: { shot: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12] }
-    steps:
-      - uses: actions/checkout@v4
-        with: { sparse-checkout: reels/maison-savta/gen }
-      - uses: actions/download-artifact@v4
-        with: { name: sd }
-      - run: lscpu | grep "Model name"; free -g | sed -n 2p; df -h . | tail -1; bash reels/maison-savta/gen/still.sh ${{ matrix.shot }} 7
-      - uses: actions/upload-artifact@v4
-        with: { name: 'still-${{ matrix.shot }}', path: out }
